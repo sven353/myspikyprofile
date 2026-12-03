@@ -1,0 +1,8 @@
+{
+  "name": "netlify-plugin-indexnow-local",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Submits new, changed and deleted URLs of myspikyprofile.com to IndexNow after a production deploy. No dependencies.",
+  "main": "index.js",
+  "type": "commonjs"
+}

@@ -6,6 +6,7 @@
   "type": "module",
   "engines": { "node": ">=20" },
   "scripts": {
-    "build": "node tools/build.mjs"
+    "build": "node tools/build.mjs",
+    "test": "node tools/test-indexnow.mjs"
   }
 }

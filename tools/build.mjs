@@ -252,5 +252,18 @@ for (const p of pages) {
 for (const p of pages) for (const [, pth, id] of p.html.matchAll(/href="(\/[^"#?]*)#([^"]+)"/g)) {
   const t = pages.find((q) => q.meta.path === pth); if (t && !t.html.includes(`id="${id}"`)) warn(`${p.file.slice(OUT.length)}: missing anchor ${pth}#${id}`);
 }
+// IndexNow key file (see plugins/indexnow and README.md). It must be served at the site root, contain only the key,
+// stay out of the sitemap and not be blocked by robots.txt, otherwise search engines cannot verify the site.
+{
+  const k = CFG.indexNow && CFG.indexNow.key;
+  if (!/^[A-Za-z0-9-]{8,128}$/.test(k || "")) warn("site.config.json: indexNow.key is missing or is not a valid IndexNow key");
+  else {
+    const kf = `${OUT}/${k}.txt`;
+    if (!fs.existsSync(kf)) warn(`IndexNow key file ${k}.txt is missing from the site root (src/root/${k}.txt)`);
+    else if (fs.readFileSync(kf, "utf8") !== k) warn(`IndexNow key file ${k}.txt must contain only the key, with no extra characters or line break`);
+    if (fs.readFileSync(OUT + "/sitemap.xml", "utf8").includes(k)) warn("the IndexNow key file must not be listed in the sitemap");
+    for (const [, d] of fs.readFileSync(OUT + "/robots.txt", "utf8").matchAll(/^\s*Disallow:\s*(\S+)/gim)) if (`/${k}.txt`.startsWith(d)) warn(`robots.txt disallows ${d}, which blocks the IndexNow key file`);
+  }
+}
 if (errors.length) { console.error("Build checks failed:\n  " + errors.join("\n  ")); if (!process.env.BOOTSTRAP) process.exit(1); }
 console.log(`Built ${pages.length} pages, ${files.size} files. All release checks passed.`);
