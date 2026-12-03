@@ -1,0 +1,85 @@
+{
+  "_readme": "Central configuration. Change the discovery destination or a verified link here, commit, and Netlify rebuilds the site. Every link here was checked on the date given in 'checked'.",
+  "siteUrl": "https://myspikyprofile.com",
+  "siteName": "My Spiky Profile",
+  "assetVersion": "20261203",
+  "discovery": {
+    "status": "public",
+    "_status_help": "public: /discover/ links to the url below. closed: /discover/ shows the honest temporary page and links to the framework instead. Never put a research, invitation-only or admin address here.",
+    "url": "https://neurodisruptors.com/my-spiky-profile/",
+    "host": "neurodisruptors.com",
+    "privacyUrl": "https://neurodisruptors.com/my-spiky-profile/privacy/",
+    "checked": "2026-12-03"
+  },
+  "links": {
+    "ndHome": {
+      "url": "https://neurodisruptors.com/",
+      "label": "Neurodisruptors",
+      "purpose": "Umbrella brand homepage",
+      "checked": "2026-12-03"
+    },
+    "ndFramework": {
+      "url": "https://neurodisruptors.com/framework/",
+      "label": "Explore the framework",
+      "purpose": "The Spiky Profile Framework page",
+      "checked": "2026-12-03"
+    },
+    "ndCoaching": {
+      "url": "https://neurodisruptors.com/executive-services/#start",
+      "label": "Explore individual coaching",
+      "purpose": "Individual coaching (Executive Operating Review)",
+      "checked": "2026-12-03"
+    },
+    "ndContact": {
+      "url": "https://neurodisruptors.com/executive-services/#connect",
+      "label": "Discuss professional use",
+      "purpose": "Request a conversation",
+      "checked": "2026-12-03"
+    },
+    "ndAbout": {
+      "url": "https://neurodisruptors.com/about/",
+      "label": "About Dr. Sven Mulfinger",
+      "purpose": "Founder biography on Neurodisruptors",
+      "checked": "2026-12-03"
+    },
+    "ndLegal": {
+      "url": "https://neurodisruptors.com/legal-notice/",
+      "label": "Neurodisruptors legal notice",
+      "purpose": "Operator details",
+      "checked": "2026-12-03"
+    },
+    "ndPrivacy": {
+      "url": "https://neurodisruptors.com/privacy-policy/",
+      "label": "Neurodisruptors privacy policy",
+      "purpose": "Privacy policy for Neurodisruptors services",
+      "checked": "2026-12-03"
+    },
+    "ndTerms": {
+      "url": "https://neurodisruptors.com/terms/",
+      "label": "Neurodisruptors terms of use",
+      "purpose": "Terms for the discovery experience and services",
+      "checked": "2026-12-03"
+    },
+    "book": {
+      "url": "https://www.amazon.es/-/en/Non-Linear-Operating-System-Exceptional-Differently/dp/B0H2XQMBV2",
+      "label": "The Non-Linear Operating System on Amazon",
+      "purpose": "The published book",
+      "checked": "2026-12-03"
+    },
+    "aepd": {
+      "url": "https://www.aepd.es/",
+      "label": "Agencia Española de Protección de Datos",
+      "purpose": "Data protection authority",
+      "checked": "2026-12-03"
+    }
+  },
+  "operator": {
+    "name": "Sven Mulfinger",
+    "status": "self-employed professional (autónomo) in Spain",
+    "nif": "ES4339734W",
+    "location": "Barcelona, Spain",
+    "email": "info@neurodisruptors.com",
+    "privacyEmail": "gdpr@neurodisruptors.com",
+    "displayName": "Dr. Sven Mulfinger"
+  }
+}

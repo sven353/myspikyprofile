@@ -1,0 +1,256 @@
+// Builds the static site into public/ from src/ and site.config.json. No dependencies: Node 20 or later.
+//   node tools/build.mjs           build and run the release checks (Netlify runs this)
+// The build stops with an error if a check fails, so a broken page never reaches production.
+import fs from "node:fs"; import path from "node:path"; import { fileURLToPath } from "node:url";
+import * as G from "./graphics.mjs";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."), SRC = ROOT + "/src", OUT = ROOT + "/public";
+const CFG = JSON.parse(fs.readFileSync(ROOT + "/site.config.json", "utf8"));
+const FAQ = JSON.parse(fs.readFileSync(SRC + "/content/faq.json", "utf8"));
+const REFS = JSON.parse(fs.readFileSync(SRC + "/content/references.json", "utf8"));
+const V = CFG.assetVersion, SITE = CFG.siteUrl;
+const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const errors = [], warn = (m) => errors.push(m);
+
+// ---------- shared pieces ----------
+const NAV = [
+  ["spiky", "/what-is-a-spiky-profile/", "The Spiky Profile"],
+  ["how", "/how-it-works/", "How it works"],
+  ["mind", "/understand-your-mind/", "Understand your mind", [["ADHD", "/understand-your-mind/adhd/"], ["Autism", "/understand-your-mind/autism/"], ["Dyslexia", "/understand-your-mind/dyslexia/"], ["Giftedness", "/understand-your-mind/giftedness/"]]],
+  ["pro", "/for-coaches/", "For professionals"],
+  ["about", "/about/", "About"],
+];
+const wordmark = (cls = "") => `<span class="wordmark ${cls}" aria-hidden="true"><span class="wm-a">myspiky</span><span class="wm-b">profile.</span></span>`;
+const extIcon = `<svg class="ext-ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4 2h6v6M10 2 3 9" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>`;
+function ext(key, text, cls = "") {
+  const l = CFG.links[key]; if (!l) { warn("unknown link key " + key); return text; }
+  return `<a class="ext ${cls}" href="${esc(l.url)}" rel="noopener">${text}${extIcon}<span class="visually-hidden"> (external site)</span></a>`;
+}
+function header(active) {
+  const items = NAV.map(([k, href, label, sub]) => {
+    const cur = k === active ? ' aria-current="page"' : "";
+    if (!sub) return `<li><a href="${href}"${cur}>${label}</a></li>`;
+    return `<li class="has-sub"><a href="${href}"${cur}>${label}</a><button class="sub-toggle" type="button" aria-expanded="false" aria-controls="sub-${k}"><span class="visually-hidden">Show the ${label.toLowerCase()} pages</span><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+<ul class="sub" id="sub-${k}">${sub.map(([t, h]) => `<li><a href="${h}">${t}</a></li>`).join("")}</ul></li>`;
+  }).join("");
+  return `<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap header-inner">
+<a class="brand" href="/" aria-label="My Spiky Profile, home">${wordmark()}</a>
+<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="menu-open-label">Menu</span><span class="menu-close-label">Close</span></button>
+<nav class="site-nav" id="site-nav" aria-label="Main"><ul class="nav-list">${items}</ul>
+<a class="btn btn-primary btn-nav" href="/discover/">Discover my profile</a></nav>
+</div></header>`;
+}
+function footer() {
+  const col = (h, links) => `<div class="f-col"><h2 class="f-h">${h}</h2><ul>${links.map((l) => `<li>${l}</li>`).join("")}</ul></div>`;
+  return `<footer class="site-footer"><div class="wrap">
+<div class="f-top"><div class="f-brand">${wordmark("on-dark")}<p class="f-tag">Understand your mind. Discover how to work with it.</p><p class="f-small">Powered by the Non-Linear Operating System.</p></div>
+<nav class="f-nav" aria-label="Footer">
+${col("Discover", ['<a href="/what-is-a-spiky-profile/">What is a Spiky Profile?</a>', '<a href="/how-it-works/">How it works</a>', '<a href="/discover/">Discover my profile</a>'])}
+${col("Understand", ['<a href="/understand-your-mind/adhd/">ADHD</a>', '<a href="/understand-your-mind/autism/">Autism</a>', '<a href="/understand-your-mind/dyslexia/">Dyslexia</a>', '<a href="/understand-your-mind/giftedness/">Giftedness</a>'])}
+${col("Professionals", ['<a href="/for-coaches/">For coaches and professionals</a>', '<a href="/about/">About</a>', ext("ndHome", "Neurodisruptors")])}
+${col("Information", ['<a href="/faq/">FAQ</a>', '<a href="/privacy/">Privacy</a>', '<a href="/terms/">Terms</a>', '<a href="/accessibility/">Accessibility</a>'])}
+</nav></div>
+<p class="f-disclaimer">My Spiky Profile is a personal discovery experience. It is not a clinical assessment, diagnostic instrument or standardised cognitive ability test.</p>
+<p class="f-legal">© 2026 My Spiky Profile. A Neurodisruptors initiative by ${esc(CFG.operator.displayName)}, Barcelona, Spain. Operator details are in the <a href="/terms/#operator">terms</a>.</p>
+</div></footer>`;
+}
+
+// ---------- figures ----------
+const DL = {
+  spiky: ["Every mind has its own shape", () => G.exportSpiky()],
+  conditions: ["Same mind, different conditions", () => G.exportConditions()],
+  effort: ["Similar outcomes, different effort", () => G.exportSimple(G.effortGraph, "Similar outcomes. Different effort.", "What someone achieves does not necessarily reveal how much effort it required.", "Conceptual bars, without numbers. Not personal results or population data.")],
+  matrix: ["Ease and energy", () => G.exportSimple(G.matrixGraph, "Ease and energy are different.", "An activity can feel easy and still drain energy, or feel difficult and still give energy.", "Conceptual quadrants. Difficult activities do not always drain energy.", 640)],
+  venn: ["Both can be true", () => G.exportSimple(G.vennGraph, "Both can be true.", "The same activity may feel energising or draining depending on the circumstances.", "Conceptual illustration.", 760)],
+  dimensions: ["Three dimensions of discovery", () => G.exportSimple(G.dimensionsGraph, "One mind. Different dimensions.", "Cognitive landscape, energy and effort, and operating conditions.", "An educational framework, not assessment scores.", 640)],
+  relationships: ["From self-awareness to relationships", () => G.exportSimple(G.relationshipsGraph, "Understanding yourself changes the conversation.", "Other-regulation means adapting your own behaviour to support an interaction. It does not mean controlling another person.", "An educational framework, not assessment scores.", 900)],
+  journey: ["A professional discovery journey", () => G.exportSimple(G.journeyGraph, "From recognition to application.", "A professional discovery journey: recognition, understanding, reflection, application.", "An educational framework.", 1000)],
+};
+function downloads(name) {
+  const base = `/downloads/my-spiky-profile-${name}`;
+  return `<p class="fig-dl">Download this graphic: <a href="${base}.svg" download>SVG</a> <span aria-hidden="true">·</span> <a href="${base}.png" download>PNG, high resolution</a></p>`;
+}
+function table(head, rows, caption) {
+  return `<div class="table-wrap"><table><caption class="visually-hidden">${esc(caption)}</caption><thead><tr>${head.map((h) => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr><th scope="row">${esc(r[0])}</th>${r.slice(1).map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+}
+const activityList = `<ol class="act-list">${G.ACTIVITIES.map((a) => `<li>${esc(a)}</li>`).join("")}</ol>`;
+function figure(name, opts = {}) {
+  const f = {
+    spiky: () => `<figure class="fig fig-spiky" aria-labelledby="cap-spiky">
+<p class="fig-kicker">Every mind has its own shape.</p>
+<ul class="legend"><li><span class="key key-even" aria-hidden="true"></span>Relatively even profile</li><li><span class="key key-spiky" aria-hidden="true"></span>Spiky Profile</li></ul>
+${G.spikyGraph()}
+<div class="fig-acts"><p class="fig-acts-h">The eight activities</p>${activityList}</div>
+<figcaption id="cap-spiky"><span class="fig-lead">Different cognitive activities can feel very different within the same mind.</span> <span class="fig-note">Illustrative patterns, not population averages or diagnostic profiles. The lines connect separate cognitive activities as a visual guide.</span></figcaption>
+<details class="data"><summary>Show the graph as a table</summary>${table(["Activity", "Relatively even profile", "Spiky Profile"], G.ACTIVITIES.map((a, i) => [`${i + 1}. ${a}`, String(G.EVEN[i]), String(G.SPIKY[i])]), "Illustrative values from 1, feels more demanding, to 7, feels easier")}<p class="small">Scale from 1, feels more demanding, to 7, feels easier. Illustrative values.</p></details>
+${opts.dl === false ? "" : downloads("spiky")}</figure>`,
+    compare: () => `<figure class="fig fig-compare"><div class="mini-pair"><div><p class="mini-h">Relatively even</p>${miniLine(G.EVEN, "grey")}</div><div><p class="mini-h">Spiky</p>${miniLine(G.SPIKY, "orange")}</div></div><figcaption><span class="fig-note">Illustrative shapes across the same eight activities. Neither shape is inherently better than the other.</span></figcaption></figure>`,
+    effort: () => simple("effort", G.effortGraph(), "Similar outcomes. Different effort.", "What someone achieves does not necessarily reveal how much effort it required.", true),
+    matrix: () => simple("matrix", G.matrixGraph(), "Ease and energy are different.", "Ease describes how an activity feels to do. Energy describes what it gives or takes. Difficult activities do not always drain energy.", true, "fig-narrow"),
+    venn: () => simple("venn", G.vennGraph(), "Both can be true.", "The same activity may feel energising or draining depending on the circumstances.", true, "fig-narrow"),
+    dimensions: () => simple("dimensions", G.dimensionsGraph(), "One mind. Different dimensions.", "My Spiky Profile looks at your cognitive landscape. My Operating Profile looks at energy, effort and operating conditions.", true, "fig-narrow"),
+    relationships: () => simple("relationships", G.relationshipsGraph(), "Understanding creates possibilities.", "Other-regulation means adapting your own behaviour and supporting an interaction. It does not mean controlling another person. The four dimensions are an educational framework, not assessment scores.", true),
+    journey: () => simple("journey", G.journeyGraph(), "From recognition to application.", "A professional discovery journey moves from recognition and understanding to reflection and application.", true),
+    hidden: () => simple("hidden", G.hiddenEffortGraph(), "Effort is not always visible.", "Others may see the result without seeing what it takes. Conceptual, not to scale.", false),
+    adhd: () => simple("adhd", G.adhdGraphic(), "Getting started and staying engaged.", "Two activities with different activation demands, followed by sustained engagement once started. A conceptual illustration without numbers. These experiences are not exclusive to ADHD.", false),
+    autism: () => simple("autism", G.autismGraphic(), "The same task in two environments.", "Competing sensory demands can change how manageable the same task feels. A conceptual illustration, not a measurement.", false),
+    dyslexia: () => simple("dyslexia", G.dyslexiaGraphic(), "Same information. Different formats.", "The format can change how much effort the same information takes. A preference for one format does not establish dyslexia.", false),
+    gifted: () => simple("gifted", G.giftedGraphic(), "Advanced ability can sit beside ordinary experiences.", "An illustrative uneven profile. It is not an identification tool and does not measure ability.", false),
+    overlap: () => simple("overlap", G.overlapGraphic(), "Overlapping perspectives.", "The circles are the same size and their overlaps are not to scale. They do not show how common any experience is.", false, "fig-narrow"),
+    conditions: () => conditionsBlock(),
+  }[name];
+  if (!f) { warn("unknown figure " + name); return ""; }
+  return f();
+}
+function simple(name, svg, title, note, dl, cls = "") {
+  return `<figure class="fig ${cls}"><p class="fig-kicker">${esc(title)}</p>${svg}<figcaption><span class="fig-note">${esc(note)}</span></figcaption>${dl ? downloads(name) : ""}</figure>`;
+}
+function miniLine(vals, tone) {
+  const sx = (i) => 8 + i * 30, sy = (v) => 92 - (v - 1) * 13, p = vals.map((v, i) => `${sx(i)},${sy(v).toFixed(1)}`).join(" ");
+  const col = tone === "orange" ? G.C.orange : G.C.grey;
+  return `<svg viewBox="0 0 226 100" class="mini" aria-hidden="true" focusable="false"><line x1="0" x2="226" y1="53" y2="53" stroke="${G.C.rule}" stroke-dasharray="2 4"/><polyline points="${p}" fill="none" stroke="${col}" stroke-width="3"${tone === "orange" ? "" : ' stroke-dasharray="7 5"'}/></svg>`;
+}
+function conditionsBlock() {
+  const tabs = Object.entries(G.STATES).map(([k, s], i) => `<button class="tab" type="button" role="tab" id="tab-${k}" aria-controls="panel-cond" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}" data-state="${k}">${s.label}</button>`).join("");
+  const texts = Object.entries(G.STATES).map(([k, s], i) => `<p class="cond-text" data-text="${k}"${i ? " hidden" : ""}><span class="cond-name">${s.label}.</span> ${esc(s.text)}</p>`).join("");
+  return `<figure class="fig fig-conditions" aria-labelledby="cap-cond">
+<div class="tabs" role="tablist" aria-label="Operating conditions">${tabs}</div>
+<div id="panel-cond" role="tabpanel" aria-labelledby="tab-natural" class="cond-panel" tabindex="0">
+<ul class="legend on-dark"><li><span class="key key-bright" aria-hidden="true"></span><span data-legend-current>Natural</span></li><li class="legend-ref" hidden><span class="key key-ref" aria-hidden="true"></span>Natural, for reference</li></ul>
+${G.conditionsGraph()}<div aria-live="polite">${texts}</div></div>
+<div class="fig-acts on-dark"><p class="fig-acts-h">The eight activities</p>${activityList}</div>
+<figcaption id="cap-cond"><span class="fig-note">Conceptual illustration of operating variability. Actual experiences differ between people and situations.</span></figcaption>
+<details class="data on-dark"><summary>Show all three conditions as a table</summary>${table(["Activity", "Natural", "Supported", "Overloaded"], G.ACTIVITIES.map((a, i) => [`${i + 1}. ${a}`, ...Object.values(G.STATES).map((s) => String(s.values[i]))]), "Illustrative values under three conditions")}<p class="small">Scale from 1, feels more demanding, to 7, feels easier. Illustrative values; support does not guarantee an improvement.</p></details>
+${downloads("conditions")}</figure>`;
+}
+
+// ---------- FAQ and references ----------
+function faq(which) {
+  const items = which === "home" ? FAQ.filter((f) => f.home) : FAQ;
+  return `<div class="accordion">${items.map((f, i) => { const id = `faq-${which}-${i}`; return `<div class="acc-item"><h3 class="acc-h"><button type="button" class="acc-btn" aria-expanded="false" aria-controls="${id}">${esc(f.q)}<span class="acc-ico" aria-hidden="true"></span></button></h3><div class="acc-panel" id="${id}" role="region" aria-label="${esc(f.q)}"><div class="acc-inner">${expand(f.a)}</div></div></div>`; }).join("")}</div>`;
+}
+function refs(keys) {
+  return `<ol class="refs">${keys.split(",").map((k) => { const r = REFS[k.trim()]; if (!r) { warn("unknown reference " + k); return ""; } return `<li>${esc(r.cite)}${r.url ? ` <a class="ext" href="${esc(r.url)}" rel="noopener">${esc(r.linkText || "Source")}${extIcon}<span class="visually-hidden"> (external site)</span></a>` : ""}</li>`; }).join("")}</ol>`;
+}
+function discoverBlock() {
+  const d = CFG.discovery;
+  if (d.status === "public") return `<div class="discover-go"><a class="btn btn-primary btn-lg" href="${esc(d.url)}" rel="noopener">Start My Spiky Profile on ${esc(d.host)}${extIcon}</a><p class="small">You will continue on ${esc(d.host)}, where the discovery experience runs under its own <a class="ext" href="${esc(d.privacyUrl)}" rel="noopener">privacy notice${extIcon}<span class="visually-hidden"> (external site)</span></a>.</p></div>`;
+  return `<div class="discover-go"><p>The discovery experience is not open to the public at the moment. Nothing on this page collects your details.</p><p>${ext("ndFramework", "Learn about the framework on Neurodisruptors", "btn btn-secondary")}</p></div>`;
+}
+
+// ---------- placeholders ----------
+function expand(s) {
+  return s
+    .replace(/\{\{figure:([a-z]+)\}\}/g, (_, n) => figure(n))
+    .replace(/\{\{icon:([a-z]+)\}\}/g, (_, n) => G.ICONS[n] || (warn("unknown icon " + n), ""))
+    .replace(/\{\{ext:([A-Za-z]+)\|([^}|]+)(?:\|([^}]+))?\}\}/g, (_, k, t, c) => ext(k, t, c || ""))
+    .replace(/\{\{url:([A-Za-z]+)\}\}/g, (_, k) => (CFG.links[k] ? esc(CFG.links[k].url) : (warn("unknown url " + k), "#")))
+    .replace(/\{\{op:([A-Za-z]+)\}\}/g, (_, k) => esc(CFG.operator[k] ?? (warn("unknown operator field " + k), "")))
+    .replace(/\{\{faq:([a-z]+)\}\}/g, (_, w) => faq(w))
+    .replace(/\{\{refs:([A-Za-z0-9,\- ]+)\}\}/g, (_, k) => refs(k))
+    .replace(/\{\{discover\}\}/g, () => discoverBlock())
+    .replace(/\{\{discoveryPrivacy\}\}/g, () => esc(CFG.discovery.privacyUrl))
+    .replace(/\{\{discoveryHost\}\}/g, () => esc(CFG.discovery.host))
+    .replace(/\{\{date:checked\}\}/g, () => CFG.discovery.checked);
+}
+
+// ---------- head ----------
+function jsonld(meta) {
+  const url = SITE + meta.path, graph = [];
+  if (meta.path === "/") {
+    graph.push({ "@type": "WebSite", "@id": SITE + "/#website", url: SITE + "/", name: "My Spiky Profile", inLanguage: "en-GB", publisher: { "@id": SITE + "/#organization" } });
+    graph.push({ "@type": "Organization", "@id": SITE + "/#organization", name: "My Spiky Profile", url: SITE + "/", logo: SITE + "/assets/img/logo-mark-512.png",
+      founder: { "@type": "Person", name: "Sven Mulfinger", honorificPrefix: "Dr.", url: CFG.links.ndAbout.url },
+      parentOrganization: { "@type": "Organization", name: "Neurodisruptors", url: CFG.links.ndHome.url } });
+  }
+  graph.push({ "@type": meta.schemaType || "WebPage", "@id": url + "#webpage", url, name: meta.title, description: meta.description, inLanguage: "en-GB", isPartOf: { "@id": SITE + "/#website" } });
+  if (meta.breadcrumb) graph.push({ "@type": "BreadcrumbList", itemListElement: meta.breadcrumb.map(([n, p], i) => ({ "@type": "ListItem", position: i + 1, name: n, item: SITE + p })) });
+  return `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": graph })}</script>`;
+}
+function head(meta) {
+  const url = SITE + meta.path, img = SITE + "/assets/img/og-image.png";
+  return `<!doctype html>
+<html lang="en-GB" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(meta.title)}</title>
+<meta name="description" content="${esc(meta.description)}">
+${meta.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${url}">\n<meta name="robots" content="index, follow">`}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="My Spiky Profile">
+<meta property="og:title" content="${esc(meta.ogTitle || meta.title)}">
+<meta property="og:description" content="${esc(meta.description)}">
+<meta property="og:url" content="${url}">
+<meta property="og:image" content="${img}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The My Spiky Profile wordmark beside an illustrative Spiky Profile graph">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#222625">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css?v=${V}">
+<script src="/assets/js/site.js?v=${V}"></script>
+${meta.noindex ? "" : jsonld(meta)}
+</head>`;
+}
+function crumbs(meta) {
+  if (!meta.breadcrumb || meta.breadcrumb.length < 2) return "";
+  return `<nav class="crumbs wrap" aria-label="Breadcrumb"><ol>${meta.breadcrumb.map(([n, p], i, a) => i === a.length - 1 ? `<li><span aria-current="page">${esc(n)}</span></li>` : `<li><a href="${p}">${esc(n)}</a></li>`).join("")}</ol></nav>`;
+}
+
+// ---------- build ----------
+fs.rmSync(OUT, { recursive: true, force: true }); fs.mkdirSync(OUT, { recursive: true });
+fs.cpSync(SRC + "/assets", OUT + "/assets", { recursive: true });
+for (const f of fs.readdirSync(SRC + "/root")) fs.copyFileSync(SRC + "/root/" + f, OUT + "/" + f);
+fs.mkdirSync(OUT + "/downloads", { recursive: true });
+for (const [n, [, fn]] of Object.entries(DL)) fs.writeFileSync(`${OUT}/downloads/my-spiky-profile-${n}.svg`, fn());
+for (const f of fs.readdirSync(SRC + "/downloads")) fs.copyFileSync(SRC + "/downloads/" + f, OUT + "/downloads/" + f);
+
+const pages = [];
+for (const f of fs.readdirSync(SRC + "/pages").filter((x) => x.endsWith(".html")).sort()) {
+  const raw = fs.readFileSync(SRC + "/pages/" + f, "utf8"), m = raw.match(/^<!--meta\s*([\s\S]*?)-->/);
+  if (!m) { warn(f + ": no meta block"); continue; }
+  const meta = JSON.parse(m[1]), body = expand(raw.slice(m[0].length));
+  const html = `${head(meta)}\n<body class="page-${meta.bodyClass || "default"}">\n${header(meta.nav)}\n<main id="main" tabindex="-1">\n${crumbs(meta)}\n${body}\n</main>\n${footer()}\n</body>\n</html>\n`;
+  const dest = meta.path === "/404" ? OUT + "/404.html" : OUT + meta.path + "index.html";
+  fs.mkdirSync(path.dirname(dest), { recursive: true }); fs.writeFileSync(dest, html);
+  pages.push({ meta, html, file: dest });
+}
+const today = new Date().toISOString().slice(0, 10);
+fs.writeFileSync(OUT + "/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.filter((p) => !p.meta.noindex).map((p) => `  <url><loc>${SITE + p.meta.path}</loc><lastmod>${p.meta.updated || today}</lastmod></url>`).join("\n")}\n</urlset>\n`);
+fs.writeFileSync(OUT + "/robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
+
+// ---------- release checks ----------
+const FORBIDDEN = [/rc2|rc3|nlos-research|invitation[- ]code|access code|\/admin|lab-ops|lab-export|SPIKY_SECRET|LAB_ADMIN/i, /—/, /\.netlify\.app/];
+const files = new Set(); (function walk(d) { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = d + "/" + e.name; e.isDirectory() ? walk(p) : files.add(p.slice(OUT.length)); } })(OUT);
+const titles = new Map(), descs = new Map();
+for (const p of pages) {
+  const h = p.html, rel = p.file.slice(OUT.length);
+  const text = h.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, "");
+  FORBIDDEN.forEach((re) => { const x = text.match(re); if (x) warn(`${rel}: forbidden text "${x[0]}"`); });
+  const h1 = (h.match(/<h1[\s>]/g) || []).length; if (h1 !== 1) warn(`${rel}: ${h1} h1 elements`);
+  if (titles.has(p.meta.title)) warn(`${rel}: duplicate title`); titles.set(p.meta.title, rel);
+  if (descs.has(p.meta.description)) warn(`${rel}: duplicate description`); descs.set(p.meta.description, rel);
+  if (!p.meta.noindex && (p.meta.description.length < 70 || p.meta.description.length > 170)) warn(`${rel}: description length ${p.meta.description.length}`);
+  for (const [, href] of h.matchAll(/(?:href|src)="([^"]+)"/g)) {
+    if (/^(https?:|mailto:|#)/.test(href)) continue;
+    const clean = href.split("#")[0].split("?")[0]; if (!clean) continue;
+    const target = clean.endsWith("/") ? clean + "index.html" : clean;
+    if (!files.has(target)) warn(`${rel}: broken internal link ${href}`);
+  }
+  for (const [, id] of h.matchAll(/href="#([^"]+)"/g)) if (!h.includes(`id="${id}"`)) warn(`${rel}: missing anchor #${id}`);
+  for (const [, href] of h.matchAll(/href="(\/[^"#?]*)#([^"]+)"/g)) { /* cross-page anchors checked below */ }
+  const ids = [...h.matchAll(/\sid="([^"]+)"/g)].map((x) => x[1]); const dup = ids.filter((x, i) => ids.indexOf(x) !== i); if (dup.length) warn(`${rel}: duplicate ids ${[...new Set(dup)].join(", ")}`);
+}
+for (const p of pages) for (const [, pth, id] of p.html.matchAll(/href="(\/[^"#?]*)#([^"]+)"/g)) {
+  const t = pages.find((q) => q.meta.path === pth); if (t && !t.html.includes(`id="${id}"`)) warn(`${p.file.slice(OUT.length)}: missing anchor ${pth}#${id}`);
+}
+if (errors.length) { console.error("Build checks failed:\n  " + errors.join("\n  ")); if (!process.env.BOOTSTRAP) process.exit(1); }
+console.log(`Built ${pages.length} pages, ${files.size} files. All release checks passed.`);

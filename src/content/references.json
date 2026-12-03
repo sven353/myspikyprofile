@@ -1,0 +1,57 @@
+{
+  "DOYLE-2020": {
+    "cite": "Doyle, N. (2020). Neurodiversity at work: a biopsychosocial model and the impact on working adults. British Medical Bulletin, 135(1), 108 to 125.",
+    "url": "https://doi.org/10.1093/bmb/ldaa021",
+    "linkText": "doi.org/10.1093/bmb/ldaa021",
+    "checked": "2026-12-03",
+    "used": "Framework: the term spiky profile in neurodiversity at work"
+  },
+  "NICE-NG87": {
+    "cite": "National Institute for Health and Care Excellence (2018, updated 2019). Attention deficit hyperactivity disorder: diagnosis and management. NICE guideline NG87.",
+    "url": "https://www.nice.org.uk/guidance/ng87",
+    "linkText": "nice.org.uk/guidance/ng87",
+    "checked": "2026-12-03",
+    "used": "ADHD page: definition and guidance"
+  },
+  "APA-DSM5TR": {
+    "cite": "American Psychiatric Association (2022). Diagnostic and Statistical Manual of Mental Disorders, fifth edition, text revision (DSM-5-TR). Washington, DC: American Psychiatric Association Publishing.",
+    "url": null,
+    "checked": "2026-12-03",
+    "used": "ADHD and autism pages: diagnostic description"
+  },
+  "NICE-CG142": {
+    "cite": "National Institute for Health and Care Excellence (2012, updated 2021). Autism spectrum disorder in adults: diagnosis and management. NICE clinical guideline CG142.",
+    "url": "https://www.nice.org.uk/guidance/cg142",
+    "linkText": "nice.org.uk/guidance/cg142",
+    "checked": "2026-12-03",
+    "used": "Autism page: definition and guidance"
+  },
+  "DELPHI-2025": {
+    "cite": "Carroll, J. M., Holden, C., Kirby, P., Thompson, P. A., Snowling, M. J. and the Dyslexia Delphi Panel (2025). Toward a consensus on dyslexia: findings from a Delphi study. Journal of Child Psychology and Psychiatry. doi:10.1111/jcpp.14123.",
+    "url": "https://publications.aston.ac.uk/id/eprint/47407/",
+    "linkText": "Open-access copy, Aston University",
+    "checked": "2026-12-03",
+    "used": "Dyslexia page: current consensus definition"
+  },
+  "IDA-2025": {
+    "cite": "International Dyslexia Association (2025). IDA releases 2025 revised definition of dyslexia. The revision updates the 2002 working definition.",
+    "url": "https://dyslexiaida.org/idas-revised-2025-dyslexia-definition-now-open-for-public-comment/",
+    "linkText": "dyslexiaida.org",
+    "checked": "2026-12-03",
+    "used": "Dyslexia page: revised definition"
+  },
+  "NAGC-2019": {
+    "cite": "National Association for Gifted Children (2019). A definition of giftedness that guides best practice. Position statement.",
+    "url": "https://www.nagc.org/news/a-definition-of-giftedness-that-guides-best-practice",
+    "linkText": "nagc.org",
+    "checked": "2026-12-03",
+    "used": "Giftedness page: definition"
+  },
+  "NAGC-2E": {
+    "cite": "National Association for Gifted Children. Identifying and serving gifted children who are twice exceptional. Position statement.",
+    "url": "https://assets.noviams.com/novi-file-uploads/nagc/Position_Statements/NAGC_PositionPaper_2E.pdf",
+    "linkText": "Position statement (PDF)",
+    "checked": "2026-12-03",
+    "used": "Giftedness page: twice-exceptionality"
+  }
+}

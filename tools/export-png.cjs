@@ -1,0 +1,46 @@
+// Renders the PNG assets with a headless browser: download PNGs (2x) from the built SVGs, favicons, logo PNGs and
+// the social sharing image. Developer tool, not used by the Netlify build. Run after a build:
+//   BOOTSTRAP=1 node tools/build.mjs && node tools/export-png.cjs && node tools/build.mjs
+const { chromium } = require("playwright"); const fs = require("fs"); const path = require("path");
+const ROOT = path.resolve(__dirname, ".."), PUB = ROOT + "/public", SRC = ROOT + "/src";
+const FONT = "file://" + SRC + "/assets/fonts/inter-latin-var.woff2";
+const css = `@font-face{font-family:Inter;src:url('${FONT}') format('woff2');font-weight:100 900}html,body{margin:0;padding:0;background:transparent}`;
+(async () => {
+  const { markSVG, spikyGraph, C } = await import(ROOT + "/tools/graphics.mjs");
+  const br = await chromium.launch();
+  async function render(svgOrHtml, w, h, out, scale = 1, transparent = false) {
+    const p = await br.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: scale });
+    const html = svgOrHtml.startsWith("<!doctype") ? svgOrHtml : `<!doctype html><html><head><style>${css} svg{display:block;width:${w}px;height:${h}px}</style></head><body>${svgOrHtml}</body></html>`;
+    fs.writeFileSync("/tmp/_render.html", html); await p.goto("file:///tmp/_render.html"); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(150);
+    await p.screenshot({ path: out, omitBackground: transparent, clip: { x: 0, y: 0, width: w, height: h } }); await p.close(); console.log(out);
+  }
+  fs.mkdirSync(SRC + "/downloads", { recursive: true }); fs.mkdirSync(SRC + "/assets/img/brand", { recursive: true });
+  for (const f of fs.readdirSync(PUB + "/downloads").filter((x) => x.endsWith(".svg"))) {
+    const svg = fs.readFileSync(PUB + "/downloads/" + f, "utf8"), m = svg.match(/viewBox="0 0 (\d+) (\d+)"/);
+    await render(svg, +m[1], +m[2], SRC + "/downloads/" + f.replace(".svg", ".png"), 2);
+  }
+  const dark = markSVG({ bg: C.ink, line: C.bright, size: 64, rounded: 14 }), light = markSVG({ bg: C.paper, line: C.orange, size: 64, rounded: 14 });
+  fs.writeFileSync(SRC + "/assets/img/brand/myspikyprofile-mark-dark.svg", dark); fs.writeFileSync(SRC + "/assets/img/brand/myspikyprofile-mark-light.svg", light);
+  fs.writeFileSync(SRC + "/root/favicon.svg", dark);
+  await render(dark, 32, 32, SRC + "/root/favicon-32.png", 1, true);
+  await render(markSVG({ bg: C.ink, line: C.bright, size: 64, rounded: 0 }), 180, 180, SRC + "/root/apple-touch-icon.png");
+  await render(dark, 192, 192, SRC + "/assets/img/logo-mark-192.png", 1, true);
+  await render(dark, 512, 512, SRC + "/assets/img/logo-mark-512.png", 1, true);
+  for (const n of ["wordmark-light", "wordmark-dark", "wordmark-compact-light", "wordmark-compact-dark"]) {
+    const svg = fs.readFileSync(`${SRC}/assets/img/brand/myspikyprofile-${n}.svg`, "utf8"), m = svg.match(/viewBox="0 0 (\d+) (\d+)"/);
+    await render(svg, +m[1], +m[2], `${SRC}/assets/img/brand/myspikyprofile-${n}.png`, 4, !n.endsWith("dark"));
+  }
+  const graph = spikyGraph({ compact: true }).replace(/fill="#62645F"/g, 'fill="#C9CBC7"').replace(/stroke="#D8D5CF"/g, 'stroke="rgba(255,255,255,.16)"').replace(/stroke="#F7F5F0"/g, `stroke="${C.ink}"`).replace(/fill="#F7F5F0"/g, `fill="${C.ink}"`).replace(/#D45B2C/g, C.bright).replace(/#858884/g, "#A7ABA8");
+  const og = `<!doctype html><html><head><style>${css}
+body{width:1200px;height:630px;background:${C.ink};font-family:Inter;color:#fff;position:relative;overflow:hidden}
+.wm{position:absolute;left:72px;top:64px;font-weight:750;font-size:34px;letter-spacing:-1.2px}.wm b{color:${C.bright};font-weight:750}
+h1{position:absolute;left:72px;top:170px;margin:0;font-size:62px;line-height:1.04;letter-spacing:-2.4px;width:560px;font-weight:720}
+h1 span{color:${C.bright};display:block}
+.g{position:absolute;right:56px;top:150px;width:520px}
+.f{position:absolute;left:72px;bottom:52px;font-size:20px;color:#C9CBC7}
+.f2{position:absolute;right:72px;bottom:52px;font-size:16px;color:#C9CBC7}
+</style></head><body><div class="wm">myspiky<b>profile.</b></div><h1>Understand your mind. <span>Discover how to work with it.</span></h1>
+<div class="g">${graph}</div><div class="f">Personal discovery. Not a diagnostic assessment.</div><div class="f2">Illustrative graph</div></body></html>`;
+  await render(og, 1200, 630, SRC + "/assets/img/og-image.png");
+  await br.close();
+})();
