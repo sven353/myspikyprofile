@@ -75,6 +75,18 @@
       "label": "Agencia Española de Protección de Datos",
       "purpose": "Data protection authority",
       "checked": "2026-12-03"
+    },
+    "mulfinger": {
+      "url": "https://mulfinger.com/",
+      "label": "Dr. Sven Mulfinger",
+      "purpose": "Personal website and executive advisory",
+      "checked": "2026-12-04"
+    },
+    "kuma": {
+      "url": "https://www.kuma.partners/",
+      "label": "Kuma Partners",
+      "purpose": "Executive coaching, facilitation and strategic advisory firm",
+      "checked": "2026-12-04"
     }
   },
   "operator": {

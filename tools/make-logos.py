@@ -1,7 +1,7 @@
-# Writes the wordmark SVGs with the letters converted to outlines (Inter, weight 750, OFL licence), so the logo
-# looks the same everywhere without the font. Developer tool, not used by the Netlify build.
-#   pip install fonttools brotli && python3 tools/make-logos.py
-import os
+# Writes the brand SVGs (approved logo: five-node symbol + Inter 750 wordmark converted to outlines, OFL licence) and
+# tools/logo-data.mjs (geometry and outlined paths reused by the build and the graphics library).
+# Developer tool, not used by the Netlify build.   pip install fonttools brotli && python3 tools/make-logos.py
+import os, json
 from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
 from fontTools.pens.svgPathPen import SVGPathPen
@@ -20,26 +20,46 @@ def word(text, x0, size, baseline):
         paths.append(pen.getCommands()); x += hmtx[g][0] + TRACK
     return " ".join(paths), x * s
 
-def logo(a_col, b_col, size=40, pad=0, bg=None, compact=False):
-    base = size * 0.95 + pad
-    if compact:  # stacked: myspiky over profile.
-        a, wa = word("myspiky", pad, size, base); b, wb = word("profile.", pad, size, base + size * 0.98); w = max(wa, wb)
-        W, H = round(w + 2 * pad + 2), round(size * 2.2 + 2 * pad)
-        rect = f'<rect width="{W}" height="{H}" fill="{bg}"/>' if bg else ""
-        return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="My Spiky Profile">{rect}<path fill="{a_col}" d="{a}"/><path fill="{b_col}" d="{b}"/></svg>'
-    else:
-        a, wa = word("myspiky", pad, size, base); b, wb = word("profile.", pad + wa, size, base); w = wa + wb
-    W, H = round(w + 2 * pad + 2), round(size * 1.25 + 2 * pad)
-    rect = f'<rect width="{W}" height="{H}" fill="{bg}"/>' if bg else ""
-    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="My Spiky Profile">{rect}<path fill="{a_col}" d="{a}"/><path fill="{b_col}" d="{b}"/></svg>'
+# Symbol geometry traced from the approved reference (units: symbol height 294, nodes high-low-mid-low-high).
+NODES = [(28, 38), (123, 266), (220, 103), (311, 241), (412, 28)]  # centre x, y (x shifted so the left edge is 0)
+R, SW, SH, SW_TOTAL = 29, 17, 294, 440
+def symbol(col, ox=0, oy=0, k=1.0):
+    pts = " ".join(f"{(x*k+ox):.1f},{(y*k+oy):.1f}" for x, y in NODES)
+    dots = "".join(f'<circle cx="{x*k+ox:.1f}" cy="{y*k+oy:.1f}" r="{R*k:.1f}"/>' for x, y in NODES)
+    return f'<g fill="{col}" stroke="none"><polyline points="{pts}" fill="none" stroke="{col}" stroke-width="{SW*k:.1f}" stroke-linejoin="round" stroke-linecap="round"/>{dots}</g>'
 
-out = ROOT + "/src/assets/img/brand"; os.makedirs(out, exist_ok=True)
+# Wordmark (single line): 220 px type, baseline 228, starts 470 units from the symbol's left edge.
+SZ, BASE, X0 = 220, 228, 470
+my, wmy = word("my", X0, SZ, BASE); sp, wsp = word("spiky", X0 + wmy, SZ, BASE); pr, wpr = word("profile", X0 + wmy + wsp, SZ, BASE)
+WIDTH = X0 + wmy + wsp + wpr
+# Compact (two lines): "myspiky" over "profile".
+CS = 150; c1, w1 = word("my", 470, CS, 128); c2, w2 = word("spiky", 470 + w1, CS, 128); c3, w3 = word("profile", 470, CS, 128 + CS * 0.98)
+CWIDTH = 470 + max(w1 + w2, w3)
+
+def logo(my_c, sp_c, sy_c, pad=8, bg=None, compact=False, scale=0.2):
+    if compact:
+        W, H = CWIDTH + 2 * pad, 312 + 2 * pad; body = f'<path fill="{my_c}" d="{c1}"/><path fill="{sp_c}" d="{c2}"/><path fill="{my_c}" d="{c3}"/>'
+    else:
+        W, H = WIDTH + 2 * pad, SH + 8 + 2 * pad; body = f'<path fill="{my_c}" d="{my}"/><path fill="{sp_c}" d="{sp}"/><path fill="{my_c}" d="{pr}"/>'
+    rect = f'<rect x="{-pad}" y="{-pad}" width="{W}" height="{H}" fill="{bg}"/>' if bg else ""
+    oy = 0 if compact else 4
+    w, h = round(W * scale), round(H * scale)
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{-pad} {-pad} {W:.0f} {H:.0f}" width="{w}" height="{h}" role="img" aria-label="My Spiky Profile">'
+            f'<title>My Spiky Profile</title>{rect}<g transform="translate(0 {oy})">{symbol(sy_c)}{body}</g></svg>')
+
 INK, ORANGE, WHITE, BRIGHT = "#222625", "#D45B2C", "#FFFFFF", "#F18A4D"
+out = ROOT + "/src/assets/img/brand"; os.makedirs(out, exist_ok=True)
 files = {
-    "myspikyprofile-wordmark-light.svg": logo(INK, ORANGE),
-    "myspikyprofile-wordmark-dark.svg": logo(WHITE, BRIGHT, pad=16, bg=INK),
-    "myspikyprofile-wordmark-compact-light.svg": logo(INK, ORANGE, compact=True),
-    "myspikyprofile-wordmark-compact-dark.svg": logo(WHITE, BRIGHT, pad=12, bg=INK, compact=True),
+    "myspikyprofile-wordmark-light.svg": logo(INK, ORANGE, ORANGE),
+    "myspikyprofile-wordmark-dark.svg": logo(WHITE, BRIGHT, BRIGHT, pad=24, bg=INK),
+    "myspikyprofile-wordmark-compact-light.svg": logo(INK, ORANGE, ORANGE, compact=True),
+    "myspikyprofile-wordmark-compact-dark.svg": logo(WHITE, BRIGHT, BRIGHT, pad=24, bg=INK, compact=True),
+    "myspikyprofile-symbol-light.svg": f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -8 {SW_TOTAL+16} {SH+16}" role="img" aria-label="My Spiky Profile symbol"><title>My Spiky Profile symbol</title>{symbol(ORANGE)}</svg>',
+    "myspikyprofile-symbol-dark.svg": f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -8 {SW_TOTAL+16} {SH+16}" role="img" aria-label="My Spiky Profile symbol"><title>My Spiky Profile symbol</title>{symbol(BRIGHT)}</svg>',
 }
 for n, s in files.items():
     open(f"{out}/{n}", "w").write(s); print(n, len(s))
+open(HERE + "/logo-data.mjs", "w").write("// Generated by tools/make-logos.py. Do not edit.\nexport const LOGO = " + json.dumps(
+    {"nodes": NODES, "r": R, "sw": SW, "symbolW": SW_TOTAL, "symbolH": SH, "width": round(WIDTH, 1), "height": SH + 8,
+     "paths": {"my": my, "spiky": sp, "profile": pr}}) + ";\n")
+print("wordmark width", round(WIDTH), "height", SH + 8)

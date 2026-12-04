@@ -75,7 +75,7 @@ export function conditionsGraph() {
   const W = 540, H = 330, x0 = 40, x1 = 524, y0 = 30, y1 = H - 52;
   const { sx, sy, grid } = plot({ x0, x1, y0, y1, dark: true });
   const [o, ...r] = open(W, H, "Same mind, different conditions: one illustrative profile under three conditions",
-    "Eight numbered cognitive activities on a scale from 1, feels more demanding, to 7, feels easier. Natural: 6, 2, 6, 2, 7, 2, 6, 1. Supported: 7, 4, 7, 3, 7, 4, 7, 3. Overloaded: 4, 1, 3, 1, 5, 1, 4, 1. When Supported or Overloaded is shown, the Natural line stays visible as a dashed reference. Conceptual illustration, not participant data.", "gfx-graph gfx-dark");
+    "Eight numbered cognitive activities on a scale from 1, feels more demanding, to 7, feels easier. Natural: 6, 2, 6, 2, 7, 2, 6, 1. Supported: 7, 4, 7, 3, 7, 4, 7, 3. Overloaded: 4, 1, 3, 1, 5, 1, 4, 1. When Supported or Overloaded is shown, the Natural line is shown as a dashed reference unless the Compare with Natural button is turned off. Conceptual illustration, not participant data.", "gfx-graph gfx-dark");
   const ref = `<g class="cond-ref" data-ref hidden>${series(STATES.natural.values, sx, sy, { colour: "rgba(255,255,255,.55)", dash: "5 5", marker: "square", width: 2 })}</g>`;
   const states = Object.entries(STATES).map(([k, s]) => `<g class="cond-state" data-state="${k}"${k === "natural" ? "" : " hidden"}>${series(s.values, sx, sy, { colour: C.bright, marker: "circle" })}</g>`).join("");
   return [o, ...r, grid,
@@ -83,16 +83,25 @@ export function conditionsGraph() {
     `<text x="${x0 - 30}" y="${y1 + 48}" font-size="13" fill="${C.onInk}">Feels more demanding</text>`, ref, states, "</svg>"].join("").replace(/stroke="#F7F5F0"/g, `stroke="${C.ink}"`).replace(/fill="#F7F5F0"/g, `fill="${C.ink}"`);
 }
 
-// Graphic C: similar outcomes, different effort
+// Graphic C: same result, different cost. Person B's effort bar has five qualitative levels; the outcome never changes.
+export const EFFORT_LEVELS = [
+  { label: "Little effort", w: 60, text: "Person B reaches the same result with little effort." },
+  { label: "Moderate effort", w: 110, text: "Person B reaches the same result with moderate effort, about the same as Person A." },
+  { label: "Noticeable effort", w: 170, text: "Person B reaches the same result, but it takes noticeably more effort than it does for Person A." },
+  { label: "Considerable effort", w: 250, text: "Person B reaches the same result, but it takes considerable effort. Someone watching would see only the result." },
+  { label: "Very high effort", w: 330, text: "Person B reaches the same result at a very high cost in effort. The result looks the same, the experience is not." },
+];
+export const EFFORT_DEFAULT = 3; // index shown without JavaScript and when the page loads
 export function effortGraph() {
   const W = 640, H = 300; const [o, ...r] = open(W, H, "Similar outcomes. Different effort.",
-    "Two illustrative people complete the same task. Their outcome bars are the same length. Person B's reported effort bar, hatched, is much longer than Person A's. Conceptual bars without numbers.", "gfx-graph");
-  const pid = nid("hatch"), L = 170, R = 600, bar = (y, len, fill, lab) => `<rect x="${L}" y="${y}" width="${len}" height="22" fill="${fill}"/><text x="${L + len + 10}" y="${y + 16}" font-size="12.5" fill="${C.muted}">${lab}</text>`;
-  const row = (y, name, effort, hatch) => [`<text x="24" y="${y + 18}" font-size="15" font-weight="650" fill="${C.ink}">${name}</text>`,
+    "Two illustrative people complete the same task, and their outcome bars are the same length. Person A reports moderate effort. Person B's hatched effort bar starts at considerable effort, and a slider below the graph can change it from little to very high effort while the outcome stays the same. Conceptual bars without numbers.", "gfx-graph gfx-effort");
+  const pid = nid("hatch"), L = 170, R = 600, lv = EFFORT_LEVELS[EFFORT_DEFAULT];
+  const bar = (y, len, fill, lab, attr = "") => `<rect x="${L}" y="${y}" width="${len}" height="22" fill="${fill}"${attr ? ` data-b-bar` : ""}/><text x="${L + len + 10}" y="${y + 16}" font-size="12.5" fill="${C.muted}"${attr ? ` data-b-label` : ""}>${lab}</text>`;
+  const row = (y, name, effort, hatch, lab) => [`<text x="24" y="${y + 18}" font-size="15" font-weight="650" fill="${C.ink}">${name}</text>`,
     `<text x="24" y="${y + 40}" font-size="12" fill="${C.muted}">Outcome</text>${bar(y + 26, 260, C.ink, "Task completed")}`,
-    `<text x="24" y="${y + 74}" font-size="12" fill="${C.muted}">Reported effort</text>${bar(y + 60, effort, hatch ? `url(#${pid})` : C.orange, hatch ? "Considerable effort" : "Moderate effort")}`].join("");
+    `<text x="24" y="${y + 74}" font-size="12" fill="${C.muted}">Reported effort</text>${bar(y + 60, effort, hatch ? `url(#${pid})` : C.orange, lab, hatch ? "b" : "")}`].join("");
   return [o, ...r, `<defs><pattern id="${pid}" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="${C.orange}"/><line x1="0" y1="0" x2="0" y2="8" stroke="${C.paper}" stroke-width="3"/></pattern></defs>`,
-    row(20, "Person A", 110, false), `<line x1="24" x2="${R + 16}" y1="140" y2="140" stroke="${C.rule}"/>`, row(152, "Person B", 330, true), "</svg>"].join("");
+    row(20, "Person A", 110, false, "Moderate effort"), `<line x1="24" x2="${R + 16}" y1="140" y2="140" stroke="${C.rule}"/>`, row(152, "Person B", lv.w, true, lv.label), "</svg>"].join("");
 }
 
 // Graphic D: ease and energy matrix
@@ -256,9 +265,20 @@ export const ICONS = {
   gifted: I(`<path d="M8 40 V30 M18 40 V26 M28 40 V8 M38 40 V28 M48 40 V32"/>`),
 };
 
-// Wordmark and favicon mark (angular line with a peak and a trough)
+// Approved logo: five-node symbol (geometry and outlined wordmark generated by tools/make-logos.py)
+import { LOGO } from "./logo-data.mjs";
+export function symbolSVG(col, k = 1, ox = 0, oy = 0) {
+  const pts = LOGO.nodes.map(([x, y]) => `${(x * k + ox).toFixed(1)},${(y * k + oy).toFixed(1)}`).join(" ");
+  return `<polyline points="${pts}" fill="none" stroke="${col}" stroke-width="${(LOGO.sw * k).toFixed(2)}" stroke-linejoin="round" stroke-linecap="round"/>` +
+    LOGO.nodes.map(([x, y]) => `<circle cx="${(x * k + ox).toFixed(1)}" cy="${(y * k + oy).toFixed(1)}" r="${(LOGO.r * k).toFixed(2)}" fill="${col}"/>`).join("");
+}
+export function logoGroup({ my, accent, x = 0, y = 0, h = 20 }) { // full logo as an SVG group, height h
+  const k = h / (LOGO.height), P = LOGO.paths;
+  return { w: LOGO.width * k, g: `<g transform="translate(${x} ${y}) scale(${k.toFixed(5)})">${symbolSVG(accent)}<path fill="${my}" d="${P.my}"/><path fill="${accent}" d="${P.spiky}"/><path fill="${my}" d="${P.profile}"/></g>` };
+}
 export function markSVG({ bg = C.ink, line = C.bright, size = 64, rounded = 12 } = {}) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="${size}" height="${size}">${bg ? `<rect width="64" height="64" rx="${rounded}" fill="${bg}"/>` : ""}<path d="M10 43 L25 17 L38 47 L54 21" fill="none" stroke="${line}" stroke-width="6.5" stroke-linejoin="miter" stroke-miterlimit="10" stroke-linecap="round"/></svg>`;
+  const k = 48 / LOGO.symbolW, h = LOGO.symbolH * k;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="${size}" height="${size}">${bg ? `<rect width="64" height="64" rx="${rounded}" fill="${bg}"/>` : ""}${symbolSVG(line, k * 0.97, 8 + 1, 32 - h / 2 + 1)}</svg>`;
 }
 
 // ---------- Export versions (downloads) ----------
@@ -271,7 +291,7 @@ function exportFrame({ W, H, title, sub, body, foot, legend = "", dark = false }
 ${legend}${body}
 <text x="60" y="${H - 70}" font-size="14.5" fill="${mut}">${tspans(wrap(foot, 150), 60, 20)}</text>
 <line x1="60" x2="${W - 60}" y1="${H - 34}" y2="${H - 34}" stroke="${dark ? "rgba(255,255,255,.25)" : C.rule}"/>
-<text x="60" y="${H - 12}" font-size="14" font-weight="700" fill="${ink}">myspiky<tspan fill="${dark ? C.bright : C.orange}">profile.</tspan></text>
+${logoGroup({ my: ink, accent: dark ? C.bright : C.orange, x: 60, y: H - 28, h: 18 }).g}
 <text x="${W - 60}" y="${H - 12}" font-size="14" fill="${mut}" text-anchor="end">myspikyprofile.com · Illustrative graphic, not personal results</text></svg>`;
 }
 function embedInline(svg, x, y, w) { // place an inline graphic inside an export canvas
@@ -301,6 +321,15 @@ export function exportConditions() {
   const legend = st.map(([k, col, d], i) => `<line x1="${60 + i * 230}" x2="${100 + i * 230}" y1="168" y2="168" stroke="${col}" stroke-width="3"${d ? ` stroke-dasharray="${d}"` : ""}/><text x="${110 + i * 230}" y="173" font-size="16" fill="${C.ink}">${STATES[k].label}</text>`).join("");
   const body = grid + yTitle(x0, y0, y1) + st.map(([k, col, d, m]) => series(STATES[k].values, sx, sy, { colour: col, dash: d, marker: m, width: 2.5 })).join("") + labelsBlock(x0, x1, y1 + 50, false);
   return exportFrame({ W, H, title: "Same mind. Different conditions.", sub: "How you operate can change with your environment, energy, interest, sleep, pressure and available support. Scale from 1, feels more demanding, to 7, feels easier.", legend, body,
+    foot: "Conceptual illustration of operating variability. Actual experiences differ between people and situations. Support does not produce a guaranteed improvement." });
+}
+export function exportConditionState(k) { // one state, with the Natural line as a dashed reference unless k is natural
+  const W = 1200, H = 760, x0 = 120, x1 = 1110, y0 = 210, y1 = 520, st = STATES[k];
+  const { sx, sy, grid } = plot({ x0, x1, y0, y1 });
+  const legend = `<line x1="60" x2="100" y1="168" y2="168" stroke="${C.orange}" stroke-width="3"/><circle cx="80" cy="168" r="5" fill="${C.orange}"/><text x="110" y="173" font-size="16" fill="${C.ink}">${st.label}</text>` +
+    (k === "natural" ? "" : `<line x1="290" x2="330" y1="168" y2="168" stroke="${C.grey}" stroke-width="2.5" stroke-dasharray="7 5"/><text x="340" y="173" font-size="16" fill="${C.ink}">Natural, for reference</text>`);
+  const body = grid + yTitle(x0, y0, y1) + (k === "natural" ? "" : series(STATES.natural.values, sx, sy, { colour: C.grey, dash: "7 5", marker: "square", width: 2.5 })) + series(st.values, sx, sy, { colour: C.orange, marker: "circle", width: 3 }) + labelsBlock(x0, x1, y1 + 50, false);
+  return exportFrame({ W, H, title: `Same mind. ${st.label} conditions.`, sub: st.text + " Scale from 1, feels more demanding, to 7, feels easier.", legend, body,
     foot: "Conceptual illustration of operating variability. Actual experiences differ between people and situations. Support does not produce a guaranteed improvement." });
 }
 export function exportSimple(fn, title, sub, foot, w = 860) {

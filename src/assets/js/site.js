@@ -34,13 +34,20 @@ document.addEventListener("DOMContentLoaded", function () {
     var state = tab.getAttribute("data-state"), fig = tab.closest(".fig-conditions");
     tabs.forEach(function (t) { var on = t === tab; t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1; });
     fig.querySelectorAll(".cond-state").forEach(function (g) { g.toggleAttribute("hidden", g.getAttribute("data-state") !== state); });
-    var ref = fig.querySelector("[data-ref]"); if (ref) ref.toggleAttribute("hidden", state === "natural"); // SVG elements have no hidden property
-    var lr = fig.querySelector(".legend-ref"); if (lr) lr.hidden = state === "natural";
+    var tg = fig.querySelector(".ref-toggle"), showRef = state !== "natural" && (!tg || tg.getAttribute("aria-pressed") === "true");
+    var ref = fig.querySelector("[data-ref]"); if (ref) ref.toggleAttribute("hidden", !showRef); // SVG elements have no hidden property
+    var lr = fig.querySelector(".legend-ref"); if (lr) lr.hidden = !showRef;
+    if (tg) tg.hidden = state === "natural";
     var cur = fig.querySelector("[data-legend-current]"); if (cur) cur.textContent = tab.textContent;
     fig.querySelectorAll(".cond-text").forEach(function (p) { p.hidden = p.getAttribute("data-text") !== state; });
     fig.querySelector('[role="tabpanel"]').setAttribute("aria-labelledby", tab.id);
     if (focus) tab.focus();
   }
+  var refToggle = document.querySelector(".fig-conditions .ref-toggle");
+  if (refToggle) refToggle.addEventListener("click", function () {
+    refToggle.setAttribute("aria-pressed", String(refToggle.getAttribute("aria-pressed") !== "true"));
+    show(tabs.filter(function (t) { return t.getAttribute("aria-selected") === "true"; })[0] || tabs[0]);
+  });
   tabs.forEach(function (t, i) {
     t.addEventListener("click", function () { show(t); });
     t.addEventListener("keydown", function (e) {
@@ -50,4 +57,45 @@ document.addEventListener("DOMContentLoaded", function () {
       if (n) { e.preventDefault(); show(n, true); }
     });
   });
+  // Same result, different cost: the slider only changes Person B's effort bar. No data leaves the page and nothing is stored.
+  var eff = document.querySelector(".fig-effort");
+  if (eff) {
+    var lv = JSON.parse(eff.getAttribute("data-levels")), rng = eff.querySelector(".effort-range"), bar = eff.querySelector("[data-b-bar]"),
+      lab = eff.querySelector("[data-b-label]"), txt = eff.querySelector("[data-effort-text]");
+    eff.querySelector(".effort-ctl").hidden = false;
+    var setEffort = function () {
+      var l = lv[+rng.value - 1]; bar.setAttribute("width", l.w); lab.setAttribute("x", 170 + l.w + 10); lab.textContent = l.label;
+      txt.textContent = l.text; rng.setAttribute("aria-valuetext", l.label + ". The result stays the same.");
+    };
+    rng.addEventListener("input", setEffort);
+  }
+  // Recognition moment: a disclosure per pair. Choosing is optional, nothing is scored, sent or stored.
+  document.querySelectorAll(".pair-head").forEach(function (h, i) {
+    var b = document.createElement("button"); b.type = "button"; b.className = "pair-btn"; b.setAttribute("aria-expanded", "false");
+    b.setAttribute("aria-controls", h.getAttribute("data-exp")); while (h.firstChild) b.appendChild(h.firstChild); h.parentNode.replaceChild(b, h);
+    b.addEventListener("click", function () {
+      var open = b.getAttribute("aria-expanded") !== "true"; b.setAttribute("aria-expanded", String(open)); b.closest(".pair").classList.toggle("open", open);
+      var any = document.querySelector(".pair.open"); var n = document.querySelector(".rec-next"); if (n) n.classList.toggle("on", !!any);
+    });
+  });
+  // Report previews: the full-size page opens in a native dialog (focus is trapped, Escape closes, focus returns to the link).
+  var links = document.querySelectorAll(".shot-link");
+  if (links.length && typeof HTMLDialogElement === "function") {
+    var dlg = document.createElement("dialog"); dlg.className = "preview-dlg"; dlg.setAttribute("aria-labelledby", "pv-title");
+    dlg.innerHTML = '<div class="pv-bar"><p class="pv-flag">Fictional example</p><button type="button" class="pv-close">Close<span class="visually-hidden"> preview</span></button></div>' +
+      '<div class="pv-body"><div class="pv-img"><img alt="" width="1000" height="1416"></div><div class="pv-info"><h2 id="pv-title"></h2><p class="pv-what"></p><h3>What it can show</h3><p class="pv-can"></p><h3>What it cannot establish</h3><p class="pv-cannot"></p><a class="btn btn-primary pv-go" href="/discover/">Start your discovery</a></div></div>';
+    document.body.appendChild(dlg);
+    var img = dlg.querySelector("img"), last = null;
+    links.forEach(function (a) {
+      a.addEventListener("click", function (e) {
+        e.preventDefault(); last = a; var d = a.dataset;
+        img.src = a.getAttribute("href"); img.alt = d.alt || ""; dlg.querySelector("#pv-title").textContent = d.title;
+        dlg.querySelector(".pv-what").textContent = d.what; dlg.querySelector(".pv-can").textContent = d.can; dlg.querySelector(".pv-cannot").textContent = d.cannot;
+        dlg.showModal(); dlg.querySelector(".pv-body").scrollTop = 0; dlg.querySelector(".pv-close").focus();
+      });
+    });
+    dlg.querySelector(".pv-close").addEventListener("click", function () { dlg.close(); });
+    dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener("close", function () { if (last) last.focus(); });
+  }
 });

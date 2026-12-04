@@ -6,7 +6,7 @@ const ROOT = path.resolve(__dirname, ".."), PUB = ROOT + "/public", SRC = ROOT +
 const FONT = "file://" + SRC + "/assets/fonts/inter-latin-var.woff2";
 const css = `@font-face{font-family:Inter;src:url('${FONT}') format('woff2');font-weight:100 900}html,body{margin:0;padding:0;background:transparent}`;
 (async () => {
-  const { markSVG, spikyGraph, C } = await import(ROOT + "/tools/graphics.mjs");
+  const { markSVG, spikyGraph, logoGroup, C } = await import(ROOT + "/tools/graphics.mjs");
   const br = await chromium.launch();
   async function render(svgOrHtml, w, h, out, scale = 1, transparent = false) {
     const p = await br.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: scale });
@@ -26,20 +26,22 @@ const css = `@font-face{font-family:Inter;src:url('${FONT}') format('woff2');fon
   await render(markSVG({ bg: C.ink, line: C.bright, size: 64, rounded: 0 }), 180, 180, SRC + "/root/apple-touch-icon.png");
   await render(dark, 192, 192, SRC + "/assets/img/logo-mark-192.png", 1, true);
   await render(dark, 512, 512, SRC + "/assets/img/logo-mark-512.png", 1, true);
-  for (const n of ["wordmark-light", "wordmark-dark", "wordmark-compact-light", "wordmark-compact-dark"]) {
-    const svg = fs.readFileSync(`${SRC}/assets/img/brand/myspikyprofile-${n}.svg`, "utf8"), m = svg.match(/viewBox="0 0 (\d+) (\d+)"/);
-    await render(svg, +m[1], +m[2], `${SRC}/assets/img/brand/myspikyprofile-${n}.png`, 4, !n.endsWith("dark"));
+  for (const n of ["wordmark-light", "wordmark-dark", "wordmark-compact-light", "wordmark-compact-dark", "symbol-light", "symbol-dark"]) {
+    const svg = fs.readFileSync(`${SRC}/assets/img/brand/myspikyprofile-${n}.svg`, "utf8"), v = svg.match(/viewBox="(-?[\d.]+) (-?[\d.]+) ([\d.]+) ([\d.]+)"/);
+    const w = n.startsWith("symbol") ? 440 : Math.round(+v[3] * 0.2), h = Math.round(w * (+v[4]) / (+v[3]));
+    await render(svg, w, h, `${SRC}/assets/img/brand/myspikyprofile-${n}.png`, n.startsWith("symbol") ? 2 : 6, !n.endsWith("dark") || n.startsWith("symbol"));
   }
   const graph = spikyGraph({ compact: true }).replace(/fill="#62645F"/g, 'fill="#C9CBC7"').replace(/stroke="#D8D5CF"/g, 'stroke="rgba(255,255,255,.16)"').replace(/stroke="#F7F5F0"/g, `stroke="${C.ink}"`).replace(/fill="#F7F5F0"/g, `fill="${C.ink}"`).replace(/#D45B2C/g, C.bright).replace(/#858884/g, "#A7ABA8");
+  const lg = logoGroup({ my: "#FFFFFF", accent: C.bright, h: 44 });
   const og = `<!doctype html><html><head><style>${css}
 body{width:1200px;height:630px;background:${C.ink};font-family:Inter;color:#fff;position:relative;overflow:hidden}
-.wm{position:absolute;left:72px;top:64px;font-weight:750;font-size:34px;letter-spacing:-1.2px}.wm b{color:${C.bright};font-weight:750}
+.wm{position:absolute;left:72px;top:60px}
 h1{position:absolute;left:72px;top:170px;margin:0;font-size:62px;line-height:1.04;letter-spacing:-2.4px;width:560px;font-weight:720}
 h1 span{color:${C.bright};display:block}
 .g{position:absolute;right:56px;top:150px;width:520px}
 .f{position:absolute;left:72px;bottom:52px;font-size:20px;color:#C9CBC7}
 .f2{position:absolute;right:72px;bottom:52px;font-size:16px;color:#C9CBC7}
-</style></head><body><div class="wm">myspiky<b>profile.</b></div><h1>Understand your mind. <span>Discover how to work with it.</span></h1>
+</style></head><body><div class="wm"><svg viewBox="0 0 ${Math.round(lg.w)} 44" width="${Math.round(lg.w)}" height="44">${lg.g}</svg></div><h1>Understand your mind. <span>Discover how to work with it.</span></h1>
 <div class="g">${graph}</div><div class="f">Personal discovery. Not a diagnostic assessment.</div><div class="f2">Illustrative graph</div></body></html>`;
   await render(og, 1200, 630, SRC + "/assets/img/og-image.png");
   await br.close();
