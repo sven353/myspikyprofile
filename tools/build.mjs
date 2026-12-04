@@ -72,23 +72,19 @@ const DL = {
   dimensions: ["Three dimensions of discovery", () => G.exportSimple(G.dimensionsGraph, "One mind. Different dimensions.", "Cognitive landscape, energy and effort, and operating conditions.", "An educational framework, not assessment scores.", 640)],
   relationships: ["From self-awareness to relationships", () => G.exportSimple(G.relationshipsGraph, "Understanding yourself changes the conversation.", "Other-regulation means adapting your own behaviour to support an interaction. It does not mean controlling another person.", "An educational framework, not assessment scores.", 900)],
   hidden: ["Effort is not always visible", () => G.exportSimple(G.hiddenEffortGraph, "Effort is not always visible.", "Others may see the result without seeing the preparation, concentration, self-monitoring and recovery behind it.", "Conceptual illustration, not to scale.", 900)],
-  adhd: ["Getting started and staying engaged", () => G.exportSimple(G.adhdGraphic, "Getting started and staying engaged.", "Two activities with different activation demands. These experiences are not exclusive to ADHD.", "Conceptual illustration without numbers. Not a curve that applies to everyone.", 1000)],
-  autism: ["The same task in two environments", () => G.exportSimple(G.autismGraphic, "The same task in two environments.", "Competing sensory demands can change how manageable the same task feels.", "Conceptual illustration. It does not simulate any sensory experience.", 1000)],
-  dyslexia: ["Same information, different formats", () => G.exportSimple(G.dyslexiaGraphic, "Same information. Different formats.", "The format can change how much effort the same information takes.", "Illustration only. A preference for one format does not establish dyslexia.", 1000)],
-  gifted: ["Advanced ability beside ordinary experiences", () => G.exportSimple(G.giftedGraphic, "Advanced ability can sit beside ordinary experiences.", "An illustrative uneven profile across activities.", "Not an identification tool. It does not measure ability.", 900)],
+  adhd: ["Task context changes perceived ease", () => G.exportSimple(G.adhdGraphic, "Why can starting be harder than doing?", "A fictional example: one person, two task contexts, invented perceived ease.", "Fictional example only. Separate activities, not a time series.", 760)],
+  autism: ["Environment changes perceived ease", () => G.exportSimple(G.autismGraphic, "The task stays the same. The demands change.", "A fictional example: writing the same report in two environments.", "Invented experience. Not a measured sensory response or a universal pattern.", 760)],
+  dyslexia: ["Same information, different formats", () => G.exportSimple(G.dyslexiaGraphic, "Same instruction. Three formats.", "The format can change how much effort the same information takes.", "Illustration only. A preference for one format does not establish dyslexia.", 1000)],
+  gifted: ["Uneven perceived ease", () => G.exportSimple(G.giftedGraphic, "Advanced understanding does not make everything easy.", "A fictional example: one person, uneven everyday experiences.", "Perceived ease only. Not IQ, ability measurement or identification.", 760)],
   overlap: ["Overlapping perspectives", () => G.exportSimple(G.overlapGraphic, "Overlapping perspectives.", "ADHD, autism, dyslexia and giftedness can each offer a perspective, and people may recognise aspects of several or none.", "Circles are the same size and overlaps are not to scale. They do not show how common any experience is.", 760)],
   relmap: ["How the names relate", () => G.exportSimple(G.relationMapGraph, "How the names relate.", "Neurodisruptors publishes the framework. My Spiky Profile is informed by it.", "Conceptual relationship, not an organisation chart.", 900)],
   "template-blank": ["Reflection worksheet", () => G.exportWorksheet(false)],
   "template-example": ["Reflection worksheet, fictional example", () => G.exportWorksheet(true)],
   journey: ["A professional discovery journey", () => G.exportSimple(G.journeyGraph, "From recognition to application.", "A professional discovery journey: recognition, understanding, reflection, application.", "An educational framework.", 1000)],
 };
-function cite(name) {
-  const f = bySlug[name], url = `${SITE}${f.page}#${f.id}`, text = `Mulfinger, S. (2026). ${f.title}. My Spiky Profile. ${url}`;
-  return `<details class="cite"><summary>Cite this figure</summary><p class="cite-text">${esc(text)}</p><button type="button" class="cite-copy" hidden>Copy citation</button></details>`;
-}
-function downloads(name, label = "Download this graphic") {
-  const base = `/downloads/${bySlug[name].slug}`;
-  return `<p class="fig-dl">${label}: <a href="${base}.svg" download>SVG</a> <span aria-hidden="true">·</span> <a href="${base}.png" download>PNG, high resolution</a></p>${cite(name)}`;
+function downloads(name, label = "Download or cite this figure") {
+  const base = `/downloads/${bySlug[name].slug}`, f = bySlug[name], url = `${SITE}${f.page}#${f.id}`, text = `Mulfinger, S. (2026). ${f.title}. My Spiky Profile. ${url}`;
+  return `<details class="fig-more"><summary>${label}</summary><div class="fig-more-in"><p class="fig-dl">Download: <a href="${base}.svg" download>SVG</a> <span aria-hidden="true">·</span> <a href="${base}.png" download>PNG, high resolution</a></p><p class="cite-text">${esc(text)}</p><button type="button" class="cite-copy" hidden>Copy citation</button></div></details>`;
 }
 function table(head, rows, caption) {
   return `<div class="table-wrap"><table><caption class="visually-hidden">${esc(caption)}</caption><thead><tr>${head.map((h) => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr><th scope="row">${esc(r[0])}</th>${r.slice(1).map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
@@ -112,10 +108,10 @@ ${opts.dl === false ? "" : downloads("spiky")}</figure>`,
     relationships: () => simple("relationships", G.relationshipsGraph(), "Understanding creates possibilities.", "Other-regulation means adapting your own behaviour and supporting an interaction. It does not mean controlling another person. The four dimensions are an educational framework, not assessment scores.", true),
     journey: () => simple("journey", G.journeyGraph(), "From recognition to application.", "A professional discovery journey moves from recognition and understanding to reflection and application.", true),
     hidden: () => simple("hidden", G.hiddenEffortGraph(), "Effort is not always visible.", "Others may see the result without seeing what it takes. Conceptual, not to scale.", true, "fig-wide"),
-    adhd: () => simple("adhd", G.adhdGraphic(), "Getting started and staying engaged.", "Two activities with different activation demands, followed by sustained engagement once started. A conceptual illustration without numbers. These experiences are not exclusive to ADHD.", true, "fig-wide fig-split"),
-    autism: () => simple("autism", G.autismGraphic(), "The same task in two environments.", "Competing sensory demands can change how manageable the same task feels. A conceptual illustration, not a measurement.", true, "fig-wide fig-split"),
-    dyslexia: () => simple("dyslexia", G.dyslexiaGraphic(), "Same information. Different formats.", "The format can change how much effort the same information takes. A preference for one format does not establish dyslexia.", true, "fig-wide fig-split"),
-    gifted: () => simple("gifted", G.giftedGraphic(), "Advanced ability can sit beside ordinary experiences.", "An illustrative uneven profile. It is not an identification tool and does not measure ability.", true, "fig-wide"),
+    adhd: () => stateFig("adhd"),
+    autism: () => stateFig("autism"),
+    dyslexia: () => dyslexiaFig(),
+    gifted: () => stateFig("gifted"),
     overlap: () => simple("overlap", G.overlapGraphic(), "Overlapping perspectives.", "The circles are the same size and their overlaps are not to scale. They do not show how common any experience is.", true, "fig-wide fig-split"),
     relmap: () => simple("relmap", G.relationMapGraph(), "How the names relate.", "Neurodisruptors publishes the framework and runs the discovery experience. My Spiky Profile is informed by the framework.", true, "fig-wide"),
     conditions: () => conditionsBlock(),
@@ -127,7 +123,7 @@ ${opts.dl === false ? "" : downloads("spiky")}</figure>`,
 }
 function tplFigure(name, title, note, pdf) {
   const f = bySlug[name], base = `/downloads/${f.slug}`;
-  return `<figure class="fig fig-wide fig-tpl" id="${f.id}"><p class="fig-kicker">${esc(title)}</p><img src="${base}.png" width="1200" height="900" loading="lazy" decoding="async" alt="${esc(name === "template-blank" ? "A blank Spiky Profile reflection worksheet listing eight cognitive activities, each with a row of seven empty circles from 1, feels more demanding, to 7, feels easier, and three empty boxes for energy: gives, neutral or drains." : "A fictional example of the reflection worksheet. One filled circle per activity joins up to form an uneven line, with energy marked as gives, neutral or drains for each activity.")}"><figcaption><span class="fig-note">${esc(note)}</span></figcaption><p class="fig-dl">Download: <a href="${base}.svg" download>SVG</a> <span aria-hidden="true">·</span> <a href="${base}.png" download>PNG</a>${pdf ? ` <span aria-hidden="true">·</span> <a href="${base}.pdf" download>PDF</a>` : ""}</p>${cite(name)}</figure>`;
+  return `<figure class="fig fig-wide fig-tpl" id="${f.id}"><p class="fig-kicker">${esc(title)}</p><img src="${base}.png" width="1200" height="900" loading="lazy" decoding="async" alt="${esc(name === "template-blank" ? "A blank Spiky Profile reflection worksheet listing eight cognitive activities, each with a row of seven empty circles from 1, feels more demanding, to 7, feels easier, and three empty boxes for energy: gives, neutral or drains." : "A fictional example of the reflection worksheet. One filled circle per activity joins up to form an uneven line, with energy marked as gives, neutral or drains for each activity.")}"><figcaption><span class="fig-note">${esc(note)}</span></figcaption><details class="fig-more"><summary>Download or cite this figure</summary><div class="fig-more-in"><p class="fig-dl">Download: <a href="${base}.svg" download>SVG</a> <span aria-hidden="true">·</span> <a href="${base}.png" download>PNG</a>${pdf ? ` <span aria-hidden="true">·</span> <a href="${base}.pdf" download>PDF</a>` : ""}</p><p class="cite-text">${esc(`Mulfinger, S. (2026). ${f.title}. My Spiky Profile. ${SITE}${f.page}#${f.id}`)}</p><button type="button" class="cite-copy" hidden>Copy citation</button></div></details></figure>`;
 }
 function sel(label, items, cls = "") {
   return `<div class="sel ${cls}" data-sel><div class="sel-btns" role="group" aria-label="${esc(label)}">${items.map(([k, b], i) => `<button type="button" class="sel-btn" aria-pressed="${i === 0}" data-key="${k}">${esc(b)}</button>`).join("")}</div><div class="sel-panels" aria-live="polite">${items.map(([k, b, t], i) => `<div class="sel-p${i === 0 ? " on" : ""}" data-key="${k}"><p class="sel-h">${esc(b)}</p><p>${esc(t)}</p></div>`).join("")}</div></div>`;
@@ -138,25 +134,60 @@ const SELS = {
     ["ed", "Easier and draining", "Answering routine messages you can handle without thinking. Each one takes little effort, yet a full day of them can still wear you down."],
     ["de", "More difficult and energising", "Learning a new skill you care about. It takes real effort, and the challenge can still leave you feeling energised."],
     ["dd", "More difficult and draining", "A detailed administrative task in a noisy space. It is hard to do and it costs a lot of energy."]]],
-  overlap: ["Choose a perspective to read about it", [
+  overlap: ["Choose a perspective to highlight it", [
+    ["all", "All perspectives", "Four perspectives, shown as circles of the same size. They overlap because people may recognise aspects of several or none. Overlaps are not to scale and say nothing about how common any experience is."],
     ["adhd", "ADHD", "Attention, activation and regulation: attention can vary with interest, context and demands, and getting started or switching can take considerable effort."],
     ["autism", "Autism", "Information, predictability and sensory experience: differences in sensory processing, communication and predictability may shape everyday experiences."],
     ["dyslexia", "Dyslexia", "Language, literacy and information processing: reading, spelling and written-language demands may take different amounts of effort, and formats and support can matter."],
     ["gifted", "Giftedness", "Advanced ability and uneven development: advanced abilities in particular areas may sit beside ordinary or harder experiences in others."]]],
-  adhd: ["Choose an example", [
-    ["engaging", "An interesting or urgent activity", "An activity that is interesting, new or urgent can be easier to start, and engagement can then stay high. This illustrates one pattern some people describe. It is not a curve that applies to everyone."],
-    ["routine", "A routine activity", "A routine activity with little interest or urgency can take considerably more effort to start, even when the person knows what to do and wants to do it. Experiences vary between people and between days."]]],
-  autism: ["Choose an environment", [
-    ["busy", "Many competing demands", "Sound, light, movement and notifications at the same time can use attention that the task itself needs. How much this matters differs between people. The illustration does not simulate any sensory experience."],
-    ["quiet", "Fewer competing demands", "In a quieter, more predictable space the same task can feel more manageable. What helps differs between people."]]],
-  dyslexia: ["Choose a format", [
-    ["text", "Dense text", "Dense written text asks for sustained reading and written-language processing. For some people this takes more effort than the same information in another format."],
-    ["spoken", "Spoken", "Spoken information removes the reading demand and adds others, such as holding information in mind. This is an illustration only, there is no audio recording on this page."],
-    ["visual", "Structured visual", "Boxes and connections show how ideas relate without long passages. Which format helps most differs between people, and a preference for one format does not establish dyslexia."]]],
 };
 function simple(name, svg, title, note, dl, cls = "") {
   const extra = SELS[name] ? sel(...SELS[name]) : "";
   return `<figure class="fig ${cls}${extra ? " fig-sel" : ""}"${bySlug[name] ? ` id="${bySlug[name].id}"` : ""}><p class="fig-kicker">${esc(title)}</p><div class="fig-gfx">${svg}</div>${extra}<figcaption><span class="fig-note">${esc(note)}</span></figcaption>${dl ? downloads(name) : ""}</figure>`;
+}
+
+const STATE_UI = {
+  adhd: { h: "Why can starting be harder than doing?", kick: "One person. Two task contexts.", who: "Alex can spend hours developing an idea but finds opening an expense form surprisingly demanding.", group: "Choose a task context",
+    btns: [["a", "Interesting project"], ["b", "Routine admin"], ["compare", "Compare"]],
+    panels: { a: "Once engaged, Alex finds it easier to sustain attention on this project.", b: "Getting started and returning to the form may require more deliberate effort.", compare: "The contrast is about Alex’s experience, not intelligence or motivation." },
+    note: "Fictional example only. Separate activities, not a time series. Many people, with and without ADHD, recognise parts of this." },
+  autism: { h: "The task stays the same. The demands change.", kick: "Writing a report in two environments.", who: "Sam writes the same report in a quiet room or in an open office with conversations and interruptions.", group: "Choose an environment",
+    btns: [["a", "Quiet and predictable"], ["b", "Busy and changing"], ["compare", "Compare"]],
+    panels: { a: "Fewer competing demands may leave Sam more attention for writing.", b: "Managing interruptions may require additional effort even when the report is completed.", compare: "The environment can influence perceived ease without changing the person’s underlying ability." },
+    note: "Invented experience. Not a measured sensory response or a universal pattern. What helps differs between autistic people.", chips: ["Sound", "Interruptions", "Unexpected changes"] },
+  gifted: { h: "Advanced understanding does not make everything easy.", kick: "One fictional person, uneven everyday experiences.", who: "Taylor grasps a complex concept quickly but finds organising routine paperwork demanding.", group: "Choose an activity to highlight",
+    btns: [["ideas", "Explore a complex idea"], ["paperwork", "Organise routine work"]],
+    panels: { ideas: "Taylor describes learning this concept as relatively easy.", paperwork: "Taylor describes organising the paperwork as demanding." },
+    note: "Perceived ease only. Not IQ, ability measurement or identification, and no inference about giftedness or twice-exceptionality can be drawn from the shape." },
+};
+function stateFig(name) {
+  const u = STATE_UI[name], f = bySlug[name], lines = name !== "gifted", first = u.btns[0][0];
+  const btns = u.btns.map(([k, b], i) => `<button type="button" class="vw-btn" aria-pressed="${k === (lines ? "compare" : first)}" data-v="${k}">${esc(b)}</button>`).join("");
+  const panels = u.btns.map(([k, b]) => `<div class="vw-p" data-v="${k}"><p class="vw-h">${esc(b)}</p><p>${esc(u.panels[k])}</p></div>`).join("");
+  const chips = u.chips ? `<ul class="chips" aria-label="Demands in the busy environment">${u.chips.map((c) => `<li>${esc(c)}</li>`).join("")}</ul>` : "";
+  return `<figure class="fig fig-vw ${lines ? "vw-lines" : "vw-bars"}" id="${f.id}" data-vw data-kind="${lines ? "lines" : "bars"}" data-view="${lines ? "compare" : "all"}">
+<p class="fig-kicker">${esc(u.kick)}</p><h3 class="vw-title">${esc(u.h)}</h3><p class="vw-who">${esc(u.who)}</p>
+<div class="vw-btns" role="group" aria-label="${esc(u.group)}">${btns}</div>
+<div class="vw-main"><div class="fig-gfx">${G[name + "Graphic"]()}</div><div class="vw-side"><div class="vw-panels" aria-live="polite">${panels}</div>${chips}</div></div>
+<figcaption><span class="fig-note">${esc(u.note)}</span></figcaption>${downloads(name)}</figure>`;
+}
+const DYS = { brief: "Read the brief, choose the correct file and send the draft.",
+  longer: "Before the Thursday review, please read the brief carefully, choose the correct file from the shared folder and send the draft once it has been checked, so that the team can comment before the end of the day." };
+function dyslexiaFig() {
+  const f = bySlug.dyslexia, wave = Array.from({ length: 28 }, (_, i) => { const h = 8 + Math.abs(Math.sin(i * 0.8)) * 34; return `<rect x="${i * 9}" y="${22 - h / 2 + 12}" width="5" height="${h}" fill="#D45B2C"/>`; }).join("");
+  const tabs = [["text", "Dense text"], ["spoken", "Spoken"], ["visual", "Structured visual"]];
+  const btns = tabs.map(([k, b], i) => `<button type="button" class="vw-btn" aria-pressed="${i === 0}" data-v="${k}">${b}</button>`).join("");
+  const panel = (k, head, body) => `<div class="vw-p dys-p" data-v="${k}"><p class="vw-h">${head}</p>${body}<p class="dys-tag">Same information</p></div>`;
+  return `<figure class="fig fig-vw vw-dys" id="${f.id}" data-vw data-kind="panels" data-view="text">
+<p class="fig-kicker">Change the format, not the person.</p><h3 class="vw-title">The same instruction, three formats.</h3>
+<p class="vw-who">Jordan understands a project readily in conversation but needs longer to process written instructions. A structured visual may help Jordan find the sequence. A preference for one format does not establish dyslexia.</p>
+<div class="vw-btns" role="group" aria-label="Choose a format">${btns}</div>
+<div class="vw-stage" aria-live="polite">
+${panel("text", "Read the instructions", `<p class="dys-text">${esc(DYS.longer)}</p>`)}
+${panel("spoken", "Hear the instructions", `<svg class="dys-wave" viewBox="0 0 252 68" role="img" aria-label="Illustration of a sound wave. This page has no audio recording."><title>Illustration of a sound wave. This page has no audio recording.</title>${wave}</svg><p class="dys-tr"><span class="dys-trl">Transcript</span> ${esc(DYS.brief)}</p><p class="small">An illustration of a spoken format. There is no audio on this page.</p>`)}
+${panel("visual", "See the steps", `<ol class="dys-steps"><li>Read brief</li><li>Choose file</li><li>Send draft</li></ol>`)}
+</div>
+<figcaption><span class="fig-note">Fictional example. The task is identical in every format: ${esc(DYS.brief)} Illustration only, not a test of reading and not a universal learning style.</span></figcaption>${downloads("dyslexia")}</figure>`;
 }
 function miniLine(vals, tone) {
   const sx = (i) => 8 + i * 30, sy = (v) => 92 - (v - 1) * 13, p = vals.map((v, i) => `${sx(i)},${sy(v).toFixed(1)}`).join(" ");
@@ -179,6 +210,10 @@ ${G.effortGraph()}
 <details class="data"><summary>Show the five effort levels as text</summary>${`<div class="table-wrap"><table><caption class="visually-hidden">Person B's five illustrative effort levels. The outcome is the same at every level.</caption><thead><tr><th scope="col">Person B's effort</th><th scope="col">What it means</th></tr></thead><tbody>${rows}</tbody></table></div>`}<p class="small">Person A completes the task with moderate effort. In every row the outcome is the same.</p></details>
 ${downloads("effort")}</figure>`;
 }
+function conditionsDl() {
+  const one = ["natural", "supported", "overloaded"].map((k) => `<a href="/downloads/${bySlug["conditions-" + k].slug}.svg" download>${k[0].toUpperCase() + k.slice(1)} (SVG)</a> <a href="/downloads/${bySlug["conditions-" + k].slug}.png" download><span class="visually-hidden">${k} </span>PNG</a>`).join(" <span aria-hidden=\"true\">·</span> ");
+  return downloads("conditions", "Download or cite this figure").replace("</div></details>", `<p class="fig-dl">Or one condition: ${one}</p></div></details>`);
+}
 function conditionsBlock() {
   const tabs = Object.entries(G.STATES).map(([k, s], i) => `<button class="tab" type="button" role="tab" id="tab-${k}" aria-controls="panel-cond" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}" data-state="${k}">${s.label}</button>`).join("");
   const texts = Object.entries(G.STATES).map(([k, s], i) => `<p class="cond-text" data-text="${k}"${i ? " hidden" : ""}><span class="cond-name">${s.label}.</span> ${esc(s.text)}</p>`).join("");
@@ -191,8 +226,7 @@ ${G.conditionsGraph()}<div aria-live="polite">${texts}</div></div>
 <div class="fig-acts on-dark"><p class="fig-acts-h">The eight activities</p>${activityList}</div>
 <figcaption id="cap-cond"><span class="fig-note">Conceptual illustration of operating variability. Actual experiences differ between people and situations.</span></figcaption>
 <details class="data on-dark"><summary>Show all three conditions as a table</summary>${table(["Activity", "Natural", "Supported", "Overloaded"], G.ACTIVITIES.map((a, i) => [`${i + 1}. ${a}`, ...Object.values(G.STATES).map((s) => String(s.values[i]))]), "Illustrative values under three conditions")}<p class="small">Scale from 1, feels more demanding, to 7, feels easier. Illustrative values; support does not guarantee an improvement.</p></details>
-${downloads("conditions", "Download all three conditions")}
-<p class="fig-dl">Or one condition: ${["natural", "supported", "overloaded"].map((k) => `<a href="/downloads/${bySlug["conditions-" + k].slug}.svg" download>${k[0].toUpperCase() + k.slice(1)} (SVG)</a> <a href="/downloads/${bySlug["conditions-" + k].slug}.png" download><span class="visually-hidden">${k} </span>PNG</a>`).join(" <span aria-hidden=\"true\">·</span> ")}</p></figure>`;
+${conditionsDl()}</figure>`;
 }
 
 // ---------- FAQ and references ----------

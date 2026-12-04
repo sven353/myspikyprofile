@@ -13,6 +13,47 @@
 [[plugins]]
   package = "./plugins/indexnow"
 
+# Stage 5: renamed illustration files keep their old URLs
+[[redirects]]
+  from = "/downloads/activation-and-engagement.svg"
+  to = "/downloads/adhd-task-context-perceived-ease.svg"
+  status = 301
+
+[[redirects]]
+  from = "/downloads/activation-and-engagement.png"
+  to = "/downloads/adhd-task-context-perceived-ease.png"
+  status = 301
+
+[[redirects]]
+  from = "/downloads/same-task-two-environments.svg"
+  to = "/downloads/autism-environment-perceived-ease.svg"
+  status = 301
+
+[[redirects]]
+  from = "/downloads/same-task-two-environments.png"
+  to = "/downloads/autism-environment-perceived-ease.png"
+  status = 301
+
+[[redirects]]
+  from = "/downloads/same-information-three-formats.svg"
+  to = "/downloads/dyslexia-information-format-example.svg"
+  status = 301
+
+[[redirects]]
+  from = "/downloads/same-information-three-formats.png"
+  to = "/downloads/dyslexia-information-format-example.png"
+  status = 301
+
+[[redirects]]
+  from = "/downloads/advanced-ability-uneven-profile.svg"
+  to = "/downloads/giftedness-uneven-perceived-ease.svg"
+  status = 301
+
+[[redirects]]
+  from = "/downloads/advanced-ability-uneven-profile.png"
+  to = "/downloads/giftedness-uneven-perceived-ease.png"
+  status = 301
+
 # Security and privacy headers for every page
 [[headers]]
   for = "/*"

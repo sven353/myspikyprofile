@@ -160,8 +160,8 @@ export function relationshipsGraph({ dark = false } = {}) {
   const cells = FOUR.map(([n, t, d], i) => { const [x, y] = pos[i]; return `<text x="${x}" y="${y}" font-size="12" font-weight="600" fill="${dark ? C.bright : C.orangeText}">${n}</text><text x="${x}" y="${y + 26}" font-size="19" font-weight="650" fill="${ink}">${esc(t)}</text><text x="${x}" y="${y + 52}" font-size="13" fill="${mut}">${tspans(wrap(d, 31), x, 18)}</text>`; }).join("");
   return [o, ...r, `<text x="30" y="34" font-size="12" letter-spacing="1.5" fill="${mut}">YOURSELF</text><text x="372" y="34" font-size="12" letter-spacing="1.5" fill="${mut}">OTHERS</text>`,
     `<line x1="320" x2="320" y1="50" y2="${H - 20}" stroke="${ruleC}"/><line x1="20" x2="${W - 20}" y1="240" y2="240" stroke="${ruleC}"/>`, cells,
-    `<circle cx="320" cy="240" r="52" fill="${dark ? C.ink : C.paper}" stroke="${dark ? C.bright : C.orange}" stroke-width="2"/>`,
-    `<text x="320" y="230" text-anchor="middle" font-size="12.5" font-weight="700" fill="${ink}">${tspans(["Understanding", "creates", "possibilities"], 320, 16)}</text>`, "</svg>"].join("");
+    `<circle cx="320" cy="240" r="62" fill="${dark ? C.ink : C.paper}" stroke="${dark ? C.bright : C.orange}" stroke-width="2"/>`,
+    `<text x="320" y="228" text-anchor="middle" font-size="13" font-weight="700" fill="${ink}">${tspans(["Understanding", "creates", "possibilities"], 320, 18)}</text>`, "</svg>"].join("");
 }
 
 // Graphic H: discovery journey
@@ -178,61 +178,61 @@ export function hiddenEffortGraph() {
     "Above a horizontal line, a small block labelled what others may see: the result. Below the line, a larger block labelled what it may take, listing preparation, concentration, self-monitoring and recovery. Conceptual, not to scale.", "gfx-graph gfx-rv");
   const items = ["Preparation", "Concentration", "Self-monitoring", "Recovery afterwards"];
   return [o, ...r, `<text x="24" y="34" font-size="12" letter-spacing="1.5" fill="${C.muted}">WHAT OTHERS MAY SEE</text>`,
-    `<rect x="300" y="18" width="180" height="70" fill="${C.ink}"/><text x="390" y="58" text-anchor="middle" font-size="16" font-weight="650" fill="${C.white}">The result</text>`,
+    `<rect x="330" y="18" width="200" height="70" fill="${C.ink}"/><text x="430" y="58" text-anchor="middle" font-size="16" font-weight="650" fill="${C.white}">The result</text>`,
     `<line x1="20" x2="${W - 20}" y1="100" y2="100" stroke="${C.ink}" stroke-width="2"/>`,
     `<text x="24" y="130" font-size="12" letter-spacing="1.5" fill="${C.muted}">WHAT IT MAY TAKE</text>`,
-    `<rect x="200" y="112" width="380" height="196" fill="${C.orange}" fill-opacity=".14" stroke="${C.orange}" stroke-width="1.5" stroke-dasharray="6 5"/>`,
-    items.map((t, i) => `<g class="rv" style="--i:${i}"><text x="${244}" y="${158 + i * 38}" font-size="16" fill="${C.ink}">${esc(t)}</text><rect x="224" y="${148 + i * 38}" width="8" height="8" fill="${C.orange}"/></g>`).join(""), "</svg>"].join("");
+    `<rect x="250" y="112" width="360" height="196" fill="${C.orange}" fill-opacity=".14" stroke="${C.orange}" stroke-width="1.5" stroke-dasharray="6 5"/>`,
+    items.map((t, i) => `<g class="rv" style="--i:${i}"><text x="${294}" y="${158 + i * 38}" font-size="16" fill="${C.ink}">${esc(t)}</text><rect x="270" y="${148 + i * 38}" width="8" height="8" fill="${C.orange}"/></g>`).join(""), "</svg>"].join("");
 }
 
 // Perspective illustrations
-export function adhdGraphic() {
-  const W = 640, H = 300; const [o, ...r] = open(W, H, "Different activation demands, then sustained engagement",
-    "Left: two activities with different activation demands, shown as steps to climb before starting. A routine activity has a taller step than an interesting or urgent activity. Right: once started, engagement with an interesting activity can stay high and be hard to interrupt. Conceptual, without numbers.", "gfx-graph");
-  const step = (x, h, lab, key) => `<g data-g="${key}"><path d="M${x} 220 H${x + 40} V${220 - h} H${x + 110}" fill="none" stroke="${C.ink}" stroke-width="2"/><circle cx="${x + 10}" cy="212" r="7" fill="${C.orange}"/><text x="${x}" y="248" font-size="12.5" fill="${C.muted}">${tspans(wrap(lab, 18), x, 16)}</text></g>`;
-  return [o, ...r, `<text x="24" y="34" font-size="12" letter-spacing="1.5" fill="${C.muted}">GETTING STARTED</text>`,
-    step(24, 40, "Interesting or urgent activity", "engaging"), step(160, 120, "Routine activity", "routine"),
-    `<line x1="320" x2="320" y1="24" y2="276" stroke="${C.rule}"/>`,
-    `<g data-g="engaging"><text x="344" y="34" font-size="12" letter-spacing="1.5" fill="${C.muted}">ONCE ENGAGED</text>`,
-    `<path d="M344 220 L380 120 L420 80 L470 74 L520 78 L560 72 L600 76" fill="none" stroke="${C.orange}" stroke-width="3" stroke-linejoin="miter"/>`,
-    `<line x1="344" x2="610" y1="220" y2="220" stroke="${C.ink}" stroke-width="1.5"/><text x="344" y="240" font-size="12" fill="${C.muted}">Time</text>`,
-    `<text x="430" y="112" font-size="12.5" fill="${C.ink}">Deep engagement,</text><text x="430" y="130" font-size="12.5" fill="${C.ink}">sometimes hard to interrupt</text></g>`, "</svg>"].join("");
+// Stage 5: one shared state graph for the ADHD and autism examples (invented perceived ease, qualitative levels only).
+export const STATE_DATA = {
+  adhd: { labels: ["Start", "Plan", "Focus", "Switch", "Finish"], title: "One person, two task contexts: perceived ease across five steps",
+    series: [{ key: "a", label: "Interesting project", vals: [0.55, 0.75, 0.92, 0.5, 0.7] }, { key: "b", label: "Routine admin", vals: [0.1, 0.35, 0.42, 0.18, 0.3] }],
+    desc: "A line graph of invented perceived ease for one fictional person, Alex, across five separate steps: start, plan, focus, switch and finish. The vertical scale has three qualitative levels, demanding, mixed and easier. The interesting project line sits mostly in the mixed to easier range, highest at focus. The routine admin line, drawn dashed, sits mostly in the demanding range, lowest at start. The steps are separate activities, not a time series." },
+  autism: { labels: ["Start", "Focus", "Noise", "Switch", "Finish"], title: "Writing a report in two environments: perceived ease across five steps",
+    series: [{ key: "a", label: "Quiet, predictable", vals: [0.7, 0.85, 0.78, 0.6, 0.75] }, { key: "b", label: "Busy, changing", vals: [0.45, 0.3, 0.1, 0.25, 0.4] }],
+    desc: "A line graph of invented perceived ease for one fictional person, Sam, writing the same report in two environments, across five separate steps: start, focus, noise, switch and finish. The vertical scale has three qualitative levels, demanding, mixed and easier. In the quiet, predictable environment the line sits in the easier range. In the busy, changing environment, drawn dashed, it sits mostly in the demanding range, lowest at noise. Invented experience, not a measured sensory response." },
+};
+export function stateGraph(key) {
+  const d = STATE_DATA[key], W = 560, H = 360, x0 = 118, x1 = 536, y0 = 70, y1 = 250, n = d.labels.length;
+  const sx = (i) => x0 + 24 + (i * (x1 - x0 - 48)) / (n - 1), sy = (v) => y1 - v * (y1 - y0);
+  const [o, ...r] = open(W, H, d.title, d.desc, "gfx-graph state-graph");
+  const levels = [["Easier", y0], ["Mixed", (y0 + y1) / 2], ["Demanding", y1]];
+  const grid = levels.map(([t, y]) => `<line x1="${x0}" x2="${x1}" y1="${y}" y2="${y}" stroke="${C.rule}" stroke-dasharray="${t === "Mixed" ? "3 5" : "none"}"/><text x="${x0 - 12}" y="${y + 5}" text-anchor="end" font-size="16" fill="${C.ink}">${t}</text>`).join("");
+  const xl = d.labels.map((t, i) => `<text x="${sx(i)}" y="${y1 + 36}" text-anchor="middle" font-size="16" fill="${C.ink}">${t}</text>`).join("");
+  const ser = d.series.map((sr, k) => {
+    const col = k ? C.ink : C.orange, p = sr.vals.map((v, i) => `${sx(i).toFixed(1)},${sy(v).toFixed(1)}`).join(" ");
+    const mk = sr.vals.map((v, i) => k ? `<rect x="${(sx(i) - 6).toFixed(1)}" y="${(sy(v) - 6).toFixed(1)}" width="12" height="12" fill="${C.paper}" stroke="${col}" stroke-width="2.5"/>` : `<circle cx="${sx(i).toFixed(1)}" cy="${sy(v).toFixed(1)}" r="6.5" fill="${col}"/>`).join("");
+    return `<g data-s="${sr.key}" class="s-${sr.key}"><polyline points="${p}" fill="none" stroke="${col}" stroke-width="3.5" stroke-linejoin="round"${k ? ' stroke-dasharray="9 6"' : ""}/>${mk}</g>`;
+  }).join("");
+  const lg = d.series.map((sr, k) => { const x = 24 + k * 250, col = k ? C.ink : C.orange; return `<g data-s="${sr.key}" class="s-${sr.key} lg"><line x1="${x}" x2="${x + 34}" y1="30" y2="30" stroke="${col}" stroke-width="3.5"${k ? ' stroke-dasharray="9 6"' : ""}/>${k ? `<rect x="${x + 11}" y="24" width="12" height="12" fill="${C.paper}" stroke="${col}" stroke-width="2.5"/>` : `<circle cx="${x + 17}" cy="30" r="6.5" fill="${col}"/>`}<text x="${x + 44}" y="36" font-size="16" fill="${C.ink}">${esc(sr.label)}</text></g>`; }).join("");
+  return [o, ...r, lg, grid, ser, xl, `<text x="${x0}" y="${H - 14}" font-size="14" fill="${C.muted}">Invented example. Not a measurement.</text>`, "</svg>"].join("");
 }
-export function autismGraphic() {
-  const W = 640, H = 300; const [o, ...r] = open(W, H, "The same task in two environments",
-    "Two panels show the same task, writing a report, at a desk. In the left panel, several competing demands surround the desk: sound, bright light, movement and notifications. In the right panel, there are fewer competing demands. Conceptual, not a measurement.", "gfx-graph");
-  const desk = (x) => `<rect x="${x + 80}" y="170" width="140" height="8" fill="${C.ink}"/><rect x="${x + 120}" y="140" width="60" height="30" fill="none" stroke="${C.ink}" stroke-width="2"/><text x="${x + 150}" y="205" text-anchor="middle" font-size="12.5" fill="${C.muted}">Writing a report</text>`;
-  const busy = [
-    `<path d="M40 90 q10 -12 0 -24 M52 98 q16 -20 0 -40 M64 106 q22 -28 0 -56" fill="none" stroke="${C.orange}" stroke-width="2"/>`,
-    `<circle cx="250" cy="70" r="12" fill="none" stroke="${C.orange}" stroke-width="2"/>` + [0, 45, 90, 135, 180, 225, 270, 315].map((a) => { const rad = (a * Math.PI) / 180; return `<line x1="${250 + 17 * Math.cos(rad)}" y1="${70 + 17 * Math.sin(rad)}" x2="${250 + 25 * Math.cos(rad)}" y2="${70 + 25 * Math.sin(rad)}" stroke="${C.orange}" stroke-width="2"/>`; }).join(""),
-    `<path d="M70 150 h40 m-8 -6 l8 6 l-8 6" fill="none" stroke="${C.orange}" stroke-width="2"/><path d="M230 120 h40 m-32 -6 l-8 6 l8 6" fill="none" stroke="${C.orange}" stroke-width="2"/>`,
-    `<rect x="150" y="60" width="28" height="22" fill="none" stroke="${C.orange}" stroke-width="2"/><circle cx="178" cy="60" r="5" fill="${C.orange}"/>`,
-  ].join("");
-  return [o, ...r, `<g data-g="busy"><text x="24" y="34" font-size="12" letter-spacing="1.5" fill="${C.muted}">MANY COMPETING DEMANDS</text>`, desk(0), busy,
-    `<text x="24" y="262" font-size="12" fill="${C.muted}">Sound, light, movement, notifications</text></g>`,
-    `<line x1="320" x2="320" y1="24" y2="276" stroke="${C.rule}"/>`,
-    `<g data-g="quiet"><text x="344" y="34" font-size="12" letter-spacing="1.5" fill="${C.muted}">FEWER COMPETING DEMANDS</text>`, desk(320),
-    `<rect x="470" y="60" width="28" height="22" fill="none" stroke="${C.green}" stroke-width="2"/>`,
-    `<text x="344" y="262" font-size="12" fill="${C.muted}">A quieter, more predictable space</text></g>`, "</svg>"].join("");
-}
+export const adhdGraphic = () => stateGraph("adhd");
+export const autismGraphic = () => stateGraph("autism");
 export function dyslexiaGraphic() {
-  const W = 660, H = 300; const [o, ...r] = open(W, H, "The same information in three formats",
+  const W = 660, H = 300; const [o, ...r] = open(W, H, "The same instruction in three formats",
     "Three panels present the same information: as dense written text, as a spoken explanation shown as a sound wave, and as a structured visual diagram with three connected boxes. The format can change how much effort the same information takes. Not a preference test.", "gfx-graph");
   const lines = Array.from({ length: 9 }, (_, i) => `<rect x="24" y="${66 + i * 16}" width="${170 - (i % 3) * 18}" height="6" fill="${C.ink}" fill-opacity=".55"/>`).join("");
   const wave = Array.from({ length: 26 }, (_, i) => { const h = 10 + Math.abs(Math.sin(i * 0.9)) * 46; return `<rect x="${244 + i * 7}" y="${130 - h / 2}" width="4" height="${h}" fill="${C.orange}"/>`; }).join("");
   const box = (x, y, t) => `<rect x="${x}" y="${y}" width="74" height="34" fill="${C.paper}" stroke="${C.ink}" stroke-width="1.6"/><text x="${x + 37}" y="${y + 22}" text-anchor="middle" font-size="12" fill="${C.ink}">${t}</text>`;
   const hd = (t, i) => `<text x="${24 + i * 220}" y="34" font-size="12" letter-spacing="1.5" fill="${C.muted}">${t}</text>`;
   return [o, ...r, `<g data-g="text">${hd("DENSE TEXT", 0)}${lines}</g>`, `<line x1="212" x2="212" y1="24" y2="276" stroke="${C.rule}"/>`, `<g data-g="spoken">${hd("SPOKEN", 1)}${wave}</g>`, `<line x1="432" x2="432" y1="24" y2="276" stroke="${C.rule}"/>`,
-    `<g data-g="visual">${hd("STRUCTURED VISUAL", 2)}`, box(456, 64, "Idea"), box(560, 64, "Reason"), box(508, 160, "Action"),
+    `<g data-g="visual">${hd("STRUCTURED VISUAL", 2)}`, box(456, 64, "Read brief"), box(560, 64, "Choose file"), box(508, 160, "Send draft"),
     `<path d="M530 81 H560 M493 98 L530 160 M597 98 L560 160" stroke="${C.orange}" stroke-width="1.8" fill="none"/></g>`,
     `<text x="24" y="262" font-size="12.5" fill="${C.muted}">Same information. Different formats.</text>`, "</svg>"].join("");
 }
+export const GIFTED_ROWS = [["ideas", "Ideas", 0.92], ["routines", "Routines", 0.42], ["planning", "Planning", 0.34], ["learning", "Learning", 0.8], ["paperwork", "Paperwork", 0.14]];
 export function giftedGraphic() {
-  const W = 640, H = 320, items = [["An area of advanced ability", 7], ["Everyday organisation", 3], ["Routine tasks", 2], ["Explaining ideas", 5], ["Practical tasks", 4], ["Managing time", 3]];
-  const [o, ...r] = open(W, H, "An uneven profile: advanced ability in one area, ordinary or harder experiences elsewhere",
-    "Six horizontal bars for illustrative areas. The first, an area of advanced ability, is the longest. The others, everyday organisation, routine tasks, explaining ideas, practical tasks and managing time, are of ordinary or shorter length. Illustrative only. Not an identification tool and not a measure of ability.", "gfx-graph gfx-rv");
-  const b = items.map(([t, v], i) => `<text x="24" y="${46 + i * 44}" font-size="13.5" fill="${C.ink}">${esc(t)}</text><rect class="grow" style="--i:${i}" x="240" y="${32 + i * 44}" width="${v * 52}" height="18" fill="${i === 0 ? C.orange : C.greyLight}"/>`).join("");
-  return [o, ...r, b, `<line x1="240" x2="240" y1="22" y2="296" stroke="${C.ink}"/>`, `<text x="240" y="312" font-size="11.5" fill="${C.muted}">Illustrative. Not an identification tool.</text>`, "</svg>"].join("");
+  const W = 560, H = 384, x0 = 150, x1 = 536, rowH = 52, y0 = 74;
+  const [o, ...r] = open(W, H, "One fictional person, uneven everyday experiences: perceived ease",
+    "Five horizontal bars of invented perceived ease for one fictional person, Taylor, with three qualitative zones, demanding, mixed and easier. Ideas is long, in the easier zone. Learning is also long. Routines and planning sit in the mixed zone. Paperwork is short, in the demanding zone. Perceived ease only, not IQ, ability measurement or identification.", "gfx-graph state-graph");
+  const zw = (x1 - x0) / 3, zones = ["Demanding", "Mixed", "Easier"].map((t, i) => `<text x="${x0 + zw * i + zw / 2}" y="52" text-anchor="middle" font-size="16" fill="${C.ink}">${t}</text><line x1="${x0 + zw * i}" x2="${x0 + zw * i}" y1="64" y2="${y0 + rowH * 5}" stroke="${C.rule}"/>`).join("") + `<line x1="${x1}" x2="${x1}" y1="64" y2="${y0 + rowH * 5}" stroke="${C.rule}"/>`;
+  const rows = GIFTED_ROWS.map(([k, t, v], i) => { const y = y0 + i * rowH, on = k === "ideas" || k === "paperwork";
+    return `<g data-s="${k}"${on ? ' class="on"' : ""}><rect class="hlr" x="10" y="${y + 2}" width="${W - 20}" height="${rowH - 4}" fill="${C.orange}" fill-opacity="${on ? ".12" : "0"}" stroke="${on ? C.ink : "none"}" stroke-width="1.5"/><text x="24" y="${y + 31}" font-size="17" font-weight="600" fill="${C.ink}">${t}</text><rect class="vw-bar" x="${x0}" y="${y + 12}" width="${((x1 - x0) * v).toFixed(1)}" height="24" fill="${on ? C.orange : C.grey}"/></g>`; }).join("");
+  return [o, ...r, zones, rows, `<text x="24" y="${H - 14}" font-size="14" fill="${C.muted}">Invented example. Not IQ or ability.</text>`, "</svg>"].join("");
 }
 export function overlapGraphic() {
   const W = 560, H = 400; const [o, ...r] = open(W, H, "Overlapping perspectives",

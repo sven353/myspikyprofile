@@ -106,7 +106,7 @@ document.addEventListener("DOMContentLoaded", function () {
     function pick(key) {
       btns.forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-key") === key)); });
       panels.forEach(function (p) { p.classList.toggle("on", p.getAttribute("data-key") === key); });
-      gs.forEach(function (g) { g.classList.toggle("dim", !!key && g.getAttribute("data-g") !== key); });
+      var mx = !!box.closest("#fig-ease-energy-matrix"); gs.forEach(function (g) { var hit = g.getAttribute("data-g") === key; if (mx) g.classList.toggle("is-on", hit); else { g.classList.toggle("dim", !!key && key !== "all" && !hit); g.classList.toggle("on", hit && key !== "all"); } });
     }
     btns.forEach(function (b) {
       b.addEventListener("click", function () {
@@ -118,8 +118,8 @@ document.addEventListener("DOMContentLoaded", function () {
     var first = btns.filter(function (b) { return b.getAttribute("aria-pressed") === "true"; })[0] || (toggle ? null : btns[0]);
     pick(first ? first.getAttribute("data-key") : "");
   });
-  document.querySelectorAll(".fig-matrix [data-g]").forEach(function (g) {
-    g.addEventListener("click", function () { var b = document.querySelector('.fig-matrix .sel-btn[data-key="' + g.getAttribute("data-g") + '"]'); if (b) b.click(); });
+  document.querySelectorAll("#fig-ease-energy-matrix [data-g]").forEach(function (g) {
+    g.addEventListener("click", function () { var b = document.querySelector('#fig-ease-energy-matrix .sel-btn[data-key="' + g.getAttribute("data-g") + '"]'); if (b) b.click(); });
   });
   var tg = document.querySelectorAll(".gfx-draw, .gfx-rv, .final-graphic");
   if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -135,5 +135,20 @@ document.addEventListener("DOMContentLoaded", function () {
       function done(ok) { b.textContent = ok ? "Copied" : "Select the text above to copy"; setTimeout(function () { b.textContent = "Copy citation"; }, 2500); }
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function () { done(true); }, function () { done(false); }); else done(false);
     });
+  });
+
+  // Stage 5: invented-example viewer. Buttons switch the visible line or highlight a row. Nothing is stored or sent.
+  document.querySelectorAll("[data-vw]").forEach(function (box) {
+    var btns = Array.prototype.slice.call(box.querySelectorAll(".vw-btn")), kind = box.getAttribute("data-kind"), reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function pick(v, animate) {
+      box.setAttribute("data-view", v);
+      btns.forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-v") === v)); });
+      box.querySelectorAll(".vw-p").forEach(function (p) { p.classList.toggle("on", p.getAttribute("data-v") === v); });
+      if (kind === "bars") box.querySelectorAll("g[data-s]").forEach(function (g) { g.classList.toggle("on", g.getAttribute("data-s") === v); });
+      if (animate && !reduce) box.querySelectorAll(kind === "lines" ? ".s-a:not(.lg), .s-b:not(.lg)" : "g.on .vw-bar").forEach(function (g) { g.classList.remove("pop"); void g.getBoundingClientRect(); g.classList.add("pop"); });
+    }
+    btns.forEach(function (b) { b.addEventListener("click", function () { pick(b.getAttribute("data-v"), true); }); });
+    var on = btns.filter(function (b) { return b.getAttribute("aria-pressed") === "true"; })[0] || btns[0];
+    if (on) pick(on.getAttribute("data-v"), false);
   });
 });
