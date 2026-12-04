@@ -57,7 +57,7 @@ function series(vals, sx, sy, { colour, dash, marker, width = 3 }) {
   return `<polyline${dash ? "" : ' class="ln" pathLength="1"'} points="${pts(vals, sx, sy)}" fill="none" stroke="${colour}" stroke-width="${width}" stroke-linejoin="miter" stroke-linecap="square"${dash ? ` stroke-dasharray="${dash}"` : ""}/>${m}`;
 }
 
-// Graphic A: relatively even versus Spiky Profile (inline)
+// Graphic A (legacy static version, used only for the social preview image by tools/export-png.cjs; the site uses tools/wave.mjs)
 export function spikyGraph({ compact = false } = {}) {
   const W = 540, H = compact ? 300 : 340, x0 = 40, x1 = 524, y0 = 30, y1 = H - 52;
   const { sx, sy, grid } = plot({ x0, x1, y0, y1 });
@@ -70,19 +70,6 @@ export function spikyGraph({ compact = false } = {}) {
     series(SPIKY, sx, sy, { colour: C.orange, marker: "circle" }), "</svg>"].join("");
 }
 
-// Graphic B: same mind, different conditions (inline, interactive on dark)
-export function conditionsGraph() {
-  const W = 540, H = 330, x0 = 40, x1 = 524, y0 = 30, y1 = H - 52;
-  const { sx, sy, grid } = plot({ x0, x1, y0, y1, dark: true });
-  const [o, ...r] = open(W, H, "Same mind, different conditions: one illustrative profile under three conditions",
-    "Eight numbered cognitive activities on a scale from 1, feels more demanding, to 7, feels easier. Natural: 6, 2, 6, 2, 7, 2, 6, 1. Supported: 7, 4, 7, 3, 7, 4, 7, 3. Overloaded: 4, 1, 3, 1, 5, 1, 4, 1. When Supported or Overloaded is shown, the Natural line is shown as a dashed reference unless the Compare with Natural button is turned off. Conceptual illustration, not participant data.", "gfx-graph gfx-dark", ` data-geo="${x0} ${x1} ${y0} ${y1}" data-states="${esc(JSON.stringify(Object.fromEntries(Object.entries(STATES).map(([k, v]) => [k, v.values]))))}"`);
-  const ref = `<g class="cond-ref" data-ref hidden>${series(STATES.natural.values, sx, sy, { colour: "rgba(255,255,255,.55)", dash: "5 5", marker: "square", width: 2 })}</g>`;
-  const states = Object.entries(STATES).map(([k, s]) => `<g class="cond-state" data-state="${k}"${k === "natural" ? "" : " hidden"}>${series(s.values, sx, sy, { colour: C.bright, marker: "circle" })}</g>`).join("");
-  return [o, ...r, grid,
-    `<text x="${x0 - 30}" y="${y0 - 12}" font-size="13" fill="${C.onInk}">Feels easier</text>`,
-    `<text x="${x0 - 30}" y="${y1 + 48}" font-size="13" fill="${C.onInk}">Feels more demanding</text>`, ref, states, "</svg>"].join("").replace(/stroke="#F7F5F0"/g, `stroke="${C.ink}"`).replace(/fill="#F7F5F0"/g, `fill="${C.ink}"`);
-}
-
 // Graphic C: same result, different cost. Person B's effort bar has five qualitative levels; the outcome never changes.
 export const EFFORT_LEVELS = [
   { label: "Little effort", w: 60, text: "Person B reaches the same result with little effort." },
@@ -93,32 +80,31 @@ export const EFFORT_LEVELS = [
 ];
 export const EFFORT_DEFAULT = 3; // index shown without JavaScript and when the page loads
 export function effortGraph() {
-  const W = 640, H = 300; const [o, ...r] = open(W, H, "Similar outcomes. Different effort.",
-    "Two illustrative people complete the same task, and their outcome bars are the same length. Person A reports moderate effort. Person B's hatched effort bar starts at considerable effort, and a slider below the graph can change it from little to very high effort while the outcome stays the same. Conceptual bars without numbers.", "gfx-graph gfx-effort");
-  const pid = nid("hatch"), L = 170, R = 600, lv = EFFORT_LEVELS[EFFORT_DEFAULT];
-  const bar = (y, len, fill, lab, attr = "") => `<rect x="${L}" y="${y}" width="${len}" height="22" fill="${fill}"${attr ? ` data-b-bar` : ""}/><text x="${L + len + 10}" y="${y + 16}" font-size="12.5" fill="${C.muted}"${attr ? ` data-b-label` : ""}>${lab}</text>`;
-  const row = (y, name, effort, hatch, lab) => [`<text x="24" y="${y + 18}" font-size="15" font-weight="650" fill="${C.ink}">${name}</text>`,
-    `<text x="24" y="${y + 40}" font-size="12" fill="${C.muted}">Outcome</text>${bar(y + 26, 260, C.ink, "Task completed")}`,
-    `<text x="24" y="${y + 74}" font-size="12" fill="${C.muted}">Reported effort</text>${bar(y + 60, effort, hatch ? `url(#${pid})` : C.orange, lab, hatch ? "b" : "")}`].join("");
+  const W = 420, H = 336; const [o, ...r] = open(W, H, "Similar outcomes. Different effort.",
+    "Two illustrative people complete the same task, and their outcome bars are the same length. Person A reports moderate effort. Person B's hatched effort bar starts at considerable effort, and a slider below the graph can change it from little to very high effort while the outcome stays the same. Conceptual bars without numbers.", "gfx-graph");
+  const pid = nid("hatch"), L = 16, lv = EFFORT_LEVELS[EFFORT_DEFAULT];
+  const row = (y, name, effort, hatch, lab) => [`<text x="${L}" y="${y + 22}" font-size="19" font-weight="700" fill="${C.ink}">${name}</text>`,
+    `<text x="${L}" y="${y + 46}" font-size="16" fill="${C.muted}">Outcome</text><rect x="${L}" y="${y + 54}" width="260" height="24" fill="${C.ink}"/><text x="${L + 12}" y="${y + 72}" font-size="16" font-weight="600" fill="${C.white}">Task completed</text>`,
+    `<text x="${L}" y="${y + 106}" font-size="16" fill="${C.muted}">Reported effort: <tspan font-weight="700" fill="${C.ink}"${hatch ? " data-b-label" : ""}>${lab}</tspan></text><rect x="${L}" y="${y + 114}" width="${effort}" height="24" fill="${hatch ? `url(#${pid})` : C.orange}"${hatch ? " data-b-bar" : ""}/>`].join("");
   return [o, ...r, `<defs><pattern id="${pid}" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="${C.orange}"/><line x1="0" y1="0" x2="0" y2="8" stroke="${C.paper}" stroke-width="3"/></pattern></defs>`,
-    row(20, "Person A", 110, false, "Moderate effort"), `<line x1="24" x2="${R + 16}" y1="140" y2="140" stroke="${C.rule}"/>`, row(152, "Person B", lv.w, true, lv.label), "</svg>"].join("");
+    row(8, "Person A", 110, false, "Moderate effort"), `<line x1="${L}" x2="${W - L}" y1="168" y2="168" stroke="${C.rule}"/>`, row(176, "Person B", lv.w, true, lv.label), "</svg>"].join("");
 }
 
 // Graphic D: ease and energy matrix
 export function matrixGraph() {
-  const W = 560, H = 520, x0 = 90, x1 = 530, y0 = 30, y1 = 450, mx = (x0 + x1) / 2, my = (y0 + y1) / 2;
+  const W = 440, H = 440, x0 = 74, x1 = 424, y0 = 16, y1 = 360, mx = (x0 + x1) / 2, my = (y0 + y1) / 2;
   const [o, ...r] = open(W, H, "Ease and energy are different",
     "A two-by-two matrix. The horizontal axis runs from feels more difficult on the left to feels easier on the right. The vertical axis runs from drains energy at the bottom to gives energy at the top. Quadrants: top right, easier and energising; bottom right, easier and draining; top left, more difficult and energising; bottom left, more difficult and draining. Difficult activities do not always drain energy.", "gfx-graph");
-  const q = (x, y, a, b, fill, key) => `<g data-g="${key}"><rect x="${x}" y="${y}" width="${(x1 - x0) / 2}" height="${(y1 - y0) / 2}" fill="${fill}"/><text x="${x + 22}" y="${y + 40}" font-size="17" font-weight="650" fill="${C.ink}">${tspans([a, b], x + 22, 22)}</text></g>`;
+  const q = (x, y, a, b, fill, key) => `<g data-g="${key}"><rect x="${x}" y="${y}" width="${(x1 - x0) / 2}" height="${(y1 - y0) / 2}" fill="${fill}"/><text x="${x + 14}" y="${y + 36}" font-size="19" font-weight="650" fill="${C.ink}">${tspans([a, b], x + 14, 24)}</text></g>`;
   return [o, ...r,
     q(x0, y0, "More difficult", "and energising", "#F1E3D9", "de"), q(mx, y0, "Easier and", "energising", "#F6DCCD", "ee"),
     q(x0, my, "More difficult", "and draining", "#ECEAE4", "dd"), q(mx, my, "Easier and", "draining", "#F2EFE8", "ed"),
     `<line x1="${x0}" x2="${x1}" y1="${my}" y2="${my}" stroke="${C.ink}" stroke-width="1.5"/><line x1="${mx}" x2="${mx}" y1="${y0}" y2="${y1}" stroke="${C.ink}" stroke-width="1.5"/>`,
     `<path d="M${x0} ${y1 + 26} H${x1}" stroke="${C.muted}" stroke-width="1.2" marker-end="url(#ar)"/>`,
     `<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="${C.muted}"/></marker></defs>`,
-    `<text x="${x0}" y="${y1 + 50}" font-size="13" fill="${C.muted}">Feels more difficult</text><text x="${x1}" y="${y1 + 50}" font-size="13" fill="${C.muted}" text-anchor="end">Feels easier</text>`,
-    `<path d="M${x0 - 30} ${y1} V${y0}" stroke="${C.muted}" stroke-width="1.2" marker-end="url(#ar)"/>`,
-    `<text transform="translate(${x0 - 42} ${y1}) rotate(-90)" font-size="13" fill="${C.muted}">Drains energy</text><text transform="translate(${x0 - 42} ${y0}) rotate(-90)" font-size="13" fill="${C.muted}" text-anchor="end">Gives energy</text>`,
+    `<text x="${x0}" y="${y1 + 54}" font-size="17" fill="${C.muted}">Feels more difficult</text><text x="${x1}" y="${y1 + 54}" font-size="17" fill="${C.muted}" text-anchor="end">Feels easier</text>`,
+    `<path d="M${x0 - 24} ${y1} V${y0}" stroke="${C.muted}" stroke-width="1.2" marker-end="url(#ar)"/>`,
+    `<text transform="translate(${x0 - 40} ${y1}) rotate(-90)" font-size="17" fill="${C.muted}">Drains energy</text><text transform="translate(${x0 - 40} ${y0}) rotate(-90)" font-size="17" fill="${C.muted}" text-anchor="end">Gives energy</text>`,
     "</svg>"].join("").replace(/id="ar"/g, `id="ar-${uid}"`).replace(/url\(#ar\)/g, `url(#ar-${uid})`);
 }
 
@@ -128,9 +114,9 @@ export function vennGraph() {
     "Two overlapping circles. The left circle is labelled gives me energy, the right circle drains my energy, and the shared area both can be true. The same activity may feel energising or draining depending on the circumstances.", "gfx-graph");
   return [o, ...r, `<circle cx="205" cy="160" r="130" fill="${C.orange}" fill-opacity=".16" stroke="${C.orange}" stroke-width="2"/>`,
     `<circle cx="355" cy="160" r="130" fill="${C.green}" fill-opacity=".16" stroke="${C.green}" stroke-width="2" stroke-dasharray="7 5"/>`,
-    `<text x="140" y="165" text-anchor="middle" font-size="17" font-weight="650" fill="${C.ink}">${tspans(["Gives me", "energy"], 140, 22)}</text>`,
-    `<text x="420" y="165" text-anchor="middle" font-size="17" font-weight="650" fill="${C.ink}">${tspans(["Drains my", "energy"], 420, 22)}</text>`,
-    `<text x="280" y="160" text-anchor="middle" font-size="14" font-weight="700" fill="${C.orangeText}">${tspans(["Both can", "be true"], 280, 19)}</text>`, "</svg>"].join("");
+    `<text x="140" y="165" text-anchor="middle" font-size="21" font-weight="650" fill="${C.ink}">${tspans(["Gives me", "energy"], 140, 26)}</text>`,
+    `<text x="420" y="165" text-anchor="middle" font-size="21" font-weight="650" fill="${C.ink}">${tspans(["Drains my", "energy"], 420, 26)}</text>`,
+    `<text x="280" y="160" text-anchor="middle" font-size="17" font-weight="700" fill="${C.orangeText}">${tspans(["Both can", "be true"], 280, 21)}</text>`, "</svg>"].join("");
 }
 
 // Graphic F: three dimensions of discovery
@@ -145,23 +131,24 @@ export function dimensionsGraph() {
     `<text x="280" y="225" text-anchor="middle" font-size="13" font-weight="700" fill="${C.orangeText}">One mind</text>`, "</svg>"].join("");
 }
 
-// Graphic G: from self-awareness to relationships
+// Graphic G: from understanding to practical action (2 x 2: yourself / others by awareness / regulation)
 export const FOUR = [
-  ["01", "Self-awareness", "Recognising your own patterns, needs and experiences."],
-  ["02", "Self-regulation", "Exploring how to manage your attention, energy, responses and operating conditions."],
-  ["03", "Other-awareness", "Recognising that other people may experience the same situations differently."],
-  ["04", "Other-regulation", "Adapting your communication, collaboration and leadership to support more effective interactions."],
+  ["Self-awareness", "Recognising your own patterns, needs and experiences.", "I notice that interruptions drain me."],
+  ["Self-regulation", "Exploring how to manage your attention, energy, responses and operating conditions.", "I reserve a quiet block for demanding work."],
+  ["Other-awareness", "Recognising that other people may experience the same situations differently.", "A colleague may need written instructions."],
+  ["Other-regulation", "Adapting your own communication, collaboration and leadership to support more effective interactions. Never controlling another person.", "I agree on a clear written follow-up."],
 ];
 export function relationshipsGraph({ dark = false } = {}) {
-  const W = 640, H = 460, ink = dark ? C.white : C.ink, mut = dark ? C.onInk : C.muted, ruleC = dark ? "rgba(255,255,255,.25)" : C.rule;
-  const [o, ...r] = open(W, H, "From self-awareness to relationships",
-    "Four quadrants. Columns: yourself and others. Rows: awareness and regulation. Self-awareness: recognising your own patterns, needs and experiences. Self-regulation: exploring how to manage your attention, energy, responses and operating conditions. Other-awareness: recognising that other people may experience the same situations differently. Other-regulation: adapting your own communication, collaboration and leadership to support more effective interactions. In the centre: understanding creates possibilities. An educational framework, not assessment scores.", "gfx-graph");
-  const pos = [[30, 70], [30, 290], [372, 70], [372, 290]];
-  const cells = FOUR.map(([n, t, d], i) => { const [x, y] = pos[i]; return `<text x="${x}" y="${y}" font-size="12" font-weight="600" fill="${dark ? C.bright : C.orangeText}">${n}</text><text x="${x}" y="${y + 26}" font-size="19" font-weight="650" fill="${ink}">${esc(t)}</text><text x="${x}" y="${y + 52}" font-size="13" fill="${mut}">${tspans(wrap(d, 31), x, 18)}</text>`; }).join("");
-  return [o, ...r, `<text x="30" y="34" font-size="12" letter-spacing="1.5" fill="${mut}">YOURSELF</text><text x="372" y="34" font-size="12" letter-spacing="1.5" fill="${mut}">OTHERS</text>`,
-    `<line x1="320" x2="320" y1="50" y2="${H - 20}" stroke="${ruleC}"/><line x1="20" x2="${W - 20}" y1="240" y2="240" stroke="${ruleC}"/>`, cells,
-    `<circle cx="320" cy="240" r="62" fill="${dark ? C.ink : C.paper}" stroke="${dark ? C.bright : C.orange}" stroke-width="2"/>`,
-    `<text x="320" y="228" text-anchor="middle" font-size="13" font-weight="700" fill="${ink}">${tspans(["Understanding", "creates", "possibilities"], 320, 18)}</text>`, "</svg>"].join("");
+  const W = 760, H = 500, ink = dark ? C.white : C.ink, mut = dark ? C.onInk : C.muted, ruleC = dark ? "rgba(255,255,255,.3)" : C.rule, acc = dark ? C.bright : C.orangeText;
+  const [o, ...r] = open(W, H, "From understanding to practical action",
+    "A two-by-two grid. Columns: yourself and others. Rows: awareness and regulation. " + FOUR.map(([t, d, e]) => `${t}: ${d} Example: ${e}`).join(" ") + " Other-regulation means adapting your own behaviour, never controlling another person.", "gfx-graph");
+  const X = [30, 400], Y = [24, 252];
+  const tile = ([t, d, e], i) => { const x = X[Math.floor(i / 2)], y = Y[i % 2];
+    return `<rect x="${x}" y="${y}" width="330" height="196" fill="none" stroke="${ruleC}"/><text x="${x + 18}" y="${y + 28}" font-size="11.5" font-weight="650" letter-spacing="1.2" fill="${mut}">${i < 2 ? "YOURSELF" : "OTHERS"} · ${i % 2 ? "REGULATION" : "AWARENESS"}</text><text x="${x + 18}" y="${y + 54}" font-size="19" font-weight="700" fill="${ink}">${esc(t)}</text>` +
+      `<text x="${x + 18}" y="${y + 78}" font-size="14" fill="${mut}">${tspans(wrap(d, 40), x + 18, 19)}</text>` +
+      `<text x="${x + 18}" y="${y + 142}" font-size="12.5" font-weight="650" letter-spacing="1" fill="${acc}">EXAMPLE</text><text x="${x + 18}" y="${y + 164}" font-size="14.5" font-style="italic" fill="${ink}">${tspans(wrap(e, 38), x + 18, 19)}</text>`; };
+  return [o, ...r, 
+    ...FOUR.map(tile), `<text x="${W / 2}" y="${H - 8}" text-anchor="middle" font-size="12.5" fill="${mut}">Illustrative framework, not assessment scores</text>`, "</svg>"].join("");
 }
 
 // Graphic H: discovery journey
@@ -174,15 +161,15 @@ export function journeyGraph() {
 
 // Hidden effort: what is visible and what it takes
 export function hiddenEffortGraph() {
-  const W = 640, H = 330; const [o, ...r] = open(W, H, "Effort is not always visible",
-    "Above a horizontal line, a small block labelled what others may see: the result. Below the line, a larger block labelled what it may take, listing preparation, concentration, self-monitoring and recovery. Conceptual, not to scale.", "gfx-graph gfx-rv");
+  const W = 440, H = 372; const [o, ...r] = open(W, H, "Effort is not always visible",
+    "Above a horizontal line, a small block labelled what others may see: the result. Below the line, a larger block labelled what it may take, listing preparation, concentration, self-monitoring and recovery. Conceptual, not to scale.", "gfx-graph g-hidden");
   const items = ["Preparation", "Concentration", "Self-monitoring", "Recovery afterwards"];
-  return [o, ...r, `<text x="24" y="34" font-size="12" letter-spacing="1.5" fill="${C.muted}">WHAT OTHERS MAY SEE</text>`,
-    `<rect x="330" y="18" width="200" height="70" fill="${C.ink}"/><text x="430" y="58" text-anchor="middle" font-size="16" font-weight="650" fill="${C.white}">The result</text>`,
-    `<line x1="20" x2="${W - 20}" y1="100" y2="100" stroke="${C.ink}" stroke-width="2"/>`,
-    `<text x="24" y="130" font-size="12" letter-spacing="1.5" fill="${C.muted}">WHAT IT MAY TAKE</text>`,
-    `<rect x="250" y="112" width="360" height="196" fill="${C.orange}" fill-opacity=".14" stroke="${C.orange}" stroke-width="1.5" stroke-dasharray="6 5"/>`,
-    items.map((t, i) => `<g class="rv" style="--i:${i}"><text x="${294}" y="${158 + i * 38}" font-size="16" fill="${C.ink}">${esc(t)}</text><rect x="270" y="${148 + i * 38}" width="8" height="8" fill="${C.orange}"/></g>`).join(""), "</svg>"].join("");
+  return [o, ...r, `<text x="16" y="28" font-size="14" font-weight="600" letter-spacing="1.2" fill="${C.muted}">WHAT OTHERS MAY SEE</text>`,
+    `<rect x="16" y="40" width="170" height="60" fill="${C.ink}"/><text x="101" y="77" text-anchor="middle" font-size="19" font-weight="650" fill="${C.white}">The result</text>`,
+    `<line x1="16" x2="${W - 16}" y1="118" y2="118" stroke="${C.ink}" stroke-width="2"/>`,
+    `<text x="16" y="148" font-size="14" font-weight="600" letter-spacing="1.2" fill="${C.muted}">WHAT IT MAY TAKE</text>`,
+    `<rect x="16" y="160" width="${W - 32}" height="196" fill="${C.orange}" fill-opacity=".14" stroke="${C.orange}" stroke-width="1.5" stroke-dasharray="6 5"/>`,
+    items.map((t, i) => `<g class="rv" style="--i:${i}"><text x="62" y="${202 + i * 42}" font-size="19" fill="${C.ink}">${esc(t)}</text><rect x="36" y="${189 + i * 42}" width="10" height="10" fill="${C.orange}"/></g>`).join(""), "</svg>"].join("");
 }
 
 // Perspective illustrations
@@ -326,39 +313,6 @@ function embedInline(svg, x, y, w) { // place an inline graphic inside an export
   const vb = svg.match(/viewBox="0 0 (\d+) (\d+)"/); const [vw, vh] = [+vb[1], +vb[2]];
   const inner = svg.replace(/^<svg[^>]*>/, "").replace(/<\/svg>$/, "").replace(/<title[^>]*>.*?<\/title><desc[^>]*>.*?<\/desc>/, "");
   return { g: `<g transform="translate(${x} ${y}) scale(${w / vw})">${inner}</g>`, h: (vh * w) / vw };
-}
-function labelsBlock(x0, x1, y, dark) {
-  return ACTIVITIES.map((a, i) => { const x = x0 + (i * (x1 - x0)) / 7; return `<text x="${x}" y="${y}" text-anchor="middle" font-size="13" fill="${dark ? C.onInk : C.ink}">${tspans(wrap(a, 16), x, 17)}</text>`; }).join("");
-}
-export function exportSpiky() {
-  const W = 1200, H = 760, x0 = 120, x1 = 1110, y0 = 210, y1 = 520;
-  const { sx, sy, grid } = plot({ x0, x1, y0, y1 });
-  const legend = `<line x1="60" x2="100" y1="168" y2="168" stroke="${C.grey}" stroke-width="2.5" stroke-dasharray="7 5"/><text x="110" y="173" font-size="16" fill="${C.ink}">Relatively even profile</text>
-<line x1="330" x2="370" y1="168" y2="168" stroke="${C.orange}" stroke-width="3"/><circle cx="350" cy="168" r="5" fill="${C.orange}"/><text x="380" y="173" font-size="16" fill="${C.ink}">Spiky Profile</text>`;
-  const body = grid + yTitle(x0, y0, y1) +
-    series(EVEN, sx, sy, { colour: C.grey, dash: "7 5", marker: "square", width: 2.5 }) + series(SPIKY, sx, sy, { colour: C.orange, marker: "circle" }) +
-    labelsBlock(x0, x1, y1 + 50, false);
-  return exportFrame({ W, H, title: "Every mind has its own shape.", sub: "Different cognitive activities can feel very different within the same mind. Scale from 1, feels more demanding, to 7, feels easier.", legend, body,
-    foot: "Illustrative patterns, not population averages or diagnostic profiles. The lines connect separate cognitive activities as a visual guide." });
-}
-function yTitle(x0, y0, y1) { return `<text transform="translate(${x0 - 50} ${(y0 + y1) / 2}) rotate(-90)" text-anchor="middle" font-size="13" fill="${C.muted}">1 feels more demanding · 7 feels easier</text>`; }
-export function exportConditions() {
-  const W = 1200, H = 760, x0 = 120, x1 = 1110, y0 = 210, y1 = 520;
-  const { sx, sy, grid } = plot({ x0, x1, y0, y1 });
-  const st = [["natural", C.orange, "", "circle"], ["supported", C.green, "9 5", "square"], ["overloaded", C.ink, "2 5", "circle"]];
-  const legend = st.map(([k, col, d], i) => `<line x1="${60 + i * 230}" x2="${100 + i * 230}" y1="168" y2="168" stroke="${col}" stroke-width="3"${d ? ` stroke-dasharray="${d}"` : ""}/><text x="${110 + i * 230}" y="173" font-size="16" fill="${C.ink}">${STATES[k].label}</text>`).join("");
-  const body = grid + yTitle(x0, y0, y1) + st.map(([k, col, d, m]) => series(STATES[k].values, sx, sy, { colour: col, dash: d, marker: m, width: 2.5 })).join("") + labelsBlock(x0, x1, y1 + 50, false);
-  return exportFrame({ W, H, title: "Same mind. Different conditions.", sub: "How you operate can change with your environment, energy, interest, sleep, pressure and available support. Scale from 1, feels more demanding, to 7, feels easier.", legend, body,
-    foot: "Conceptual illustration of operating variability. Actual experiences differ between people and situations. Support does not produce a guaranteed improvement." });
-}
-export function exportConditionState(k) { // one state, with the Natural line as a dashed reference unless k is natural
-  const W = 1200, H = 760, x0 = 120, x1 = 1110, y0 = 210, y1 = 520, st = STATES[k];
-  const { sx, sy, grid } = plot({ x0, x1, y0, y1 });
-  const legend = `<line x1="60" x2="100" y1="168" y2="168" stroke="${C.orange}" stroke-width="3"/><circle cx="80" cy="168" r="5" fill="${C.orange}"/><text x="110" y="173" font-size="16" fill="${C.ink}">${st.label}</text>` +
-    (k === "natural" ? "" : `<line x1="290" x2="330" y1="168" y2="168" stroke="${C.grey}" stroke-width="2.5" stroke-dasharray="7 5"/><text x="340" y="173" font-size="16" fill="${C.ink}">Natural, for reference</text>`);
-  const body = grid + yTitle(x0, y0, y1) + (k === "natural" ? "" : series(STATES.natural.values, sx, sy, { colour: C.grey, dash: "7 5", marker: "square", width: 2.5 })) + series(st.values, sx, sy, { colour: C.orange, marker: "circle", width: 3 }) + labelsBlock(x0, x1, y1 + 50, false);
-  return exportFrame({ W, H, title: `Same mind. ${st.label} conditions.`, sub: st.text + " Scale from 1, feels more demanding, to 7, feels easier.", legend, body,
-    foot: "Conceptual illustration of operating variability. Actual experiences differ between people and situations. Support does not produce a guaranteed improvement." });
 }
 export function exportSimple(fn, title, sub, foot, w = 860) {
   const W = 1200, H = 900, svg = fn(); const { g, h } = embedInline(svg, (W - w) / 2, 190, w);

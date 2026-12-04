@@ -3,6 +3,7 @@
 // The build stops with an error if a check fails, so a broken page never reaches production.
 import fs from "node:fs"; import path from "node:path"; import { fileURLToPath } from "node:url";
 import * as G from "./graphics.mjs";
+import * as W from "./wave.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."), SRC = ROOT + "/src", OUT = ROOT + "/public";
 const CFG = JSON.parse(fs.readFileSync(ROOT + "/site.config.json", "utf8"));
@@ -61,11 +62,11 @@ ${col("Information", ['<a href="/faq/">FAQ</a>', '<a href="/privacy/">Privacy</a
 
 // ---------- figures ----------
 const DL = {
-  spiky: ["Every mind has its own shape", () => G.exportSpiky()],
-  conditions: ["Same mind, different conditions", () => G.exportConditions()],
-  "conditions-natural": ["Same mind, natural conditions", () => G.exportConditionState("natural")],
-  "conditions-supported": ["Same mind, supported conditions", () => G.exportConditionState("supported")],
-  "conditions-overloaded": ["Same mind, overloaded conditions", () => G.exportConditionState("overloaded")],
+  spiky: ["Every mind has its own shape", () => W.exportSpiky()],
+  conditions: ["Same mind, different conditions", () => W.exportConditions()],
+  "conditions-natural": ["Same mind, natural conditions", () => W.exportConditionState("natural")],
+  "conditions-supported": ["Same mind, supported conditions", () => W.exportConditionState("supported")],
+  "conditions-overloaded": ["Same mind, overloaded conditions", () => W.exportConditionState("overloaded")],
   effort: ["Similar outcomes, different effort", () => G.exportSimple(G.effortGraph, "Similar outcomes. Different effort.", "What someone achieves does not necessarily reveal how much effort it required.", "Conceptual bars, without numbers. Not personal results or population data.")],
   matrix: ["Ease and energy", () => G.exportSimple(G.matrixGraph, "Ease and energy are different.", "An activity can feel easy and still drain energy, or feel difficult and still give energy.", "Conceptual quadrants. Difficult activities do not always drain energy.", 640)],
   venn: ["Both can be true", () => G.exportSimple(G.vennGraph, "Both can be true.", "The same activity may feel energising or draining depending on the circumstances.", "Conceptual illustration.", 760)],
@@ -92,20 +93,14 @@ function table(head, rows, caption) {
 const activityList = `<ol class="act-list">${G.ACTIVITIES.map((a) => `<li>${esc(a)}</li>`).join("")}</ol>`;
 function figure(name, opts = {}) {
   const f = {
-    spiky: () => `<figure class="fig fig-spiky" id="fig-even-vs-spiky" aria-labelledby="cap-spiky">
-<p class="fig-kicker">Every mind has its own shape.</p>
-<ul class="legend"><li><span class="key key-even" aria-hidden="true"></span>Relatively even profile</li><li><span class="key key-spiky" aria-hidden="true"></span>Spiky Profile</li></ul>
-${G.spikyGraph()}
-<div class="fig-acts"><p class="fig-acts-h">The eight activities</p>${activityList}</div>
-<figcaption id="cap-spiky"><span class="fig-lead">Different cognitive activities can feel very different within the same mind.</span> <span class="fig-note">Illustrative patterns, not population averages or diagnostic profiles. The lines connect separate cognitive activities as a visual guide.</span></figcaption>
-<details class="data"><summary>Show the graph as a table</summary>${table(["Activity", "Relatively even profile", "Spiky Profile"], G.ACTIVITIES.map((a, i) => [`${i + 1}. ${a}`, String(G.EVEN[i]), String(G.SPIKY[i])]), "Illustrative values from 1, feels more demanding, to 7, feels easier")}<p class="small">Scale from 1, feels more demanding, to 7, feels easier. Illustrative values.</p></details>
-${opts.dl === false ? "" : downloads("spiky")}</figure>`,
+    spiky: () => spikyFig({ compact: true, dl: opts.dl }),
+    "spiky-wide": () => spikyFig({ bare: true, dl: opts.dl }),
     compare: () => `<figure class="fig fig-compare"><div class="mini-pair"><div><p class="mini-h">Relatively even</p>${miniLine(G.EVEN, "grey")}</div><div><p class="mini-h">Spiky</p>${miniLine(G.SPIKY, "orange")}</div></div><figcaption><span class="fig-note">Illustrative shapes across the same eight activities. Neither shape is inherently better than the other.</span></figcaption></figure>`,
     effort: () => effortBlock(),
     matrix: () => simple("matrix", G.matrixGraph(), "Ease and energy are different.", "Ease describes how an activity feels to do. Energy describes what it gives or takes. Difficult activities do not always drain energy.", true, "fig-wide fig-split"),
     venn: () => simple("venn", G.vennGraph(), "Both can be true.", "The same activity may feel energising or draining depending on the circumstances.", true, "fig-narrow"),
     dimensions: () => simple("dimensions", G.dimensionsGraph(), "One mind. Different dimensions.", "My Spiky Profile looks at your cognitive landscape. My Operating Profile looks at energy, effort and operating conditions.", true, "fig-narrow"),
-    relationships: () => simple("relationships", G.relationshipsGraph(), "Understanding creates possibilities.", "Other-regulation means adapting your own behaviour and supporting an interaction. It does not mean controlling another person. The four dimensions are an educational framework, not assessment scores.", true),
+    relationships: () => relationshipsFig(),
     journey: () => simple("journey", G.journeyGraph(), "From recognition to application.", "A professional discovery journey moves from recognition and understanding to reflection and application.", true),
     hidden: () => simple("hidden", G.hiddenEffortGraph(), "Effort is not always visible.", "Others may see the result without seeing what it takes. Conceptual, not to scale.", true, "fig-wide"),
     adhd: () => stateFig("adhd"),
@@ -114,7 +109,7 @@ ${opts.dl === false ? "" : downloads("spiky")}</figure>`,
     gifted: () => stateFig("gifted"),
     overlap: () => simple("overlap", G.overlapGraphic(), "Overlapping perspectives.", "The circles are the same size and their overlaps are not to scale. They do not show how common any experience is.", true, "fig-wide fig-split"),
     relmap: () => simple("relmap", G.relationMapGraph(), "How the names relate.", "Neurodisruptors publishes the framework and runs the discovery experience. My Spiky Profile is informed by the framework.", true, "fig-wide"),
-    conditions: () => conditionsBlock(),
+    conditions: () => conditionsFig(),
     "template-blank": () => tplFigure("template-blank", "Blank reflection worksheet", "The blank worksheet: eight activities, a seven-point scale from 1, feels more demanding, to 7, feels easier, and a mark for whether each activity gives, is neutral for or drains energy. Print it or copy it by hand.", true),
     "template-example": () => tplFigure("template-example", "Fictional example", "A fictional example. An invented person has marked the same eight activities. The values are illustrative, are not scores and do not describe any real person.", false),
   }[name];
@@ -198,7 +193,7 @@ function effortBlock() {
   const lv = G.EFFORT_LEVELS, d = G.EFFORT_DEFAULT;
   const rows = lv.map((l, i) => `<tr><th scope="row">${esc(l.label)}</th><td>${esc(l.text)}</td></tr>`).join("");
   return `<figure class="fig fig-wide fig-effort" id="fig-same-result-different-cost" aria-labelledby="cap-effort" data-levels="${esc(JSON.stringify(lv.map((l) => ({ label: l.label, w: l.w, text: l.text }))))}">
-<p class="fig-kicker">Same result. Different cost.</p>
+<p class="fig-kicker">Two people, one result.</p>
 ${G.effortGraph()}
 <div class="effort-ctl" hidden>
 <label for="effort-range" class="effort-lab">Person B's effort, with the result held constant</label>
@@ -214,18 +209,42 @@ function conditionsDl() {
   const one = ["natural", "supported", "overloaded"].map((k) => `<a href="/downloads/${bySlug["conditions-" + k].slug}.svg" download>${k[0].toUpperCase() + k.slice(1)} (SVG)</a> <a href="/downloads/${bySlug["conditions-" + k].slug}.png" download><span class="visually-hidden">${k} </span>PNG</a>`).join(" <span aria-hidden=\"true\">·</span> ");
   return downloads("conditions", "Download or cite this figure").replace("</div></details>", `<p class="fig-dl">Or one condition: ${one}</p></div></details>`);
 }
-function conditionsBlock() {
-  const tabs = Object.entries(G.STATES).map(([k, s], i) => `<button class="tab" type="button" role="tab" id="tab-${k}" aria-controls="panel-cond" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}" data-state="${k}">${s.label}</button>`).join("");
-  const texts = Object.entries(G.STATES).map(([k, s], i) => `<p class="cond-text" data-text="${k}"${i ? " hidden" : ""}><span class="cond-name">${s.label}.</span> ${esc(s.text)}</p>`).join("");
-  return `<figure class="fig fig-wide fig-conditions" id="fig-operating-conditions" aria-labelledby="cap-cond">
-<div class="tabs" role="tablist" aria-label="Operating conditions">${tabs}</div>
-<div id="panel-cond" role="tabpanel" aria-labelledby="tab-natural" class="cond-panel" tabindex="0">
-<ul class="legend on-dark"><li><span class="key key-bright" aria-hidden="true"></span><span data-legend-current>Natural</span></li><li class="legend-ref" hidden><span class="key key-ref" aria-hidden="true"></span>Natural, for reference</li></ul>
-<button class="ref-toggle" type="button" aria-pressed="true" hidden>Compare with Natural</button>
-${G.conditionsGraph()}<div aria-live="polite">${texts}</div></div>
-<div class="fig-acts on-dark"><p class="fig-acts-h">The eight activities</p>${activityList}</div>
-<figcaption id="cap-cond"><span class="fig-note">Conceptual illustration of operating variability. Actual experiences differ between people and situations.</span></figcaption>
-<details class="data on-dark"><summary>Show all three conditions as a table</summary>${table(["Activity", "Natural", "Supported", "Overloaded"], G.ACTIVITIES.map((a, i) => [`${i + 1}. ${a}`, ...Object.values(G.STATES).map((s) => String(s.values[i]))]), "Illustrative values under three conditions")}<p class="small">Scale from 1, feels more demanding, to 7, feels easier. Illustrative values; support does not guarantee an improvement.</p></details>
+function spikyFig({ compact = false, bare = false, dl = true } = {}) {
+  const f = bySlug.spiky, id = compact ? "wv-spiky-c" : "wv-spiky";
+  const tbl = table(["Activity", "Spiky Profile", "Relatively even profile"], G.ACTIVITIES.map((a, i) => [`${i + 1}. ${a}`, String(G.SPIKY[i]), String(G.EVEN[i])]), "Illustrative values from 1, feels more demanding, to 7, feels easier");
+  return `<figure class="fig fig-wave wv-spiky${compact ? " wv-compact" : ""}${bare ? " wv-bare" : ""}" id="${f.id}" data-wave aria-labelledby="${id}-k">
+<div class="wv-head"><p class="fig-kicker" id="${id}-k">Every mind has its own shape.</p>
+<button type="button" class="wv-switch" role="switch" aria-checked="true" data-cmp-toggle><span class="wv-track" aria-hidden="true"><span class="wv-knob"></span></span>Show relatively even profile</button></div>
+${W.waveSvgs({ id, title: "Every mind has its own shape: an illustrative Spiky Profile and a relatively even profile", desc: W.spikyDesc(), sets: { natural: G.SPIKY }, cmp: G.EVEN, compact, localSide: true })}
+<ul class="wv-legend"><li><span class="key key-bright" aria-hidden="true"></span>Spiky Profile</li><li class="wv-l-cmp"><span class="key key-even" aria-hidden="true"></span>Relatively even profile</li></ul>
+<figcaption id="cap-spiky"><span class="fig-lead">Different cognitive activities can feel very different within the same mind.</span> <span class="fig-note">Illustrative patterns. The grey line is a fictional comparison, not a population average or a neurotypical baseline. Neither shape is better. ${W.SCALE}</span></figcaption>
+<details class="data"><summary>Show the graph as a table</summary>${tbl}</details>
+${dl === false ? "" : downloads("spiky")}</figure>`;
+}
+function relationshipsFig() {
+  const f = bySlug.relationships, tag = ["Yourself", "Yourself", "Others", "Others"], row = ["Awareness", "Regulation", "Awareness", "Regulation"];
+  const tiles = G.FOUR.map(([t, d, e], i) => `<li class="aw-tile aw-${i % 2 ? "reg" : "aw"}"><p class="aw-tag">${tag[i]} · ${row[i]}</p><h4 class="aw-h">${esc(t)}</h4><p>${esc(d)}</p><p class="aw-ex"><span>Example</span> ${esc(e)}</p></li>`).join("");
+  return `<figure class="fig fig-aware" id="${f.id}" aria-labelledby="aw-k">
+<h3 class="fig-kicker" id="aw-k">Understanding creates possibilities.</h3>
+<p class="aw-cols" aria-hidden="true"><span>Yourself</span><span>Others</span></p>
+<ol class="aw-grid">${tiles}</ol>
+<figcaption><span class="fig-note">Other-regulation means adapting your own behaviour, never controlling another person. The four dimensions are an educational framework, not assessment scores or a validated scientific model.</span></figcaption>
+${downloads("relationships")}</figure>`;
+}
+function conditionsFig() {
+  const f = bySlug.conditions, ST = Object.entries(G.STATES), sets = Object.fromEntries(ST.map(([k, s]) => [k, s.values]));
+  const btns = ST.map(([k, s], i) => `<button type="button" data-cond="${k}" aria-pressed="${i === 0}">${s.label}</button>`).join("");
+  const panels = ST.map(([k, s]) => `<div class="wv-panel" data-cond-panel="${k}"><p class="vw-h">${s.label}</p><p>${esc(s.text)}</p></div>`).join("");
+  const rows = G.ACTIVITIES.map((a, i) => `<tr><th scope="row">${i + 1}. ${esc(a)}</th>${ST.map(([k, s]) => `<td data-col="${k}">${s.values[i]}</td>`).join("")}</tr>`).join("");
+  const tbl = `<div class="table-wrap"><table><caption class="visually-hidden">Illustrative values under three conditions, from 1, feels more demanding, to 7, feels easier. The selected condition is highlighted.</caption><thead><tr><th scope="col">Activity</th>${ST.map(([k, s]) => `<th scope="col" data-col="${k}">${s.label}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div>`;
+  return `<figure class="fig fig-wave wv-cond" id="${f.id}" data-wave aria-labelledby="wv-cond-h">
+<p class="visually-hidden" id="wv-cond-h">Same mind, different conditions</p>
+<div class="wv-ctl"><div class="wv-seg" role="group" aria-label="Choose an operating condition" data-cond-seg>${btns}</div><button type="button" class="wv-compare" aria-pressed="true" data-ref-toggle hidden>Compare with Natural</button></div>
+${W.waveSvgs({ id: "wv-cond", title: "Same mind, different conditions: one illustrative profile under three conditions", desc: W.condDesc(), sets, cond: true, localSide: true })}
+<ul class="wv-legend"><li><span class="key key-bright" aria-hidden="true"></span><span data-cond-name>Natural</span></li><li class="wv-l-ref" data-cond-ref hidden><span class="key key-ref" aria-hidden="true"></span>Natural, for reference</li></ul>
+<div class="wv-panels" aria-live="polite">${panels}</div>
+<figcaption id="cap-cond"><span class="fig-note">Conceptual illustration of operating variability with invented values. Actual experiences differ between people and situations. Support does not guarantee an improvement. ${W.SCALE}</span></figcaption>
+<details class="data"><summary>Show all three conditions as a table</summary>${tbl}</details>
 ${conditionsDl()}</figure>`;
 }
 
@@ -324,7 +343,7 @@ for (const f of fs.readdirSync(SRC + "/pages").filter((x) => x.endsWith(".html")
   const raw = fs.readFileSync(SRC + "/pages/" + f, "utf8"), m = raw.match(/^<!--meta\s*([\s\S]*?)-->/);
   if (!m) { warn(f + ": no meta block"); continue; }
   const meta = JSON.parse(m[1]), body = expand(raw.slice(m[0].length));
-  const html = `${head(meta)}\n<body class="page-${meta.bodyClass || "default"}">\n${header(meta.nav)}\n<main id="main" tabindex="-1">\n${crumbs(meta)}\n${body}\n</main>\n${footer()}\n</body>\n</html>\n`;
+  const html = `${head(meta)}\n<body class="page-${meta.bodyClass || "default"}">\n${header(meta.nav)}\n<main id="main" tabindex="-1">\n${crumbs(meta)}\n${body}\n</main>\n${footer()}\n${body.includes("data-wave") ? `<script src="/assets/js/spiky-charts.js?v=${V}"></script>\n` : ""}</body>\n</html>\n`;
   const dest = meta.path === "/404" ? OUT + "/404.html" : OUT + meta.path + "index.html";
   fs.mkdirSync(path.dirname(dest), { recursive: true }); fs.writeFileSync(dest, html);
   pages.push({ meta, html, file: dest });

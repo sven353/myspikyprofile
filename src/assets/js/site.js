@@ -28,35 +28,6 @@ document.addEventListener("DOMContentLoaded", function () {
   document.querySelectorAll(".acc-btn").forEach(function (b) {
     b.addEventListener("click", function () { var p = document.getElementById(b.getAttribute("aria-controls")), open = b.getAttribute("aria-expanded") !== "true"; b.setAttribute("aria-expanded", String(open)); p.classList.toggle("open", open); });
   });
-  // Same mind, different conditions: tabs with arrow-key support
-  var tabs = Array.prototype.slice.call(document.querySelectorAll(".fig-conditions .tab"));
-  function show(tab, focus) {
-    var state = tab.getAttribute("data-state"), fig = tab.closest(".fig-conditions");
-    tabs.forEach(function (t) { var on = t === tab; t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1; });
-    fig.querySelectorAll(".cond-state").forEach(function (g) { var off = g.getAttribute("data-state") !== state; g.toggleAttribute("hidden", off); if (!off && focus !== undefined) { g.classList.remove("fade"); void g.getBoundingClientRect; g.classList.add("fade"); } });
-    var tg = fig.querySelector(".ref-toggle"), showRef = state !== "natural" && (!tg || tg.getAttribute("aria-pressed") === "true");
-    var ref = fig.querySelector("[data-ref]"); if (ref) ref.toggleAttribute("hidden", !showRef); // SVG elements have no hidden property
-    var lr = fig.querySelector(".legend-ref"); if (lr) lr.hidden = !showRef;
-    if (tg) tg.hidden = state === "natural";
-    var cur = fig.querySelector("[data-legend-current]"); if (cur) cur.textContent = tab.textContent;
-    fig.querySelectorAll(".cond-text").forEach(function (p) { p.hidden = p.getAttribute("data-text") !== state; });
-    fig.querySelector('[role="tabpanel"]').setAttribute("aria-labelledby", tab.id);
-    if (focus) tab.focus();
-  }
-  var refToggle = document.querySelector(".fig-conditions .ref-toggle");
-  if (refToggle) refToggle.addEventListener("click", function () {
-    refToggle.setAttribute("aria-pressed", String(refToggle.getAttribute("aria-pressed") !== "true"));
-    show(tabs.filter(function (t) { return t.getAttribute("aria-selected") === "true"; })[0] || tabs[0]);
-  });
-  tabs.forEach(function (t, i) {
-    t.addEventListener("click", function () { show(t, false); });
-    t.addEventListener("keydown", function (e) {
-      var k = e.key, n = null;
-      if (k === "ArrowRight") n = tabs[(i + 1) % tabs.length]; else if (k === "ArrowLeft") n = tabs[(i - 1 + tabs.length) % tabs.length];
-      else if (k === "Home") n = tabs[0]; else if (k === "End") n = tabs[tabs.length - 1];
-      if (n) { e.preventDefault(); show(n, true); }
-    });
-  });
   // Same result, different cost: the slider only changes Person B's effort bar. No data leaves the page and nothing is stored.
   var eff = document.querySelector(".fig-effort");
   if (eff) {
@@ -64,7 +35,7 @@ document.addEventListener("DOMContentLoaded", function () {
       lab = eff.querySelector("[data-b-label]"), txt = eff.querySelector("[data-effort-text]");
     eff.querySelector(".effort-ctl").hidden = false;
     var setEffort = function () {
-      var l = lv[+rng.value - 1]; bar.setAttribute("width", l.w); lab.setAttribute("x", 170 + l.w + 10); lab.textContent = l.label;
+      var l = lv[+rng.value - 1]; bar.setAttribute("width", l.w); lab.textContent = l.label;
       txt.textContent = l.text; rng.setAttribute("aria-valuetext", l.label + ". The result stays the same.");
     };
     rng.addEventListener("input", setEffort);
