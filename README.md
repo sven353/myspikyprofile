@@ -459,3 +459,26 @@ Social previews: the live what-is page (fetched via the web tool, summarised) st
 Browsers: Chromium only (WebKit and Firefox are not installed here). Untested: Safari, Firefox, real-device native share.
 
 Rollback: restore the modified files from `7f5aa99`; Stage 12 adds no new files.
+
+## Stage 14: research authority, entity SEO and organic sharing
+
+Baseline origin/main f36b8b6.
+
+### Changes
+See CHANGELOG. Code: `tools/build.mjs` (Person node, `{{share:insight}}`, `{{share:conversation}}`). Content: homepage, explainer, research, ADHD, autism, dyslexia, giftedness, template, about, `faq.json`, `references.json`. Per-page share wording lives in the `shareText` meta key.
+
+### Sources and limits
+- Wilson (2024), PMID 37779387: the PubMed page was blocked by a reCAPTCHA for automated access, so the record was verified through the open-access PubMed Central version (PMC11110614). Findings are group averages and are described as such.
+- Person sameAs holds only the LinkedIn profile stated by the owner (not machine-verified, by the standing no-LinkedIn-automation rule) and mulfinger.com, where the same Person id is defined. Kuma Partners and Neurodisruptors are deliberately not in sameAs.
+- The Q&A answer and the page-specific share lines were written for this release from the brief's intent; review the wording.
+
+### Validation (Chromium only)
+Build and release checks pass, 22 IndexNow tests pass. 17 pages at 320, 390, 768 and 1280 px: no horizontal overflow, no console errors, axe clean at 390 and 1280. Share links, Copy link, keyboard focus and reduced motion checked on the five pages with share blocks; storage and cookie counts unchanged. WebKit and Firefox are not installed here, so Safari and Firefox are untested. No ranking, indexing or AI-citation claims are made.
+
+### Manual platform checks still required after deploy
+Facebook Sharing Debugger, LinkedIn Post Inspector, WhatsApp re-share, Search Console URL inspection for the changed pages, rich result test for the Person graph.
+
+### Measurement preparation (documentation only, nothing implemented)
+- The site has no analytics. Whether Neurodisruptors can attribute referrals from myspikyprofile.com is not verifiable from here; the owner should check its analytics for referrer or UTM reporting.
+- Proposed tagging for outbound CTA links: `utm_source=myspikyprofile&utm_medium=referral&utm_campaign=<page-or-cta>` (for example `home-hero`, `home-final`, `discover`). Not applied: it needs the owner's decision and a check that the app preserves it.
+- Checklist: Search Console (queries and pages for the homepage, explainer, research, template), Google Images and Bing Webmaster (image impressions), Neurodisruptors referrals from myspikyprofile.com, template PDF downloads (server logs or Netlify analytics if enabled), shares by channel from referrers.

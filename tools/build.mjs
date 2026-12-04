@@ -107,6 +107,11 @@ function shareMacro(kind) {
   if (kind === "page") return `<details class="share-pop"><summary>Share this page</summary>${shareBlock({ url: pageUrl, title: head, text: `Does this remind you of someone? ${head}.` })}</details>`;
   if (kind === "template") return `<details class="share-pop"><summary>Share the free worksheet</summary>${shareBlock({ url: pageUrl, title: head, text: "A free printable Spiky Profile worksheet for personal reflection, with a fictional example:" })}</details>`;
   if (kind === "invite") return `<div class="invite"><div><h3 class="invite-h">Different minds. Better conversations.</h3><p>What if someone close to you experiences the world differently? Discover your profiles independently and explore what you learn about each other.</p></div><details class="share-pop share-invite"><summary class="btn btn-secondary">Invite someone to discover their profile</summary>${shareBlock({ url: INVITE_URL, title: "Different minds. Better conversations.", text: INVITE_TEXT })}<p class="small">You choose who receives this link. Nothing about you, your answers or your results is shared.</p></details></div>`;
+  if (kind === "insight" || kind === "conversation") {
+    const t = kind === "insight" ? ["An insight worth sharing.", "Know someone who might find this useful? Send it to them."] : ["Understanding starts with a conversation.", "Working with a client, team or class? Share this free Spiky Profile reflection worksheet."];
+    const text = kind === "insight" ? (m.shareText || `${head}. A neutral, educational explanation from My Spiky Profile:`) : "A free printable Spiky Profile reflection worksheet, with a fictional example:";
+    return `<section class="section band-paper ed-moment-band"><div class="wrap"><aside class="ed-moment ed-moment-${kind}" aria-labelledby="mom-${kind}"><h2 class="ed-moment-h" id="mom-${kind}">${t[0]}</h2><p>${t[1]}</p>${shareBlock({ url: pageUrl, title: head, text })}</aside></div></section>`;
+  }
   if (kind === "recognise" || kind === "worth") {
     const t = kind === "recognise" ? ["Does this remind you of someone?", "Some people recognise the cost of an ordinary task in a sentence. Share this page with someone who might."] : ["An insight worth sharing.", "Different minds. Better conversations. Share this page, or the radar chart, with someone who might understand."];
     const wrapIn = (h) => kind === "recognise" ? `<section class="section band-paper ed-moment-band"><div class="wrap">${h}</div></section>` : h;
@@ -370,17 +375,25 @@ function pageFigs(meta, withStates = false) {
   const own = FIGURES.filter((x) => x.page === meta.path && (withStates || !x.state)), extra = meta.gallery ? GALLERY.map((k) => bySlug[k]).filter((f) => !own.includes(f)) : [];
   return [...own, ...extra];
 }
+const PERSON_ID = "https://mulfinger.com/#sven-mulfinger"; // stable @id, shared with mulfinger.com
+const PERSON_REF = { "@id": PERSON_ID };
+function personNode() {
+  return { "@type": "Person", "@id": PERSON_ID, name: "Sven Mulfinger", honorificPrefix: "Dr.", url: "https://mulfinger.com", sameAs: ["https://www.linkedin.com/in/svenmulfinger", "https://mulfinger.com"] };
+}
 function jsonld(meta) {
   const url = SITE + meta.path, graph = [];
   if (meta.path === "/") {
     graph.push({ "@type": "WebSite", "@id": SITE + "/#website", url: SITE + "/", name: "My Spiky Profile", inLanguage: "en-GB", publisher: { "@id": SITE + "/#organization" } });
     graph.push({ "@type": "Organization", "@id": SITE + "/#organization", name: "My Spiky Profile", url: SITE + "/", logo: SITE + "/assets/img/logo-mark-512.png",
-      founder: { "@type": "Person", name: "Sven Mulfinger", honorificPrefix: "Dr.", url: CFG.links.ndAbout.url },
+      founder: PERSON_REF,
       parentOrganization: { "@type": "Organization", name: "Neurodisruptors", url: CFG.links.ndHome.url } });
   }
-  graph.push({ "@type": meta.schemaType || "WebPage", "@id": url + "#webpage", url, name: meta.title, description: meta.description, inLanguage: "en-GB", isPartOf: { "@id": SITE + "/#website" }, ...(meta.schemaType === "Article" ? { headline: meta.ogTitle || meta.title.split(" | ")[0], author: { "@type": "Person", name: meta.author, honorificPrefix: "Dr.", url: CFG.links.ndAbout.url }, publisher: { "@id": SITE + "/#organization" }, dateModified: meta.updated, datePublished: meta.updated, mainEntityOfPage: url } : {}) });
-  for (const f of pageFigs(meta)) graph.push({ "@type": "ImageObject", "@id": `${url}#${f.id}-image`, name: f.title, caption: f.title, contentUrl: `${SITE}/downloads/${f.slug}.png`, url: `${SITE}${f.page}#${f.id}`, encodingFormat: "image/png", inLanguage: "en-GB", creator: { "@type": "Person", name: "Sven Mulfinger", honorificPrefix: "Dr." }, representativeOfPage: false });
+  graph.push({ "@type": meta.schemaType || "WebPage", "@id": url + "#webpage", url, name: meta.title, description: meta.description, inLanguage: "en-GB", isPartOf: { "@id": SITE + "/#website" }, ...(meta.schemaType === "Article" ? { headline: meta.ogTitle || meta.title.split(" | ")[0], author: PERSON_REF, publisher: { "@id": SITE + "/#organization" }, dateModified: meta.updated, datePublished: meta.updated, mainEntityOfPage: url } : {}) });
+  for (const f of pageFigs(meta)) graph.push({ "@type": "ImageObject", "@id": `${url}#${f.id}-image`, name: f.title, caption: f.title, contentUrl: `${SITE}/downloads/${f.slug}.png`, url: `${SITE}${f.page}#${f.id}`, encodingFormat: "image/png", inLanguage: "en-GB", creator: PERSON_REF, representativeOfPage: false });
   if (meta.breadcrumb) graph.push({ "@type": "BreadcrumbList", itemListElement: meta.breadcrumb.map(([n, p], i) => ({ "@type": "ListItem", position: i + 1, name: n, item: SITE + p })) });
+  if (meta.path === "/about/") graph.find((n) => n["@id"] === url + "#webpage").about = PERSON_REF;
+  // Define the Person once per page graph wherever it is referenced (founder, author, creator, about).
+  if (JSON.stringify(graph).includes(`"@id":"${PERSON_ID}"`)) graph.unshift(personNode());
   return `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": graph })}</script>`;
 }
 function head(meta) {

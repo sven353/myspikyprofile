@@ -102,5 +102,12 @@
     "linkText": "doi.org/10.3389/fpsyg.2022.889245",
     "checked": "2026-12-04",
     "used": "Research page: a hypothesis and theory article, listed as a perspective and not as settled evidence"
+  },
+  "WILSON-2024": {
+    "cite": "Wilson, A. C. (2024). Cognitive profile in autism and ADHD: a meta-analysis of performance on the WAIS-IV and WISC-V. Archives of Clinical Neuropsychology, 39(4), 498 to 515.",
+    "url": "https://doi.org/10.1093/arclin/acad073",
+    "linkText": "doi.org/10.1093/arclin/acad073",
+    "checked": "2026-12-04",
+    "used": "Group-level evidence of uneven profiles in autism and ADHD (PMID 37779387)"
   }
 }
