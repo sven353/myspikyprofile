@@ -10,3 +10,8 @@
 - [How it works](https://myspikyprofile.com/how-it-works/)
 - [FAQ](https://myspikyprofile.com/faq/)
 - [About](https://myspikyprofile.com/about/): created by Dr. Sven Mulfinger (Dr.-Ing., not a medical doctor)
+
+## Relationship to Neurodisruptors
+This site explains and introduces the Spiky Profile. The original Spiky Profile application, the personal reports and the Non-Linear Operating System framework are on Neurodisruptors, which is the permanent home of the experience:
+- [Take the Spiky Profile (application)](https://neurodisruptors.com/my-spiky-profile/)
+- [The framework](https://neurodisruptors.com/framework/)

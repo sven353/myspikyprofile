@@ -88,8 +88,8 @@ const DL = {
 // One component. Plain links and native platform URLs only: no SDK, no widget, no tracking. The links work without JavaScript;
 // site.js adds Copy link and native sharing where the browser supports them. Only public page URLs and fixed text are shared.
 let CURRENT = null;
-const INVITE_URL = (CFG.share && CFG.share.inviteUrl) || `${SITE}/discover/`;
-const INVITE_TEXT = "What if you and I experience the world differently? I explored my own Spiky Profile, a free self-reflection on what feels easy, what takes effort and what gives energy. Have a look:";
+const INVITE_URL = (CFG.share && CFG.share.inviteUrl) || `${SITE}/`; // general educational invitation; direct discovery invitations use CFG.discovery.url (the Neurodisruptors application)
+const INVITE_TEXT = "I've been exploring how my mind works. I thought you might find this interesting too. Discover your own Spiky Profile for free.";
 function shareBlock({ url, text, title, subject }) {
   const u = encodeURIComponent(url), tt = encodeURIComponent(subject || title), body = encodeURIComponent(`${text} ${url}`);
   const a = (href, label, name, ext = true) => `<li><a class="share-act" href="${href}"${ext ? ' target="_blank" rel="noopener noreferrer"' : ""} aria-label="${name}${ext ? " (opens in a new tab)" : ""}">${label}</a></li>`;
@@ -373,7 +373,10 @@ for (const f of fs.readdirSync(SRC + "/pages").filter((x) => x.endsWith(".html")
   const raw = fs.readFileSync(SRC + "/pages/" + f, "utf8"), m = raw.match(/^<!--meta\s*([\s\S]*?)-->/);
   if (!m) { warn(f + ": no meta block"); continue; }
   const meta = JSON.parse(m[1]); CURRENT = meta; const body = expand(raw.slice(m[0].length));
-  const html = `${head(meta)}\n<body class="page-${meta.bodyClass || "default"}">\n${header(meta.nav)}\n<main id="main" tabindex="-1">\n${crumbs(meta)}\n${body}\n</main>\n${footer()}\n${body.includes("data-wave") ? `<script src="/assets/js/spiky-charts.js?v=${V}"></script>\n` : ""}</body>\n</html>\n`;
+  // Stage 8: every primary call to action goes straight to the Neurodisruptors application while discovery is public.
+  // /discover/ stays as the educational landing page, linked from the footer and from text links.
+  const direct = (t) => CFG.discovery.status !== "public" || meta.path === "/discover/" ? t : t.replace(/<a class="(btn[^"]*)" href="\/discover\/">([^<]*)<\/a>/g, (_, c, l) => `<a class="${c}" href="${esc(CFG.discovery.url)}" rel="noopener">${l}${extIcon}<span class="visually-hidden"> (continues on ${esc(CFG.discovery.host)})</span></a>`);
+  const html = direct(`${head(meta)}\n<body class="page-${meta.bodyClass || "default"}">\n${header(meta.nav)}\n<main id="main" tabindex="-1">\n${crumbs(meta)}\n${body}\n</main>\n${footer()}\n${body.includes("data-wave") ? `<script src="/assets/js/spiky-charts.js?v=${V}"></script>\n` : ""}</body>\n</html>\n`);
   const dest = meta.path === "/404" ? OUT + "/404.html" : OUT + meta.path + "index.html";
   fs.mkdirSync(path.dirname(dest), { recursive: true }); fs.writeFileSync(dest, html);
   pages.push({ meta, html, file: dest });
@@ -394,6 +397,7 @@ for (const p of pages) {
   if (titles.has(p.meta.title)) warn(`${rel}: duplicate title`); titles.set(p.meta.title, rel);
   if (descs.has(p.meta.description)) warn(`${rel}: duplicate description`); descs.set(p.meta.description, rel);
   if (!p.meta.noindex && (p.meta.description.length < 70 || p.meta.description.length > 170)) warn(`${rel}: description length ${p.meta.description.length}`);
+  if (CFG.discovery.status === "public" && p.meta.path !== "/discover/" && /<a class="btn[^"]*" href="\/discover\/"/.test(h)) warn(`${rel}: a primary button still points to /discover/ instead of the application`);
   if (!p.meta.noindex) { // Stage 7: social metadata. The image must exist as a 1200 x 630 PNG at an absolute HTTPS URL.
     const og = (n) => (h.match(new RegExp(`<meta (?:property|name)="${n}" content="([^"]*)"`)) || [])[1];
     const img = og("og:image"); if (!img || !img.startsWith(SITE + "/")) warn(`${rel}: og:image is not an absolute URL on this site`);

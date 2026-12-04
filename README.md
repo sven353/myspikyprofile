@@ -3,7 +3,18 @@
 The public website for My Spiky Profile, part of the Neurodisruptors initiative by Dr. Sven Mulfinger.
 A static website with no database, no accounts, no forms, no analytics and no tracking cookies.
 The discovery experience itself runs on neurodisruptors.com; this site links to it from `/discover/`.
-Current stage: 7 (SEO, GEO, social sharing). See the Stage 7 section at the end for the latest handover.
+Current stage: 8 (ecosystem architecture and sharing). Read the Permanent ecosystem architecture section first, then the Stage 8 section at the end for the latest handover.
+
+## Permanent ecosystem architecture
+
+Decision of 4 December 2026. It applies to every future stage.
+
+- myspikyprofile.com (this repository) is an organic acquisition website. Its job is SEO, GEO, SEM readiness, education and traffic. It explains the Spiky Profile, shows examples and perspectives, offers the free template and sends visitors on.
+- neurodisruptors.com is the permanent home of the original Spiky Profile application, the discovery experience, the personal reports and the Non-Linear Operating System framework. The application is never migrated, duplicated, rebuilt or relocated to this site. Questions, scoring, reports and the discovery flow are never changed from here.
+- Every primary call to action on this site goes straight to `https://neurodisruptors.com/my-spiky-profile/`. The address comes from `discovery.url` in `site.config.json`. The build rewrites buttons that point at `/discover/` and fails if one is left over while discovery is public.
+- `/discover/` stays as an SEO landing page that sets expectations (cost, privacy, what it is not). It is linked from the footer and from text links, not placed in front of the application.
+- Both sites may rank for Spiky Profile terms where their content serves different purposes. Each page keeps its own canonical URL. Never cross-canonicalise.
+- Sharing destinations: invitations from this site point to `https://myspikyprofile.com/` (general educational invitation). Direct discovery invitations, offered after completion on neurodisruptors.com, point to the application URL. Only fixed text and public URLs are shared, never answers, scores, reports or identifiers.
 
 ## How it works
 
@@ -257,3 +268,32 @@ Extract the Stage 7 ZIP and upload its contents to the repository root of myspik
 3. After the first crawl, review which clusters appear in Search Console and adjust titles by what is observed.
 4. Consider a card for the FAQ and About pages.
 5. Real-device and screen reader pass on the sharing component.
+
+## Stage 8: ecosystem architecture and sharing
+
+Stage 8, 4 December 2026. Baseline: myspikyprofile origin/main d763282 (Stage 7). The matching Neurodisruptors delivery has its own baseline, 35b07c7, and its own README, CHANGELOG, ROADMAP and DISCOVERABILITY updates.
+
+### Completed here
+- Acquisition journey verified. Before this stage every button went to `/discover/` first and then to the application (one extra step). Now all primary buttons (header, hero, band and final calls to action, template, 404) go directly to the application, with a visually hidden note that the link continues on neurodisruptors.com. The release check enforces it.
+- `/discover/` kept unchanged as the landing page: it carries the cost, privacy and non-diagnostic facts and its own social card.
+- No duplicate application exists here. The site has no forms, questions, scoring or report code, and links to the application only.
+- Homepage invitation now uses the suggested message, "I've been exploring how my mind works. I thought you might find this interesting too. Discover your own Spiky Profile for free.", and shares `https://myspikyprofile.com/`.
+- `src/root/llms.txt` states the relationship: this site explains, Neurodisruptors holds the application, reports and framework. JSON-LD already names Neurodisruptors as parent organisation and is unchanged. Metadata, canonicals, social cards and structured data are otherwise unchanged.
+
+### Completion-screen invitation (Neurodisruptors repository)
+Implemented there as `assets/spiky/invite.js`, an add-on that does not touch `app7.js` or any other application file. See the Neurodisruptors README and CHANGELOG. This supersedes the Stage 7 note that the completion screen was not done.
+
+### Validation (performed on 4 December 2026)
+- `node tools/build.mjs`: 17 pages, 142 files, all release checks passed. `npm test` was run in Stage 7 and no test-covered code changed in Stage 8.
+- Rendered-browser sweep at 320, 390 and 1280px on eleven pages: no overflow, no axe violations, no external requests, no storage.
+- Header and hero buttons read back with the application URL.
+
+### Limitations
+- The old `/discover/` links remain in the footer and in text links by design.
+- Social platform caches are still unvalidated (see Stage 7).
+
+### Next steps, in priority order
+1. After deployment, click the header and hero buttons on production and confirm they open the application entrance.
+2. Review Search Console for `/discover/` once crawled. If it attracts no impressions, consider merging its facts into the how-it-works page and redirecting.
+3. Apply the Stage 7 Neurodisruptors recommendations that remain (cross links from `/spiky-profile/` and the framework page).
+4. Real-device pass on the sharing links.
