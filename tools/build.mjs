@@ -51,7 +51,7 @@ function footer() {
   return `<footer class="site-footer"><div class="wrap">
 <div class="f-top"><div class="f-brand">${wordmark("on-dark")}<p class="f-tag">Understand your mind. Discover how to work with it.</p><p class="f-small">Powered by the Non-Linear Operating System.</p></div>
 <nav class="f-nav" aria-label="Footer">
-${col("Discover", ['<a href="/what-is-a-spiky-profile/">What is a Spiky Profile?</a>', '<a href="/how-it-works/">How it works</a>', '<a href="/discover/">Discover my profile</a>', '<a href="/spiky-profile-template/">Spiky Profile template</a>'])}
+${col("Discover", ['<a href="/what-is-a-spiky-profile/">What is a Spiky Profile?</a>', '<a href="/how-it-works/">How it works</a>', `<a href="${esc(CFG.discovery.status === "public" ? CFG.discovery.url : "/discover/")}"${CFG.discovery.status === "public" ? ' rel="noopener"' : ""}>Discover my profile</a>`, ...(CFG.discovery.status === "public" ? ['<a href="/discover/">Before you begin</a>'] : []), '<a href="/spiky-profile-template/">Spiky Profile template</a>'])}
 ${col("Understand", ['<a href="/understand-your-mind/adhd/">ADHD</a>', '<a href="/understand-your-mind/autism/">Autism</a>', '<a href="/understand-your-mind/dyslexia/">Dyslexia</a>', '<a href="/understand-your-mind/giftedness/">Giftedness</a>'])}
 ${col("Professionals", ['<a href="/for-coaches/">For coaches and professionals</a>', '<a href="/about/">About</a>', ext("ndHome", "Neurodisruptors"), ext("mulfinger", "Dr. Sven Mulfinger"), ext("kuma", "Kuma Partners")])}
 ${col("Information", ['<a href="/faq/">FAQ</a>', '<a href="/privacy/">Privacy</a>', '<a href="/terms/">Terms</a>', '<a href="/accessibility/">Accessibility</a>'])}
