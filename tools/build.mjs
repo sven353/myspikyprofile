@@ -64,6 +64,8 @@ ${col("Information", ['<a href="/faq/">FAQ</a>', '<a href="/privacy/">Privacy</a
 // ---------- figures ----------
 const DL = {
   spiky: ["Every mind has its own shape", () => W.exportSpiky()],
+  "radar-chart": ["The Shape of a Mind", () => G.exportSimple(() => G.radarGraph({ compare: false }), "The Shape of a Mind.", "An illustrative example of a Spiky Profile.", "Illustrative profiles of perceived cognitive ease. Not population averages or diagnostic assessments.", 860)],
+  "radar-comparison": ["The Shape of a Mind, with a relatively even profile", () => G.exportSimple(() => G.radarGraph({ compare: true }), "The Shape of a Mind.", "An illustrative example of a Spiky Profile, with a fictional relatively even profile for comparison.", "Illustrative profiles of perceived cognitive ease. Not population averages or diagnostic assessments.", 860)],
   radar: ["Circular Spiky Profile radar chart", () => G.exportSimple(G.radarGraph, "A Spiky Profile, seen as a circle.", "An invented pattern across eight everyday activities. Some feel much easier than others within the same mind.", "Educational illustration with invented values. Not a measurement, a result, IQ or a diagnostic profile. The grey outline is fictional, not a population average.", 900)],
   "same-average": ["Same average, different patterns", () => W.exportSameAverage()],
   conditions: ["Same mind, different conditions", () => W.exportConditions()],
@@ -119,7 +121,7 @@ function downloads(name, label = "Download, cite or share this figure", extra = 
     const dl = `<p class="fig-dl">Download: <a href="${base}.svg" download>SVG</a> <span aria-hidden="true">·</span> <a href="${base}.png" download>PNG, high resolution</a>${f.portrait ? ` <span aria-hidden="true">·</span> <a href="${base}-portrait.png" download>Portrait, 1080 × 1350</a>` : ""}${f.social ? ` <span aria-hidden="true">·</span> <a href="/assets/img/social/${f.social}.png" download>Social graphic, 1200 × 630</a>` : ""}</p>${extra}`;
     return `<div class="fig-bar" role="group" aria-label="Figure actions"><details class="fb"><summary>Download</summary><div class="fb-panel">${dl}</div></details><details class="fb"><summary>Cite</summary><div class="fb-panel"><p class="cite-text">${esc(text)}</p><button type="button" class="cite-copy" hidden>Copy citation</button></div></details><details class="fb"><summary>Share</summary><div class="fb-panel">${shareFig(f)}</div></details></div>`;
   }
-  return `<details class="fig-more"><summary>${label}</summary><div class="fig-more-in"><p class="fig-dl">Download: <a href="${base}.svg" download>SVG</a> <span aria-hidden="true">·</span> <a href="${base}.png" download>PNG, high resolution</a>${f.portrait ? ` <span aria-hidden="true">·</span> <a href="${base}-portrait.png" download>Portrait, 1080 × 1350</a>` : ""}${f.social ? ` <span aria-hidden="true">·</span> <a href="/assets/img/social/${f.social}.png" download>Social graphic, 1200 × 630</a>` : ""}</p><p class="cite-text">${esc(text)}</p><button type="button" class="cite-copy" hidden>Copy citation</button>${shareFig(f)}</div></details>`;
+  return `<details class="fig-more"><summary>${label}</summary><div class="fig-more-in"><p class="fig-dl">Download: <a href="${base}.svg" download>SVG</a> <span aria-hidden="true">·</span> <a href="${base}.png" download>PNG, high resolution</a>${f.portrait ? ` <span aria-hidden="true">·</span> <a href="${base}-portrait.png" download>Portrait, 1080 × 1350</a>` : ""}${f.social ? ` <span aria-hidden="true">·</span> <a href="/assets/img/social/${f.social}.png" download>Social graphic, 1200 × 630</a>` : ""}</p>${extra}<p class="cite-text">${esc(text)}</p><button type="button" class="cite-copy" hidden>Copy citation</button>${shareFig(f)}</div></details>`;
 }
 function gallery(compact) {
   const items = GALLERY.map((k) => {
@@ -277,17 +279,31 @@ ${W.waveSvgs({ id: "wv-same", title: "Same average, different patterns: two fict
 <details class="data"><summary>Show the two patterns as a table</summary>${tbl}</details>
 ${downloads("same-average")}</figure>`;
 }
+const RADAR_QUAL = "Illustrative profiles of perceived cognitive ease. Not population averages or diagnostic assessments.";
 function spikyFig({ compact = false, bare = false, dl = true } = {}) {
-  const f = bySlug.spiky, id = compact ? "wv-spiky-c" : "wv-spiky";
+  const f = bySlug.spiky, id = compact ? "wv-spiky-c" : "wv-spiky", rc = bySlug["radar-chart"], rm = bySlug["radar-comparison"];
   const tbl = table(["Activity", "Spiky Profile", "Relatively even profile"], G.ACTIVITIES.map((a, i) => [`${i + 1}. ${a}`, String(G.SPIKY[i]), String(G.EVEN[i])]), "Illustrative values from 1, feels more demanding, to 7, feels easier");
-  return `<figure class="fig fig-wave wv-spiky${compact ? " wv-compact" : ""}${bare ? " wv-bare" : ""}" id="${f.id}" data-wave aria-labelledby="${id}-k">
+  const rad = G.radarGraph({ theme: "dark" }).replace('class="gfx gfx-graph"', 'class="gfx gfx-graph sig-desk"') + G.radarGraph({ theme: "dark", compact: true }).replace('class="gfx gfx-graph"', 'class="gfx gfx-graph sig-mob"');
+  const rdl = `<p class="fig-dl">Radar view: <a href="/downloads/${rc.slug}.svg" download>SVG</a> <span aria-hidden="true">·</span> <a href="/downloads/${rc.slug}.png" download>PNG</a>. With the relatively even profile: <a href="/downloads/${rm.slug}.svg" download>SVG</a> <span aria-hidden="true">·</span> <a href="/downloads/${rm.slug}.png" download>PNG</a></p>`;
+  return `<figure class="fig fig-wave wv-spiky${compact ? " wv-compact" : ""}${bare ? " wv-bare" : ""}" id="${f.id}" data-wave data-views data-dl-linear="/downloads/${f.slug}" data-dl-radar="/downloads/${rc.slug}" data-dl-radar-cmp="/downloads/${rm.slug}" aria-labelledby="${id}-k">
 <div class="wv-head"><p class="fig-kicker" id="${id}-k">Every mind has its own shape.</p>
-<button type="button" class="wv-switch" role="switch" aria-checked="true" data-cmp-toggle><span class="wv-track" aria-hidden="true"><span class="wv-knob"></span></span>Show relatively even profile</button></div>
+<div class="wv-ctls"><div class="wv-seg wv-view" role="group" aria-label="Choose a view of the same illustrative profile" data-view-seg hidden><button type="button" aria-pressed="true" data-view="linear">Linear view</button><button type="button" aria-pressed="false" data-view="radar">Radar view</button></div>
+<button type="button" class="wv-switch" role="switch" aria-checked="true" data-cmp-toggle><span class="wv-track" aria-hidden="true"><span class="wv-knob"></span></span>Show relatively even profile</button></div></div>
+<p class="wv-sub">Two ways to visualise cognitive differences.</p>
+<div class="wv-pane" data-view-pane="linear">
 ${W.waveSvgs({ id, title: "Every mind has its own shape: an illustrative Spiky Profile and a relatively even profile", desc: W.spikyDesc(), sets: { natural: G.SPIKY }, cmp: G.EVEN, compact, localSide: true })}
 <ul class="wv-legend"><li><span class="key key-bright" aria-hidden="true"></span>Spiky Profile</li><li class="wv-l-cmp"><span class="key key-even" aria-hidden="true"></span>Relatively even profile</li></ul>
+</div>
+<div class="wv-pane wv-radar" data-view-pane="radar" hidden>
+<p class="fig-lead">An illustrative example of a Spiky Profile.</p>
+<div class="wv-radar-gfx">${rad}</div>
+<p class="wv-key">Different strengths. Different challenges.</p>
+<p class="fig-note">${RADAR_QUAL} The same eight activities, values and scale as the linear view, in the same fixed order. Source: myspikyprofile.com</p>
+</div>
 <figcaption id="cap-spiky"><span class="fig-lead">Different cognitive activities can feel very different within the same mind.</span> <span class="fig-note">Illustrative patterns. The grey line is a fictional comparison, not a population average or a neurotypical baseline. Neither shape is better. ${W.SCALE}</span></figcaption>
+<details class="data"><summary>How the two views relate</summary><p>The same cognitive profile can be represented in different ways. The linear view highlights peaks and troughs across activities, while the radar view reveals the overall pattern. Neither representation measures intelligence, potential or overall capability.</p><p>The shape of a radar chart depends partly on the order of its dimensions. Here the order is fixed and identical in both views, the filled area is decoration and carries no meaning, and no totals or averages are calculated.</p></details>
 <details class="data"><summary>Show the graph as a table</summary>${tbl}</details>
-${dl === false ? "" : downloads("spiky")}</figure>`;
+${dl === false ? "" : downloads("spiky", undefined, rdl)}</figure>`;
 }
 const AWICO = ['<svg class="aw-ico" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><circle cx="14" cy="14" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 14c3-6 7-9 11-9s8 3 11 9c-3 6-7 9-11 9S6 20 3 14z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>', '<svg class="aw-ico" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><circle cx="14" cy="14" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M14 5v4M14 19v4M5 14h4M19 14h4" stroke="currentColor" stroke-width="1.5"/></svg>', '<svg class="aw-ico" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="19" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 23c0-4 3-6 7-6s7 2 7 6M16 23c0-3 2-5 5-5s4 2 4 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>', '<svg class="aw-ico" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><path d="M4 18c4-8 8-8 10-4s6 4 10-4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4 23h20" stroke="currentColor" stroke-width="1.5"/></svg>'];
 function relationshipsFig() {
@@ -428,7 +444,7 @@ for (const f of fs.readdirSync(SRC + "/pages").filter((x) => x.endsWith(".html")
   // Stage 8: every primary call to action goes straight to the Neurodisruptors application while discovery is public.
   // /discover/ stays as the educational landing page, linked from the footer and from text links.
   const direct = (t) => CFG.discovery.status !== "public" || meta.path === "/discover/" ? t : t.replace(/<a class="(btn[^"]*)" href="\/discover\/">([^<]*)<\/a>/g, (_, c, l) => `<a class="${c}" href="${esc(CFG.discovery.url)}" rel="noopener">${l}${extIcon}<span class="visually-hidden"> (continues on ${esc(CFG.discovery.host)})</span></a>`);
-  const html = direct(`${head(meta)}\n<body class="page-${meta.bodyClass || "default"}${meta.ui === "editorial" ? " ed" : ""}">\n${header(meta.nav)}\n<main id="main" tabindex="-1">\n${crumbs(meta)}\n${body}\n</main>\n${footer()}\n${body.includes("data-wave") ? `<script src="/assets/js/spiky-charts.js?v=${V}"></script>\n` : ""}</body>\n</html>\n`);
+  const html = direct(`${head(meta)}\n<body class="page-${meta.bodyClass || "default"}${meta.ui === "editorial" ? " ed" : ""}">\n${header(meta.nav)}\n<main id="main" tabindex="-1">\n${crumbs(meta)}\n${body}\n</main>\n${footer()}\n${body.includes("data-wave") ? `<script src="/assets/js/spiky-charts.js?v=${V}"></script>\n` : ""}${body.includes("data-views") ? `<script src="/assets/js/spiky-views.js?v=${V}" defer></script>\n` : ""}</body>\n</html>\n`);
   const dest = meta.path === "/404" ? OUT + "/404.html" : OUT + meta.path + "index.html";
   fs.mkdirSync(path.dirname(dest), { recursive: true }); fs.writeFileSync(dest, html);
   pages.push({ meta, html, file: dest });

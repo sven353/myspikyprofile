@@ -409,3 +409,27 @@ Checks run (rendered Chromium, labelled as such)
 - Head (title, description, canonical, JSON-LD) identical to the previous build, no figure id removed, one h1, no duplicate ids, same tables and images.
 
 Not tested: real touch devices, real file sharing, Safari and Firefox rendering, screen readers, any claim about rankings or indexing.
+
+## Stage 11: radar view and social sharing
+
+One dataset, two views. The homepage figure and the figure on /what-is-a-spiky-profile/ now have a "Linear view" / "Radar view" segmented control. Linear is the default and is unchanged. Both views use the same eight activities in the same fixed order, the same values and the same 1 to 7 scale (1 feels more demanding, 7 feels easier). The grey comparison line is a restrained "relatively even" illustration with the existing show/hide switch. It is never called a neurotypical average.
+
+Radar module: `tools/radar.mjs`, pure function `radarSvg(config)` returning an SVG string. No dependency on Neurodisruptors or on any chart library.
+
+Data contract:
+- `dimensions`: ordered array of labels. Order is never changed; radar shape depends partly on dimension order, which the page says in one line.
+- `series`: array of `{ id, label, values, kind }`, kind `profile` or `compare`. A `null` value is a gap and is never drawn as zero.
+- `scale`: `{ min, max, rings, low, high }`. Radius is proportional to value over max.
+- `compare`, `compact`, `theme` (`light` or `dark`), `text`, plus optional `labelsOn`, `legendOn`, `noteOn`, `ringLabels`, `size`.
+
+Page behaviour (`src/assets/js/spiky-views.js`, loaded only on pages with `data-views`): without JavaScript only the linear figure and its table show. The radar pane has its own accessible text and the table is kept. `?view=radar` carries the chosen view and nothing personal. Download links follow the selected view and comparison state: `spiky-profile-radar-chart.svg/.png` and `spiky-profile-radar-comparison.svg/.png`. Reduced motion removes the fade.
+
+Adapting to Neurodisruptors.com (EN, DE, ES, FR): copy `radar.mjs`, pass translated `dimensions` and `text` from each language's own strings, keep order and scale identical across languages, keep the form routing and confirmation pages untouched, and verify each language journey separately. Radar chart pages stay English where the documented exceptions apply.
+
+Social cards (`tools/social.mjs`, rendered by `tools/export-png.cjs`): home, what-is-a-spiky-profile and hidden-effort were redrawn at 1200x630 with a larger logo, larger text and a visible qualification line. Investigation result: the repository source images were already sharp at 1200x630 and the metadata (og:image, og:image:alt, twitter:card summary_large_image, twitter:image) is complete and not duplicated. The weakness was design, not export: small logo and text, a generic graph and a faint disclaimer at preview size. A single fetch of the live homepage returned the legacy og-image.png, so live behaviour is unverified here.
+
+After deployment, refresh platform caches: Facebook Sharing Debugger, LinkedIn Post Inspector, and re-share on WhatsApp (its cache is slow). Not done and not claimed: live preview validation on any platform, indexing or ranking effects.
+
+Known observation: the existing illustrative dataset alternates high and low values by design. It was kept unchanged on purpose.
+
+Rollback: delete `tools/radar.mjs`, `src/assets/js/spiky-views.js`, `src/downloads/spiky-profile-radar-*.png`, restore the other modified files from the previous commit, rebuild.

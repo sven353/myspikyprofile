@@ -97,22 +97,24 @@ export function effortGraph() {
 
 
 // Stage 9: circular (radar) view of the same invented eight-activity pattern. Educational illustration only.
-export function radarGraph(compact = false) {
-  const K = compact === true, W = K ? 520 : 760, H = K ? 640 : 640, cx = W / 2, cy = K ? 360 : 336, R = K ? 118 : 170, FS = K ? 18 : 15, WR = K ? 11 : 17, LH = K ? 20 : 17, n = ACTIVITIES.length, ang = (i) => -Math.PI / 2 + (i * 2 * Math.PI) / n;
-  const pt = (i, v) => [cx + (R * v / 7) * Math.cos(ang(i)), cy + (R * v / 7) * Math.sin(ang(i))], pts = (vals) => vals.map((v, i) => pt(i, v).map((x) => x.toFixed(1)).join(",")).join(" ");
-  const [o, ...r] = open(W, H, "Circular Spiky Profile radar chart: an illustrative pattern across eight activities",
-    `A circular chart with eight spokes, one for each activity, and rings for 1, feels more demanding, 4, the midpoint, and 7, feels easier. The invented Spiky Profile reaches far out on some spokes and close to the centre on others: ${ACTIVITIES.map((a, i) => `${a}, ${SPIKY[i]}`).join("; ")}. A grey dashed outline shows a fictional, relatively even profile. Illustration only, not a measurement.`, "gfx-graph");
-  const rings = [1, 4, 7].map((v) => `<circle cx="${cx}" cy="${cy}" r="${(R * v / 7).toFixed(1)}" fill="none" stroke="${v === 4 ? C.greyLight : C.rule}" stroke-width="1.3"${v === 4 ? ' stroke-dasharray="3 5"' : ""}/><text x="${cx + 5}" y="${(cy - R * v / 7 - 4).toFixed(1)}" font-size="13" fill="${C.muted}">${v}</text>`).join("");
-  const spokes = ACTIVITIES.map((_, i) => { const [x, y] = pt(i, 7); return `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${C.rule}" stroke-width="1.2"/>`; }).join("");
-  const labels = ACTIVITIES.map((a, i) => {
-    const c = Math.cos(ang(i)), sn = Math.sin(ang(i)), x = cx + (R + (K ? 18 : 24)) * c, y = cy + (R + (K ? 18 : 24)) * sn, L = wrap(a, WR), anchor = c > 0.3 ? "start" : c < -0.3 ? "end" : "middle";
-    const y0 = sn < -0.5 ? y - (L.length - 1) * LH : sn > 0.5 ? y + (K ? 14 : 10) : y - (L.length - 1) * LH / 2 + 5;
-    return `<text x="${x.toFixed(1)}" y="${y0.toFixed(1)}" text-anchor="${anchor}" font-size="${FS}" fill="${C.ink}">${tspans(L, x.toFixed(1), LH)}</text>`;
-  }).join("");
-  const dots = SPIKY.map((v, i) => { const [x, y] = pt(i, v); return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6" fill="${v < 4 ? C.paper : C.orange}" stroke="${C.orange}" stroke-width="3"/>`; }).join("");
-  const lg = K ? `<line x1="24" x2="58" y1="28" y2="28" stroke="${C.orange}" stroke-width="3.5"/><circle cx="41" cy="28" r="5.5" fill="${C.orange}"/><text x="68" y="34" font-size="${FS}" fill="${C.ink}">Spiky Profile (illustrative)</text><line x1="24" x2="58" y1="58" y2="58" stroke="${C.grey}" stroke-width="2.5" stroke-dasharray="7 5"/><text x="68" y="64" font-size="${FS}" fill="${C.ink}">Relatively even profile (fictional)</text>` : `<line x1="24" x2="58" y1="28" y2="28" stroke="${C.orange}" stroke-width="3.5"/><circle cx="41" cy="28" r="5.5" fill="${C.orange}"/><text x="68" y="33" font-size="15" fill="${C.ink}">Spiky Profile (illustrative)</text><line x1="330" x2="364" y1="28" y2="28" stroke="${C.grey}" stroke-width="2.5" stroke-dasharray="7 5"/><text x="374" y="33" font-size="15" fill="${C.ink}">Relatively even profile (fictional)</text>`;
-  return [o, ...r, lg, rings, spokes, `<polygon points="${pts(EVEN)}" fill="none" stroke="${C.grey}" stroke-width="2.5" stroke-dasharray="7 5" stroke-linejoin="round"/>`, `<polygon points="${pts(SPIKY)}" fill="${C.orange}" fill-opacity=".16" stroke="${C.orange}" stroke-width="3.5" stroke-linejoin="round"/>`, dots, labels,
-    K ? `<text x="24" y="${H - 38}" font-size="15" fill="${C.muted}">Invented values from 1 (feels more demanding)</text><text x="24" y="${H - 16}" font-size="15" fill="${C.muted}">to 7 (feels easier). Not a measurement.</text>` : `<text x="24" y="${H - 14}" font-size="14" fill="${C.muted}">Invented values from 1 (feels more demanding) to 7 (feels easier). Not a measurement.</text>`, "</svg>"].join("");
+import { radarSvg } from "./radar.mjs";
+const RADAR_THEMES = {
+  light: { ink: C.ink, muted: C.muted, rule: C.rule, profile: C.orange, comparison: C.grey, comparisonSoft: C.greyLight, bg: C.paper },
+  dark: { ink: "#FFFFFF", muted: C.onInk, rule: "rgba(255,255,255,.22)", profile: C.bright, comparison: C.greyLight, comparisonSoft: "rgba(255,255,255,.4)", bg: C.ink },
+};
+// One dataset, two views: the radar draws the very same ACTIVITIES, SPIKY and EVEN arrays as the line graph, in the same fixed order.
+export function radarGraph(arg = false) {
+  const o = typeof arg === "object" && arg ? arg : { compact: arg === true };
+  return radarSvg({
+    dimensions: ACTIVITIES, scale: { min: 1, max: 7, rings: [1, 4, 7], low: "feels more demanding", high: "feels easier" },
+    series: [{ key: "spiky", label: "Spiky Profile (illustrative)", values: SPIKY, kind: "profile" }, { key: "even", label: "Relatively even profile (fictional)", values: EVEN, kind: "comparison" }],
+    compare: o.compare !== false, compact: o.compact === true, theme: RADAR_THEMES[o.theme || "light"], className: "gfx-graph",
+    text: {
+      title: "Circular Spiky Profile radar chart: an illustrative pattern across eight activities",
+      desc: `A circular chart with eight spokes, one for each activity, and rings for 1, feels more demanding, 4, the midpoint, and 7, feels easier. The invented Spiky Profile reaches far out on some spokes and close to the centre on others: ${ACTIVITIES.map((a, i) => `${a}, ${SPIKY[i]}`).join("; ")}.${o.compare !== false ? " A grey dashed outline shows a fictional, relatively even profile." : ""} Illustration only, not a measurement.`,
+      profileLegend: "Spiky Profile (illustrative)", comparisonLegend: "Relatively even profile (fictional)",
+      note: ["Invented values from 1 (feels more demanding)", "to 7 (feels easier). Not a measurement."] },
+  });
 }
 
 // Graphic D: ease and energy matrix

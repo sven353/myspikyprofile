@@ -5,6 +5,8 @@
 export const FIGURES = [
   { key: "spiky", id: "fig-even-vs-spiky", slug: "spiky-profile-even-vs-uneven-cognitive-ease", title: "Every mind has its own shape", page: "/what-is-a-spiky-profile/", social: "what-is-a-spiky-profile" },
   { key: "same-average", id: "fig-same-average-different-patterns", slug: "spiky-profile-same-average-different-patterns", title: "Same average. Different patterns.", page: "/what-is-a-spiky-profile/", social: "research", portrait: true },
+  { key: "radar-chart", id: "fig-even-vs-spiky", slug: "spiky-profile-radar-chart", title: "The Shape of a Mind: radar view of a Spiky Profile", page: "/what-is-a-spiky-profile/" },
+  { key: "radar-comparison", id: "fig-even-vs-spiky", slug: "spiky-profile-radar-comparison", title: "The Shape of a Mind: radar view with a relatively even profile", page: "/what-is-a-spiky-profile/" },
   { key: "radar", id: "fig-circular-radar-chart", slug: "spiky-profile-circular-radar-chart", title: "Circular Spiky Profile radar chart", page: "/what-is-a-spiky-profile/", portrait: true },
   { key: "conditions", id: "fig-operating-conditions", slug: "spiky-profile-operating-conditions-natural-supported-overloaded", title: "Same mind, different conditions", page: "/what-is-a-spiky-profile/", social: "operating-conditions" },
   { key: "conditions-natural", id: "fig-operating-conditions-natural", slug: "spiky-profile-operating-conditions-natural", title: "Same mind, different conditions: Natural", page: "/what-is-a-spiky-profile/", state: "natural" },
@@ -29,6 +31,8 @@ export const FIGURES = [
 // Stage 9: the six signature graphics are published as crawlable images (gallery) with a portrait copy for social distribution.
 export const GALLERY = ["radar", "same-average", "adhd", "autism", "effort", "template-blank"];
 export const ALT = {
+  "radar-chart": "Radar chart illustrating a Spiky Profile, showing differences in perceived cognitive ease across several cognitive activities.",
+  "radar-comparison": "Radar chart illustrating a Spiky Profile with a fictional, relatively even profile as a grey dashed outline, showing differences in perceived cognitive ease across several cognitive activities.",
   radar: "Circular radar chart of an invented Spiky Profile across eight everyday activities, with some spokes reaching far out and others close to the centre, and a grey dashed outline for a more even profile",
   "same-average": "Line graph of two fictional sets of eight ratings with the same average of 4.0: one even pattern close to the middle and one spiky pattern that swings between 1 and 7",
   adhd: "Line graph of invented perceived ease across ideas, planning, starting, attention, switching and finishing for one fictional person, comparing an engaging project with a routine task",

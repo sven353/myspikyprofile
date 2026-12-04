@@ -782,3 +782,20 @@ main a:not(.btn):hover { text-decoration-thickness: 1px; }
 .gal-compact { gap: var(--s4); } .gal-compact .gal-fig figcaption { font-size: var(--fs-xs); }
 .attr-box { max-width: 44rem; border-left: 3px solid var(--ink); padding-left: var(--s4); }
 .fig-radar .fig-gfx { background: var(--paper); padding: var(--s4); max-width: 44rem; }
+/* Stage 11: linear and radar views of one dataset (spiky-views.js). New classes only. */
+.wv-ctls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s4); }
+.wv-sub { margin: 0 0 var(--s3); color: var(--on-ink); font-size: var(--fs-s); max-width: none; }
+.wv-view { display: inline-flex; border: 1px solid rgba(255,255,255,.4); border-radius: 999px; padding: .2rem; gap: .15rem; }
+.wv-view button { min-height: 44px; padding: .5rem 1.1rem; border: 0; border-radius: 999px; background: transparent; color: #fff; font: 650 var(--fs-s)/1 var(--font); cursor: pointer; transition: background-color .25s, color .25s; }
+.wv-view button[aria-pressed="true"] { background: #fff; color: var(--ink); }
+.wv-view button:hover:not([aria-pressed="true"]) { background: rgba(255,255,255,.14); }
+.wv-radar-gfx svg { display: block; width: 100%; max-width: 46rem; height: auto; margin: 0 auto; overflow: visible; }
+.wv-radar-gfx .sig-mob, .fig-wave .wv-radar-gfx .sig-mob { display: none; }
+@media (max-width: 699px) { .wv-radar-gfx .sig-desk { display: none; } .wv-radar-gfx .sig-mob, .fig-wave .wv-radar-gfx .sig-mob { display: block; } }
+.wv-key { font-weight: 700; font-size: var(--fs-l); letter-spacing: -.01em; margin: var(--s3) 0 var(--s2); max-width: none; }
+.wv-radar .fig-lead { margin-bottom: var(--s2); }
+.wv-radar[data-cmp="off"] .rad-cmp { display: none; }
+.wv-pane.wv-in { animation: wvIn .3s ease both; }
+@keyframes wvIn { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .wv-pane.wv-in { animation: none; } }
+.no-js .wv-view { display: none; }
