@@ -64,6 +64,7 @@ ${col("Information", ['<a href="/faq/">FAQ</a>', '<a href="/privacy/">Privacy</a
 // ---------- figures ----------
 const DL = {
   spiky: ["Every mind has its own shape", () => W.exportSpiky()],
+  "same-average": ["Same average, different patterns", () => W.exportSameAverage()],
   conditions: ["Same mind, different conditions", () => W.exportConditions()],
   "conditions-natural": ["Same mind, natural conditions", () => W.exportConditionState("natural")],
   "conditions-supported": ["Same mind, supported conditions", () => W.exportConditionState("supported")],
@@ -74,7 +75,7 @@ const DL = {
   dimensions: ["Three dimensions of discovery", () => G.exportSimple(G.dimensionsGraph, "One mind. Different dimensions.", "Cognitive landscape, energy and effort, and operating conditions.", "An educational framework, not assessment scores.", 640)],
   relationships: ["From self-awareness to relationships", () => G.exportSimple(G.relationshipsGraph, "Understanding yourself changes the conversation.", "Other-regulation means adapting your own behaviour to support an interaction. It does not mean controlling another person.", "An educational framework, not assessment scores.", 900)],
   hidden: ["Effort is not always visible", () => G.exportSimple(G.hiddenEffortGraph, "Effort is not always visible.", "Others may see the result without seeing the preparation, concentration, self-monitoring and recovery behind it.", "Conceptual illustration, not to scale.", 900)],
-  adhd: ["Task context changes perceived ease", () => G.exportSimple(G.adhdGraphic, "Why can starting be harder than doing?", "A fictional example: one person, two task contexts, invented perceived ease.", "Fictional example only. Separate activities, not a time series.", 760)],
+  adhd: ["Task context changes perceived ease", () => G.exportSimple(G.adhdGraphic, "Knowing what to do is not the same as getting started.", "A fictional example: one person, two task contexts, invented qualitative ease.", "Fictional example only. Separate activities, not a time series.", 760)],
   autism: ["Environment changes perceived ease", () => G.exportSimple(G.autismGraphic, "The task stays the same. The demands change.", "A fictional example: writing the same report in two environments.", "Invented experience. Not a measured sensory response or a universal pattern.", 760)],
   dyslexia: ["Same information, different formats", () => G.exportSimple(G.dyslexiaGraphic, "Same instruction. Three formats.", "The format can change how much effort the same information takes.", "Illustration only. A preference for one format does not establish dyslexia.", 1000)],
   gifted: ["Uneven perceived ease", () => G.exportSimple(G.giftedGraphic, "Advanced understanding does not make everything easy.", "A fictional example: one person, uneven everyday experiences.", "Perceived ease only. Not IQ, ability measurement or identification.", 760)],
@@ -117,6 +118,7 @@ function figure(name, opts = {}) {
   const f = {
     spiky: () => spikyFig({ compact: true, dl: opts.dl }),
     "spiky-wide": () => spikyFig({ bare: true, dl: opts.dl }),
+    "same-average": () => sameAvgFig(),
     compare: () => `<figure class="fig fig-compare"><div class="mini-pair"><div><p class="mini-h">Relatively even</p>${miniLine(G.EVEN, "grey")}</div><div><p class="mini-h">Spiky</p>${miniLine(G.SPIKY, "orange")}</div></div><figcaption><span class="fig-note">Illustrative shapes across the same eight activities. Neither shape is inherently better than the other.</span></figcaption></figure>`,
     effort: () => effortBlock(),
     matrix: () => simple("matrix", G.matrixGraph(), "Ease and energy are different.", "Ease describes how an activity feels to do. Energy describes what it gives or takes. Difficult activities do not always drain energy.", true, "fig-wide fig-split"),
@@ -164,15 +166,15 @@ function simple(name, svg, title, note, dl, cls = "") {
 }
 
 const STATE_UI = {
-  adhd: { h: "Why can starting be harder than doing?", kick: "One person. Two task contexts.", who: "Alex can spend hours developing an idea but finds opening an expense form surprisingly demanding.", group: "Choose a task context",
-    btns: [["a", "Interesting project"], ["b", "Routine admin"], ["compare", "Compare"]],
+  adhd: { h: "Knowing what to do is not the same as getting started.", kick: "One person. Two task contexts.", who: "Imagine someone who can plan a complex project but finds it difficult to begin routine administration. Different demands can bring different experiences of ease and effort. This is one possible experience, not a defining feature of ADHD.", group: "Choose a task context",
+    btns: [["a", "Engaging project"], ["b", "Routine task"], ["compare", "Compare"]],
     panels: { a: "Once engaged, Alex finds it easier to sustain attention on this project.", b: "Getting started and returning to the form may require more deliberate effort.", compare: "The contrast is about Alex’s experience, not intelligence or motivation." },
-    note: "Fictional example only. Separate activities, not a time series. Many people, with and without ADHD, recognise parts of this." },
-  autism: { h: "The task stays the same. The demands change.", kick: "Writing a report in two environments.", who: "Sam writes the same report in a quiet room or in an open office with conversations and interruptions.", group: "Choose an environment",
+    note: "Fictional example only, with qualitative levels of ease and no scores. Separate activities, not a time series. It does not interpret anyone’s results. The research link is to executive functions as distinct processes (Miyake and colleagues, 2000), not to these values." },
+  autism: { h: "Same task, different environment.", kick: "Writing a report in two environments.", who: "A quieter or more predictable setting may reduce competing demands for some people. Preferences and support needs vary. Here Sam writes the same report in a quiet room or in a busy open office.", group: "Choose an environment",
     btns: [["a", "Quiet and predictable"], ["b", "Busy and changing"], ["compare", "Compare"]],
     panels: { a: "Fewer competing demands may leave Sam more attention for writing.", b: "Managing interruptions may require additional effort even when the report is completed.", compare: "The environment can influence perceived ease without changing the person’s underlying ability." },
     note: "Invented experience. Not a measured sensory response or a universal pattern. What helps differs between autistic people.", chips: ["Sound", "Interruptions", "Unexpected changes"] },
-  gifted: { h: "Advanced understanding does not make everything easy.", kick: "One fictional person, uneven everyday experiences.", who: "Taylor grasps a complex concept quickly but finds organising routine paperwork demanding.", group: "Choose an activity to highlight",
+  gifted: { h: "Advanced ability is not uniform ease.", kick: "One fictional person, uneven everyday experiences.", who: "High ability in one area does not rule out difficulties or disability in another. Twice-exceptionality describes the coexistence of giftedness and disability or learning differences. Here Taylor grasps a complex concept quickly but finds organising routine paperwork demanding.", group: "Choose an activity to highlight",
     btns: [["ideas", "Explore a complex idea"], ["paperwork", "Organise routine work"]],
     panels: { ideas: "Taylor describes learning this concept as relatively easy.", paperwork: "Taylor describes organising the paperwork as demanding." },
     note: "Perceived ease only. Not IQ, ability measurement or identification, and no inference about giftedness or twice-exceptionality can be drawn from the shape." },
@@ -196,8 +198,8 @@ function dyslexiaFig() {
   const btns = tabs.map(([k, b], i) => `<button type="button" class="vw-btn" aria-pressed="${i === 0}" data-v="${k}">${b}</button>`).join("");
   const panel = (k, head, body) => `<div class="vw-p dys-p" data-v="${k}"><p class="vw-h">${head}</p>${body}<p class="dys-tag">Same information</p></div>`;
   return `<figure class="fig fig-vw vw-dys" id="${f.id}" data-vw data-kind="panels" data-view="text">
-<p class="fig-kicker">Change the format, not the person.</p><h2 class="vw-title">The same instruction, three formats.</h2>
-<p class="vw-who">Jordan understands a project readily in conversation but needs longer to process written instructions. A structured visual may help Jordan find the sequence. A preference for one format does not establish dyslexia.</p>
+<p class="fig-kicker">Change the format, not the person.</p><h2 class="vw-title">Same information, different format.</h2>
+<p class="vw-who">Written, spoken and visual formats can place different demands on a person. Preferences are individual. Here Jordan understands a project readily in conversation but needs longer to process written instructions. A structured visual may help Jordan find the sequence. A preference for one format does not establish dyslexia.</p>
 <div class="vw-btns" role="group" aria-label="Choose a format">${btns}</div>
 <div class="vw-stage" aria-live="polite">
 ${panel("text", "Read the instructions", `<p class="dys-text">${esc(DYS.longer)}</p>`)}
@@ -216,6 +218,7 @@ function effortBlock() {
   const rows = lv.map((l, i) => `<tr><th scope="row">${esc(l.label)}</th><td>${esc(l.text)}</td></tr>`).join("");
   return `<figure class="fig fig-wide fig-effort" id="fig-same-result-different-cost" aria-labelledby="cap-effort" data-levels="${esc(JSON.stringify(lv.map((l) => ({ label: l.label, w: l.w, text: l.text }))))}">
 <p class="fig-kicker">Two people, one result.</p>
+<p class="effort-hint">Change the effort required by Person B. The result remains unchanged.</p>
 ${G.effortGraph()}
 <div class="effort-ctl" hidden>
 <label for="effort-range" class="effort-lab">Person B's effort, with the result held constant</label>
@@ -223,13 +226,31 @@ ${G.effortGraph()}
 <div class="effort-scale" aria-hidden="true"><span>${esc(lv[0].label)}</span><span>${esc(lv[lv.length - 1].label)}</span></div>
 </div>
 <p class="effort-text" aria-live="polite" data-effort-text>${esc(lv[d].text)}</p>
-<figcaption id="cap-effort"><span class="fig-note">What someone achieves does not necessarily reveal how much effort it required. Illustrative and qualitative: the bars carry no numbers and are not a measurement.</span></figcaption>
+<figcaption id="cap-effort"><span class="fig-note">Fictional example of perceived effort, not a measured relationship. What someone achieves does not necessarily reveal how much effort it required. The bars are qualitative and carry no numbers.</span></figcaption>
 <details class="data"><summary>Show the five effort levels as text</summary>${`<div class="table-wrap"><table><caption class="visually-hidden">Person B's five illustrative effort levels. The outcome is the same at every level.</caption><thead><tr><th scope="col">Person B's effort</th><th scope="col">What it means</th></tr></thead><tbody>${rows}</tbody></table></div>`}<p class="small">Person A completes the task with moderate effort. In every row the outcome is the same.</p></details>
 ${downloads("effort")}</figure>`;
 }
 function conditionsDl() {
   const one = ["natural", "supported", "overloaded"].map((k) => `<a href="/downloads/${bySlug["conditions-" + k].slug}.svg" download>${k[0].toUpperCase() + k.slice(1)} (SVG)</a> <a href="/downloads/${bySlug["conditions-" + k].slug}.png" download><span class="visually-hidden">${k} </span>PNG</a>`).join(" <span aria-hidden=\"true\">·</span> ");
   return downloads("conditions").replace('<div class="fig-share">', `<p class="fig-dl">Or one condition: ${one}</p><div class="fig-share">`);
+}
+function sameAvgFig() {
+  const f = bySlug["same-average"], A = G.SAME_A, B = G.SAME_B, m = G.SAME_MEAN.toFixed(1);
+  const ST = [["even", "Even", A, "Pattern A, even: every rating sits close to the middle of the scale. The mean is " + m + "."], ["spiky", "Spiky", B, "Pattern B, spiky: some ratings are very high and others very low. The mean is also " + m + "."], ["compare", "Compare", B, "Both patterns add up to 32, so both have a mean of " + m + ". The averages match, the shapes do not."]];
+  const sets = Object.fromEntries(ST.map(([k, , v]) => [k, v]));
+  const btns = ST.map(([k, b], i) => `<button type="button" data-cond="${k}" aria-pressed="${i === 2}">${b}</button>`).join("");
+  const panels = ST.map(([k, b, , t]) => `<div class="wv-panel" data-cond-panel="${k}"><p class="vw-h">${b}</p><p>${esc(t)}</p></div>`).join("");
+  const tbl = table(["Rating", "Pattern A, even", "Pattern B, spiky"], [...A.map((v, i) => [G.SAME_LABELS[i], String(v), String(B[i])]), ["Total", "32", "32"], ["Arithmetic mean", m, m]], "Eight fictional ratings from 1, feels more demanding, to 7, feels easier, for two patterns. Both add up to 32 and have a mean of " + m);
+  return `<figure class="fig fig-wave wv-same" id="${f.id}" data-wave aria-labelledby="wv-same-h">
+<h3 class="fig-kicker" id="wv-same-h">Same average. Different patterns.</h3>
+<div class="wv-ctl"><div class="wv-seg" role="group" aria-label="Choose a pattern to show" data-cond-seg>${btns}</div>
+<button type="button" class="wv-switch" role="switch" aria-checked="true" data-avg-toggle><span class="wv-track" aria-hidden="true"><span class="wv-knob"></span></span>Show shared average</button></div>
+${W.waveSvgs({ id: "wv-same", title: "Same average, different patterns: two fictional sets of ratings with the same mean", desc: W.sameDesc(), sets, state: "compare", cmp: A, cmpStates: ["compare"], avg: G.SAME_MEAN, labels: G.SAME_LABELS, localSide: true })}
+<ul class="wv-legend"><li><span class="key key-bright" aria-hidden="true"></span>Pattern B, spiky</li><li><span class="key key-even" aria-hidden="true"></span>Pattern A, even</li><li><span class="key key-avg" aria-hidden="true"></span>Shared average ${m}</li></ul>
+<div class="wv-panels" aria-live="polite">${panels}</div>
+<figcaption id="cap-same"><span class="fig-lead">Two fictional sets of ratings can have the same arithmetic mean while showing very different patterns. A summary can be useful, but it does not describe every individual difference.</span> <span class="fig-note">Illustrative ratings only. These are not IQ scores, clinical data or results from a research study. ${W.SCALE_SAME}</span></figcaption>
+<details class="data"><summary>Show the two patterns as a table</summary>${tbl}</details>
+${downloads("same-average")}</figure>`;
 }
 function spikyFig({ compact = false, bare = false, dl = true } = {}) {
   const f = bySlug.spiky, id = compact ? "wv-spiky-c" : "wv-spiky";
@@ -310,7 +331,7 @@ function jsonld(meta) {
       founder: { "@type": "Person", name: "Sven Mulfinger", honorificPrefix: "Dr.", url: CFG.links.ndAbout.url },
       parentOrganization: { "@type": "Organization", name: "Neurodisruptors", url: CFG.links.ndHome.url } });
   }
-  graph.push({ "@type": meta.schemaType || "WebPage", "@id": url + "#webpage", url, name: meta.title, description: meta.description, inLanguage: "en-GB", isPartOf: { "@id": SITE + "/#website" } });
+  graph.push({ "@type": meta.schemaType || "WebPage", "@id": url + "#webpage", url, name: meta.title, description: meta.description, inLanguage: "en-GB", isPartOf: { "@id": SITE + "/#website" }, ...(meta.schemaType === "Article" ? { headline: meta.ogTitle || meta.title.split(" | ")[0], author: { "@type": "Person", name: meta.author, honorificPrefix: "Dr.", url: CFG.links.ndAbout.url }, publisher: { "@id": SITE + "/#organization" }, dateModified: meta.updated, datePublished: meta.updated, mainEntityOfPage: url } : {}) });
   for (const f of FIGURES.filter((x) => x.page === meta.path && !x.state)) graph.push({ "@type": "ImageObject", "@id": `${url}#${f.id}-image`, name: f.title, caption: f.title, contentUrl: `${SITE}/downloads/${f.slug}.png`, url: `${SITE}${f.page}#${f.id}`, encodingFormat: "image/png", inLanguage: "en-GB", creator: { "@type": "Person", name: "Sven Mulfinger", honorificPrefix: "Dr." }, representativeOfPage: false });
   if (meta.breadcrumb) graph.push({ "@type": "BreadcrumbList", itemListElement: meta.breadcrumb.map(([n, p], i) => ({ "@type": "ListItem", position: i + 1, name: n, item: SITE + p })) });
   return `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": graph })}</script>`;

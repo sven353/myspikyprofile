@@ -17,6 +17,11 @@ export const ACTIVITIES = [
 ];
 export const SPIKY = [7, 1, 6, 2, 7, 2, 6, 1];
 export const EVEN = [4.2, 3.8, 4.5, 4.0, 4.3, 3.7, 4.2, 3.9];
+// Stage 9: "Same average. Different patterns." Two fictional sets of ratings on the same 1 to 7 scale. Both sum to 32, so both have a mean of 4.0.
+export const SAME_A = [4, 4, 5, 3, 4, 5, 3, 4];
+export const SAME_B = [7, 1, 6, 2, 7, 2, 6, 1];
+export const SAME_LABELS = SAME_A.map((_, i) => `Activity ${i + 1}`);
+export const SAME_MEAN = SAME_A.reduce((a, b) => a + b, 0) / SAME_A.length;
 export const STATES = {
   natural: { label: "Natural", values: [6, 2, 6, 2, 7, 2, 6, 1], text: "How cognitive activities might feel under familiar, everyday conditions." },
   supported: { label: "Supported", values: [7, 4, 7, 3, 7, 4, 7, 3], text: "Appropriate support, sufficient recovery, autonomy and a suitable environment may make some activities feel more manageable." },
@@ -175,20 +180,20 @@ export function hiddenEffortGraph() {
 // Perspective illustrations
 // Stage 5: one shared state graph for the ADHD and autism examples (invented perceived ease, qualitative levels only).
 export const STATE_DATA = {
-  adhd: { labels: ["Start", "Plan", "Focus", "Switch", "Finish"], title: "One person, two task contexts: perceived ease across five steps",
-    series: [{ key: "a", label: "Interesting project", vals: [0.55, 0.75, 0.92, 0.5, 0.7] }, { key: "b", label: "Routine admin", vals: [0.1, 0.35, 0.42, 0.18, 0.3] }],
-    desc: "A line graph of invented perceived ease for one fictional person, Alex, across five separate steps: start, plan, focus, switch and finish. The vertical scale has three qualitative levels, demanding, mixed and easier. The interesting project line sits mostly in the mixed to easier range, highest at focus. The routine admin line, drawn dashed, sits mostly in the demanding range, lowest at start. The steps are separate activities, not a time series." },
+  adhd: { labels: ["Ideas", "Planning", "Starting", "Attention", "Switching", "Finishing"], title: "One person, two task contexts: perceived ease across six steps",
+    series: [{ key: "a", label: "Engaging project", vals: [0.9, 0.75, 0.55, 0.92, 0.5, 0.7] }, { key: "b", label: "Routine task", vals: [0.5, 0.35, 0.1, 0.42, 0.18, 0.3] }],
+    desc: "A line graph of invented perceived ease for one fictional person, Alex, across six separate steps: ideas, planning, starting, attention, switching and finishing. The vertical scale has three qualitative levels, demanding, mixed and easier. The engaging project line sits mostly in the mixed to easier range, highest at attention. The routine task line, drawn dashed, sits mostly in the demanding range, lowest at starting. The steps are separate activities, not a time series." },
   autism: { labels: ["Start", "Focus", "Noise", "Switch", "Finish"], title: "Writing a report in two environments: perceived ease across five steps",
     series: [{ key: "a", label: "Quiet, predictable", vals: [0.7, 0.85, 0.78, 0.6, 0.75] }, { key: "b", label: "Busy, changing", vals: [0.45, 0.3, 0.1, 0.25, 0.4] }],
     desc: "A line graph of invented perceived ease for one fictional person, Sam, writing the same report in two environments, across five separate steps: start, focus, noise, switch and finish. The vertical scale has three qualitative levels, demanding, mixed and easier. In the quiet, predictable environment the line sits in the easier range. In the busy, changing environment, drawn dashed, it sits mostly in the demanding range, lowest at noise. Invented experience, not a measured sensory response." },
 };
 export function stateGraph(key) {
-  const d = STATE_DATA[key], W = 560, H = 360, x0 = 118, x1 = 536, y0 = 70, y1 = 250, n = d.labels.length;
+  const d = STATE_DATA[key], W = 560, H = d.labels.length > 5 ? 384 : 360, x0 = 118, x1 = 536, y0 = 70, y1 = 250, n = d.labels.length;
   const sx = (i) => x0 + 24 + (i * (x1 - x0 - 48)) / (n - 1), sy = (v) => y1 - v * (y1 - y0);
   const [o, ...r] = open(W, H, d.title, d.desc, "gfx-graph state-graph");
   const levels = [["Easier", y0], ["Mixed", (y0 + y1) / 2], ["Demanding", y1]];
   const grid = levels.map(([t, y]) => `<line x1="${x0}" x2="${x1}" y1="${y}" y2="${y}" stroke="${C.rule}" stroke-dasharray="${t === "Mixed" ? "3 5" : "none"}"/><text x="${x0 - 12}" y="${y + 5}" text-anchor="end" font-size="16" fill="${C.ink}">${t}</text>`).join("");
-  const xl = d.labels.map((t, i) => `<text x="${sx(i)}" y="${y1 + 36}" text-anchor="middle" font-size="16" fill="${C.ink}">${t}</text>`).join("");
+  const xl = d.labels.map((t, i) => `<text x="${sx(i)}" y="${y1 + (n > 5 ? 34 + (i % 2) * 22 : 36)}" text-anchor="middle" font-size="${n > 5 ? 15 : 16}" fill="${C.ink}">${t}</text>`).join("");
   const ser = d.series.map((sr, k) => {
     const col = k ? C.ink : C.orange, p = sr.vals.map((v, i) => `${sx(i).toFixed(1)},${sy(v).toFixed(1)}`).join(" ");
     const mk = sr.vals.map((v, i) => k ? `<rect x="${(sx(i) - 6).toFixed(1)}" y="${(sy(v) - 6).toFixed(1)}" width="12" height="12" fill="${C.paper}" stroke="${col}" stroke-width="2.5"/>` : `<circle cx="${sx(i).toFixed(1)}" cy="${sy(v).toFixed(1)}" r="6.5" fill="${col}"/>`).join("");

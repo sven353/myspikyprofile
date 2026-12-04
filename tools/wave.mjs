@@ -2,7 +2,7 @@
 // One implementation for the homepage and the explainer. The renderer is the local port of the Neurodisruptors graph
 // source (src/assets/js/spiky-charts.js); the values and wording are My Spiky Profile's own (graphics.mjs).
 import fs from "node:fs";
-import { C, ACTIVITIES, SPIKY, EVEN, STATES, logoGroup } from "./graphics.mjs";
+import { C, ACTIVITIES, SPIKY, EVEN, STATES, SAME_A, SAME_B, SAME_LABELS, SAME_MEAN, logoGroup } from "./graphics.mjs";
 
 const mod = { exports: {} };
 new Function("module", fs.readFileSync(new URL("../src/assets/js/spiky-charts.js", import.meta.url), "utf8"))(mod);
@@ -20,11 +20,11 @@ const wavecfg = (extra = {}) => ({ layout: "wave", fs: 14.5, tfs: 12.5, labels: 
 const rowscfg = (extra = {}) => ({ layout: "rows", fs: 15, tfs: 13, labels: ACTIVITIES, yAxis: AXIS, clean: true, avoidLine: true, ...extra });
 
 // Pre-rendered markup, readable without JavaScript. data-* attributes let the browser redraw at the exact type size.
-export function waveSvgs({ id, title, desc, sets, state = "natural", cmp = null, cond = false, compact = false, localSide = false }) {
-  const vals = sets[state], extra = { ...(cmp ? { cmp } : {}), ...(localSide ? { localSide: true } : {}) };
+export function waveSvgs({ id, title, desc, sets, state = "natural", cmp = null, cmpStates = null, avg = null, avgLabel = "", cond = false, compact = false, localSide = false, labels = ACTIVITIES }) {
+  const vals = sets[state], showCmp = cmp && (!cmpStates || cmpStates.includes(state)), extra = { labels, ...(showCmp ? { cmp } : {}), ...(avg ? { avg, avgLabel } : {}), ...(localSide ? { localSide: true } : {}) };
   const one = (layout, cls, cfg) => {
     const r = render({ ...cfg, ...(cond && state !== "natural" ? { ref: sets.natural } : {}) }, vals);
-    return `<svg class="sig ${cls}" id="${id}-${layout}" viewBox="${r.viewBox}" role="img" aria-labelledby="${id}-${layout}-t" aria-describedby="${id}-${layout}-d" data-layout="${layout}" data-avoid-line${localSide ? " data-local-side" : ""}${cond ? " data-cond-chart" : ""} data-labels="${attr(ACTIVITIES)}" data-axis="${attr(AXIS)}" data-sets="${attr(sets)}"${cmp ? ` data-cmp="${attr(cmp)}"` : ""} data-state="${state}"><title id="${id}-${layout}-t">${esc(title)}</title><desc id="${id}-${layout}-d">${esc(desc)}</desc>${r.inner}</svg>`;
+    return `<svg class="sig ${cls}" id="${id}-${layout}" viewBox="${r.viewBox}" role="img" aria-labelledby="${id}-${layout}-t" aria-describedby="${id}-${layout}-d" data-layout="${layout}" data-avoid-line${localSide ? " data-local-side" : ""}${cond ? " data-cond-chart" : ""} data-labels="${attr(labels)}" data-axis="${attr(AXIS)}" data-sets="${attr(sets)}"${cmp ? ` data-cmp="${attr(cmp)}"` : ""}${cmpStates ? ` data-cmp-states="${attr(cmpStates)}"` : ""}${avg ? ` data-avg="${avg}" data-avg-label="${esc(avgLabel)}" data-avg-on` : ""} data-state="${state}"><title id="${id}-${layout}-t">${esc(title)}</title><desc id="${id}-${layout}-d">${esc(desc)}</desc>${r.inner}</svg>`;
   };
   return (compact ? "" : one("wave", "sig-desk", wavecfg(extra))) + one("rows", compact ? "sig-mob sig-always" : "sig-mob", rowscfg(extra));
 }
@@ -32,9 +32,9 @@ export const spikyDesc = () => `Perceived ease across eight activities, from 1, 
 export const condDesc = () => `Perceived ease across eight activities, from 1, feels more demanding, to 7, feels easier, under three conditions. ${Object.values(STATES).map((s) => `${s.label}: ${s.values.join(", ")}`).join(". ")}.`;
 
 // ---------- Standalone exports (dark canvas, embedded style, no external dependencies) ----------
-export const STYLE = `.sig-mid{stroke:rgba(245,242,236,.45);stroke-width:1;stroke-dasharray:6 7}.sig-line{fill:none;stroke:${C.bright};stroke-width:3;stroke-linejoin:round;stroke-linecap:round}.sig-dot{fill:${C.bright}}.sig-dot--valley{fill:${C.ink};stroke:${C.bright};stroke-width:2.5}.sig-plabel{font-family:${FONT};font-size:14px;font-weight:500;fill:#F2F0EB;paint-order:stroke;stroke:${C.ink};stroke-width:6px;stroke-linejoin:round}.sig-tick{font-family:${FONT};font-size:11px;fill:#B5B7B3}.sig-tick--t{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;fill:#D4D6D2}.sig-axisline{stroke:rgba(245,242,236,.3)}.sig-ref{fill:none;stroke:rgba(245,242,236,.7);stroke-width:1.75;stroke-dasharray:3 5;stroke-linecap:round}.sig-cmp__l{fill:none;stroke:#A7ABA8;stroke-width:2;stroke-linejoin:round}.sig-cmp__d{fill:${C.ink};stroke:#A7ABA8;stroke-width:1.5}`;
+export const STYLE = `.sig-mid{stroke:rgba(245,242,236,.45);stroke-width:1;stroke-dasharray:6 7}.sig-line{fill:none;stroke:${C.bright};stroke-width:3;stroke-linejoin:round;stroke-linecap:round}.sig-dot{fill:${C.bright}}.sig-dot--valley{fill:${C.ink};stroke:${C.bright};stroke-width:2.5}.sig-plabel{font-family:${FONT};font-size:14px;font-weight:500;fill:#F2F0EB;paint-order:stroke;stroke:${C.ink};stroke-width:6px;stroke-linejoin:round}.sig-tick{font-family:${FONT};font-size:11px;fill:#B5B7B3}.sig-tick--t{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;fill:#D4D6D2}.sig-axisline{stroke:rgba(245,242,236,.3)}.sig-ref{fill:none;stroke:rgba(245,242,236,.7);stroke-width:1.75;stroke-dasharray:3 5;stroke-linecap:round}.sig-cmp__l{fill:none;stroke:#A7ABA8;stroke-width:2;stroke-linejoin:round}.sig-cmp__d{fill:${C.ink};stroke:#A7ABA8;stroke-width:1.5}.sig-avg{stroke:#DCE4DA;stroke-width:2.25}.sig-avg__t{font-family:${FONT};font-size:14px;font-weight:600;fill:#DCE4DA;paint-order:stroke;stroke:${C.ink};stroke-width:5px}`;
 const key = (x, y, kind, label) => {
-  const line = kind === "ref" ? `<line x1="${x}" x2="${x + 34}" y1="${y}" y2="${y}" stroke="rgba(245,242,236,.8)" stroke-width="2" stroke-dasharray="3 5"/>` : kind === "cmp" ? `<line x1="${x}" x2="${x + 34}" y1="${y}" y2="${y}" stroke="#A7ABA8" stroke-width="2"/><circle cx="${x + 17}" cy="${y}" r="4" fill="${C.ink}" stroke="#A7ABA8" stroke-width="1.5"/>` : `<line x1="${x}" x2="${x + 34}" y1="${y}" y2="${y}" stroke="${C.bright}" stroke-width="3"/><circle cx="${x + 17}" cy="${y}" r="5" fill="${C.bright}"/>`;
+  const line = kind === "avg" ? `<line x1="${x}" x2="${x + 34}" y1="${y}" y2="${y}" stroke="#DCE4DA" stroke-width="2.5"/>` : kind === "ref" ? `<line x1="${x}" x2="${x + 34}" y1="${y}" y2="${y}" stroke="rgba(245,242,236,.8)" stroke-width="2" stroke-dasharray="3 5"/>` : kind === "cmp" ? `<line x1="${x}" x2="${x + 34}" y1="${y}" y2="${y}" stroke="#A7ABA8" stroke-width="2"/><circle cx="${x + 17}" cy="${y}" r="4" fill="${C.ink}" stroke="#A7ABA8" stroke-width="1.5"/>` : `<line x1="${x}" x2="${x + 34}" y1="${y}" y2="${y}" stroke="${C.bright}" stroke-width="3"/><circle cx="${x + 17}" cy="${y}" r="5" fill="${C.bright}"/>`;
   return `${line}<text x="${x + 44}" y="${y + 5}" font-size="16" fill="#ECEAE4">${esc(label)}</text>`;
 };
 function frame({ title, sub, foot, panels, legend = [] }) {
@@ -72,4 +72,13 @@ export function exportConditionState(k) {
   return frame({ title: `Same mind. ${st.label} conditions.`, sub: st.text + " " + SCALE,
     legend: [[60, "line", st.label], ...(k === "natural" ? [] : [[330, "ref", "Natural, for reference"]])],
     panels: [{ vals: st.values, cfg: k === "natural" ? { localSide: true } : { localSide: true, ref: STATES.natural.values } }], foot: CFOOT });
+}
+
+export const SCALE_SAME = "Scale from 1, feels more demanding, to 7, feels easier. The shared average sits on the midpoint of the scale.";
+export const sameDesc = () => `Eight fictional ratings on a scale from 1, feels more demanding, to 7, feels easier. Pattern A, even: ${SAME_A.join(", ")}. Pattern B, spiky: ${SAME_B.join(", ")}. Both patterns add up to 32, so both have an arithmetic mean of ${SAME_MEAN.toFixed(1)}.`;
+export function exportSameAverage() {
+  return frame({ title: "Same average. Different patterns.", sub: `Two fictional sets of ratings can have the same arithmetic mean while showing very different patterns. Both have a mean of ${SAME_MEAN.toFixed(1)}. ${SCALE_SAME}`,
+    legend: [[60, "line", "Pattern B, spiky"], [330, "cmp", "Pattern A, even"], [600, "avg", `Shared average ${SAME_MEAN.toFixed(1)}`]],
+    panels: [{ vals: SAME_B, cfg: { cmp: SAME_A, labels: SAME_LABELS, avg: SAME_MEAN, localSide: true } }],
+    foot: "Illustrative ratings only. These are not IQ scores, clinical data or results from a research study. A summary can be useful, but it does not describe every individual difference." });
 }

@@ -1,8 +1,8 @@
 [
   {
     "home": true,
-    "q": "What is a Spiky Profile?",
-    "a": "<p>A Spiky Profile describes an experience in which some cognitive activities feel considerably easier than others. These differences can coexist within the same mind and may help explain why particular activities require different levels of effort.</p>"
+    "q": "What is a spiky cognitive profile?",
+    "a": "<p>A spiky cognitive profile describes uneven strengths and difficulties across areas of cognition. It is a descriptive pattern, not a diagnosis. <a href=\"/research/\">Read the research behind it</a>.</p>"
   },
   {
     "q": "Is this a free online spiky profile test?",
@@ -40,8 +40,8 @@
     "a": "<p>Performance and effort are not the same. An activity may be familiar or manageable while still requiring considerable concentration, preparation, energy or recovery. Exploring that distinction can help you better understand your experience.</p>"
   },
   {
-    "q": "Can my profile change over time?",
-    "a": "<p>Your reported experiences may change with circumstances, health, energy, environment, support and other factors. A profile represents your reflections at a particular point in time rather than a permanent definition of who you are.</p>"
+    "q": "Can your spiky profile change?",
+    "a": "<p>Your experience of ease, effort and energy may vary with the task, environment, support and how you are feeling. This does not mean that a change in self-reported ease measures a change in underlying cognitive ability.</p>"
   },
   {
     "q": "What is the difference between My Spiky Profile and My Operating Profile?",
@@ -53,8 +53,8 @@
   },
   {
     "home": true,
-    "q": "Is this a scientifically validated psychometric test?",
-    "a": "<p>No. My Spiky Profile is a structured personal discovery experience informed by relevant concepts and research. It should not be presented as a validated psychometric or clinical instrument.</p>"
+    "q": "Is there a scientifically validated Spiky Profile test?",
+    "a": "<p>A spiky profile is a descriptive pattern rather than a standalone diagnosis. Standardised cognitive assessments can describe differences in performance. Our free discovery experience is a self-reflection tool, not a validated clinical assessment.</p>"
   },
   {
     "q": "Can I share my profile with a coach or psychologist?",
@@ -85,5 +85,13 @@
   {
     "q": "Is there a spiky profile template I can use on paper?",
     "a": "<p>Yes. The <a href=\"/spiky-profile-template/\">Spiky Profile template</a> has a blank reflection worksheet, a fictional example and instructions. It is free and needs no registration.</p>"
+  },
+  {
+    "q": "Can you have a spiky profile without ADHD or autism?",
+    "a": "<p>Yes. Cognitive abilities can vary within any individual. The pattern alone cannot establish whether someone has ADHD, autism or another condition. In one study of 197 adults without significant health problems, marked differences between test scores were common (<a href=\"/research/#ref-1\">Schretlen and colleagues, 2003</a>).</p>"
+  },
+  {
+    "q": "What is the difference between cognitive ability and perceived ease?",
+    "a": "<p>Cognitive ability concerns what someone can do under defined conditions. Perceived ease describes how manageable an activity feels to that person. The two are related concepts but are not interchangeable.</p>"
   }
 ]

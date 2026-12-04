@@ -32,6 +32,9 @@ const panel = (x, y, w, h, fill, stroke) => `<rect x="${x}" y="${y}" width="${w}
 const lines = (x, y, n, w, col, gap = 16, th = 6) => Array.from({ length: n }, (_, i) => `<rect x="${x}" y="${y + i * gap}" width="${i === n - 1 ? w * 0.6 : w}" height="${th}" rx="3" fill="${col}"/>`).join("");
 
 export const CARDS = [
+  { slug: "research", path: "/research/", alt: "A dark card with an orange and a sage line that share the same average but have different shapes, and the headline: Same average. Different patterns. The science behind Spiky Profiles.",
+    svg: () => card({ bg: T.ink, dark: true, fg: "#fff", head: "Same average. Different patterns.", width: 17, size: 62, sub: "The science behind Spiky Profiles",
+      art: graph({ vals: [7, 1, 6, 2, 7, 2, 6, 1], cmp: [4, 4, 5, 3, 4, 5, 3, 4], dark: true, x: 640, y: 190, w: 520 }).replace(/#A7ABA8/g, T.sage) }) },
   { slug: "home", path: "/", alt: "A dark card with an orange Spiky Profile graph and the question: Why can the difficult feel easy, and the easy feel impossible?",
     svg: () => card({ bg: T.ink, dark: true, fg: "#fff", head: "Why can the difficult feel easy, and the easy feel impossible?", width: 21, size: 50, sub: "Free personal discovery. Not a diagnostic assessment.", art: graph({ vals: SPIKY, dark: true, x: 640, y: 190, w: 520 }) }) },
   { slug: "what-is-a-spiky-profile", path: "/what-is-a-spiky-profile/", alt: "A sage card comparing a relatively even profile with a Spiky Profile, with the headline: Different strengths. Different challenges. One mind.",

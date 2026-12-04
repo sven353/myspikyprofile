@@ -58,6 +58,8 @@
     // Opt-in (cfg.band = [lo, hi]): a translucent reference band behind everything, the full plot width, no data points.
     if (cfg.band) o.push('<rect class="sig-band" x="' + left + '" y="' + cy(cfg.band[1]).toFixed(1) + '" width="' + (right - left) + '" height="' + (cy(cfg.band[0]) - cy(cfg.band[1])).toFixed(1) + '"/>');
     o.push('<line class="sig-mid" x1="' + left + '" x2="' + right + '" y1="' + mid.toFixed(1) + '" y2="' + mid.toFixed(1) + '"/>');
+    // Optional shared-average line (cfg.avg): a solid labelled line at the arithmetic mean of the two illustrative sets.
+    if (cfg.avg) o.push('<line class="sig-avg" x1="' + left + '" x2="' + right + '" y1="' + cy(cfg.avg).toFixed(1) + '" y2="' + cy(cfg.avg).toFixed(1) + '"/>');
     // Reference curve (for example Natural while Supported is shown): thin, grey, dashed, no markers.
     if (cfg.ref && cfg.ref.length === n) o.push('<polyline class="sig-ref" points="' + cfg.ref.map(function (v, i) { return cx(i).toFixed(1) + "," + cy(v).toFixed(1); }).join(" ") + '"/>');
     // Comparison curve (public redesign, Dec 2026): a more even illustrative profile, solid grey with small hollow markers.
@@ -185,6 +187,7 @@
     });
     if (cfg.band) o.push('<rect class="sig-band" x="' + hx(cfg.band[0]).toFixed(1) + '" y="' + (top - 4) + '" width="' + (hx(cfg.band[1]) - hx(cfg.band[0])).toFixed(1) + '" height="' + (y - 4 - top) + '"/>');
     o.push('<line class="sig-mid" x1="' + hx(4).toFixed(1) + '" x2="' + hx(4).toFixed(1) + '" y1="' + (top - 4) + '" y2="' + (y - 8) + '"/>');
+    if (cfg.avg) o.push('<line class="sig-avg" x1="' + hx(cfg.avg).toFixed(1) + '" x2="' + hx(cfg.avg).toFixed(1) + '" y1="' + (top - 4) + '" y2="' + (y - 8) + '"/>');
     if (refPts.length > 1) o.push('<polyline class="sig-ref" points="' + refPts.map(function (q) { return q[0].toFixed(1) + "," + q[1].toFixed(1); }).join(" ") + '"/>');
     if (cmpPts && cmpPts.length > 1) o.push('<g class="sig-cmp"><polyline class="sig-cmp__l" points="' + cmpPts.map(function (q) { return q[0].toFixed(1) + "," + q[1].toFixed(1); }).join(" ") + '"/>' + cmpPts.map(function (q) { return '<circle class="sig-cmp__d" cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="3.5"/>'; }).join("") + "</g>");
     o = o.concat(polylines(pts));
@@ -245,6 +248,7 @@
                  yAxis: J(svg, "data-axis", null), cmp: J(svg, "data-cmp", null), clean: true,
                  avoidLine: svg.hasAttribute("data-avoid-line"), localSide: svg.hasAttribute("data-local-side"), plotH: +svg.getAttribute("data-plot-h") || null };
     this.sets = J(svg, "data-sets", {});
+    this.cmpStates = J(svg, "data-cmp-states", null); this.avgVal = J(svg, "data-avg", null); this.avgLabel = svg.getAttribute("data-avg-label") || "";
     this.cur = this.sets[svg.getAttribute("data-state")].slice();
     this.raf = null;
     this.title = ["title", "desc"].map(function (t) { var e = svg.querySelector(t); return e ? e.outerHTML : ""; }).join("");
@@ -253,6 +257,8 @@
     var st = this.svg.getAttribute("data-state"), rk = this.svg.getAttribute("data-ref") || "natural";
     // The reference condition (Natural) is drawn as a dashed line in the other states unless Compare is switched off.
     this.cfg.ref = this.svg.hasAttribute("data-cond-chart") && st && st !== rk && !this.svg.hasAttribute("data-noref") && this.sets[rk] ? this.sets[rk] : null;
+    if (this.cmpStates) this.cfg.cmp = this.cmpStates.indexOf(st) > -1 ? J(this.svg, "data-cmp", null) : null;
+    this.cfg.avg = this.avgVal && this.svg.hasAttribute("data-avg-on") ? this.avgVal : null; this.cfg.avgLabel = this.avgLabel;
     fitType(this.svg, this.cfg);
     this.cfg.sideVals = this.tween || vals;  // label sides follow the target while a transition runs, so labels do not jump
     var r = render(this.cfg, vals);
@@ -286,6 +292,12 @@
       var on = sw.getAttribute("aria-checked") !== "true";
       sw.setAttribute("aria-checked", on ? "true" : "false");
       box.classList.toggle("wv-nocmp", !on);
+    });
+    var av = box.querySelector("[data-avg-toggle]");
+    if (av) av.addEventListener("click", function () {
+      var on = av.getAttribute("aria-checked") !== "true";
+      av.setAttribute("aria-checked", on ? "true" : "false");
+      charts.forEach(function (ch) { ch.svg.toggleAttribute("data-avg-on", on); ch.draw(ch.cur); });
     });
     var seg = box.querySelector("[data-cond-seg]");
     if (!seg) return;

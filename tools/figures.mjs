@@ -4,6 +4,7 @@
 // id: stable anchor on the host page. page: canonical host page. Alt text and caption live with the figure markup.
 export const FIGURES = [
   { key: "spiky", id: "fig-even-vs-spiky", slug: "spiky-profile-even-vs-uneven-cognitive-ease", title: "Every mind has its own shape", page: "/what-is-a-spiky-profile/", social: "what-is-a-spiky-profile" },
+  { key: "same-average", id: "fig-same-average-different-patterns", slug: "spiky-profile-same-average-different-patterns", title: "Same average. Different patterns.", page: "/what-is-a-spiky-profile/", social: "research" },
   { key: "conditions", id: "fig-operating-conditions", slug: "spiky-profile-operating-conditions-natural-supported-overloaded", title: "Same mind, different conditions", page: "/what-is-a-spiky-profile/", social: "operating-conditions" },
   { key: "conditions-natural", id: "fig-operating-conditions-natural", slug: "spiky-profile-operating-conditions-natural", title: "Same mind, different conditions: Natural", page: "/what-is-a-spiky-profile/", state: "natural" },
   { key: "conditions-supported", id: "fig-operating-conditions-supported", slug: "spiky-profile-operating-conditions-supported", title: "Same mind, different conditions: Supported", page: "/what-is-a-spiky-profile/", state: "supported" },

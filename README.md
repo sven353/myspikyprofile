@@ -3,7 +3,7 @@
 The public website for My Spiky Profile, part of the Neurodisruptors initiative by Dr. Sven Mulfinger.
 A static website with no database, no accounts, no forms, no analytics and no tracking cookies.
 The discovery experience itself runs on neurodisruptors.com; this site links to it from `/discover/`.
-Current stage: 8 (ecosystem architecture and sharing). Read the Permanent ecosystem architecture section first, then the Stage 8 section at the end for the latest handover.
+Current stage: 9 (research authority, SEO and GEO; baseline 799fcdc). Stage 9 section is at the end. Read the Permanent ecosystem architecture section first, then the Stage 8 section at the end for the latest handover.
 
 ## Permanent ecosystem architecture
 
@@ -300,3 +300,49 @@ A separate add-on (`assets/spiky/invite.js`) was prepared for the Neurodisruptor
 
 ### Stage 8 follow-up (baseline origin/main 7c1099a)
 The owner asked for the shortest possible path to the application. The footer link "Discover my profile" now also goes straight to `https://neurodisruptors.com/my-spiky-profile/`. No link on the way in leads through `/discover/` any more. `/discover/` stays indexable and in the sitemap as a landing page, linked from the footer as "Before you begin". Neurodisruptors remains untouched.
+
+## Stage 9: research authority, SEO and GEO
+
+Baseline: origin/main 799fcdc. The permanent architecture above is unchanged: every primary call to action still goes straight to the Neurodisruptors application, the ND repository was not touched, IndexNow, sharing, robots.txt and the homepage structure are intact.
+
+### Completed
+- New `/research/` page, "The science behind Spiky Profiles" (`src/pages/research.html`). Stripes: paper hero, sage, terracotta, blue, paper (selected publications with finding, limitation and original link), sage (links to figures), rust closing band with the existing direct call to action. Article and BreadcrumbList JSON-LD with the real author (Dr. Sven Mulfinger) and the update date. The page says it is not medically reviewed.
+- One contextual research link added to the homepage definition section (no new stripe), plus links from the explainer and FAQ.
+- New figure "Same average. Different patterns." in the explainer (`#fig-same-average-different-patterns`): Even, Spiky and Compare controls, a "Show shared average" switch, accessible table, SVG and PNG downloads, share, cite. Renderer extension in `src/assets/js/spiky-charts.js` (`cfg.avg`, `data-cmp-states`, `data-avg-toggle`).
+- Effort figure: same implementation, new hint, caption and reflection prompt on the explainer. No percentages.
+- ADHD figure: heading and text as specified, buttons Engaging project, Routine task and Compare, six rows (Ideas, Planning, Starting, Attention, Switching, Finishing). Existing values were kept; only Ideas (0.9 and 0.5) is new and invented. The research link is Miyake (distinct executive processes), not the numbers.
+- Autism, dyslexia and giftedness figures: short specified copy. Giftedness uses the existing NAGC twice-exceptionality reference. The spoken dyslexia format remains labelled as an illustration.
+- FAQ: the five specified answers (two reworded existing entries, one merged, two new). No FAQ rich-result eligibility is claimed.
+- Social card `research.png` (1200 x 630) in `tools/social.mjs`; `llms.txt` lists the page; sitemap and image sitemap include the page and the new figure.
+- IndexNow: `/research/` is now allowed as a public page (any other research path stays excluded) and the tests expect 17 URLs. 22 of 22 pass.
+
+### Source register
+Checked on 4 December 2026 against PubMed, the publisher or search records. Claims stay at abstract level.
+- Schretlen et al. (2003), JINS 9(6), 864 to 870. Verified: 197 adults after excluding 54 with significant health problems. Not a prevalence estimate or diagnostic threshold.
+- McGill, Dombrowski and Canivez (2018), J School Psychology 71, 108 to 121. Verified at abstract level. Full text not read, so no stronger claim is made.
+- Miyake et al. (2000), Cognitive Psychology 41(1), 49 to 100. Verified: 137 college students, shifting, updating and inhibition related but separable.
+- Dawson et al. (2007), Psychological Science 18(8), 657 to 662. Verified at abstract level; modest samples.
+- Taylor and Vestergaard (2022), Frontiers in Psychology 13, 889245. Verified. A hypothesis and theory article, shown as a perspective only.
+- Not published: Mayes and Calhoun (2006) could not be verified. A peer-reviewed twice-exceptionality source was not added beyond the existing NAGC page.
+- Neurodiversity Directory glossary: linked as further reading only. The page could not be fetched here, so its content and availability are unchecked. No text or graphics were used. No partnership or reciprocal link is assumed.
+
+### Datasets and component origins
+- Same average: A = 4, 4, 5, 3, 4, 5, 3, 4 and B = 7, 1, 6, 2, 7, 2, 6, 1 on the 1 to 7 scale; both sum to 32, mean 4.0. Labels Activity 1 to 8. Defined in `tools/graphics.mjs`.
+- Renderer: the ported Neurodisruptors `spiky-charts.js` (wave and rows layouts). The existing homepage and explainer even and spiky data are unchanged.
+
+### Keyword mapping (candidates, no verified search volumes)
+Homepage: free spiky profile test, online self-reflection. Explainer: spiky cognitive profile, uneven cognitive profile, meaning, examples. Research: spiky profile psychology, cognitive variability, evidence. FAQ: without diagnosis, test validity. Perspective pages: ADHD, autism, dyslexia, giftedness, twice-exceptionality. Template: printable PDF. Search Console, Bing or Keyword Planner data was not accessible, so nothing is invented.
+
+### Assets
+`src/assets/img/social/research.png`; `src/downloads/spiky-profile-same-average-different-patterns.png` and the SVG written by the build to `/downloads/`; `src/downloads/adhd-task-context-perceived-ease.png` regenerated.
+
+### Checks
+Build and release checks pass. `npm test` 22 of 22. Rendered-browser checks (Chromium, Playwright): 12 pages at 320, 390 and 1280 px with no overflow, no storage use, no external requests and no axe violations; graph states, average switch and mobile layout inspected visually. Not tested: keyboard arrows on the new selector beyond the shared code path, reduced motion and no-JS in a browser, DOI and PubMed link destinations by request, social card on LinkedIn.
+
+### Blockers
+None for the release. Open: verify Mayes and Calhoun and a peer-reviewed 2e source, and read the McGill full text, before adding claims.
+
+### Next steps
+1. Owner actions after deployment: inspect `/research/` and the explainer on production; submit the sitemap in Google Search Console and Bing Webmaster Tools; inspect and request indexing for `/research/`; check the IndexNow log; refresh the LinkedIn preview; monitor impressions. Pursue the Neurodiversity Directory collaboration separately.
+2. Add verified sources for the remaining perspective pages.
+3. Use real Search Console queries to refine titles.

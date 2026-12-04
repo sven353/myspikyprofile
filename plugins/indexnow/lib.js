@@ -19,6 +19,8 @@ const MAX_URLS_PER_REQUEST = 10000;
 const UA = "myspikyprofile-indexnow/1.0 (+https://myspikyprofile.com/)";
 // Defence in depth. The sitemap only ever lists public pages, but nothing on a research, admin or invitation path
 // may be submitted even if one were listed by mistake.
+// Stage 9: /research/ is the public "Research and evidence" article. Anything below it, and every other research path, stays excluded.
+const PUBLIC_EVIDENCE_PAGE = "/research/";
 const EXCLUDED_PATH = /(^|\/)(admin|research|nlos-research|lab-[^/]*|invit[^/]*|access-code|rc\d+)(\/|$)/i;
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -62,7 +64,7 @@ function readBuilt(publishDir, cfg) {
     try { u = new URL(loc); } catch { excluded.push({ url: loc, reason: "not a valid URL" }); continue; }
     if (u.origin !== cfg.siteUrl) why.push("not on the site host");
     if (u.search || u.hash) why.push("has a query string or fragment");
-    if (EXCLUDED_PATH.test(u.pathname)) why.push("private or research path");
+    if (EXCLUDED_PATH.test(u.pathname) && u.pathname !== PUBLIC_EVIDENCE_PAGE) why.push("private or research path");
     if (/^\/404(\.html|\/)?$/.test(u.pathname)) why.push("404 page");
     if (!why.length) {
       const file = path.resolve(pageFile(publishDir, u.pathname));
