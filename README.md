@@ -377,3 +377,35 @@ Do not report improved rankings or Images indexing until these show it.
 
 #### Known limitations
 Native file sharing depends on the browser and device. WebP covers the website images only. The portrait images have generous padding because they frame the landscape originals. Image search visibility depends on Google and cannot be forced.
+
+## Stage 10: editorial design system on What is a Spiky Profile
+
+Scope: `/what-is-a-spiky-profile/` only. No other page changes (the built HTML of the other 17 pages, the sitemap and `site.css` are byte-identical to the previous build).
+
+How it is contained
+- `src/assets/css/editorial.css` and `src/assets/js/editorial.js` load only on pages whose meta block sets `"ui": "editorial"`. The build then adds the `ed` class to `<body>` and links both files. Every rule is scoped to `body.ed`.
+- To roll the system out to another page later, add `"ui": "editorial"` to its meta block and use the `ed-*` layout classes. Nothing else needs to change.
+- Tokens: tonal gradients `--ed-paper`, `--ed-ink`, `--ed-terra`, `--ed-sage`, `--ed-blue` (each starts at the production token and ends one step deeper), `--ed-ease`, `--ed-line`.
+
+Components
+- Hero: split layout with the circular radar. The radar keeps `#fig-circular-radar-chart`, so the anchor, gallery links and image sitemap entries are unchanged. `radarGraph(true)` is a compact variant (larger text, stacked legend) shown below 700 px. `radarGraph()` and every download are unchanged.
+- Chapter navigation (`.ed-nav`): sticky, six chapters, active chapter via `aria-current="location"`, 2 px reading-progress line. Plain sticky links without JavaScript.
+- Reveal: `editorial.js` marks only below-the-fold elements with `data-rv` and reveals them once. Label 300 ms, heading 550 ms with a 14 px rise, paragraphs 500 ms with a 100 ms stagger, line graphs 1,100 ms wipe, effort bars 600 ms wipe, radar outline 900 ms with the fill following, state changes 300 ms. Nothing is armed under `prefers-reduced-motion`, without JavaScript or when IntersectionObserver is missing. Print shows everything.
+- Segmented controls: pill tracks for the matrix buttons and the pattern and condition switches (300 ms transition).
+- Matrix quadrants are focusable buttons (Enter and Space) kept in sync with the existing buttons, which remain as the accessible alternative. The matrix svg becomes `role="group"` for that reason.
+- Figure action bar (`.fig-bar`): Download, Cite and Share as native `<details>` panels. Files, citation text, structured data and public figure URLs are unchanged. Escape and outside clicks close a panel. Other pages keep the old "Download, cite or share this figure" disclosure.
+- Sharing moments: `{{share:recognise}}` ("Does this remind you of someone?", after Effort) and `{{share:worth}}` ("An insight worth sharing.", in the closing band). They share only the public page address, fixed wording and the public radar portrait image. No personal answers, scores or reports.
+- The gallery stays crawlable (`<img>`, alt text, srcset, sitemap entries) and becomes a scroll-snap row below 640 px.
+
+Content changes
+- The Shapes H2 is now "Two shapes, neither better". "Every mind has its own shape." is the hero statement.
+- The hero "Share this page" link was removed. Sharing sits in the two moments and in each figure's Share action.
+- Chapter labels (Shapes, Effort, Energy, Conditions, Action, Limits) were added above each chapter heading.
+
+Checks run (rendered Chromium, labelled as such)
+- 320, 390 and 1280 px: no horizontal overflow, no storage, no external requests, axe wcag2a, wcag2aa and best-practice clean.
+- Reduced motion: no element armed. No JavaScript: every heading visible, nav sticky, progress line hidden.
+- Quadrant keyboard control, nav click and active state, figure action panels and Escape.
+- Head (title, description, canonical, JSON-LD) identical to the previous build, no figure id removed, one h1, no duplicate ids, same tables and images.
+
+Not tested: real touch devices, real file sharing, Safari and Firefox rendering, screen readers, any claim about rankings or indexing.

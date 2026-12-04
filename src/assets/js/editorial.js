@@ -1,0 +1,84 @@
+/* Editorial layer: sticky chapter navigation, reading progress, scroll reveal and quadrant controls.
+   Loaded only on pages that opt in. Everything is an enhancement; the page is complete without it. No network requests, no storage. */
+(function () {
+  "use strict";
+  var d = document;
+  if (!d.body || !d.body.classList.contains("ed")) return;
+  var win = window, qa = function (s, r) { return Array.prototype.slice.call((r || d).querySelectorAll(s)); };
+  var reduce = win.matchMedia && win.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* chapter navigation and reading progress */
+  var nav = d.querySelector(".ed-nav");
+  if (nav) {
+    var links = qa("a", nav), secs = links.map(function (a) { return d.querySelector('section[aria-labelledby="' + a.hash.slice(1) + '"]'); });
+    var bar = nav.querySelector(".ed-prog"), main = d.getElementById("main"), cur = -2, tick = false, list = nav.querySelector("ul");
+    d.body.classList.add("js-nav");
+    var update = function () {
+      tick = false;
+      var line = Math.max(nav.offsetHeight + 24, win.innerHeight * 0.3), idx = -1;
+      secs.forEach(function (s, i) { if (s && s.getBoundingClientRect().top <= line) idx = i; });
+      if (idx !== cur) {
+        cur = idx;
+        links.forEach(function (a, i) { if (i === idx) a.setAttribute("aria-current", "location"); else a.removeAttribute("aria-current"); });
+        if (idx >= 0 && list && list.scrollWidth > list.clientWidth) { var a = links[idx]; list.scrollTo({ left: a.offsetLeft - (list.clientWidth - a.offsetWidth) / 2, behavior: reduce ? "auto" : "smooth" }); }
+      }
+      if (bar && main) {
+        var top = main.getBoundingClientRect().top + win.pageYOffset, span = main.offsetHeight - win.innerHeight;
+        bar.style.transform = "scaleX(" + Math.max(0, Math.min(1, span > 0 ? (win.pageYOffset - top) / span : 0)).toFixed(4) + ")";
+      }
+    };
+    var req = function () { if (!tick) { tick = true; win.requestAnimationFrame(update); } };
+    win.addEventListener("scroll", req, { passive: true }); win.addEventListener("resize", req); update();
+  }
+
+  /* scroll reveal: below-the-fold content only, runs once, nothing is held back */
+  if (!reduce && "IntersectionObserver" in win) {
+    try {
+      var vh = win.innerHeight, armed = [], below = function (el) { return el.getBoundingClientRect().top > vh * 0.95; };
+      var arm = function (el, kind, delay) { if (!el || el.hasAttribute("data-rv")) return; el.setAttribute("data-rv", kind); if (delay) el.style.setProperty("--rv-delay", delay + "ms"); armed.push(el); };
+      qa(".ed-label").forEach(function (e) { if (below(e)) arm(e, "label"); });
+      qa("main h2, .ed-moment-h, .ed-centre h3, .ed-note h3, .both-copy h3").forEach(function (e) { if (below(e)) arm(e, "head", 40); });
+      qa(".ed-centre, .ed-copy, .ed-note, .both-copy, .ed-moment").forEach(function (g) { if (!below(g)) return; qa(":scope > p", g).forEach(function (p, i) { arm(p, "para", 100 + Math.min(i, 4) * 100); }); });
+      qa(".aw-tile").forEach(function (e, i) { if (below(e)) arm(e, "card", (i % 2) * 100 + Math.floor(i / 2) * 100); });
+      ["fig-even-vs-spiky", "fig-same-average-different-patterns", "fig-operating-conditions"].forEach(function (id) {
+        var f = d.getElementById(id), g = f && (f.querySelector(".wv-gfx, .fig-gfx") || f.querySelector("svg") && f.querySelector("svg").parentElement);
+        if (g && g !== f && below(g)) arm(g, "wipe");
+      });
+      var ef = d.getElementById("fig-same-result-different-cost"), eg = ef && ef.querySelector("svg");
+      if (eg && below(eg)) arm(eg, "bars");
+      /* radar: outline and fill draw on load, because the hero shows it straight away */
+      var rg = d.querySelector("#fig-circular-radar-chart .fig-gfx");
+      if (rg) {
+        qa("svg", rg).forEach(function (rf) { var polys = qa("polygon", rf), sp = polys[polys.length - 1]; if (sp) { sp.setAttribute("pathLength", "1"); sp.classList.add("ed-draw"); qa('circle[r="6"]', rf).forEach(function (c) { c.classList.add("ed-dot"); }); } });
+        arm(rg, "radar");
+      }
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+      /* clipped elements keep a 3px sliver visible, so they can be observed with any-pixel visibility */
+      var io0 = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io0.unobserve(e.target); } }); }, { threshold: 0, rootMargin: "0px 0px -6% 0px" });
+      armed.forEach(function (el) { var k = el.getAttribute("data-rv"); (k === "wipe" || k === "bars" ? io0 : io).observe(el); });
+    } catch (err) { qa("[data-rv]").forEach(function (el) { el.removeAttribute("data-rv"); }); }
+  }
+
+  /* matrix quadrants as direct controls; the buttons beside the matrix stay as the accessible alternative */
+  var mx = d.getElementById("fig-ease-energy-matrix");
+  if (mx) {
+    var gs = qa("g[data-g]", mx);
+    qa("svg", mx).forEach(function (s) { if (s.querySelector("g[data-g]")) s.setAttribute("role", "group"); });
+    var pick = function (g) { var b = mx.querySelector('.sel-btn[data-key="' + g.getAttribute("data-g") + '"]'); if (b) b.click(); };
+    var sync = function () { gs.forEach(function (g) { var b = mx.querySelector('.sel-btn[data-key="' + g.getAttribute("data-g") + '"]'); if (b) g.setAttribute("aria-pressed", b.getAttribute("aria-pressed")); }); };
+    gs.forEach(function (g) {
+      var b = mx.querySelector('.sel-btn[data-key="' + g.getAttribute("data-g") + '"]');
+      g.setAttribute("tabindex", "0"); g.setAttribute("role", "button"); g.setAttribute("aria-label", b ? b.textContent : g.getAttribute("data-g"));
+      g.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(g); sync(); } });
+      g.addEventListener("click", function () { win.setTimeout(sync, 0); });
+    });
+    qa(".sel-btn", mx).forEach(function (b) { b.addEventListener("click", function () { win.setTimeout(sync, 0); }); });
+    sync();
+  }
+
+  /* figure action bar: Escape and outside click close an open panel */
+  var closeAll = function (except) { qa(".fb[open]").forEach(function (f) { if (f !== except) f.removeAttribute("open"); }); };
+  d.addEventListener("toggle", function (e) { if (e.target.classList && e.target.classList.contains("fb") && e.target.open) closeAll(e.target); }, true);
+  d.addEventListener("click", function (e) { if (!e.target.closest(".fb")) closeAll(null); });
+  d.addEventListener("keydown", function (e) { if (e.key !== "Escape") return; var o = d.querySelector(".fb[open]"); if (o) { o.removeAttribute("open"); var s = o.querySelector("summary"); if (s) s.focus(); } });
+})();

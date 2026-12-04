@@ -105,10 +105,20 @@ function shareMacro(kind) {
   if (kind === "page") return `<details class="share-pop"><summary>Share this page</summary>${shareBlock({ url: pageUrl, title: head, text: `Does this remind you of someone? ${head}.` })}</details>`;
   if (kind === "template") return `<details class="share-pop"><summary>Share the free worksheet</summary>${shareBlock({ url: pageUrl, title: head, text: "A free printable Spiky Profile worksheet for personal reflection, with a fictional example:" })}</details>`;
   if (kind === "invite") return `<div class="invite"><div><h3 class="invite-h">Different minds. Better conversations.</h3><p>What if someone close to you experiences the world differently? Discover your profiles independently and explore what you learn about each other.</p></div><details class="share-pop share-invite"><summary class="btn btn-secondary">Invite someone to discover their profile</summary>${shareBlock({ url: INVITE_URL, title: "Different minds. Better conversations.", text: INVITE_TEXT })}<p class="small">You choose who receives this link. Nothing about you, your answers or your results is shared.</p></details></div>`;
+  if (kind === "recognise" || kind === "worth") {
+    const t = kind === "recognise" ? ["Does this remind you of someone?", "Some people recognise the cost of an ordinary task in a sentence. Share this page with someone who might."] : ["An insight worth sharing.", "Different minds. Better conversations. Share this page, or the radar chart, with someone who might understand."];
+    const wrapIn = (h) => kind === "recognise" ? `<section class="section band-paper ed-moment-band"><div class="wrap">${h}</div></section>` : h;
+    return wrapIn(`<aside class="ed-moment ed-moment-${kind}" aria-labelledby="mom-${kind}"><h2 class="ed-moment-h" id="mom-${kind}">${t[0]}</h2><p>${t[1]}</p>${shareBlock({ url: pageUrl, title: head, text: `Finally, something that explains it. Does this remind you of someone? ${head}.`, image: `/downloads/${bySlug.radar.slug}-portrait.png` })}<p class="small">Only this public page address, this wording and a public image are shared. Nothing about you, your answers or your results.</p></aside>`);
+  }
   warn("unknown share macro " + kind); return "";
 }
-function downloads(name, label = "Download, cite or share this figure") {
+const ED = () => !!CURRENT && CURRENT.ui === "editorial"; // pages opted in to the editorial design system (editorial.css and editorial.js)
+function downloads(name, label = "Download, cite or share this figure", extra = "") {
   const base = `/downloads/${bySlug[name].slug}`, f = bySlug[name], url = `${SITE}${f.page}#${f.id}`, text = `Mulfinger, S. (2026). ${f.title}. My Spiky Profile. ${url}`;
+  if (ED()) {
+    const dl = `<p class="fig-dl">Download: <a href="${base}.svg" download>SVG</a> <span aria-hidden="true">·</span> <a href="${base}.png" download>PNG, high resolution</a>${f.portrait ? ` <span aria-hidden="true">·</span> <a href="${base}-portrait.png" download>Portrait, 1080 × 1350</a>` : ""}${f.social ? ` <span aria-hidden="true">·</span> <a href="/assets/img/social/${f.social}.png" download>Social graphic, 1200 × 630</a>` : ""}</p>${extra}`;
+    return `<div class="fig-bar" role="group" aria-label="Figure actions"><details class="fb"><summary>Download</summary><div class="fb-panel">${dl}</div></details><details class="fb"><summary>Cite</summary><div class="fb-panel"><p class="cite-text">${esc(text)}</p><button type="button" class="cite-copy" hidden>Copy citation</button></div></details><details class="fb"><summary>Share</summary><div class="fb-panel">${shareFig(f)}</div></details></div>`;
+  }
   return `<details class="fig-more"><summary>${label}</summary><div class="fig-more-in"><p class="fig-dl">Download: <a href="${base}.svg" download>SVG</a> <span aria-hidden="true">·</span> <a href="${base}.png" download>PNG, high resolution</a>${f.portrait ? ` <span aria-hidden="true">·</span> <a href="${base}-portrait.png" download>Portrait, 1080 × 1350</a>` : ""}${f.social ? ` <span aria-hidden="true">·</span> <a href="/assets/img/social/${f.social}.png" download>Social graphic, 1200 × 630</a>` : ""}</p><p class="cite-text">${esc(text)}</p><button type="button" class="cite-copy" hidden>Copy citation</button>${shareFig(f)}</div></details>`;
 }
 function gallery(compact) {
@@ -130,6 +140,7 @@ function figure(name, opts = {}) {
     "spiky-wide": () => spikyFig({ bare: true, dl: opts.dl }),
     "same-average": () => sameAvgFig(),
     radar: () => simple("radar", G.radarGraph(), "A Spiky Profile, seen as a circle.", "The same invented eight-activity pattern as the line graph, drawn as a circle. The grey dashed outline is a fictional, relatively even profile, not a population average. An educational illustration, not a result and not a chart from anyone's report.", true, "fig-narrow fig-radar"),
+    "radar-hero": () => simple("radar", G.radarGraph().replace('class="gfx gfx-graph"', 'class="gfx gfx-graph sig-desk"') + G.radarGraph(true).replace('class="gfx gfx-graph"', 'class="gfx gfx-graph sig-mob"'), "Every mind has its own shape.", "Perceived ease, not measured ability. The same invented pattern as the line graph below. The dashed outline is a fictional even profile, not a population average. An illustration, not a result.", true, "fig-radar fig-hero-radar"),
     gallery: () => gallery(false),
     "gallery-compact": () => gallery(true),
     compare: () => `<figure class="fig fig-compare"><div class="mini-pair"><div><p class="mini-h">Relatively even</p>${miniLine(G.EVEN, "grey")}</div><div><p class="mini-h">Spiky</p>${miniLine(G.SPIKY, "orange")}</div></div><figcaption><span class="fig-note">Illustrative shapes across the same eight activities. Neither shape is inherently better than the other.</span></figcaption></figure>`,
@@ -245,7 +256,8 @@ ${downloads("effort")}</figure>`;
 }
 function conditionsDl() {
   const one = ["natural", "supported", "overloaded"].map((k) => `<a href="/downloads/${bySlug["conditions-" + k].slug}.svg" download>${k[0].toUpperCase() + k.slice(1)} (SVG)</a> <a href="/downloads/${bySlug["conditions-" + k].slug}.png" download><span class="visually-hidden">${k} </span>PNG</a>`).join(" <span aria-hidden=\"true\">·</span> ");
-  return downloads("conditions").replace('<div class="fig-share">', `<p class="fig-dl">Or one condition: ${one}</p><div class="fig-share">`);
+  const extra = `<p class="fig-dl">Or one condition: ${one}</p>`;
+  return ED() ? downloads("conditions", undefined, extra) : downloads("conditions").replace('<div class="fig-share">', `${extra}<div class="fig-share">`);
 }
 function sameAvgFig() {
   const f = bySlug["same-average"], A = G.SAME_A, B = G.SAME_B, m = G.SAME_MEAN.toFixed(1);
@@ -277,9 +289,10 @@ ${W.waveSvgs({ id, title: "Every mind has its own shape: an illustrative Spiky P
 <details class="data"><summary>Show the graph as a table</summary>${tbl}</details>
 ${dl === false ? "" : downloads("spiky")}</figure>`;
 }
+const AWICO = ['<svg class="aw-ico" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><circle cx="14" cy="14" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 14c3-6 7-9 11-9s8 3 11 9c-3 6-7 9-11 9S6 20 3 14z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>', '<svg class="aw-ico" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><circle cx="14" cy="14" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M14 5v4M14 19v4M5 14h4M19 14h4" stroke="currentColor" stroke-width="1.5"/></svg>', '<svg class="aw-ico" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="19" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 23c0-4 3-6 7-6s7 2 7 6M16 23c0-3 2-5 5-5s4 2 4 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>', '<svg class="aw-ico" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><path d="M4 18c4-8 8-8 10-4s6 4 10-4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4 23h20" stroke="currentColor" stroke-width="1.5"/></svg>'];
 function relationshipsFig() {
   const f = bySlug.relationships, tag = ["Yourself", "Yourself", "Others", "Others"], row = ["Awareness", "Regulation", "Awareness", "Regulation"];
-  const tiles = G.FOUR.map(([t, d, e], i) => `<li class="aw-tile aw-${i % 2 ? "reg" : "aw"}"><p class="aw-tag">${tag[i]} · ${row[i]}</p><h4 class="aw-h">${esc(t)}</h4><p>${esc(d)}</p><p class="aw-ex"><span>Example</span> ${esc(e)}</p></li>`).join("");
+  const tiles = G.FOUR.map(([t, d, e], i) => `<li class="aw-tile aw-${i % 2 ? "reg" : "aw"}">${ED() ? AWICO[i] : ""}<p class="aw-tag">${tag[i]} · ${row[i]}</p><h4 class="aw-h">${esc(t)}</h4><p>${esc(d)}</p><p class="aw-ex"><span>Example</span> ${esc(e)}</p></li>`).join("");
   return `<figure class="fig fig-aware" id="${f.id}" aria-labelledby="aw-k">
 <h3 class="fig-kicker" id="aw-k">Understanding creates possibilities.</h3>
 <p class="aw-cols" aria-hidden="true"><span>Yourself</span><span>Others</span></p>
@@ -390,7 +403,7 @@ ${meta.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonica
 <link rel="preload" href="/assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css?v=${V}">
 <script src="/assets/js/site.js?v=${V}"></script>
-${meta.noindex ? "" : jsonld(meta)}
+${meta.ui === "editorial" ? `<link rel="stylesheet" href="/assets/css/editorial.css?v=${V}">\n<script src="/assets/js/editorial.js?v=${V}" defer></script>\n` : ""}${meta.noindex ? "" : jsonld(meta)}
 </head>`;
 }
 function crumbs(meta) {
@@ -415,7 +428,7 @@ for (const f of fs.readdirSync(SRC + "/pages").filter((x) => x.endsWith(".html")
   // Stage 8: every primary call to action goes straight to the Neurodisruptors application while discovery is public.
   // /discover/ stays as the educational landing page, linked from the footer and from text links.
   const direct = (t) => CFG.discovery.status !== "public" || meta.path === "/discover/" ? t : t.replace(/<a class="(btn[^"]*)" href="\/discover\/">([^<]*)<\/a>/g, (_, c, l) => `<a class="${c}" href="${esc(CFG.discovery.url)}" rel="noopener">${l}${extIcon}<span class="visually-hidden"> (continues on ${esc(CFG.discovery.host)})</span></a>`);
-  const html = direct(`${head(meta)}\n<body class="page-${meta.bodyClass || "default"}">\n${header(meta.nav)}\n<main id="main" tabindex="-1">\n${crumbs(meta)}\n${body}\n</main>\n${footer()}\n${body.includes("data-wave") ? `<script src="/assets/js/spiky-charts.js?v=${V}"></script>\n` : ""}</body>\n</html>\n`);
+  const html = direct(`${head(meta)}\n<body class="page-${meta.bodyClass || "default"}${meta.ui === "editorial" ? " ed" : ""}">\n${header(meta.nav)}\n<main id="main" tabindex="-1">\n${crumbs(meta)}\n${body}\n</main>\n${footer()}\n${body.includes("data-wave") ? `<script src="/assets/js/spiky-charts.js?v=${V}"></script>\n` : ""}</body>\n</html>\n`);
   const dest = meta.path === "/404" ? OUT + "/404.html" : OUT + meta.path + "index.html";
   fs.mkdirSync(path.dirname(dest), { recursive: true }); fs.writeFileSync(dest, html);
   pages.push({ meta, html, file: dest });
