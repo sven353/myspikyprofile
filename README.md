@@ -3,6 +3,7 @@
 The public website for My Spiky Profile, part of the Neurodisruptors initiative by Dr. Sven Mulfinger.
 A static website with no database, no accounts, no forms, no analytics and no tracking cookies.
 The discovery experience itself runs on neurodisruptors.com; this site links to it from `/discover/`.
+Current stage: 7 (SEO, GEO, social sharing). See the Stage 7 section at the end for the latest handover.
 
 ## How it works
 
@@ -34,6 +35,8 @@ wrong IndexNow key file.
 | `plugins/indexnow/` | Netlify build plugin that submits URLs to IndexNow after a production deploy |
 | `tools/indexnow.mjs`, `tools/test-indexnow.mjs` | Manual submission tool and the tests for the IndexNow integration. Not used by Netlify |
 | `tools/graphics.mjs` | Illustrative values and the non-wave illustrations (effort, hidden effort, matrix, Venn, dimensions, relationships) drawn as SVG |
+| `tools/social.mjs` | Definitions of the 1200 x 630 social cards (SVG). `tools/export-png.cjs` renders them to `src/assets/img/social/` |
+| `src/assets/img/social/` | The rendered social cards, one PNG per page plus two figure cards |
 | `tools/wave.mjs` | Build-time wave graphs and their SVG exports. Loads `spiky-charts.js` so the pre-rendered SVG and the browser redraw are identical |
 | `tools/export-png.cjs`, `tools/make-logos.py` | Developer tools that render PNGs and logo outlines. Not used by Netlify |
 
@@ -163,3 +166,94 @@ Extract the Stage 6 ZIP and upload its contents to the repository root of myspik
 3. Add a visible reference-line label to the Supported and Overloaded graphs if the crossing labels bother readers.
 4. Recheck external references and the date of last verification in `references.json`.
 5. Remove the legacy `spikyGraph` code once the social image is redrawn from the shared renderer.
+
+## Stage 7: SEO, GEO, social cards and sharing
+
+Stage 7, December 2026. Baseline: origin/main 781971f (Stage 6, uploaded by the owner). Suggested commit message: "Stage 7: SEO titles, social cards and a shared sharing component".
+
+### Completed
+- Titles and descriptions rewritten for the search clusters below. The homepage, explainer and template use the titles recommended in the brief. The word test appears in titles and visible intros only next to the non-diagnostic wording; every description of a test page says it is not a diagnostic test.
+- Perspective pages have unique titles that pair "Spiky Profile" with the topic and descriptions that mention a fictional example and that it is not a diagnosis.
+- Thirteen social cards at 1200 x 630 (eleven pages and two figure cards). Every indexable page now has Open Graph title, description, URL, image, width, height, type and alt text, and Twitter/X large-image card tags (title, description, image, image alt). Pages without a card (FAQ, About, Accessibility, Privacy, Terms) keep the original `og-image.png`.
+- One reusable sharing component: LinkedIn, WhatsApp with an editable message, Email, Copy link, native device sharing and Invite a friend. Plain links, no SDK, no widget, no tracking, no storage. The three link buttons work without JavaScript; native sharing and Copy link appear when the browser supports them. If copying fails the status line shows the link.
+- Share this insight sits beside Download and Cite in the figure panel. It shares the public page address with the figure anchor. The hidden-effort, operating-conditions and even-vs-spiky figures also offer the matching social graphic as a download.
+- Build release checks now also verify, per indexable page, that the og:image is an absolute URL on this site, exists and is 1200 x 630, matches twitter:image, has alt text and that og:url matches the canonical.
+- Fixed while testing: the Stage 5 example headings on the perspective pages were h3 directly under the h1 (now h2), and muted text on terracotta bands had a contrast ratio of 4.3 once the download panels were open.
+
+### Reused components and origins
+- Figure registry (`tools/figures.mjs`, new optional `social` field), `downloads()` and the cite-copy pattern in `tools/build.mjs` and `site.js`, the Stage 6 graph renderer (`tools/wave.mjs`, ported from the Neurodisruptors `spiky-charts.js`), the logo group and colour tokens in `tools/graphics.mjs`, and the existing details and button styles in `site.css`.
+- Social cards use the shared renderer and the unchanged illustrative datasets (SPIKY, EVEN and the three STATES). No new data.
+
+### SEO keyword-to-page mapping
+These are observed search suggestions, not verified volumes. No traffic, difficulty or cost figures are claimed.
+
+| Search cluster | Primary page | Supporting pages |
+| --- | --- | --- |
+| Spiky profile test, free spiky profile test, spiky profile test online | `/` | `/discover/`, `/how-it-works/` |
+| What is a spiky profile, spiky profile examples | `/what-is-a-spiky-profile/` | `/`, `/faq/` |
+| Spiky profile template | `/spiky-profile-template/` | `/what-is-a-spiky-profile/` |
+| Spiky profile ADHD | `/understand-your-mind/adhd/` | `/understand-your-mind/` |
+| Spiky profile autism | `/understand-your-mind/autism/` | `/understand-your-mind/` |
+| Spiky profile dyslexia | `/understand-your-mind/dyslexia/` | `/understand-your-mind/` |
+| Spiky profile giftedness | `/understand-your-mind/giftedness/` | `/understand-your-mind/` |
+| Spiky profile neurodivergence | `/understand-your-mind/` | the four perspective pages |
+
+Titles now live: homepage "Free Spiky Profile Test | Discover How Your Mind Works", explainer "What Is a Spiky Profile? Examples & Interactive Graphs", template "Free Spiky Profile Template | Printable PDF & Example". Canonical URLs are unchanged and no page is canonicalised to the other domain.
+
+### Social card inventory
+All in `src/assets/img/social/`, defined in `tools/social.mjs`, rendered by `tools/export-png.cjs`.
+- `home.png` (/), `what-is-a-spiky-profile.png`, `how-it-works.png`, `understand-your-mind.png`, `adhd.png`, `autism.png`, `dyslexia.png`, `giftedness.png`, `spiky-profile-template.png`, `for-coaches.png` (For professionals), `discover.png` (the /discover/ entry page).
+- Figure cards: `hidden-effort.png` and `operating-conditions.png`. The even-vs-spiky figure reuses `what-is-a-spiky-profile.png`.
+- The perspective cards use fictional illustrations and the line "There is no single ... profile". To change a card edit `tools/social.mjs`, then run the PNG pipeline below.
+
+### Sharing component: locations and integration points
+- Markup: `shareBlock`, `shareFig` and `shareMacro` in `tools/build.mjs`. Placeholders: `{{share:page}}`, `{{share:template}}`, `{{share:invite}}`. Behaviour: the Stage 7 block in `src/assets/js/site.js`. Styles: the Stage 7 block at the end of `src/assets/css/site.css`.
+- Homepage: the invitation "Different minds. Better conversations." sits at the end of the recognition section, so the page grows by one compact row. It opens the share options and shares `https://myspikyprofile.com/discover/`. To point invitations at the discovery application instead, add `"share": {"inviteUrl": "..."}` to `site.config.json`.
+- Explainer and the four perspective pages: a "Share this page" disclosure in the hero, plus Share this insight on every figure.
+- Template page: "Share the free worksheet" in the hero and Share this insight on both worksheet figures.
+- Footer: no global share action. It was judged not useful and would repeat the page-level actions.
+- Privacy: shared text is fixed copy and public page addresses only. No answers, scores, reports, health information or identifiers are read or shared. No contact lists, referral tracking or registration. There are no analytics on this site, so no aggregate sharing events exist. None were added.
+
+### Discovery completion screen: not implemented
+The discovery application is in the Neurodisruptors repository (`assets/spiky/app7.js`, final screens and `celebrate.js`) and that repository must not change in this delivery. Integration point: the results and final-report screens in `app7.js`. Add a single "You've explored your mind. Who else would you like to understand better?" block with a link or Web Share call using the same fixed text and the URL `https://myspikyprofile.com/discover/`, and keep it free of anything from the participant's session. The component here (`shareBlock`) can be mirrored in a few lines of plain JavaScript. Nothing was changed there.
+
+### Recommended Neurodisruptors SEO changes (not applied)
+Audit of the repository at main 784ce88, read only.
+- No page on neurodisruptors.com links to myspikyprofile.com. Add one contextual link from `/spiky-profile/` (what it is, examples) and one from the framework page to the matching MSP pages, so the two sites support each other.
+- Intent overlap: `/spiky-profile/` ("What Is a Spiky Profile? | Neurodisruptors"), `/my-spiky-profile/` ("My Spiky Profile: free self-assessment | Neurodisruptors") and the homepage description ("Discover your Spiky Profile...") all target personal discovery, which MSP now owns. Reposition `/spiky-profile/` toward the term as used in leadership and work, with a link to MSP for the plain definition and examples. Keep `/my-spiky-profile/` as the discovery application entry and avoid "free spiky profile test" wording in its title.
+- Neurodisruptors should own framework, non-linear thinking, leadership and application queries. Do not canonicalise between the domains.
+- Neurodisruptors pages use `.jpg` share images. A page-specific card for `/spiky-profile/` and `/framework/` would help social previews.
+- `llms.txt` there could point to the MSP definition and perspective pages as the personal-discovery source.
+
+### Build and validation (performed on 4 December 2026)
+- `node tools/build.mjs`: 17 pages, 142 files, all release checks passed, including the new social image checks, duplicate title and description checks, internal links, anchors and the IndexNow key file.
+- `npm test`: 22 passed, 0 failed.
+- Rendered-browser checks in headless Chromium at 320, 390 and 1280px on eleven pages (home, explainer, template, four perspectives, understand-your-mind, discover, how-it-works, for-coaches) with share panels and download panels open: no horizontal overflow, no axe violations, no requests to other hosts, no storage.
+- Sharing component, tested on the homepage: keyboard order (Share, LinkedIn, WhatsApp, Email, Copy link) with visible focus, Enter opens the disclosure, Copy link writes the public URL, native sharing receives the fixed title, text and URL. The LinkedIn, WhatsApp and Email links were read back and are correctly encoded. This is technical validation. No social platform was contacted.
+- The social cards were viewed as a contact sheet and each file was confirmed to be 1200 x 630.
+
+### Blockers and limitations
+- Social platform caches were not validated and cannot be from here. Facebook, LinkedIn and X may show the old image until their caches refresh.
+- Not tested on real phones, with a screen reader or with true native share sheets (native sharing was exercised with a stub).
+- The discovery completion screen is not done (see above).
+- The `og-image.png` fallback remains for five utility pages.
+
+### Remaining post-deployment checks
+1. Open each page's card URL on production and confirm HTTP 200 and `image/png`.
+2. Run the live URLs through the LinkedIn Post Inspector and the Facebook Sharing Debugger, and paste one into X, to refresh caches and confirm the previews. Fragment URLs do not get their own preview.
+3. Check the three new titles in a live search result snippet after the next crawl. Do not expect immediate changes.
+4. Confirm the IndexNow plugin log shows the updated pages after the deploy.
+5. Try the share links on a real phone (WhatsApp, native sheet) and on a desktop with mail configured.
+
+### PNG pipeline
+`BOOTSTRAP=1 node tools/build.mjs && node tools/export-png.cjs && node tools/build.mjs`, then restore the ADHD, autism, dyslexia and giftedness PNGs and the template PDF with `git checkout` if they changed, because they are not deterministic.
+
+### Deployment
+Extract the Stage 7 ZIP and upload its contents to the repository root of myspikyprofile on branch main. Netlify builds, runs the release checks and the IndexNow plugin. No deletions are required.
+
+### Next steps, in priority order
+1. Add the sharing action to the discovery completion screen in the Neurodisruptors repository, using the integration point above.
+2. Apply the Neurodisruptors recommendations, starting with the cross links and the repositioned `/spiky-profile/`.
+3. After the first crawl, review which clusters appear in Search Console and adjust titles by what is observed.
+4. Consider a card for the FAQ and About pages.
+5. Real-device and screen reader pass on the sharing component.

@@ -727,3 +727,31 @@ main a:not(.btn):hover { text-decoration-thickness: 1px; }
 .page-wis dl.facts > div { grid-template-columns: 1fr; }
 @media (min-width: 56rem) { .page-wis dl.facts { grid-template-columns: repeat(3, 1fr); gap: var(--s6); border-top: 0; } .page-wis dl.facts > div { border: 0; border-top: 1.5px solid var(--ink); padding-top: var(--s3); } }
 .page-wis .effort-scale { color: var(--ink); }
+
+/* Stage 7: sharing. One compact component; plain links, no widget. */
+.share-list { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; margin: var(--s2) 0 0; }
+.share-act { font: inherit; font-size: var(--fs-s); display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding: .4rem 1rem; background: var(--white); color: var(--ink); border: 1px solid var(--ink); text-decoration: none; cursor: pointer; }
+.share-act[hidden] { display: none; }
+.share-act:hover { background: var(--ink); color: #fff; }
+.share-status { min-height: 1.4em; margin: .35rem 0 0; font-size: var(--fs-s); color: var(--muted-2); }
+.share-pop { margin: var(--s2) 0 0; font-size: var(--fs-s); }
+.share-pop > summary { cursor: pointer; min-height: 44px; display: inline-flex; align-items: center; color: var(--orange-strong); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
+.share-pop > summary.btn { text-decoration: none; color: var(--ink); list-style: none; }
+.share-pop > summary.btn::-webkit-details-marker { display: none; }
+.fig-share { margin: var(--s3) 0 0; padding-top: var(--s2); border-top: 1px solid var(--rule); }
+.fig-share .fig-dl { margin: 0; }
+.invite { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: var(--s4); align-items: start; margin-top: var(--s5, 2.5rem); padding-top: var(--s4); border-top: 1px solid rgba(34,38,37,.2); }
+.invite-h { font-size: var(--fs-l, 1.35rem); margin: 0 0 var(--s2); }
+.invite p { margin: 0; max-width: 40rem; }
+.share-invite { margin: 0; }
+.invite .share-invite .small { margin: var(--s2) 0 0; }
+.dark .share-act, .fig-wave .share-act { background: transparent; color: #fff; border-color: #fff; }
+.dark .share-act:hover, .fig-wave .share-act:hover { background: #fff; color: var(--ink); }
+.dark .share-status, .fig-wave .share-status { color: var(--on-ink, #C9CBC7); }
+.dark .share-pop > summary, .fig-wave .share-pop > summary, .dark .fig-share { color: #F6C7A8; border-top-color: rgba(255,255,255,.25); }
+.band-terra .share-pop > summary, .band-sage .share-pop > summary, .band-blue .share-pop > summary { color: #943B17; }
+.band-terra .fig-share, .band-sage .fig-share, .band-blue .fig-share { border-top-color: rgba(34,38,37,.2); }
+.page-hero .share-pop { margin-top: var(--s2); }
+@media (max-width: 699px) { .invite { grid-template-columns: 1fr; } .share-invite > summary.btn { width: 100%; justify-content: center; } }
+@media (prefers-reduced-motion: reduce) { .share-act { transition: none; } }
+.band-terra .fig-more-in, .band-terra .fig-more-in .fig-dl, .band-terra table th, .band-terra table td { color: var(--ink); }

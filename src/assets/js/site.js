@@ -108,6 +108,24 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 
+  // Stage 7: sharing. The links work without JavaScript. This adds native sharing and Copy link where the browser supports them.
+  // Only the public page address and fixed text are used. Nothing is sent anywhere by this script.
+  document.querySelectorAll("[data-share]").forEach(function (box) {
+    var url = box.getAttribute("data-url"), title = box.getAttribute("data-title"), text = box.getAttribute("data-text");
+    var nat = box.querySelector("[data-share-native]"), cp = box.querySelector("[data-share-copy]"), st = box.querySelector(".share-status");
+    function say(t) { st.textContent = t; clearTimeout(box._t); box._t = setTimeout(function () { st.textContent = ""; }, 4000); }
+    if (nat && navigator.share) {
+      nat.hidden = false;
+      nat.addEventListener("click", function () { navigator.share({ title: title, text: text, url: url }).catch(function () {}); });
+    }
+    if (cp && navigator.clipboard && navigator.clipboard.writeText) {
+      cp.hidden = false;
+      cp.addEventListener("click", function () {
+        navigator.clipboard.writeText(url).then(function () { say("Link copied."); }, function () { say("Could not copy. The link is " + url); });
+      });
+    }
+  });
+
   // Stage 5: invented-example viewer. Buttons switch the visible line or highlight a row. Nothing is stored or sent.
   document.querySelectorAll("[data-vw]").forEach(function (box) {
     var btns = Array.prototype.slice.call(box.querySelectorAll(".vw-btn")), kind = box.getAttribute("data-kind"), reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

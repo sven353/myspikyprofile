@@ -4,6 +4,7 @@
 import fs from "node:fs"; import path from "node:path"; import { fileURLToPath } from "node:url";
 import * as G from "./graphics.mjs";
 import * as W from "./wave.mjs";
+import { CARDS } from "./social.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."), SRC = ROOT + "/src", OUT = ROOT + "/public";
 const CFG = JSON.parse(fs.readFileSync(ROOT + "/site.config.json", "utf8"));
@@ -83,9 +84,30 @@ const DL = {
   "template-example": ["Reflection worksheet, fictional example", () => G.exportWorksheet(true)],
   journey: ["A professional discovery journey", () => G.exportSimple(G.journeyGraph, "From recognition to application.", "A professional discovery journey: recognition, understanding, reflection, application.", "An educational framework.", 1000)],
 };
-function downloads(name, label = "Download or cite this figure") {
+// ---------- Stage 7: sharing ----------
+// One component. Plain links and native platform URLs only: no SDK, no widget, no tracking. The links work without JavaScript;
+// site.js adds Copy link and native sharing where the browser supports them. Only public page URLs and fixed text are shared.
+let CURRENT = null;
+const INVITE_URL = (CFG.share && CFG.share.inviteUrl) || `${SITE}/discover/`;
+const INVITE_TEXT = "What if you and I experience the world differently? I explored my own Spiky Profile, a free self-reflection on what feels easy, what takes effort and what gives energy. Have a look:";
+function shareBlock({ url, text, title, subject }) {
+  const u = encodeURIComponent(url), tt = encodeURIComponent(subject || title), body = encodeURIComponent(`${text} ${url}`);
+  const a = (href, label, name, ext = true) => `<li><a class="share-act" href="${href}"${ext ? ' target="_blank" rel="noopener noreferrer"' : ""} aria-label="${name}${ext ? " (opens in a new tab)" : ""}">${label}</a></li>`;
+  return `<div class="share" data-share data-url="${esc(url)}" data-title="${esc(title)}" data-text="${esc(text)}"><ul class="share-list"><li><button type="button" class="share-act" data-share-native hidden aria-label="Share using your device">Share</button></li>${a(`https://www.linkedin.com/sharing/share-offsite/?url=${u}`, "LinkedIn", "Share on LinkedIn")}${a(`https://wa.me/?text=${body}`, "WhatsApp", "Share on WhatsApp")}${a(`mailto:?subject=${tt}&body=${body}`, "Email", "Share by email", false)}<li><button type="button" class="share-act" data-share-copy hidden aria-label="Copy link to clipboard">Copy link</button></li></ul><p class="share-status" role="status" aria-live="polite"></p></div>`;
+}
+function shareFig(f) {
+  return `<div class="fig-share"><p class="fig-dl">Share this insight:</p>${shareBlock({ url: `${SITE}${f.page}#${f.id}`, title: f.title, text: `${f.title}. An illustration from My Spiky Profile.` })}</div>`;
+}
+function shareMacro(kind) {
+  const m = CURRENT || {}, pageUrl = SITE + (m.path || "/"), head = (m.title || "").split(" | ")[0];
+  if (kind === "page") return `<details class="share-pop"><summary>Share this page</summary>${shareBlock({ url: pageUrl, title: head, text: `Worth a look: ${head}.` })}</details>`;
+  if (kind === "template") return `<details class="share-pop"><summary>Share the free worksheet</summary>${shareBlock({ url: pageUrl, title: head, text: "A free printable Spiky Profile worksheet for personal reflection, with a fictional example:" })}</details>`;
+  if (kind === "invite") return `<div class="invite"><div><h3 class="invite-h">Different minds. Better conversations.</h3><p>What if someone close to you experiences the world differently? Discover your profiles independently and explore what you learn about each other.</p></div><details class="share-pop share-invite"><summary class="btn btn-secondary">Invite someone to discover their profile</summary>${shareBlock({ url: INVITE_URL, title: "Different minds. Better conversations.", text: INVITE_TEXT })}<p class="small">You choose who receives this link. Nothing about you, your answers or your results is shared.</p></details></div>`;
+  warn("unknown share macro " + kind); return "";
+}
+function downloads(name, label = "Download, cite or share this figure") {
   const base = `/downloads/${bySlug[name].slug}`, f = bySlug[name], url = `${SITE}${f.page}#${f.id}`, text = `Mulfinger, S. (2026). ${f.title}. My Spiky Profile. ${url}`;
-  return `<details class="fig-more"><summary>${label}</summary><div class="fig-more-in"><p class="fig-dl">Download: <a href="${base}.svg" download>SVG</a> <span aria-hidden="true">·</span> <a href="${base}.png" download>PNG, high resolution</a></p><p class="cite-text">${esc(text)}</p><button type="button" class="cite-copy" hidden>Copy citation</button></div></details>`;
+  return `<details class="fig-more"><summary>${label}</summary><div class="fig-more-in"><p class="fig-dl">Download: <a href="${base}.svg" download>SVG</a> <span aria-hidden="true">·</span> <a href="${base}.png" download>PNG, high resolution</a>${f.social ? ` <span aria-hidden="true">·</span> <a href="/assets/img/social/${f.social}.png" download>Social graphic, 1200 × 630</a>` : ""}</p><p class="cite-text">${esc(text)}</p><button type="button" class="cite-copy" hidden>Copy citation</button>${shareFig(f)}</div></details>`;
 }
 function table(head, rows, caption) {
   return `<div class="table-wrap"><table><caption class="visually-hidden">${esc(caption)}</caption><thead><tr>${head.map((h) => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr><th scope="row">${esc(r[0])}</th>${r.slice(1).map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
@@ -118,7 +140,7 @@ function figure(name, opts = {}) {
 }
 function tplFigure(name, title, note, pdf) {
   const f = bySlug[name], base = `/downloads/${f.slug}`;
-  return `<figure class="fig fig-wide fig-tpl" id="${f.id}"><p class="fig-kicker">${esc(title)}</p><img src="${base}.png" width="1200" height="900" loading="lazy" decoding="async" alt="${esc(name === "template-blank" ? "A blank Spiky Profile reflection worksheet listing eight cognitive activities, each with a row of seven empty circles from 1, feels more demanding, to 7, feels easier, and three empty boxes for energy: gives, neutral or drains." : "A fictional example of the reflection worksheet. One filled circle per activity joins up to form an uneven line, with energy marked as gives, neutral or drains for each activity.")}"><figcaption><span class="fig-note">${esc(note)}</span></figcaption><details class="fig-more"><summary>Download or cite this figure</summary><div class="fig-more-in"><p class="fig-dl">Download: <a href="${base}.svg" download>SVG</a> <span aria-hidden="true">·</span> <a href="${base}.png" download>PNG</a>${pdf ? ` <span aria-hidden="true">·</span> <a href="${base}.pdf" download>PDF</a>` : ""}</p><p class="cite-text">${esc(`Mulfinger, S. (2026). ${f.title}. My Spiky Profile. ${SITE}${f.page}#${f.id}`)}</p><button type="button" class="cite-copy" hidden>Copy citation</button></div></details></figure>`;
+  return `<figure class="fig fig-wide fig-tpl" id="${f.id}"><p class="fig-kicker">${esc(title)}</p><img src="${base}.png" width="1200" height="900" loading="lazy" decoding="async" alt="${esc(name === "template-blank" ? "A blank Spiky Profile reflection worksheet listing eight cognitive activities, each with a row of seven empty circles from 1, feels more demanding, to 7, feels easier, and three empty boxes for energy: gives, neutral or drains." : "A fictional example of the reflection worksheet. One filled circle per activity joins up to form an uneven line, with energy marked as gives, neutral or drains for each activity.")}"><figcaption><span class="fig-note">${esc(note)}</span></figcaption><details class="fig-more"><summary>Download, cite or share this figure</summary><div class="fig-more-in"><p class="fig-dl">Download: <a href="${base}.svg" download>SVG</a> <span aria-hidden="true">·</span> <a href="${base}.png" download>PNG</a>${pdf ? ` <span aria-hidden="true">·</span> <a href="${base}.pdf" download>PDF</a>` : ""}</p><p class="cite-text">${esc(`Mulfinger, S. (2026). ${f.title}. My Spiky Profile. ${SITE}${f.page}#${f.id}`)}</p><button type="button" class="cite-copy" hidden>Copy citation</button>${shareFig(f)}</div></details></figure>`;
 }
 function sel(label, items, cls = "") {
   return `<div class="sel ${cls}" data-sel><div class="sel-btns" role="group" aria-label="${esc(label)}">${items.map(([k, b], i) => `<button type="button" class="sel-btn" aria-pressed="${i === 0}" data-key="${k}">${esc(b)}</button>`).join("")}</div><div class="sel-panels" aria-live="polite">${items.map(([k, b, t], i) => `<div class="sel-p${i === 0 ? " on" : ""}" data-key="${k}"><p class="sel-h">${esc(b)}</p><p>${esc(t)}</p></div>`).join("")}</div></div>`;
@@ -161,7 +183,7 @@ function stateFig(name) {
   const panels = u.btns.map(([k, b]) => `<div class="vw-p" data-v="${k}"><p class="vw-h">${esc(b)}</p><p>${esc(u.panels[k])}</p></div>`).join("");
   const chips = u.chips ? `<ul class="chips" aria-label="Demands in the busy environment">${u.chips.map((c) => `<li>${esc(c)}</li>`).join("")}</ul>` : "";
   return `<figure class="fig fig-vw ${lines ? "vw-lines" : "vw-bars"}" id="${f.id}" data-vw data-kind="${lines ? "lines" : "bars"}" data-view="${lines ? "compare" : "all"}">
-<p class="fig-kicker">${esc(u.kick)}</p><h3 class="vw-title">${esc(u.h)}</h3><p class="vw-who">${esc(u.who)}</p>
+<p class="fig-kicker">${esc(u.kick)}</p><h2 class="vw-title">${esc(u.h)}</h2><p class="vw-who">${esc(u.who)}</p>
 <div class="vw-btns" role="group" aria-label="${esc(u.group)}">${btns}</div>
 <div class="vw-main"><div class="fig-gfx">${G[name + "Graphic"]()}</div><div class="vw-side"><div class="vw-panels" aria-live="polite">${panels}</div>${chips}</div></div>
 <figcaption><span class="fig-note">${esc(u.note)}</span></figcaption>${downloads(name)}</figure>`;
@@ -174,7 +196,7 @@ function dyslexiaFig() {
   const btns = tabs.map(([k, b], i) => `<button type="button" class="vw-btn" aria-pressed="${i === 0}" data-v="${k}">${b}</button>`).join("");
   const panel = (k, head, body) => `<div class="vw-p dys-p" data-v="${k}"><p class="vw-h">${head}</p>${body}<p class="dys-tag">Same information</p></div>`;
   return `<figure class="fig fig-vw vw-dys" id="${f.id}" data-vw data-kind="panels" data-view="text">
-<p class="fig-kicker">Change the format, not the person.</p><h3 class="vw-title">The same instruction, three formats.</h3>
+<p class="fig-kicker">Change the format, not the person.</p><h2 class="vw-title">The same instruction, three formats.</h2>
 <p class="vw-who">Jordan understands a project readily in conversation but needs longer to process written instructions. A structured visual may help Jordan find the sequence. A preference for one format does not establish dyslexia.</p>
 <div class="vw-btns" role="group" aria-label="Choose a format">${btns}</div>
 <div class="vw-stage" aria-live="polite">
@@ -207,7 +229,7 @@ ${downloads("effort")}</figure>`;
 }
 function conditionsDl() {
   const one = ["natural", "supported", "overloaded"].map((k) => `<a href="/downloads/${bySlug["conditions-" + k].slug}.svg" download>${k[0].toUpperCase() + k.slice(1)} (SVG)</a> <a href="/downloads/${bySlug["conditions-" + k].slug}.png" download><span class="visually-hidden">${k} </span>PNG</a>`).join(" <span aria-hidden=\"true\">·</span> ");
-  return downloads("conditions", "Download or cite this figure").replace("</div></details>", `<p class="fig-dl">Or one condition: ${one}</p></div></details>`);
+  return downloads("conditions").replace('<div class="fig-share">', `<p class="fig-dl">Or one condition: ${one}</p><div class="fig-share">`);
 }
 function spikyFig({ compact = false, bare = false, dl = true } = {}) {
   const f = bySlug.spiky, id = compact ? "wv-spiky-c" : "wv-spiky";
@@ -272,6 +294,7 @@ function expand(s) {
     .replace(/\{\{op:([A-Za-z]+)\}\}/g, (_, k) => esc(CFG.operator[k] ?? (warn("unknown operator field " + k), "")))
     .replace(/\{\{faq:([a-z]+)\}\}/g, (_, w) => faq(w))
     .replace(/\{\{refs:([A-Za-z0-9,\- ]+)\}\}/g, (_, k) => refs(k))
+    .replace(/\{\{share:([a-z]+)\}\}/g, (_, k) => shareMacro(k))
     .replace(/\{\{discover\}\}/g, () => discoverBlock())
     .replace(/\{\{discoveryPrivacy\}\}/g, () => esc(CFG.discovery.privacyUrl))
     .replace(/\{\{discoveryHost\}\}/g, () => esc(CFG.discovery.host))
@@ -293,7 +316,9 @@ function jsonld(meta) {
   return `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": graph })}</script>`;
 }
 function head(meta) {
-  const url = SITE + meta.path, img = SITE + "/assets/img/og-image.png";
+  const card = CARDS.find((c) => c.path === meta.path), url = SITE + meta.path;
+  const img = SITE + (card ? `/assets/img/social/${card.slug}.png` : "/assets/img/og-image.png");
+  const alt = card ? card.alt : "The My Spiky Profile wordmark beside an illustrative Spiky Profile graph";
   return `<!doctype html>
 <html lang="en-GB" class="no-js">
 <head>
@@ -310,9 +335,14 @@ ${meta.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonica
 <meta property="og:image" content="${img}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The My Spiky Profile wordmark beside an illustrative Spiky Profile graph">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="${esc(alt)}">
 <meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(meta.ogTitle || meta.title)}">
+<meta name="twitter:description" content="${esc(meta.description)}">
+<meta name="twitter:image" content="${img}">
+<meta name="twitter:image:alt" content="${esc(alt)}">
 <meta name="theme-color" content="#222625">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
@@ -342,7 +372,7 @@ const pages = [];
 for (const f of fs.readdirSync(SRC + "/pages").filter((x) => x.endsWith(".html")).sort()) {
   const raw = fs.readFileSync(SRC + "/pages/" + f, "utf8"), m = raw.match(/^<!--meta\s*([\s\S]*?)-->/);
   if (!m) { warn(f + ": no meta block"); continue; }
-  const meta = JSON.parse(m[1]), body = expand(raw.slice(m[0].length));
+  const meta = JSON.parse(m[1]); CURRENT = meta; const body = expand(raw.slice(m[0].length));
   const html = `${head(meta)}\n<body class="page-${meta.bodyClass || "default"}">\n${header(meta.nav)}\n<main id="main" tabindex="-1">\n${crumbs(meta)}\n${body}\n</main>\n${footer()}\n${body.includes("data-wave") ? `<script src="/assets/js/spiky-charts.js?v=${V}"></script>\n` : ""}</body>\n</html>\n`;
   const dest = meta.path === "/404" ? OUT + "/404.html" : OUT + meta.path + "index.html";
   fs.mkdirSync(path.dirname(dest), { recursive: true }); fs.writeFileSync(dest, html);
@@ -364,6 +394,13 @@ for (const p of pages) {
   if (titles.has(p.meta.title)) warn(`${rel}: duplicate title`); titles.set(p.meta.title, rel);
   if (descs.has(p.meta.description)) warn(`${rel}: duplicate description`); descs.set(p.meta.description, rel);
   if (!p.meta.noindex && (p.meta.description.length < 70 || p.meta.description.length > 170)) warn(`${rel}: description length ${p.meta.description.length}`);
+  if (!p.meta.noindex) { // Stage 7: social metadata. The image must exist as a 1200 x 630 PNG at an absolute HTTPS URL.
+    const og = (n) => (h.match(new RegExp(`<meta (?:property|name)="${n}" content="([^"]*)"`)) || [])[1];
+    const img = og("og:image"); if (!img || !img.startsWith(SITE + "/")) warn(`${rel}: og:image is not an absolute URL on this site`);
+    else { const f = OUT + img.slice(SITE.length); if (!fs.existsSync(f)) { if (!process.env.BOOTSTRAP) warn(`${rel}: og:image file missing ${img}`); } else { const b = fs.readFileSync(f); if (b.readUInt32BE(16) !== 1200 || b.readUInt32BE(20) !== 630) warn(`${rel}: og:image is not 1200 x 630`); } }
+    if (og("twitter:image") !== img || !og("twitter:image:alt") || !og("og:image:alt") || og("twitter:card") !== "summary_large_image") warn(`${rel}: incomplete Twitter or Open Graph image metadata`);
+    if (og("og:url") !== SITE + p.meta.path) warn(`${rel}: og:url does not match the canonical URL`);
+  }
   for (const [, href] of h.matchAll(/(?:href|src)="([^"]+)"/g)) {
     if (/^(https?:|mailto:|#)/.test(href)) continue;
     const clean = href.split("#")[0].split("?")[0]; if (!clean) continue;

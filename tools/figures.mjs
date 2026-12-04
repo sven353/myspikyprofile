@@ -3,8 +3,8 @@
 // slug: descriptive filename, published as a second copy at /downloads/<slug>.svg|png and used by the page links.
 // id: stable anchor on the host page. page: canonical host page. Alt text and caption live with the figure markup.
 export const FIGURES = [
-  { key: "spiky", id: "fig-even-vs-spiky", slug: "spiky-profile-even-vs-uneven-cognitive-ease", title: "Every mind has its own shape", page: "/what-is-a-spiky-profile/" },
-  { key: "conditions", id: "fig-operating-conditions", slug: "spiky-profile-operating-conditions-natural-supported-overloaded", title: "Same mind, different conditions", page: "/what-is-a-spiky-profile/" },
+  { key: "spiky", id: "fig-even-vs-spiky", slug: "spiky-profile-even-vs-uneven-cognitive-ease", title: "Every mind has its own shape", page: "/what-is-a-spiky-profile/", social: "what-is-a-spiky-profile" },
+  { key: "conditions", id: "fig-operating-conditions", slug: "spiky-profile-operating-conditions-natural-supported-overloaded", title: "Same mind, different conditions", page: "/what-is-a-spiky-profile/", social: "operating-conditions" },
   { key: "conditions-natural", id: "fig-operating-conditions-natural", slug: "spiky-profile-operating-conditions-natural", title: "Same mind, different conditions: Natural", page: "/what-is-a-spiky-profile/", state: "natural" },
   { key: "conditions-supported", id: "fig-operating-conditions-supported", slug: "spiky-profile-operating-conditions-supported", title: "Same mind, different conditions: Supported", page: "/what-is-a-spiky-profile/", state: "supported" },
   { key: "conditions-overloaded", id: "fig-operating-conditions-overloaded", slug: "spiky-profile-operating-conditions-overloaded", title: "Same mind, different conditions: Overloaded", page: "/what-is-a-spiky-profile/", state: "overloaded" },
@@ -14,7 +14,7 @@ export const FIGURES = [
   { key: "dimensions", id: "fig-three-dimensions", slug: "spiky-profile-cognitive-dimensions", title: "One mind. Different dimensions", page: "/what-is-a-spiky-profile/" },
   { key: "relationships", id: "fig-self-awareness-relationships", slug: "cognitive-experiences-and-operating-conditions", title: "Understanding yourself changes the conversation", page: "/what-is-a-spiky-profile/" },
   { key: "journey", id: "fig-discovery-journey", slug: "personal-discovery-journey", title: "From recognition to application", page: "/for-coaches/" },
-  { key: "hidden", id: "fig-hidden-effort", slug: "spiky-profile-hidden-cognitive-effort", title: "Effort is not always visible", page: "/what-is-a-spiky-profile/" },
+  { key: "hidden", id: "fig-hidden-effort", slug: "spiky-profile-hidden-cognitive-effort", title: "Effort is not always visible", page: "/what-is-a-spiky-profile/", social: "hidden-effort" },
   { key: "adhd", id: "fig-activation-engagement", slug: "adhd-task-context-perceived-ease", title: "Why can starting be harder than doing? A fictional ADHD task-context example", page: "/understand-your-mind/adhd/" },
   { key: "autism", id: "fig-same-task-two-environments", slug: "autism-environment-perceived-ease", title: "The task stays the same, the demands change: a fictional environment example", page: "/understand-your-mind/autism/" },
   { key: "dyslexia", id: "fig-same-information-three-formats", slug: "dyslexia-information-format-example", title: "The same instruction in three formats: a fictional dyslexia example", page: "/understand-your-mind/dyslexia/" },

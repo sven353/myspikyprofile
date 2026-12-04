@@ -50,5 +50,9 @@ h1 span{color:${C.bright};display:block}
 </style></head><body><div class="wm"><svg viewBox="0 0 ${Math.round(lg.w)} 44" width="${Math.round(lg.w)}" height="44">${lg.g}</svg></div><h1>Understand your mind. <span>Discover how to work with it.</span></h1>
 <div class="g">${graph}</div><div class="f">Personal discovery. Not a diagnostic assessment.</div><div class="f2">Illustrative graph</div></body></html>`;
   await render(og, 1200, 630, SRC + "/assets/img/og-image.png");
+  { // Stage 7: social cards, 1200 x 630 (tools/social.mjs)
+    const { CARDS } = await import(ROOT + "/tools/social.mjs"); fs.mkdirSync(SRC + "/assets/img/social", { recursive: true });
+    for (const c of CARDS) await render(c.svg(), 1200, 630, `${SRC}/assets/img/social/${c.slug}.png`);
+  }
   await br.close();
 })();
