@@ -33,7 +33,7 @@ document.addEventListener("DOMContentLoaded", function () {
   function show(tab, focus) {
     var state = tab.getAttribute("data-state"), fig = tab.closest(".fig-conditions");
     tabs.forEach(function (t) { var on = t === tab; t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1; });
-    fig.querySelectorAll(".cond-state").forEach(function (g) { g.toggleAttribute("hidden", g.getAttribute("data-state") !== state); });
+    fig.querySelectorAll(".cond-state").forEach(function (g) { var off = g.getAttribute("data-state") !== state; g.toggleAttribute("hidden", off); if (!off && focus !== undefined) { g.classList.remove("fade"); void g.getBoundingClientRect; g.classList.add("fade"); } });
     var tg = fig.querySelector(".ref-toggle"), showRef = state !== "natural" && (!tg || tg.getAttribute("aria-pressed") === "true");
     var ref = fig.querySelector("[data-ref]"); if (ref) ref.toggleAttribute("hidden", !showRef); // SVG elements have no hidden property
     var lr = fig.querySelector(".legend-ref"); if (lr) lr.hidden = !showRef;
@@ -49,7 +49,7 @@ document.addEventListener("DOMContentLoaded", function () {
     show(tabs.filter(function (t) { return t.getAttribute("aria-selected") === "true"; })[0] || tabs[0]);
   });
   tabs.forEach(function (t, i) {
-    t.addEventListener("click", function () { show(t); });
+    t.addEventListener("click", function () { show(t, false); });
     t.addEventListener("keydown", function (e) {
       var k = e.key, n = null;
       if (k === "ArrowRight") n = tabs[(i + 1) % tabs.length]; else if (k === "ArrowLeft") n = tabs[(i - 1 + tabs.length) % tabs.length];
@@ -97,5 +97,33 @@ document.addEventListener("DOMContentLoaded", function () {
     dlg.querySelector(".pv-close").addEventListener("click", function () { dlg.close(); });
     dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
     dlg.addEventListener("close", function () { if (last) last.focus(); });
+  }
+
+  // Stage 3: selectors, reveal and draw-once. Static content stays visible without script.
+  document.querySelectorAll("[data-sel]").forEach(function (box) {
+    var btns = Array.prototype.slice.call(box.querySelectorAll(".sel-btn")), scope = box.closest("figure, .journey-wrap") || box.parentNode, toggle = box.hasAttribute("data-toggle");
+    var panels = Array.prototype.slice.call(box.querySelectorAll(".sel-p")), gs = Array.prototype.slice.call(scope.querySelectorAll("[data-g]"));
+    function pick(key) {
+      btns.forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-key") === key)); });
+      panels.forEach(function (p) { p.classList.toggle("on", p.getAttribute("data-key") === key); });
+      gs.forEach(function (g) { g.classList.toggle("dim", !!key && g.getAttribute("data-g") !== key); });
+    }
+    btns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        var key = b.getAttribute("data-key");
+        if (toggle && b.getAttribute("aria-pressed") === "true") key = "";
+        pick(key);
+      });
+    });
+    var first = btns.filter(function (b) { return b.getAttribute("aria-pressed") === "true"; })[0] || (toggle ? null : btns[0]);
+    pick(first ? first.getAttribute("data-key") : "");
+  });
+  document.querySelectorAll(".fig-matrix [data-g]").forEach(function (g) {
+    g.addEventListener("click", function () { var b = document.querySelector('.fig-matrix .sel-btn[data-key="' + g.getAttribute("data-g") + '"]'); if (b) b.click(); });
+  });
+  var tg = document.querySelectorAll(".gfx-draw, .gfx-rv, .final-graphic");
+  if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { threshold: 0.25 });
+    tg.forEach(function (el) { el.classList.add("armed"); io.observe(el); });
   }
 });

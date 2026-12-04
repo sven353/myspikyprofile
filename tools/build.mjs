@@ -93,24 +93,51 @@ ${G.spikyGraph()}
 ${opts.dl === false ? "" : downloads("spiky")}</figure>`,
     compare: () => `<figure class="fig fig-compare"><div class="mini-pair"><div><p class="mini-h">Relatively even</p>${miniLine(G.EVEN, "grey")}</div><div><p class="mini-h">Spiky</p>${miniLine(G.SPIKY, "orange")}</div></div><figcaption><span class="fig-note">Illustrative shapes across the same eight activities. Neither shape is inherently better than the other.</span></figcaption></figure>`,
     effort: () => effortBlock(),
-    matrix: () => simple("matrix", G.matrixGraph(), "Ease and energy are different.", "Ease describes how an activity feels to do. Energy describes what it gives or takes. Difficult activities do not always drain energy.", true, "fig-narrow"),
+    matrix: () => simple("matrix", G.matrixGraph(), "Ease and energy are different.", "Ease describes how an activity feels to do. Energy describes what it gives or takes. Difficult activities do not always drain energy.", true, "fig-wide fig-split"),
     venn: () => simple("venn", G.vennGraph(), "Both can be true.", "The same activity may feel energising or draining depending on the circumstances.", true, "fig-narrow"),
     dimensions: () => simple("dimensions", G.dimensionsGraph(), "One mind. Different dimensions.", "My Spiky Profile looks at your cognitive landscape. My Operating Profile looks at energy, effort and operating conditions.", true, "fig-narrow"),
     relationships: () => simple("relationships", G.relationshipsGraph(), "Understanding creates possibilities.", "Other-regulation means adapting your own behaviour and supporting an interaction. It does not mean controlling another person. The four dimensions are an educational framework, not assessment scores.", true),
     journey: () => simple("journey", G.journeyGraph(), "From recognition to application.", "A professional discovery journey moves from recognition and understanding to reflection and application.", true),
-    hidden: () => simple("hidden", G.hiddenEffortGraph(), "Effort is not always visible.", "Others may see the result without seeing what it takes. Conceptual, not to scale.", false),
-    adhd: () => simple("adhd", G.adhdGraphic(), "Getting started and staying engaged.", "Two activities with different activation demands, followed by sustained engagement once started. A conceptual illustration without numbers. These experiences are not exclusive to ADHD.", false),
-    autism: () => simple("autism", G.autismGraphic(), "The same task in two environments.", "Competing sensory demands can change how manageable the same task feels. A conceptual illustration, not a measurement.", false),
-    dyslexia: () => simple("dyslexia", G.dyslexiaGraphic(), "Same information. Different formats.", "The format can change how much effort the same information takes. A preference for one format does not establish dyslexia.", false),
-    gifted: () => simple("gifted", G.giftedGraphic(), "Advanced ability can sit beside ordinary experiences.", "An illustrative uneven profile. It is not an identification tool and does not measure ability.", false),
-    overlap: () => simple("overlap", G.overlapGraphic(), "Overlapping perspectives.", "The circles are the same size and their overlaps are not to scale. They do not show how common any experience is.", false, "fig-narrow"),
+    hidden: () => simple("hidden", G.hiddenEffortGraph(), "Effort is not always visible.", "Others may see the result without seeing what it takes. Conceptual, not to scale.", false, "fig-wide"),
+    adhd: () => simple("adhd", G.adhdGraphic(), "Getting started and staying engaged.", "Two activities with different activation demands, followed by sustained engagement once started. A conceptual illustration without numbers. These experiences are not exclusive to ADHD.", false, "fig-wide fig-split"),
+    autism: () => simple("autism", G.autismGraphic(), "The same task in two environments.", "Competing sensory demands can change how manageable the same task feels. A conceptual illustration, not a measurement.", false, "fig-wide fig-split"),
+    dyslexia: () => simple("dyslexia", G.dyslexiaGraphic(), "Same information. Different formats.", "The format can change how much effort the same information takes. A preference for one format does not establish dyslexia.", false, "fig-wide fig-split"),
+    gifted: () => simple("gifted", G.giftedGraphic(), "Advanced ability can sit beside ordinary experiences.", "An illustrative uneven profile. It is not an identification tool and does not measure ability.", false, "fig-wide"),
+    overlap: () => simple("overlap", G.overlapGraphic(), "Overlapping perspectives.", "The circles are the same size and their overlaps are not to scale. They do not show how common any experience is.", false, "fig-wide fig-split"),
+    relmap: () => simple("relmap", G.relationMapGraph(), "How the names relate.", "Neurodisruptors publishes the framework and runs the discovery experience. My Spiky Profile is informed by the framework.", false, "fig-wide"),
     conditions: () => conditionsBlock(),
   }[name];
   if (!f) { warn("unknown figure " + name); return ""; }
   return f();
 }
+function sel(label, items, cls = "") {
+  return `<div class="sel ${cls}" data-sel><div class="sel-btns" role="group" aria-label="${esc(label)}">${items.map(([k, b], i) => `<button type="button" class="sel-btn" aria-pressed="${i === 0}" data-key="${k}">${esc(b)}</button>`).join("")}</div><div class="sel-panels" aria-live="polite">${items.map(([k, b, t], i) => `<div class="sel-p${i === 0 ? " on" : ""}" data-key="${k}"><p class="sel-h">${esc(b)}</p><p>${esc(t)}</p></div>`).join("")}</div></div>`;
+}
+const SELS = {
+  matrix: ["Choose a quadrant to read an illustrative example", [
+    ["ee", "Easier and energising", "Sketching ideas for a project you enjoy. It comes naturally, and you finish with more energy than you started with."],
+    ["ed", "Easier and draining", "Answering routine messages you can handle without thinking. Each one takes little effort, yet a full day of them can still wear you down."],
+    ["de", "More difficult and energising", "Learning a new skill you care about. It takes real effort, and the challenge can still leave you feeling energised."],
+    ["dd", "More difficult and draining", "A detailed administrative task in a noisy space. It is hard to do and it costs a lot of energy."]]],
+  overlap: ["Choose a perspective to read about it", [
+    ["adhd", "ADHD", "Attention, activation and regulation: attention can vary with interest, context and demands, and getting started or switching can take considerable effort."],
+    ["autism", "Autism", "Information, predictability and sensory experience: differences in sensory processing, communication and predictability may shape everyday experiences."],
+    ["dyslexia", "Dyslexia", "Language, literacy and information processing: reading, spelling and written-language demands may take different amounts of effort, and formats and support can matter."],
+    ["gifted", "Giftedness", "Advanced ability and uneven development: advanced abilities in particular areas may sit beside ordinary or harder experiences in others."]]],
+  adhd: ["Choose an example", [
+    ["engaging", "An interesting or urgent activity", "An activity that is interesting, new or urgent can be easier to start, and engagement can then stay high. This illustrates one pattern some people describe. It is not a curve that applies to everyone."],
+    ["routine", "A routine activity", "A routine activity with little interest or urgency can take considerably more effort to start, even when the person knows what to do and wants to do it. Experiences vary between people and between days."]]],
+  autism: ["Choose an environment", [
+    ["busy", "Many competing demands", "Sound, light, movement and notifications at the same time can use attention that the task itself needs. How much this matters differs between people. The illustration does not simulate any sensory experience."],
+    ["quiet", "Fewer competing demands", "In a quieter, more predictable space the same task can feel more manageable. What helps differs between people."]]],
+  dyslexia: ["Choose a format", [
+    ["text", "Dense text", "Dense written text asks for sustained reading and written-language processing. For some people this takes more effort than the same information in another format."],
+    ["spoken", "Spoken", "Spoken information removes the reading demand and adds others, such as holding information in mind. This is an illustration only, there is no audio recording on this page."],
+    ["visual", "Structured visual", "Boxes and connections show how ideas relate without long passages. Which format helps most differs between people, and a preference for one format does not establish dyslexia."]]],
+};
 function simple(name, svg, title, note, dl, cls = "") {
-  return `<figure class="fig ${cls}"${bySlug[name] ? ` id="${bySlug[name].id}"` : ""}><p class="fig-kicker">${esc(title)}</p>${svg}<figcaption><span class="fig-note">${esc(note)}</span></figcaption>${dl ? downloads(name) : ""}</figure>`;
+  const extra = SELS[name] ? sel(...SELS[name]) : "";
+  return `<figure class="fig ${cls}${extra ? " fig-sel" : ""}"${bySlug[name] ? ` id="${bySlug[name].id}"` : ""}><p class="fig-kicker">${esc(title)}</p><div class="fig-gfx">${svg}</div>${extra}<figcaption><span class="fig-note">${esc(note)}</span></figcaption>${dl ? downloads(name) : ""}</figure>`;
 }
 function miniLine(vals, tone) {
   const sx = (i) => 8 + i * 30, sy = (v) => 92 - (v - 1) * 13, p = vals.map((v, i) => `${sx(i)},${sy(v).toFixed(1)}`).join(" ");
@@ -120,7 +147,7 @@ function miniLine(vals, tone) {
 function effortBlock() {
   const lv = G.EFFORT_LEVELS, d = G.EFFORT_DEFAULT;
   const rows = lv.map((l, i) => `<tr><th scope="row">${esc(l.label)}</th><td>${esc(l.text)}</td></tr>`).join("");
-  return `<figure class="fig fig-effort" id="fig-same-result-different-cost" aria-labelledby="cap-effort" data-levels="${esc(JSON.stringify(lv.map((l) => ({ label: l.label, w: l.w, text: l.text }))))}">
+  return `<figure class="fig fig-wide fig-effort" id="fig-same-result-different-cost" aria-labelledby="cap-effort" data-levels="${esc(JSON.stringify(lv.map((l) => ({ label: l.label, w: l.w, text: l.text }))))}">
 <p class="fig-kicker">Same result. Different cost.</p>
 ${G.effortGraph()}
 <div class="effort-ctl" hidden>
@@ -136,7 +163,7 @@ ${downloads("effort")}</figure>`;
 function conditionsBlock() {
   const tabs = Object.entries(G.STATES).map(([k, s], i) => `<button class="tab" type="button" role="tab" id="tab-${k}" aria-controls="panel-cond" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}" data-state="${k}">${s.label}</button>`).join("");
   const texts = Object.entries(G.STATES).map(([k, s], i) => `<p class="cond-text" data-text="${k}"${i ? " hidden" : ""}><span class="cond-name">${s.label}.</span> ${esc(s.text)}</p>`).join("");
-  return `<figure class="fig fig-conditions" id="fig-operating-conditions" aria-labelledby="cap-cond">
+  return `<figure class="fig fig-wide fig-conditions" id="fig-operating-conditions" aria-labelledby="cap-cond">
 <div class="tabs" role="tablist" aria-label="Operating conditions">${tabs}</div>
 <div id="panel-cond" role="tabpanel" aria-labelledby="tab-natural" class="cond-panel" tabindex="0">
 <ul class="legend on-dark"><li><span class="key key-bright" aria-hidden="true"></span><span data-legend-current>Natural</span></li><li class="legend-ref" hidden><span class="key key-ref" aria-hidden="true"></span>Natural, for reference</li></ul>
