@@ -433,3 +433,29 @@ After deployment, refresh platform caches: Facebook Sharing Debugger, LinkedIn P
 Known observation: the existing illustrative dataset alternates high and low values by design. It was kept unchanged on purpose.
 
 Rollback: delete `tools/radar.mjs`, `src/assets/js/spiky-views.js`, `src/downloads/spiky-profile-radar-*.png`, restore the other modified files from the previous commit, rebuild.
+
+## Stage 12: sitewide editorial design system
+
+Baseline: origin/main `7f5aa99` (Stage 10 and Stage 11 both present: `tools/radar.mjs`, `src/assets/js/spiky-views.js`, `CHANGELOG.md`).
+
+How the system works. Every page opts in through its meta line: `"ui": "editorial"` loads `editorial.css` and `editorial.js` and adds `body.ed`. Figure actions (Download, Cite, Share bar) and gradient bands follow from that flag, so a new page needs nothing else. Legal and utility pages add `"calm": true` (privacy, terms, accessibility, 404): same typography, spacing and reading width, no gradients, no reveal motion.
+
+Templates (all share one CSS and one JS file, no per-page code):
+1. Immersive acquisition: home, discover. Dark and tonal bands, `{{figure:...}}` blocks with Linear/Radar control.
+2. Educational editorial: what-is-a-spiky-profile (benchmark), understand-your-mind and the four uym pages, how-it-works. `.page-hero`, `.section-head`, `band-*` sections, `.ed-label` eyebrows.
+3. Professional and resource: research, for-coaches, spiky-profile-template, about, faq. Pages long enough get the sticky chapter nav: add `<nav class="ed-nav">` after the hero with links to `#id` of each `section[aria-labelledby]` heading (research and for-coaches use it; short pages do not).
+4. Informational and legal: calm variant.
+
+Motion: `editorial.js` arms below-the-fold labels, headings, lead paragraphs, `.steps` and `.cards` items once on entry (same timings and easing as the benchmark). Nothing runs for reduced motion, without JavaScript, or on calm pages. Above-the-fold content is never hidden.
+
+Accessibility correction. The Stage 11 report of seven label-content-name-mismatch findings was imprecise. Four were real: the four matrix quadrant buttons, whose two visible text lines had no space between them in the text content while the accessible name did. Fixed at source (`tools/graphics.mjs`, a trailing space on the first line; rendering is unchanged). The other three nodes (two reveal headings and one paragraph) were colour-contrast hits that axe caught mid-fade while reveal opacity was still animating; they do not occur once motion settles or with reduced motion, and Stage 10's earlier clean result was a settled run. No warning was suppressed.
+
+Also fixed: a 1px horizontal overflow at 768px caused by the hero glow pseudo-element; the bleed now applies only at 62rem and above.
+
+`?view=radar`: the canonical stays the clean page URL (checked in built HTML for the home and what-is pages); no new indexable page exists.
+
+Social previews: the live what-is page (fetched via the web tool, summarised) still reported the old `og:image:alt` for the previous sage card, so the Stage 11 cards were not visible live at the time of checking. Images themselves could not be fetched from the sandbox. Because staleness was not verified, no versioned image URL was introduced. After deployment: re-check the live og:image, then use the Facebook Sharing Debugger, LinkedIn Post Inspector, and re-share on WhatsApp. If a platform keeps the old image, add a `?v=` query to the og:image only for that page.
+
+Browsers: Chromium only (WebKit and Firefox are not installed here). Untested: Safari, Firefox, real-device native share.
+
+Rollback: restore the modified files from `7f5aa99`; Stage 12 adds no new files.

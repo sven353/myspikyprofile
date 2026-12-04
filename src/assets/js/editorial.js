@@ -32,13 +32,15 @@
   }
 
   /* scroll reveal: below-the-fold content only, runs once, nothing is held back */
-  if (!reduce && "IntersectionObserver" in win) {
+  if (!reduce && "IntersectionObserver" in win && !d.body.classList.contains("ed-calm")) {
     try {
       var vh = win.innerHeight, armed = [], below = function (el) { return el.getBoundingClientRect().top > vh * 0.95; };
       var arm = function (el, kind, delay) { if (!el || el.hasAttribute("data-rv")) return; el.setAttribute("data-rv", kind); if (delay) el.style.setProperty("--rv-delay", delay + "ms"); armed.push(el); };
       qa(".ed-label").forEach(function (e) { if (below(e)) arm(e, "label"); });
       qa("main h2, .ed-moment-h, .ed-centre h3, .ed-note h3, .both-copy h3").forEach(function (e) { if (below(e)) arm(e, "head", 40); });
       qa(".ed-centre, .ed-copy, .ed-note, .both-copy, .ed-moment").forEach(function (g) { if (!below(g)) return; qa(":scope > p", g).forEach(function (p, i) { arm(p, "para", 100 + Math.min(i, 4) * 100); }); });
+      qa(".section-head, .page-hero .wrap").forEach(function (g) { if (g.closest(".ed-hero") || !below(g)) return; qa(":scope > p:not(.eyebrow)", g).forEach(function (p, i) { arm(p, "para", 100 + Math.min(i, 3) * 100); }); });
+      qa(".steps, .cards").forEach(function (g) { qa(":scope > li, :scope > article, :scope > div", g).forEach(function (c, i) { if (below(c)) arm(c, "card", Math.min(i, 5) * 90); }); });
       qa(".aw-tile").forEach(function (e, i) { if (below(e)) arm(e, "card", (i % 2) * 100 + Math.floor(i / 2) * 100); });
       ["fig-even-vs-spiky", "fig-same-average-different-patterns", "fig-operating-conditions"].forEach(function (id) {
         var f = d.getElementById(id), g = f && (f.querySelector(".wv-gfx, .fig-gfx") || f.querySelector("svg") && f.querySelector("svg").parentElement);

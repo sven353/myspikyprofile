@@ -122,7 +122,7 @@ export function matrixGraph() {
   const W = 440, H = 440, x0 = 74, x1 = 424, y0 = 16, y1 = 360, mx = (x0 + x1) / 2, my = (y0 + y1) / 2;
   const [o, ...r] = open(W, H, "Ease and energy are different",
     "A two-by-two matrix. The horizontal axis runs from feels more difficult on the left to feels easier on the right. The vertical axis runs from drains energy at the bottom to gives energy at the top. Quadrants: top right, easier and energising; bottom right, easier and draining; top left, more difficult and energising; bottom left, more difficult and draining. Difficult activities do not always drain energy.", "gfx-graph");
-  const q = (x, y, a, b, fill, key) => `<g data-g="${key}"><rect x="${x}" y="${y}" width="${(x1 - x0) / 2}" height="${(y1 - y0) / 2}" fill="${fill}"/><text x="${x + 14}" y="${y + 36}" font-size="19" font-weight="650" fill="${C.ink}">${tspans([a, b], x + 14, 24)}</text></g>`;
+  const q = (x, y, a, b, fill, key) => `<g data-g="${key}"><rect x="${x}" y="${y}" width="${(x1 - x0) / 2}" height="${(y1 - y0) / 2}" fill="${fill}"/><text x="${x + 14}" y="${y + 36}" font-size="19" font-weight="650" fill="${C.ink}">${tspans([a + " ", b], x + 14, 24)}</text></g>`;
   return [o, ...r,
     q(x0, y0, "More difficult", "and energising", "#F1E3D9", "de"), q(mx, y0, "Easier and", "energising", "#F6DCCD", "ee"),
     q(x0, my, "More difficult", "and draining", "#ECEAE4", "dd"), q(mx, my, "Easier and", "draining", "#F2EFE8", "ed"),

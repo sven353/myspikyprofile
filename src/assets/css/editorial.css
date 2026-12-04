@@ -44,7 +44,7 @@ html:has(body.ed) { scroll-padding-top: calc(3.25rem + .75rem); }
 @media (min-width: 62rem) { .ed-hero-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6.2fr); gap: var(--s7); } }
 .ed-hero h1 { font-size: clamp(2.3rem, 1.3rem + 4vw, 4.1rem); }
 .ed-hero-fig { position: relative; isolation: isolate; }
-.ed-hero-fig::before { content: ""; position: absolute; inset: -6% -4%; z-index: -1; background: radial-gradient(closest-side, rgba(255, 255, 255, .85), rgba(255, 255, 255, 0)); }
+.ed-hero-fig::before { content: ""; position: absolute; inset: -6% 0; z-index: -1; background: radial-gradient(closest-side, rgba(255, 255, 255, .85), rgba(255, 255, 255, 0)); }
 .ed-hero-fig .fig { margin: 0; max-width: none; }
 .ed-hero-fig .fig-kicker { font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.1rem); letter-spacing: -.03em; }
 .ed-hero-fig .fig-gfx svg { max-height: 28rem; margin-inline: auto; }
@@ -182,3 +182,23 @@ body.ed .ed-nav a[aria-current="location"]::after { transform: scaleX(1); }
   [data-rv="radar"] .ed-dot { transition: opacity .3s ease .75s; }
 }
 @media print { [data-rv] { opacity: 1 !important; transform: none !important; clip-path: none !important; } .ed-nav { position: static; } }
+
+/* Stage 12: shared page templates. Existing page structures inherit the benchmark language; no page-specific CSS. */
+.ed .page-hero { background: var(--ed-paper); border-bottom: 0; padding: var(--s7) 0 var(--s7); position: relative; }
+.ed .page-hero::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(55% 80% at 88% 0%, rgba(241, 138, 77, .10), transparent 70%); }
+.ed .page-hero > * { position: relative; }
+.ed .page-hero h1 { font-size: clamp(2.2rem, 1.3rem + 3.8vw, 3.9rem); letter-spacing: -.035em; line-height: 1.04; }
+.ed .page-hero .eyebrow { font-size: var(--fs-xs); font-weight: 650; letter-spacing: .16em; text-transform: uppercase; color: var(--orange-strong); }
+.ed .page-hero .lead { font-size: clamp(1.1rem, 1rem + .5vw, 1.35rem); max-width: 40rem; }
+.ed .section-head h2, .ed .section > .wrap > h2 { font-size: clamp(1.8rem, 1.2rem + 2.4vw, 2.9rem); letter-spacing: -.03em; line-height: 1.06; }
+.ed .steps > li, .ed .card, .ed .pair { transition: border-color .25s var(--ed-ease), transform .25s var(--ed-ease); }
+.ed .steps > li:hover, .ed .card:hover { border-top-color: var(--orange-strong); }
+.ed .accordion { max-width: 52rem; }
+.ed .acc-btn { transition: color .2s; }
+.ed .acc-btn:hover { color: var(--orange-strong); }
+/* calm template: legal and utility pages keep the typography, spacing and reading width, without gradients or motion */
+.ed-calm .page-hero { background: none; padding: var(--s6) 0 var(--s5); border-bottom: 1px solid var(--rule); }
+.ed-calm .page-hero::before { display: none; }
+.ed-calm .page-hero h1 { font-size: clamp(2rem, 1.3rem + 2.4vw, 3rem); }
+.ed-calm main { max-width: 100%; }
+@media (min-width: 62rem) { .ed-hero-fig::before { inset: -6% -4%; } }
