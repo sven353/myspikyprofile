@@ -49,7 +49,7 @@ function footer() {
   return `<footer class="site-footer"><div class="wrap">
 <div class="f-top"><div class="f-brand">${wordmark("on-dark")}<p class="f-tag">Understand your mind. Discover how to work with it.</p><p class="f-small">Powered by the Non-Linear Operating System.</p></div>
 <nav class="f-nav" aria-label="Footer">
-${col("Discover", ['<a href="/what-is-a-spiky-profile/">What is a Spiky Profile?</a>', '<a href="/how-it-works/">How it works</a>', '<a href="/discover/">Discover my profile</a>'])}
+${col("Discover", ['<a href="/what-is-a-spiky-profile/">What is a Spiky Profile?</a>', '<a href="/how-it-works/">How it works</a>', '<a href="/discover/">Discover my profile</a>', '<a href="/spiky-profile-template/">Spiky Profile template</a>'])}
 ${col("Understand", ['<a href="/understand-your-mind/adhd/">ADHD</a>', '<a href="/understand-your-mind/autism/">Autism</a>', '<a href="/understand-your-mind/dyslexia/">Dyslexia</a>', '<a href="/understand-your-mind/giftedness/">Giftedness</a>'])}
 ${col("Professionals", ['<a href="/for-coaches/">For coaches and professionals</a>', '<a href="/about/">About</a>', ext("ndHome", "Neurodisruptors"), ext("mulfinger", "Dr. Sven Mulfinger"), ext("kuma", "Kuma Partners")])}
 ${col("Information", ['<a href="/faq/">FAQ</a>', '<a href="/privacy/">Privacy</a>', '<a href="/terms/">Terms</a>', '<a href="/accessibility/">Accessibility</a>'])}
@@ -71,11 +71,24 @@ const DL = {
   venn: ["Both can be true", () => G.exportSimple(G.vennGraph, "Both can be true.", "The same activity may feel energising or draining depending on the circumstances.", "Conceptual illustration.", 760)],
   dimensions: ["Three dimensions of discovery", () => G.exportSimple(G.dimensionsGraph, "One mind. Different dimensions.", "Cognitive landscape, energy and effort, and operating conditions.", "An educational framework, not assessment scores.", 640)],
   relationships: ["From self-awareness to relationships", () => G.exportSimple(G.relationshipsGraph, "Understanding yourself changes the conversation.", "Other-regulation means adapting your own behaviour to support an interaction. It does not mean controlling another person.", "An educational framework, not assessment scores.", 900)],
+  hidden: ["Effort is not always visible", () => G.exportSimple(G.hiddenEffortGraph, "Effort is not always visible.", "Others may see the result without seeing the preparation, concentration, self-monitoring and recovery behind it.", "Conceptual illustration, not to scale.", 900)],
+  adhd: ["Getting started and staying engaged", () => G.exportSimple(G.adhdGraphic, "Getting started and staying engaged.", "Two activities with different activation demands. These experiences are not exclusive to ADHD.", "Conceptual illustration without numbers. Not a curve that applies to everyone.", 1000)],
+  autism: ["The same task in two environments", () => G.exportSimple(G.autismGraphic, "The same task in two environments.", "Competing sensory demands can change how manageable the same task feels.", "Conceptual illustration. It does not simulate any sensory experience.", 1000)],
+  dyslexia: ["Same information, different formats", () => G.exportSimple(G.dyslexiaGraphic, "Same information. Different formats.", "The format can change how much effort the same information takes.", "Illustration only. A preference for one format does not establish dyslexia.", 1000)],
+  gifted: ["Advanced ability beside ordinary experiences", () => G.exportSimple(G.giftedGraphic, "Advanced ability can sit beside ordinary experiences.", "An illustrative uneven profile across activities.", "Not an identification tool. It does not measure ability.", 900)],
+  overlap: ["Overlapping perspectives", () => G.exportSimple(G.overlapGraphic, "Overlapping perspectives.", "ADHD, autism, dyslexia and giftedness can each offer a perspective, and people may recognise aspects of several or none.", "Circles are the same size and overlaps are not to scale. They do not show how common any experience is.", 760)],
+  relmap: ["How the names relate", () => G.exportSimple(G.relationMapGraph, "How the names relate.", "Neurodisruptors publishes the framework. My Spiky Profile is informed by it.", "Conceptual relationship, not an organisation chart.", 900)],
+  "template-blank": ["Reflection worksheet", () => G.exportWorksheet(false)],
+  "template-example": ["Reflection worksheet, fictional example", () => G.exportWorksheet(true)],
   journey: ["A professional discovery journey", () => G.exportSimple(G.journeyGraph, "From recognition to application.", "A professional discovery journey: recognition, understanding, reflection, application.", "An educational framework.", 1000)],
 };
+function cite(name) {
+  const f = bySlug[name], url = `${SITE}${f.page}#${f.id}`, text = `Mulfinger, S. (2026). ${f.title}. My Spiky Profile. ${url}`;
+  return `<details class="cite"><summary>Cite this figure</summary><p class="cite-text">${esc(text)}</p><button type="button" class="cite-copy" hidden>Copy citation</button></details>`;
+}
 function downloads(name, label = "Download this graphic") {
   const base = `/downloads/${bySlug[name].slug}`;
-  return `<p class="fig-dl">${label}: <a href="${base}.svg" download>SVG</a> <span aria-hidden="true">·</span> <a href="${base}.png" download>PNG, high resolution</a></p>`;
+  return `<p class="fig-dl">${label}: <a href="${base}.svg" download>SVG</a> <span aria-hidden="true">·</span> <a href="${base}.png" download>PNG, high resolution</a></p>${cite(name)}`;
 }
 function table(head, rows, caption) {
   return `<div class="table-wrap"><table><caption class="visually-hidden">${esc(caption)}</caption><thead><tr>${head.map((h) => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr><th scope="row">${esc(r[0])}</th>${r.slice(1).map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
@@ -98,17 +111,23 @@ ${opts.dl === false ? "" : downloads("spiky")}</figure>`,
     dimensions: () => simple("dimensions", G.dimensionsGraph(), "One mind. Different dimensions.", "My Spiky Profile looks at your cognitive landscape. My Operating Profile looks at energy, effort and operating conditions.", true, "fig-narrow"),
     relationships: () => simple("relationships", G.relationshipsGraph(), "Understanding creates possibilities.", "Other-regulation means adapting your own behaviour and supporting an interaction. It does not mean controlling another person. The four dimensions are an educational framework, not assessment scores.", true),
     journey: () => simple("journey", G.journeyGraph(), "From recognition to application.", "A professional discovery journey moves from recognition and understanding to reflection and application.", true),
-    hidden: () => simple("hidden", G.hiddenEffortGraph(), "Effort is not always visible.", "Others may see the result without seeing what it takes. Conceptual, not to scale.", false, "fig-wide"),
-    adhd: () => simple("adhd", G.adhdGraphic(), "Getting started and staying engaged.", "Two activities with different activation demands, followed by sustained engagement once started. A conceptual illustration without numbers. These experiences are not exclusive to ADHD.", false, "fig-wide fig-split"),
-    autism: () => simple("autism", G.autismGraphic(), "The same task in two environments.", "Competing sensory demands can change how manageable the same task feels. A conceptual illustration, not a measurement.", false, "fig-wide fig-split"),
-    dyslexia: () => simple("dyslexia", G.dyslexiaGraphic(), "Same information. Different formats.", "The format can change how much effort the same information takes. A preference for one format does not establish dyslexia.", false, "fig-wide fig-split"),
-    gifted: () => simple("gifted", G.giftedGraphic(), "Advanced ability can sit beside ordinary experiences.", "An illustrative uneven profile. It is not an identification tool and does not measure ability.", false, "fig-wide"),
-    overlap: () => simple("overlap", G.overlapGraphic(), "Overlapping perspectives.", "The circles are the same size and their overlaps are not to scale. They do not show how common any experience is.", false, "fig-wide fig-split"),
-    relmap: () => simple("relmap", G.relationMapGraph(), "How the names relate.", "Neurodisruptors publishes the framework and runs the discovery experience. My Spiky Profile is informed by the framework.", false, "fig-wide"),
+    hidden: () => simple("hidden", G.hiddenEffortGraph(), "Effort is not always visible.", "Others may see the result without seeing what it takes. Conceptual, not to scale.", true, "fig-wide"),
+    adhd: () => simple("adhd", G.adhdGraphic(), "Getting started and staying engaged.", "Two activities with different activation demands, followed by sustained engagement once started. A conceptual illustration without numbers. These experiences are not exclusive to ADHD.", true, "fig-wide fig-split"),
+    autism: () => simple("autism", G.autismGraphic(), "The same task in two environments.", "Competing sensory demands can change how manageable the same task feels. A conceptual illustration, not a measurement.", true, "fig-wide fig-split"),
+    dyslexia: () => simple("dyslexia", G.dyslexiaGraphic(), "Same information. Different formats.", "The format can change how much effort the same information takes. A preference for one format does not establish dyslexia.", true, "fig-wide fig-split"),
+    gifted: () => simple("gifted", G.giftedGraphic(), "Advanced ability can sit beside ordinary experiences.", "An illustrative uneven profile. It is not an identification tool and does not measure ability.", true, "fig-wide"),
+    overlap: () => simple("overlap", G.overlapGraphic(), "Overlapping perspectives.", "The circles are the same size and their overlaps are not to scale. They do not show how common any experience is.", true, "fig-wide fig-split"),
+    relmap: () => simple("relmap", G.relationMapGraph(), "How the names relate.", "Neurodisruptors publishes the framework and runs the discovery experience. My Spiky Profile is informed by the framework.", true, "fig-wide"),
     conditions: () => conditionsBlock(),
+    "template-blank": () => tplFigure("template-blank", "Blank reflection worksheet", "The blank worksheet: eight activities, a seven-point scale from 1, feels more demanding, to 7, feels easier, and a mark for whether each activity gives, is neutral for or drains energy. Print it or copy it by hand.", true),
+    "template-example": () => tplFigure("template-example", "Fictional example", "A fictional example. An invented person has marked the same eight activities. The values are illustrative, are not scores and do not describe any real person.", false),
   }[name];
   if (!f) { warn("unknown figure " + name); return ""; }
   return f();
+}
+function tplFigure(name, title, note, pdf) {
+  const f = bySlug[name], base = `/downloads/${f.slug}`;
+  return `<figure class="fig fig-wide fig-tpl" id="${f.id}"><p class="fig-kicker">${esc(title)}</p><img src="${base}.png" width="1200" height="900" loading="lazy" decoding="async" alt="${esc(name === "template-blank" ? "A blank Spiky Profile reflection worksheet listing eight cognitive activities, each with a row of seven empty circles from 1, feels more demanding, to 7, feels easier, and three empty boxes for energy: gives, neutral or drains." : "A fictional example of the reflection worksheet. One filled circle per activity joins up to form an uneven line, with energy marked as gives, neutral or drains for each activity.")}"><figcaption><span class="fig-note">${esc(note)}</span></figcaption><p class="fig-dl">Download: <a href="${base}.svg" download>SVG</a> <span aria-hidden="true">·</span> <a href="${base}.png" download>PNG</a>${pdf ? ` <span aria-hidden="true">·</span> <a href="${base}.pdf" download>PDF</a>` : ""}</p>${cite(name)}</figure>`;
 }
 function sel(label, items, cls = "") {
   return `<div class="sel ${cls}" data-sel><div class="sel-btns" role="group" aria-label="${esc(label)}">${items.map(([k, b], i) => `<button type="button" class="sel-btn" aria-pressed="${i === 0}" data-key="${k}">${esc(b)}</button>`).join("")}</div><div class="sel-panels" aria-live="polite">${items.map(([k, b, t], i) => `<div class="sel-p${i === 0 ? " on" : ""}" data-key="${k}"><p class="sel-h">${esc(b)}</p><p>${esc(t)}</p></div>`).join("")}</div></div>`;
@@ -193,7 +212,7 @@ function discoverBlock() {
 // ---------- placeholders ----------
 function expand(s) {
   return s
-    .replace(/\{\{figure:([a-z]+)\}\}/g, (_, n) => figure(n))
+    .replace(/\{\{figure:([a-z-]+)\}\}/g, (_, n) => figure(n))
     .replace(/\{\{icon:([a-z]+)\}\}/g, (_, n) => G.ICONS[n] || (warn("unknown icon " + n), ""))
     .replace(/\{\{ext:([A-Za-z]+)\|([^}|]+)(?:\|([^}]+))?\}\}/g, (_, k, t, c) => ext(k, t, c || ""))
     .replace(/\{\{url:([A-Za-z]+)\}\}/g, (_, k) => (CFG.links[k] ? esc(CFG.links[k].url) : (warn("unknown url " + k), "#")))
@@ -216,6 +235,7 @@ function jsonld(meta) {
       parentOrganization: { "@type": "Organization", name: "Neurodisruptors", url: CFG.links.ndHome.url } });
   }
   graph.push({ "@type": meta.schemaType || "WebPage", "@id": url + "#webpage", url, name: meta.title, description: meta.description, inLanguage: "en-GB", isPartOf: { "@id": SITE + "/#website" } });
+  for (const f of FIGURES.filter((x) => x.page === meta.path && !x.state)) graph.push({ "@type": "ImageObject", "@id": `${url}#${f.id}-image`, name: f.title, caption: f.title, contentUrl: `${SITE}/downloads/${f.slug}.png`, url: `${SITE}${f.page}#${f.id}`, encodingFormat: "image/png", inLanguage: "en-GB", creator: { "@type": "Person", name: "Sven Mulfinger", honorificPrefix: "Dr." }, representativeOfPage: false });
   if (meta.breadcrumb) graph.push({ "@type": "BreadcrumbList", itemListElement: meta.breadcrumb.map(([n, p], i) => ({ "@type": "ListItem", position: i + 1, name: n, item: SITE + p })) });
   return `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": graph })}</script>`;
 }
@@ -261,7 +281,8 @@ fs.rmSync(OUT, { recursive: true, force: true }); fs.mkdirSync(OUT, { recursive:
 fs.cpSync(SRC + "/assets", OUT + "/assets", { recursive: true });
 for (const f of fs.readdirSync(SRC + "/root")) fs.copyFileSync(SRC + "/root/" + f, OUT + "/" + f);
 fs.mkdirSync(OUT + "/downloads", { recursive: true });
-for (const [n, [, fn]] of Object.entries(DL)) { const svg = fn(); fs.writeFileSync(`${OUT}/downloads/my-spiky-profile-${n}.svg`, svg); fs.writeFileSync(`${OUT}/downloads/${bySlug[n].slug}.svg`, svg); }
+const LEGACY = new Set(["spiky", "conditions", "conditions-natural", "conditions-supported", "conditions-overloaded", "effort", "matrix", "venn", "dimensions", "relationships", "journey"]); // keys whose my-spiky-profile-<key> URLs already exist
+for (const [n, [, fn]] of Object.entries(DL)) { const svg = fn(); if (LEGACY.has(n)) fs.writeFileSync(`${OUT}/downloads/my-spiky-profile-${n}.svg`, svg); fs.writeFileSync(`${OUT}/downloads/${bySlug[n].slug}.svg`, svg); }
 for (const f of fs.readdirSync(SRC + "/downloads")) { fs.copyFileSync(SRC + "/downloads/" + f, OUT + "/downloads/" + f); const m = f.match(/^my-spiky-profile-(.+)\.png$/); if (m && bySlug[m[1]]) fs.copyFileSync(SRC + "/downloads/" + f, OUT + `/downloads/${bySlug[m[1]].slug}.png`); }
 
 const pages = [];
@@ -275,7 +296,7 @@ for (const f of fs.readdirSync(SRC + "/pages").filter((x) => x.endsWith(".html")
   pages.push({ meta, html, file: dest });
 }
 const today = new Date().toISOString().slice(0, 10);
-fs.writeFileSync(OUT + "/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.filter((p) => !p.meta.noindex).map((p) => `  <url><loc>${SITE + p.meta.path}</loc><lastmod>${p.meta.updated || today}</lastmod></url>`).join("\n")}\n</urlset>\n`);
+fs.writeFileSync(OUT + "/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${pages.filter((p) => !p.meta.noindex).map((p) => `  <url><loc>${SITE + p.meta.path}</loc><lastmod>${p.meta.updated || today}</lastmod>${FIGURES.filter((f) => f.page === p.meta.path).map((f) => `<image:image><image:loc>${SITE}/downloads/${f.slug}.png</image:loc></image:image>`).join("")}</url>`).join("\n")}\n</urlset>\n`);
 fs.writeFileSync(OUT + "/robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 
 // ---------- release checks ----------

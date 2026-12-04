@@ -280,6 +280,8 @@ export const ICONS = {
   autism: I(`<rect x="8" y="8" width="40" height="32" rx="1"/><path d="M8 24 H48 M28 8 V40"/><circle cx="18" cy="16" r="3"/>`),
   dyslexia: I(`<path d="M6 12 H34 M6 20 H28 M6 28 H32 M6 36 H22"/><path d="M40 14 l8 10 l-8 10"/>`),
   gifted: I(`<path d="M8 40 V30 M18 40 V26 M28 40 V8 M38 40 V28 M48 40 V32"/>`),
+  clinical: I(`<rect x="14" y="6" width="28" height="36" rx="3"/><path d="M22 6 V3 H34 V6"/><path d="M28 16 V32 M20 24 H36"/>`),
+  variation: I(`<circle cx="14" cy="24" r="9"/><circle cx="28" cy="24" r="9"/><circle cx="42" cy="24" r="9"/>`),
   nodes: I(`<circle cx="8" cy="10" r="4"/><circle cx="20" cy="38" r="4"/><circle cx="32" cy="18" r="4"/><circle cx="44" cy="36" r="4"/><circle cx="52" cy="8" r="3"/><path d="M11 14 L18 34 M23 35 L30 22 M35 21 L42 32 M46 32 L51 11"/>`),
   branch: I(`<path d="M6 24 H20 C28 24 28 10 38 10 H50 M20 24 C28 24 28 38 38 38 H50"/><circle cx="6" cy="24" r="3" fill="currentColor"/><circle cx="50" cy="10" r="3"/><circle cx="50" cy="38" r="3"/>`),
   peaks: I(`<path d="M4 40 L14 14 L22 34 L32 6 L42 36 L52 20"/>`),
@@ -361,4 +363,22 @@ export function exportConditionState(k) { // one state, with the Natural line as
 export function exportSimple(fn, title, sub, foot, w = 860) {
   const W = 1200, H = 900, svg = fn(); const { g, h } = embedInline(svg, (W - w) / 2, 190, w);
   return exportFrame({ W, H: Math.max(H, Math.round(190 + h + 150)), title, sub, body: g, foot });
+}
+
+// Reflection worksheet (template resource). Blank for hand use, or filled with a fictional example. No scoring.
+export function exportWorksheet(example = false) {
+  const W = 1200, H = 900, x0 = 500, dx = 62, ex = [940, 1000, 1060], filled = SPIKY, energy = [0, 2, 0, 1, 0, 2, 0, 2];
+  const head = [1, 2, 3, 4, 5, 6, 7].map((n, i) => `<text x="${x0 + i * dx}" y="196" text-anchor="middle" font-size="15" font-weight="650" fill="${C.ink}">${n}</text>`).join("")
+    + `<text x="${x0}" y="170" font-size="13.5" fill="${C.muted}">1 feels more demanding</text><text x="${x0 + 6 * dx}" y="170" font-size="13.5" text-anchor="end" fill="${C.muted}">7 feels easier</text>`
+    + ["Gives", "Neutral", "Drains"].map((t, i) => `<text x="${ex[i]}" y="196" text-anchor="middle" font-size="13.5" fill="${C.muted}">${t}</text>`).join("")
+    + `<text x="${ex[0] - 11}" y="170" font-size="13.5" fill="${C.muted}">Energy</text>`;
+  const rows = ACTIVITIES.map((a, r) => {
+    const y = 250 + r * 64, circles = [1, 2, 3, 4, 5, 6, 7].map((n, i) => `<circle cx="${x0 + i * dx}" cy="${y}" r="17" fill="${example && filled[r] === n ? C.orange : C.white}" stroke="${example && filled[r] === n ? C.orange : C.greyLight}" stroke-width="2"/>`).join("");
+    const boxes = ex.map((x, i) => `<rect x="${x - 11}" y="${y - 11}" width="22" height="22" rx="3" fill="${example && energy[r] === i ? C.ink : C.white}" stroke="${C.greyLight}" stroke-width="2"/>`).join("");
+    return `<line x1="60" x2="${W - 60}" y1="${y + 32}" y2="${y + 32}" stroke="${C.rule}"/><text x="60" y="${y + 6}" font-size="18" font-weight="560" fill="${C.ink}">${esc(r + 1 + ". " + a)}</text>${circles}${boxes}`;
+  }).join("");
+  const line = example ? `<polyline points="${filled.map((v, r) => `${x0 + (v - 1) * dx},${250 + r * 64}`).join(" ")}" fill="none" stroke="${C.orange}" stroke-width="2" stroke-opacity=".45"/>` : "";
+  return exportFrame({ W, H, title: example ? "Reflection worksheet: fictional example" : "Spiky Profile reflection worksheet",
+    sub: example ? "An invented example. Each row shows how one imaginary person might mark the same eight activities." : "For each activity, mark how it usually feels to you, then how it affects your energy. There are no right answers and nothing is scored.",
+    body: head + line + rows, foot: "A personal reflection tool. It does not diagnose, confirm or rule out any condition, and it does not measure cognitive ability. Use it on paper, or discover your own profile at myspikyprofile.com." });
 }

@@ -68,9 +68,9 @@ await test("the key file is built at the site root with only the key", () => {
   assert.ok(!/Disallow/i.test(fs.readFileSync(ROOT + "/public/robots.txt", "utf8")));
 });
 
-await test("exactly 15 canonical indexable URLs are found, and the 404 page is excluded", () => {
+await test("exactly 16 canonical indexable URLs are found, and the 404 page is excluded", () => {
   const built = lib.readBuilt(ROOT + "/public", lib.loadConfig(ROOT));
-  assert.equal(built.pages.length, 15);
+  assert.equal(built.pages.length, 16);
   assert.ok(built.pages.every((p) => p.url.startsWith("https://myspikyprofile.com/")));
   assert.ok(built.excluded.some((x) => x.url === "/404.html" && x.reason === "404 page"));
 });
@@ -84,7 +84,7 @@ await test("non-canonical, noindex, private, foreign and malformed sitemap entri
     fs.writeFileSync(d + "/sitemap.xml", fs.readFileSync(d + "/sitemap.xml", "utf8").replace("</urlset>", extra + "</urlset>"));
   });
   const built = lib.readBuilt(dir, lib.loadConfig(ROOT, cfgOpts));
-  assert.equal(built.pages.length, 15);
+  assert.equal(built.pages.length, 16);
   const why = Object.fromEntries(built.excluded.map((x) => [x.url.replace(ORIGIN, ""), x.reason]));
   assert.match(why["/research/"], /private or research path/); assert.match(why["/draft/"], /non-canonical/); assert.match(why["/hidden/"], /noindex/);
   assert.match(why["/missing/"], /no built page/); assert.match(why["/about/?x=1"], /query string/); assert.match(why["https://other.example/"], /not on the site host/);
@@ -100,18 +100,18 @@ await test("preview deploys, branch deploys and the kill switch make no network 
   }
 });
 
-await test("initial launch: nothing live yet, all 15 URLs go out in one correct request", async () => {
+await test("initial launch: nothing live yet, all 16 URLs go out in one correct request", async () => {
   const site = copySite(), empty = fs.mkdtempSync(path.join(tmp, "empty"));
   const r = await deploy(empty, site, prod());
   assert.equal(posts.length, 1); assert.equal(posts[0].headers["content-type"], "application/json; charset=utf-8");
   const b = posts[0].body; assert.equal(b.key, KEY); assert.equal(b.host, new URL(ORIGIN).host); assert.equal(b.keyLocation, `${ORIGIN}/${KEY}.txt`);
-  assert.equal(b.urlList.length, 15); assert.ok(b.urlList.every((u) => u.startsWith(ORIGIN + "/")) && !b.urlList.some((u) => /404|\.txt|\.xml/.test(u)));
-  assert.match(r.summary, /Submitted 15 URLs/); assert.ok(logs.some((l) => /Initial launch/.test(l)));
+  assert.equal(b.urlList.length, 16); assert.ok(b.urlList.every((u) => u.startsWith(ORIGIN + "/")) && !b.urlList.some((u) => /404|\.txt|\.xml/.test(u)));
+  assert.match(r.summary, /Submitted 16 URLs/); assert.ok(logs.some((l) => /Initial launch/.test(l)));
 });
 
 await test("initial launch also applies when the live site already exists but the key file is not live yet", async () => {
   const old = copySite((d) => fs.rmSync(`${d}/${KEY}.txt`)), site = copySite();
-  await deploy(old, site, prod()); assert.equal(submitted().length, 15);
+  await deploy(old, site, prod()); assert.equal(submitted().length, 16);
 });
 
 await test("unchanged redeploy submits nothing", async () => {
@@ -164,13 +164,13 @@ await test("server errors are retried, then reported, and nothing throws", async
   const site = copySite(), empty = fs.mkdtempSync(path.join(tmp, "empty"));
   postScript = [{ status: 500, text: "boom" }, { status: 429, headers: { "retry-after": "0" } }, { status: 503 }];
   const r = await deploy(empty, site, prod());
-  assert.equal(posts.length, 3); assert.match(r.summary, /Submission failed \(HTTP 503\)/); assert.ok(logs.some((l) => /WARNING.*did not accept 15 URLs/.test(l)));
+  assert.equal(posts.length, 3); assert.match(r.summary, /Submission failed \(HTTP 503\)/); assert.ok(logs.some((l) => /WARNING.*did not accept 16 URLs/.test(l)));
 });
 
 await test("a temporary failure then success is accepted", async () => {
   postScript = [{ status: 429, headers: { "retry-after": "0" } }, { status: 202 }];
   const r = await deploy(fs.mkdtempSync(path.join(tmp, "empty")), copySite(), prod());
-  assert.equal(posts.length, 2); assert.match(r.summary, /Submitted 15 URLs/);
+  assert.equal(posts.length, 2); assert.match(r.summary, /Submitted 16 URLs/);
 });
 
 await test("a 403 (key rejected) is not retried and is explained", async () => {
@@ -206,11 +206,11 @@ await test("the plugin hooks call through, show a summary and never throw (no ne
 
 await test("dry run sends nothing", async () => {
   const r = await deploy(fs.mkdtempSync(path.join(tmp, "empty")), copySite(), prod({ INDEXNOW_DRY_RUN: "1" }));
-  assert.equal(posts.length, 0); assert.ok(logs.some((l) => /Dry run: would POST 15 URLs/.test(l))); assert.match(r.summary, /Submitted 15 URLs/);
+  assert.equal(posts.length, 0); assert.ok(logs.some((l) => /Dry run: would POST 16 URLs/.test(l))); assert.match(r.summary, /Submitted 16 URLs/);
 });
 
 await test("forced submission sends all URLs even when nothing changed", async () => {
-  const site = copySite(); await deploy(site, copySite(), prod({ INDEXNOW_FORCE_ALL: "1" })); assert.equal(submitted().length, 15);
+  const site = copySite(); await deploy(site, copySite(), prod({ INDEXNOW_FORCE_ALL: "1" })); assert.equal(submitted().length, 16);
 });
 
 await test("URLs outside the host are refused", async () => {

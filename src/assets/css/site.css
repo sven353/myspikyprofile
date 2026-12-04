@@ -425,7 +425,7 @@ dl.facts dd { margin: 0; }
 .fig-split { display: grid; gap: var(--s5); }
 .fig-split > .fig-kicker, .fig-split > figcaption, .fig-split > .fig-dl { grid-column: 1 / -1; }
 @media (min-width: 56rem) { .fig-split { grid-template-columns: minmax(0, 1.2fr) minmax(16rem, 1fr); align-items: center; } }
-.fig-split .fig-gfx { max-width: 36rem; }
+.fig-split .fig-gfx { max-width: 40rem; }
 .hero-fig { padding: var(--s6); }
 .hero-fig .fig-kicker { font-size: var(--fs-l); }
 @media (min-width: 60rem) { .hero-fig { margin-right: 0; margin-left: calc(var(--s5) * -1); transform: none; } }
@@ -487,3 +487,75 @@ dl.facts dd { margin: 0; }
 .band-terra details > summary, .band-sage details > summary, .band-blue details > summary, .band-blue .fig details summary { color: #943B17 !important; }
 .js .journey > li.dim { opacity: 1; border-top-color: var(--rule); } .js .journey > li.dim .ico, .js .journey > li.dim .n { opacity: .35; } .js .journey > li:not(.dim) { background: var(--white); }
 .js .journey > li.dim .n { opacity: 1; }
+
+/* ===== Stage 4: reading comfort and refinements ===== */
+main a:not(.btn):not(.shot-link):not(.pair-btn), .site-footer a, .f-legal a { text-decoration-line: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
+main a:not(.btn):hover { text-decoration-thickness: 1px; }
+.nav-list a { text-decoration: none; }
+.sel-btn { border-width: 1px; }
+.sel-btn[aria-pressed="true"] { background: var(--ink); color: var(--white); border-color: var(--ink); }
+.tab { border-width: 1px; }
+.hero-copy > p:not(.eyebrow):not(.hero-claim):not(.support) { max-width: 30rem; }
+.hero .cta-row { align-items: center; gap: var(--s4) var(--s5); }
+.support { max-width: 30rem; }
+/* desktop balance: centred readable columns instead of left-hugging text with empty right-hand space */
+.page-hero .wrap { max-width: 56rem; }
+.with-aside .aside ul { justify-content: flex-start; }
+@media (min-width: 64rem) {
+  .prose { display: flex; flex-direction: column; align-items: center; }
+  .prose > :not(.fig):not(.note-dark) { width: 100%; max-width: 44rem; }
+  .prose > .fig, .prose > .note-dark { width: 100%; max-width: 66rem; }
+  .with-aside .aside { align-self: center; width: 100%; max-width: 44rem; }
+}
+/* cards: equal widths, 2x2 tablet, one column on mobile, optional small stagger on wide screens */
+.cards.asym { grid-template-columns: 1fr; }
+@media (min-width: 40rem) { .cards.asym { grid-template-columns: 1fr 1fr; } .cards.asym > :nth-child(n) { margin-top: 0; } }
+@media (min-width: 72rem) { .cards.asym { grid-template-columns: repeat(4, 1fr); } .cards.asym > :nth-child(n) { margin-top: 0; } .cards.asym > :nth-child(even) { transform: translateY(16px); } }
+.cards .card { display: flex; flex-direction: column; padding: var(--s5); }
+.cards .card .more { margin-top: auto; padding-top: var(--s3); font-weight: 650; }
+.cards .card p { font-size: var(--fs-s); }
+/* two perspectives */
+.persp2 { display: grid; gap: var(--s5); grid-template-columns: 1fr; margin-bottom: var(--s5); }
+@media (min-width: 48rem) { .persp2 { grid-template-columns: 1fr 1fr; } }
+.persp2 .card { background: var(--white); border: 1px solid var(--rule); border-top: 4px solid var(--orange); padding: var(--s5); }
+.persp2 .card .ico { width: 72px; height: 62px; color: var(--orange); margin-bottom: var(--s3); }
+.persp2 .card p { max-width: 34rem; }
+.boundary { max-width: 46rem; font-weight: 550; }
+.boundary-grid { display: grid; gap: var(--s5); margin: var(--s5) 0; } @media (min-width: 48rem) { .boundary-grid { grid-template-columns: 1fr 1fr; } }
+.boundary-grid h3 { margin-bottom: var(--s2); }
+.src-h { font-size: var(--fs-s); text-transform: uppercase; letter-spacing: .1em; margin: var(--s4) 0 var(--s2); }
+.band-blue .refs, .band-blue .refs li { color: var(--muted-2); font-size: var(--fs-s); }
+.final .support, .support { line-height: 1.55; }
+/* graphs: larger drawing areas and labels */
+.fig-split .fig-gfx { max-width: 44rem; }
+.fig-overlap .fig-gfx, #fig-overlapping-perspectives .fig-gfx { min-width: min(100%, 22rem); }
+@media (min-width: 56rem) { .fig-split { grid-template-columns: minmax(0, 1.25fr) minmax(15rem, 1fr); } #fig-overlapping-perspectives { grid-template-columns: minmax(0, 1fr); } #fig-overlapping-perspectives .fig-gfx { max-width: 34rem; margin-inline: auto; } #fig-overlapping-perspectives .sel { max-width: 40rem; margin-inline: auto; } }
+.gfx text { font-size: max(1em, 14px); }
+.fig-gfx svg { width: 100%; height: auto; }
+.sel-btn { font-size: var(--fs-m); }
+/* cite and template */
+.cite { margin: var(--s2) 0 0; font-size: var(--fs-s); }
+.cite summary { cursor: pointer; color: var(--orange-strong); display: inline-block; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; min-height: 44px; padding: .6rem 0; }
+.cite-text { margin: 0 0 var(--s2); max-width: 46rem; word-break: break-word; }
+.cite-copy { font: inherit; font-size: var(--fs-s); min-height: 44px; padding: .4rem 1rem; background: var(--white); border: 1px solid var(--ink); cursor: pointer; }
+.js .cite-copy { display: inline-block; } .js .cite-copy[hidden] { display: inline-block; }
+.dark .cite summary, .band-blue .cite summary { color: inherit; } .dark .cite summary { color: #F6C7A8; }
+.dark .cite-copy { background: transparent; color: #fff; border-color: #fff; }
+.fig-tpl img { width: 100%; max-width: 60rem; height: auto; border: 1px solid var(--rule); background: var(--paper); }
+.steps-list { padding-left: 1.4rem; } .steps-list li { margin-bottom: var(--s2); }
+.eg-q ul { padding-left: 1.2rem; margin: 0; } .eg-q li { margin-bottom: var(--s2); }
+/* footer */
+.site-footer { padding: var(--s8) 0 var(--s7); line-height: 1.6; }
+.site-footer ul li { margin-bottom: .6rem; }
+.site-footer a { padding: .15rem 0; }
+.f-legal { margin-top: var(--s6); padding-top: var(--s5); line-height: 1.6; }
+/* homepage: shorter, calmer */
+.home .section { padding-top: var(--s8); padding-bottom: var(--s8); }
+.home .rec .section-head p { max-width: 40rem; }
+.home .products .product p { max-width: 24rem; }
+.rec-next { margin-top: var(--s5); }
+.band-rust a:not(.btn), .band-rust .small a { color: #fff !important; }
+.prose .example { border-left: 3px solid var(--orange); padding-left: var(--s4); }
+.page-uym .prose .fig-gfx { max-width: 46rem; }
+.js #fig-overlapping-perspectives [data-g].dim { opacity: .55; }
+@media (min-width: 56rem) { #fig-overlapping-perspectives .fig-gfx { max-width: 40rem; } }

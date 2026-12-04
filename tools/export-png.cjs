@@ -19,6 +19,12 @@ const css = `@font-face{font-family:Inter;src:url('${FONT}') format('woff2');fon
     const svg = fs.readFileSync(PUB + "/downloads/" + f, "utf8"), m = svg.match(/viewBox="0 0 (\d+) (\d+)"/);
     await render(svg, +m[1], +m[2], SRC + "/downloads/" + f.replace(".svg", ".png"), 2);
   }
+  { // PDF of the blank worksheet (template resource)
+    const svg = fs.readFileSync(PUB + "/downloads/spiky-profile-template-blank-worksheet.svg", "utf8"), p = await br.newPage();
+    fs.writeFileSync("/tmp/_pdf.html", `<!doctype html><html><head><style>${css} @page{size:1200px 900px;margin:0} svg{display:block;width:1200px;height:900px}</style></head><body>${svg}</body></html>`);
+    await p.goto("file:///tmp/_pdf.html"); await p.evaluate(() => document.fonts.ready);
+    await p.pdf({ path: SRC + "/downloads/spiky-profile-template-blank-worksheet.pdf", width: "1200px", height: "900px", printBackground: true }); await p.close();
+  }
   const dark = markSVG({ bg: C.ink, line: C.bright, size: 64, rounded: 14 }), light = markSVG({ bg: C.paper, line: C.orange, size: 64, rounded: 14 });
   fs.writeFileSync(SRC + "/assets/img/brand/myspikyprofile-mark-dark.svg", dark); fs.writeFileSync(SRC + "/assets/img/brand/myspikyprofile-mark-light.svg", light);
   fs.writeFileSync(SRC + "/root/favicon.svg", dark);

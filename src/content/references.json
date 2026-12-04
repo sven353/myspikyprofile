@@ -53,5 +53,19 @@
     "linkText": "Position statement (PDF)",
     "checked": "2026-12-03",
     "used": "Giftedness page: twice-exceptionality"
+  },
+  "CLEVELAND-ND": {
+    "cite": "Cleveland Clinic (reviewed 2022). Neurodivergent. Health library.",
+    "url": "https://my.clevelandclinic.org/health/symptoms/23154-neurodivergent",
+    "linkText": "my.clevelandclinic.org",
+    "checked": "2026-12-04",
+    "used": "Understand your mind: neurodivergent is not a medical term or diagnosis"
+  },
+  "HARVARD-ND": {
+    "cite": "Harvard Health Publishing (2021). What is neurodiversity?",
+    "url": "https://www.health.harvard.edu/blog/what-is-neurodiversity-202111232645",
+    "linkText": "health.harvard.edu",
+    "checked": "2026-12-04",
+    "used": "Understand your mind: neurodiversity describes variation between people; diagnosis can enable access to support"
   }
 }

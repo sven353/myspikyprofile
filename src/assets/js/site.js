@@ -126,4 +126,14 @@ document.addEventListener("DOMContentLoaded", function () {
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { threshold: 0.25 });
     tg.forEach(function (el) { el.classList.add("armed"); io.observe(el); });
   }
+
+  // Copy a figure citation. Uses the clipboard only on a click; nothing is sent anywhere.
+  document.querySelectorAll(".cite-copy").forEach(function (b) {
+    b.hidden = false;
+    b.addEventListener("click", function () {
+      var t = b.parentNode.querySelector(".cite-text").textContent;
+      function done(ok) { b.textContent = ok ? "Copied" : "Select the text above to copy"; setTimeout(function () { b.textContent = "Copy citation"; }, 2500); }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function () { done(true); }, function () { done(false); }); else done(false);
+    });
+  });
 });
