@@ -346,3 +346,34 @@ None for the release. Open: verify Mayes and Calhoun and a peer-reviewed 2e sour
 1. Owner actions after deployment: inspect `/research/` and the explainer on production; submit the sitemap in Google Search Console and Bing Webmaster Tools; inspect and request indexing for `/research/`; check the IndexNow log; refresh the LinkedIn preview; monitor impressions. Pursue the Neurodiversity Directory collaboration separately.
 2. Add verified sources for the remaining perspective pages.
 3. Use real Search Console queries to refine titles.
+
+### Stage 9 addendum: Google Images, visual distribution and sharing
+
+#### Technical baseline (audit of the Stage 9 build before this work)
+- Every graph on the site is inline SVG (`role="img"`, title and description). There were no `<img>` elements for the graphs, so Google Images had nothing to index. The PNG and SVG files existed only as `download` links, and image sitemap entries pointed at PNGs that no page displayed.
+- Already sound: static image URLs under `/downloads/` with descriptive filenames (HTTP 200, correct content types, checked locally), `robots.txt` allows everything, stable figure ids, ImageObject JSON-LD and image sitemap entries per host page, visible captions.
+- Limitation: nothing here proves Google will index or rank any image. Image sitemap entries and JSON-LD help discovery but are not guarantees.
+
+#### Done
+- Six signature graphics, each with a headline, qualified wording and the myspikyprofile.com attribution: circular radar chart (new, `spiky-profile-circular-radar-chart`), same average, ADHD variability, autism and operating conditions (headline "Same task, different environment."), same result and different cost, and the free printable template. Reused components and data: SPIKY and EVEN values, the wave renderer, the state graph, the effort graphic and the worksheet. The radar is an educational illustration drawn on this site. The Neurodisruptors application was not touched.
+- Crawlable gallery: `{{figure:gallery}}` renders real `<img>` elements (width, height, descriptive alt, lazy loading, `srcset` with a 1200 px WebP and the full PNG) inside links to the host figure. It sits on the explainer (full) and on the professionals page (compact). Pages with `"gallery": true` in their meta list the six images in the sitemap and in ImageObject JSON-LD. Existing URLs and figure ids are unchanged.
+- Formats per graphic: SVG, high-resolution PNG, 1200 px WebP for the page, 1080 x 1350 portrait PNG for social distribution. The 1200 x 630 social cards from Stage 7 and 9 are unchanged. Portraits wrap the standalone SVG, so there is no second drawing to maintain.
+- Regenerate with `BOOTSTRAP=1 node tools/build.mjs && node tools/export-png.cjs && python3 tools/web-images.py && node tools/build.mjs`. Revert the nondeterministic PNGs and PDF that did not change in content.
+- Sharing: the Stage 7 component is kept. Figures now offer "Share image" (a native file share where the browser supports it, tested with a mocked share API only) and "Download image" as the fallback, plus LinkedIn, WhatsApp, email, copy link and native link share. Wording: "Share this insight with someone who might understand.", "Does this remind you of someone?", "Finally, something that explains it." and "Different minds. Better conversations." Only fixed public URLs, fixed text and public image files are shared. No answers, scores or reports are ever involved. Share buttons were also added to the professionals and FAQ pages.
+- Search intent: four experience questions added to the FAQ (uneven abilities, planning versus starting, attention variability, environment). Hidden effort was already covered. No thin landing pages. Wording stays non-diagnostic.
+- Professionals page: compact resource section with the six graphics, source references, and copyable attribution.
+
+#### Proposed redistribution terms (for owner approval, not published, no licence introduced)
+Free to use the six educational graphics unaltered in teaching, coaching, handouts, articles and social posts, with the attribution line kept and the illustrative-only wording left in place. No use that implies a diagnosis, clinical result or endorsement by the owner. No resale of the images. Other uses on request. The site currently states only the attribution line. The owner should decide whether to adopt a Creative Commons licence or these custom terms.
+
+#### Measurement and post-deployment checks (nothing here is evidence yet)
+1. Google Search Console: submit the sitemap, inspect `/what-is-a-spiky-profile/`, `/for-coaches/` and `/research/`, request indexing, and use the Page indexing report for image-related issues.
+2. Search Console Performance, Search type "Image": record impressions and clicks per page after at least four weeks, and compare with the pre-release baseline of zero known impressions.
+3. Check with the URL Inspection live test that the images load with no blocked resources and that the HTML shows the `<img>` elements.
+4. Bing Webmaster Tools: submit the sitemap, check Site Explorer and the image search performance; check the IndexNow log after deploy.
+5. Manually search Google Images for "spiky profile", "spiky cognitive profile radar chart" and "same average different patterns" on a clean profile, and record what appears and when.
+6. Test "Share image" on real iOS and Android devices and in desktop Chrome and Safari, and check the LinkedIn and WhatsApp previews.
+Do not report improved rankings or Images indexing until these show it.
+
+#### Known limitations
+Native file sharing depends on the browser and device. WebP covers the website images only. The portrait images have generous padding because they frame the landscape originals. Image search visibility depends on Google and cannot be forced.

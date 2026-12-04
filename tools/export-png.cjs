@@ -19,6 +19,15 @@ const css = `@font-face{font-family:Inter;src:url('${FONT}') format('woff2');fon
     const svg = fs.readFileSync(PUB + "/downloads/" + f, "utf8"), m = svg.match(/viewBox="0 0 (\d+) (\d+)"/);
     await render(svg, +m[1], +m[2], SRC + "/downloads/" + f.replace(".svg", ".png"), 2);
   }
+  { // Stage 9: portrait copies (1080 x 1350) of the signature graphics for social distribution. The standalone SVG is centred on its own background.
+    const { FIGURES, GALLERY } = await import(ROOT + "/tools/figures.mjs");
+    for (const k of GALLERY) {
+      const f = FIGURES.find((x) => x.key === k); if (!f || !f.portrait) continue;
+      const svg = fs.readFileSync(PUB + "/downloads/" + f.slug + ".svg", "utf8"), bg = (svg.match(/<rect width="\d+" height="\d+" fill="(#[0-9A-Fa-f]+)"/) || [])[1] || "#F7F5F0";
+      const html = `<!doctype html><html><head><style>${css} body{width:1080px;height:1350px;background:${bg};display:flex;align-items:center} svg{width:1080px;height:auto;display:block}</style></head><body>${svg}</body></html>`;
+      await render(html, 1080, 1350, SRC + "/downloads/" + f.slug + "-portrait.png", 1);
+    }
+  }
   { // PDF of the blank worksheet (template resource)
     const svg = fs.readFileSync(PUB + "/downloads/spiky-profile-template-blank-worksheet.svg", "utf8"), p = await br.newPage();
     fs.writeFileSync("/tmp/_pdf.html", `<!doctype html><html><head><style>${css} @page{size:1200px 900px;margin:0} svg{display:block;width:1200px;height:900px}</style></head><body>${svg}</body></html>`);

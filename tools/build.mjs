@@ -23,7 +23,7 @@ const NAV = [
   ["about", "/about/", "About"],
 ];
 import { LOGO } from "./logo-data.mjs";
-import { FIGURES, bySlug } from "./figures.mjs";
+import { FIGURES, bySlug, GALLERY, ALT } from "./figures.mjs";
 const logoSymbol = () => `<g class="lg-sym"><polyline points="${LOGO.nodes.map(([x, y]) => x + "," + y).join(" ")}" fill="none" stroke-width="${LOGO.sw}" stroke-linejoin="round" stroke-linecap="round"/>${LOGO.nodes.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="${LOGO.r}"/>`).join("")}</g>`;
 const wordmark = (cls = "") => `<svg class="logo ${cls}" viewBox="-8 -4 ${Math.round(LOGO.width) + 16} ${LOGO.height + 8}" aria-hidden="true" focusable="false">${logoSymbol()}<path class="lg-a" d="${LOGO.paths.my}"/><path class="lg-b" d="${LOGO.paths.spiky}"/><path class="lg-a" d="${LOGO.paths.profile}"/></svg>`;
 const extIcon = `<svg class="ext-ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4 2h6v6M10 2 3 9" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>`;
@@ -64,19 +64,20 @@ ${col("Information", ['<a href="/faq/">FAQ</a>', '<a href="/privacy/">Privacy</a
 // ---------- figures ----------
 const DL = {
   spiky: ["Every mind has its own shape", () => W.exportSpiky()],
+  radar: ["Circular Spiky Profile radar chart", () => G.exportSimple(G.radarGraph, "A Spiky Profile, seen as a circle.", "An invented pattern across eight everyday activities. Some feel much easier than others within the same mind.", "Educational illustration with invented values. Not a measurement, a result, IQ or a diagnostic profile. The grey outline is fictional, not a population average.", 900)],
   "same-average": ["Same average, different patterns", () => W.exportSameAverage()],
   conditions: ["Same mind, different conditions", () => W.exportConditions()],
   "conditions-natural": ["Same mind, natural conditions", () => W.exportConditionState("natural")],
   "conditions-supported": ["Same mind, supported conditions", () => W.exportConditionState("supported")],
   "conditions-overloaded": ["Same mind, overloaded conditions", () => W.exportConditionState("overloaded")],
-  effort: ["Similar outcomes, different effort", () => G.exportSimple(G.effortGraph, "Similar outcomes. Different effort.", "What someone achieves does not necessarily reveal how much effort it required.", "Conceptual bars, without numbers. Not personal results or population data.")],
+  effort: ["Similar outcomes, different effort", () => G.exportSimple(G.effortGraph, "Same result. Different cost.", "Two people may complete the same task to the same standard, yet experience very different levels of effort.", "Fictional example of perceived effort, not a measured relationship. Conceptual bars without numbers.")],
   matrix: ["Ease and energy", () => G.exportSimple(G.matrixGraph, "Ease and energy are different.", "An activity can feel easy and still drain energy, or feel difficult and still give energy.", "Conceptual quadrants. Difficult activities do not always drain energy.", 640)],
   venn: ["Both can be true", () => G.exportSimple(G.vennGraph, "Both can be true.", "The same activity may feel energising or draining depending on the circumstances.", "Conceptual illustration.", 760)],
   dimensions: ["Three dimensions of discovery", () => G.exportSimple(G.dimensionsGraph, "One mind. Different dimensions.", "Cognitive landscape, energy and effort, and operating conditions.", "An educational framework, not assessment scores.", 640)],
   relationships: ["From self-awareness to relationships", () => G.exportSimple(G.relationshipsGraph, "Understanding yourself changes the conversation.", "Other-regulation means adapting your own behaviour to support an interaction. It does not mean controlling another person.", "An educational framework, not assessment scores.", 900)],
   hidden: ["Effort is not always visible", () => G.exportSimple(G.hiddenEffortGraph, "Effort is not always visible.", "Others may see the result without seeing the preparation, concentration, self-monitoring and recovery behind it.", "Conceptual illustration, not to scale.", 900)],
   adhd: ["Task context changes perceived ease", () => G.exportSimple(G.adhdGraphic, "Knowing what to do is not the same as getting started.", "A fictional example: one person, two task contexts, invented qualitative ease.", "Fictional example only. Separate activities, not a time series.", 760)],
-  autism: ["Environment changes perceived ease", () => G.exportSimple(G.autismGraphic, "The task stays the same. The demands change.", "A fictional example: writing the same report in two environments.", "Invented experience. Not a measured sensory response or a universal pattern.", 760)],
+  autism: ["Environment changes perceived ease", () => G.exportSimple(G.autismGraphic, "Same task, different environment.", "A fictional example of how operating conditions can change perceived ease. Preferences and support needs vary.", "Invented experience. Not a measured sensory response, a universal pattern or a way to identify autism.", 760)],
   dyslexia: ["Same information, different formats", () => G.exportSimple(G.dyslexiaGraphic, "Same instruction. Three formats.", "The format can change how much effort the same information takes.", "Illustration only. A preference for one format does not establish dyslexia.", 1000)],
   gifted: ["Uneven perceived ease", () => G.exportSimple(G.giftedGraphic, "Advanced understanding does not make everything easy.", "A fictional example: one person, uneven everyday experiences.", "Perceived ease only. Not IQ, ability measurement or identification.", 760)],
   overlap: ["Overlapping perspectives", () => G.exportSimple(G.overlapGraphic, "Overlapping perspectives.", "ADHD, autism, dyslexia and giftedness can each offer a perspective, and people may recognise aspects of several or none.", "Circles are the same size and overlaps are not to scale. They do not show how common any experience is.", 760)],
@@ -90,25 +91,34 @@ const DL = {
 // site.js adds Copy link and native sharing where the browser supports them. Only public page URLs and fixed text are shared.
 let CURRENT = null;
 const INVITE_URL = (CFG.share && CFG.share.inviteUrl) || `${SITE}/`; // general educational invitation; direct discovery invitations use CFG.discovery.url (the Neurodisruptors application)
-const INVITE_TEXT = "I've been exploring how my mind works. I thought you might find this interesting too. Discover your own Spiky Profile for free.";
-function shareBlock({ url, text, title, subject }) {
+const INVITE_TEXT = "Finally, something that explains it. Does this remind you of someone? Discover your own Spiky Profile for free.";
+function shareBlock({ url, text, title, subject, image }) {
   const u = encodeURIComponent(url), tt = encodeURIComponent(subject || title), body = encodeURIComponent(`${text} ${url}`);
   const a = (href, label, name, ext = true) => `<li><a class="share-act" href="${href}"${ext ? ' target="_blank" rel="noopener noreferrer"' : ""} aria-label="${name}${ext ? " (opens in a new tab)" : ""}">${label}</a></li>`;
-  return `<div class="share" data-share data-url="${esc(url)}" data-title="${esc(title)}" data-text="${esc(text)}"><ul class="share-list"><li><button type="button" class="share-act" data-share-native hidden aria-label="Share using your device">Share</button></li>${a(`https://www.linkedin.com/sharing/share-offsite/?url=${u}`, "LinkedIn", "Share on LinkedIn")}${a(`https://wa.me/?text=${body}`, "WhatsApp", "Share on WhatsApp")}${a(`mailto:?subject=${tt}&body=${body}`, "Email", "Share by email", false)}<li><button type="button" class="share-act" data-share-copy hidden aria-label="Copy link to clipboard">Copy link</button></li></ul><p class="share-status" role="status" aria-live="polite"></p></div>`;
+  return `<div class="share" data-share${image ? ` data-image="${image}"` : ""} data-url="${esc(url)}" data-title="${esc(title)}" data-text="${esc(text)}"><ul class="share-list"><li><button type="button" class="share-act" data-share-native hidden aria-label="Share using your device">Share</button></li>${a(`https://www.linkedin.com/sharing/share-offsite/?url=${u}`, "LinkedIn", "Share on LinkedIn")}${a(`https://wa.me/?text=${body}`, "WhatsApp", "Share on WhatsApp")}${a(`mailto:?subject=${tt}&body=${body}`, "Email", "Share by email", false)}<li><button type="button" class="share-act" data-share-copy hidden aria-label="Copy link to clipboard">Copy link</button></li>${image ? `<li><button type="button" class="share-act" data-share-image hidden aria-label="Share image">Share image</button></li><li><a class="share-act" href="${image}" download aria-label="Download image">Download image</a></li>` : ""}</ul><p class="share-status" role="status" aria-live="polite"></p></div>`;
 }
 function shareFig(f) {
-  return `<div class="fig-share"><p class="fig-dl">Share this insight:</p>${shareBlock({ url: `${SITE}${f.page}#${f.id}`, title: f.title, text: `${f.title}. An illustration from My Spiky Profile.` })}</div>`;
+  return `<div class="fig-share"><p class="fig-dl">Share this insight with someone who might understand.</p>${shareBlock({ url: `${SITE}${f.page}#${f.id}`, title: f.title, text: `Does this remind you of someone? ${f.title}. An illustration from My Spiky Profile.`, image: f.portrait ? `/downloads/${f.slug}-portrait.png` : null })}</div>`;
 }
 function shareMacro(kind) {
   const m = CURRENT || {}, pageUrl = SITE + (m.path || "/"), head = (m.title || "").split(" | ")[0];
-  if (kind === "page") return `<details class="share-pop"><summary>Share this page</summary>${shareBlock({ url: pageUrl, title: head, text: `Worth a look: ${head}.` })}</details>`;
+  if (kind === "page") return `<details class="share-pop"><summary>Share this page</summary>${shareBlock({ url: pageUrl, title: head, text: `Does this remind you of someone? ${head}.` })}</details>`;
   if (kind === "template") return `<details class="share-pop"><summary>Share the free worksheet</summary>${shareBlock({ url: pageUrl, title: head, text: "A free printable Spiky Profile worksheet for personal reflection, with a fictional example:" })}</details>`;
   if (kind === "invite") return `<div class="invite"><div><h3 class="invite-h">Different minds. Better conversations.</h3><p>What if someone close to you experiences the world differently? Discover your profiles independently and explore what you learn about each other.</p></div><details class="share-pop share-invite"><summary class="btn btn-secondary">Invite someone to discover their profile</summary>${shareBlock({ url: INVITE_URL, title: "Different minds. Better conversations.", text: INVITE_TEXT })}<p class="small">You choose who receives this link. Nothing about you, your answers or your results is shared.</p></details></div>`;
   warn("unknown share macro " + kind); return "";
 }
 function downloads(name, label = "Download, cite or share this figure") {
   const base = `/downloads/${bySlug[name].slug}`, f = bySlug[name], url = `${SITE}${f.page}#${f.id}`, text = `Mulfinger, S. (2026). ${f.title}. My Spiky Profile. ${url}`;
-  return `<details class="fig-more"><summary>${label}</summary><div class="fig-more-in"><p class="fig-dl">Download: <a href="${base}.svg" download>SVG</a> <span aria-hidden="true">·</span> <a href="${base}.png" download>PNG, high resolution</a>${f.social ? ` <span aria-hidden="true">·</span> <a href="/assets/img/social/${f.social}.png" download>Social graphic, 1200 × 630</a>` : ""}</p><p class="cite-text">${esc(text)}</p><button type="button" class="cite-copy" hidden>Copy citation</button>${shareFig(f)}</div></details>`;
+  return `<details class="fig-more"><summary>${label}</summary><div class="fig-more-in"><p class="fig-dl">Download: <a href="${base}.svg" download>SVG</a> <span aria-hidden="true">·</span> <a href="${base}.png" download>PNG, high resolution</a>${f.portrait ? ` <span aria-hidden="true">·</span> <a href="${base}-portrait.png" download>Portrait, 1080 × 1350</a>` : ""}${f.social ? ` <span aria-hidden="true">·</span> <a href="/assets/img/social/${f.social}.png" download>Social graphic, 1200 × 630</a>` : ""}</p><p class="cite-text">${esc(text)}</p><button type="button" class="cite-copy" hidden>Copy citation</button>${shareFig(f)}</div></details>`;
+}
+function gallery(compact) {
+  const items = GALLERY.map((k) => {
+    const f = bySlug[k], png = path.join(SRC, "downloads", f.slug + ".png"); let w = 2400, h = 1800;
+    if (fs.existsSync(png)) { const b = fs.readFileSync(png); w = b.readUInt32BE(16); h = b.readUInt32BE(20); }
+    const base = `/downloads/${f.slug}`, hw = Math.round((h * 1200) / w);
+    return `<li><figure class="gal-fig"><a class="gal-link" href="${f.page}#${f.id}"><img src="${base}.png" srcset="${base}-1200.webp 1200w, ${base}.png ${w}w" sizes="(min-width: 64rem) 30vw, (min-width: 40rem) 45vw, 92vw" width="${w}" height="${h}" loading="lazy" decoding="async" alt="${esc(ALT[k])}"></a><figcaption><span class="gal-t">${esc(f.title)}</span> <span class="gal-l"><a href="${f.page}#${f.id}">See it in context</a> <span aria-hidden="true">·</span> <a href="${base}.svg" download>SVG</a> <span aria-hidden="true">·</span> <a href="${base}.png" download>PNG</a>${f.portrait ? ` <span aria-hidden="true">·</span> <a href="${base}-portrait.png" download>Portrait</a>` : ""}</span></figcaption></figure></li>`;
+  }).join("");
+  return `<ul class="gal${compact ? " gal-compact" : ""}">${items}</ul><p class="small">Illustrations with invented values. They are not results, scores or clinical data.</p>`;
 }
 function table(head, rows, caption) {
   return `<div class="table-wrap"><table><caption class="visually-hidden">${esc(caption)}</caption><thead><tr>${head.map((h) => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr><th scope="row">${esc(r[0])}</th>${r.slice(1).map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
@@ -119,6 +129,9 @@ function figure(name, opts = {}) {
     spiky: () => spikyFig({ compact: true, dl: opts.dl }),
     "spiky-wide": () => spikyFig({ bare: true, dl: opts.dl }),
     "same-average": () => sameAvgFig(),
+    radar: () => simple("radar", G.radarGraph(), "A Spiky Profile, seen as a circle.", "The same invented eight-activity pattern as the line graph, drawn as a circle. The grey dashed outline is a fictional, relatively even profile, not a population average. An educational illustration, not a result and not a chart from anyone's report.", true, "fig-narrow fig-radar"),
+    gallery: () => gallery(false),
+    "gallery-compact": () => gallery(true),
     compare: () => `<figure class="fig fig-compare"><div class="mini-pair"><div><p class="mini-h">Relatively even</p>${miniLine(G.EVEN, "grey")}</div><div><p class="mini-h">Spiky</p>${miniLine(G.SPIKY, "orange")}</div></div><figcaption><span class="fig-note">Illustrative shapes across the same eight activities. Neither shape is inherently better than the other.</span></figcaption></figure>`,
     effort: () => effortBlock(),
     matrix: () => simple("matrix", G.matrixGraph(), "Ease and energy are different.", "Ease describes how an activity feels to do. Energy describes what it gives or takes. Difficult activities do not always drain energy.", true, "fig-wide fig-split"),
@@ -323,6 +336,11 @@ function expand(s) {
 }
 
 // ---------- head ----------
+// Figures that belong to a page: its own, plus the six gallery images on pages that show the gallery.
+function pageFigs(meta, withStates = false) {
+  const own = FIGURES.filter((x) => x.page === meta.path && (withStates || !x.state)), extra = meta.gallery ? GALLERY.map((k) => bySlug[k]).filter((f) => !own.includes(f)) : [];
+  return [...own, ...extra];
+}
 function jsonld(meta) {
   const url = SITE + meta.path, graph = [];
   if (meta.path === "/") {
@@ -332,7 +350,7 @@ function jsonld(meta) {
       parentOrganization: { "@type": "Organization", name: "Neurodisruptors", url: CFG.links.ndHome.url } });
   }
   graph.push({ "@type": meta.schemaType || "WebPage", "@id": url + "#webpage", url, name: meta.title, description: meta.description, inLanguage: "en-GB", isPartOf: { "@id": SITE + "/#website" }, ...(meta.schemaType === "Article" ? { headline: meta.ogTitle || meta.title.split(" | ")[0], author: { "@type": "Person", name: meta.author, honorificPrefix: "Dr.", url: CFG.links.ndAbout.url }, publisher: { "@id": SITE + "/#organization" }, dateModified: meta.updated, datePublished: meta.updated, mainEntityOfPage: url } : {}) });
-  for (const f of FIGURES.filter((x) => x.page === meta.path && !x.state)) graph.push({ "@type": "ImageObject", "@id": `${url}#${f.id}-image`, name: f.title, caption: f.title, contentUrl: `${SITE}/downloads/${f.slug}.png`, url: `${SITE}${f.page}#${f.id}`, encodingFormat: "image/png", inLanguage: "en-GB", creator: { "@type": "Person", name: "Sven Mulfinger", honorificPrefix: "Dr." }, representativeOfPage: false });
+  for (const f of pageFigs(meta)) graph.push({ "@type": "ImageObject", "@id": `${url}#${f.id}-image`, name: f.title, caption: f.title, contentUrl: `${SITE}/downloads/${f.slug}.png`, url: `${SITE}${f.page}#${f.id}`, encodingFormat: "image/png", inLanguage: "en-GB", creator: { "@type": "Person", name: "Sven Mulfinger", honorificPrefix: "Dr." }, representativeOfPage: false });
   if (meta.breadcrumb) graph.push({ "@type": "BreadcrumbList", itemListElement: meta.breadcrumb.map(([n, p], i) => ({ "@type": "ListItem", position: i + 1, name: n, item: SITE + p })) });
   return `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": graph })}</script>`;
 }
@@ -403,7 +421,7 @@ for (const f of fs.readdirSync(SRC + "/pages").filter((x) => x.endsWith(".html")
   pages.push({ meta, html, file: dest });
 }
 const today = new Date().toISOString().slice(0, 10);
-fs.writeFileSync(OUT + "/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${pages.filter((p) => !p.meta.noindex).map((p) => `  <url><loc>${SITE + p.meta.path}</loc><lastmod>${p.meta.updated || today}</lastmod>${FIGURES.filter((f) => f.page === p.meta.path).map((f) => `<image:image><image:loc>${SITE}/downloads/${f.slug}.png</image:loc></image:image>`).join("")}</url>`).join("\n")}\n</urlset>\n`);
+fs.writeFileSync(OUT + "/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${pages.filter((p) => !p.meta.noindex).map((p) => `  <url><loc>${SITE + p.meta.path}</loc><lastmod>${p.meta.updated || today}</lastmod>${pageFigs(p.meta, true).map((f) => `<image:image><image:loc>${SITE}/downloads/${f.slug}.png</image:loc></image:image>`).join("")}</url>`).join("\n")}\n</urlset>\n`);
 fs.writeFileSync(OUT + "/robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 
 // ---------- release checks ----------

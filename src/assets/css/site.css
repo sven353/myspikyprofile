@@ -769,3 +769,16 @@ main a:not(.btn):hover { text-decoration-thickness: 1px; }
 .pubs h3 { margin: 0 0 var(--s2); }
 .link-list { padding-left: 1.1rem; max-width: 44rem; } .link-list li { margin-bottom: var(--s3); }
 .effort-hint { margin: 0 0 var(--s3); font-weight: 600; }
+
+/* Stage 9: crawlable image gallery */
+.gal { list-style: none; margin: var(--s5) 0; padding: 0; display: grid; gap: var(--s5); grid-template-columns: 1fr; }
+@media (min-width: 40rem) { .gal { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 64rem) { .gal { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.gal-fig { margin: 0; }
+.gal-link { display: block; border: 1px solid var(--rule, #D8D5CF); background: #fff; }
+.gal-link img { display: block; width: 100%; height: auto; }
+.gal-fig figcaption { margin-top: var(--s2); font-size: var(--fs-s); }
+.gal-t { display: block; font-weight: 650; }
+.gal-compact { gap: var(--s4); } .gal-compact .gal-fig figcaption { font-size: var(--fs-xs); }
+.attr-box { max-width: 44rem; border-left: 3px solid var(--ink); padding-left: var(--s4); }
+.fig-radar .fig-gfx { background: var(--paper); padding: var(--s4); max-width: 44rem; }

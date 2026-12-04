@@ -95,6 +95,26 @@ export function effortGraph() {
     row(8, "Person A", 110, false, "Moderate effort"), `<line x1="${L}" x2="${W - L}" y1="168" y2="168" stroke="${C.rule}"/>`, row(176, "Person B", lv.w, true, lv.label), "</svg>"].join("");
 }
 
+
+// Stage 9: circular (radar) view of the same invented eight-activity pattern. Educational illustration only.
+export function radarGraph() {
+  const W = 760, H = 640, cx = 380, cy = 336, R = 170, n = ACTIVITIES.length, ang = (i) => -Math.PI / 2 + (i * 2 * Math.PI) / n;
+  const pt = (i, v) => [cx + (R * v / 7) * Math.cos(ang(i)), cy + (R * v / 7) * Math.sin(ang(i))], pts = (vals) => vals.map((v, i) => pt(i, v).map((x) => x.toFixed(1)).join(",")).join(" ");
+  const [o, ...r] = open(W, H, "Circular Spiky Profile radar chart: an illustrative pattern across eight activities",
+    `A circular chart with eight spokes, one for each activity, and rings for 1, feels more demanding, 4, the midpoint, and 7, feels easier. The invented Spiky Profile reaches far out on some spokes and close to the centre on others: ${ACTIVITIES.map((a, i) => `${a}, ${SPIKY[i]}`).join("; ")}. A grey dashed outline shows a fictional, relatively even profile. Illustration only, not a measurement.`, "gfx-graph");
+  const rings = [1, 4, 7].map((v) => `<circle cx="${cx}" cy="${cy}" r="${(R * v / 7).toFixed(1)}" fill="none" stroke="${v === 4 ? C.greyLight : C.rule}" stroke-width="1.3"${v === 4 ? ' stroke-dasharray="3 5"' : ""}/><text x="${cx + 5}" y="${(cy - R * v / 7 - 4).toFixed(1)}" font-size="13" fill="${C.muted}">${v}</text>`).join("");
+  const spokes = ACTIVITIES.map((_, i) => { const [x, y] = pt(i, 7); return `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${C.rule}" stroke-width="1.2"/>`; }).join("");
+  const labels = ACTIVITIES.map((a, i) => {
+    const c = Math.cos(ang(i)), sn = Math.sin(ang(i)), x = cx + (R + 24) * c, y = cy + (R + 24) * sn, L = wrap(a, 17), anchor = c > 0.3 ? "start" : c < -0.3 ? "end" : "middle";
+    const y0 = sn < -0.5 ? y - (L.length - 1) * 17 : sn > 0.5 ? y + 10 : y - (L.length - 1) * 8.5 + 5;
+    return `<text x="${x.toFixed(1)}" y="${y0.toFixed(1)}" text-anchor="${anchor}" font-size="15" fill="${C.ink}">${tspans(L, x.toFixed(1), 17)}</text>`;
+  }).join("");
+  const dots = SPIKY.map((v, i) => { const [x, y] = pt(i, v); return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6" fill="${v < 4 ? C.paper : C.orange}" stroke="${C.orange}" stroke-width="3"/>`; }).join("");
+  const lg = `<line x1="24" x2="58" y1="28" y2="28" stroke="${C.orange}" stroke-width="3.5"/><circle cx="41" cy="28" r="5.5" fill="${C.orange}"/><text x="68" y="33" font-size="15" fill="${C.ink}">Spiky Profile (illustrative)</text><line x1="330" x2="364" y1="28" y2="28" stroke="${C.grey}" stroke-width="2.5" stroke-dasharray="7 5"/><text x="374" y="33" font-size="15" fill="${C.ink}">Relatively even profile (fictional)</text>`;
+  return [o, ...r, lg, rings, spokes, `<polygon points="${pts(EVEN)}" fill="none" stroke="${C.grey}" stroke-width="2.5" stroke-dasharray="7 5" stroke-linejoin="round"/>`, `<polygon points="${pts(SPIKY)}" fill="${C.orange}" fill-opacity=".16" stroke="${C.orange}" stroke-width="3.5" stroke-linejoin="round"/>`, dots, labels,
+    `<text x="24" y="${H - 14}" font-size="14" fill="${C.muted}">Invented values from 1 (feels more demanding) to 7 (feels easier). Not a measurement.</text>`, "</svg>"].join("");
+}
+
 // Graphic D: ease and energy matrix
 export function matrixGraph() {
   const W = 440, H = 440, x0 = 74, x1 = 424, y0 = 16, y1 = 360, mx = (x0 + x1) / 2, my = (y0 + y1) / 2;
@@ -337,7 +357,7 @@ export function exportWorksheet(example = false) {
     return `<line x1="60" x2="${W - 60}" y1="${y + 32}" y2="${y + 32}" stroke="${C.rule}"/><text x="60" y="${y + 6}" font-size="18" font-weight="560" fill="${C.ink}">${esc(r + 1 + ". " + a)}</text>${circles}${boxes}`;
   }).join("");
   const line = example ? `<polyline points="${filled.map((v, r) => `${x0 + (v - 1) * dx},${250 + r * 64}`).join(" ")}" fill="none" stroke="${C.orange}" stroke-width="2" stroke-opacity=".45"/>` : "";
-  return exportFrame({ W, H, title: example ? "Reflection worksheet: fictional example" : "Spiky Profile reflection worksheet",
+  return exportFrame({ W, H, title: example ? "Spiky Profile template: fictional example" : "Free printable Spiky Profile template",
     sub: example ? "An invented example. Each row shows how one imaginary person might mark the same eight activities." : "For each activity, mark how it usually feels to you, then how it affects your energy. There are no right answers and nothing is scored.",
     body: head + line + rows, foot: "A personal reflection tool. It does not diagnose, confirm or rule out any condition, and it does not measure cognitive ability. Use it on paper, or discover your own profile at myspikyprofile.com." });
 }

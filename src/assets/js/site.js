@@ -118,6 +118,23 @@ document.addEventListener("DOMContentLoaded", function () {
       nat.hidden = false;
       nat.addEventListener("click", function () { navigator.share({ title: title, text: text, url: url }).catch(function () {}); });
     }
+    // Share the educational image file where the browser supports sharing files. The image is a public, fixed file on this site.
+    var si = box.querySelector("[data-share-image]"), img = box.getAttribute("data-image");
+    if (si && img && navigator.canShare && window.File) {
+      var test = new File([""], "a.png", { type: "image/png" });
+      if (navigator.canShare({ files: [test] })) {
+        si.hidden = false;
+        var prep = function () {
+          if (box._file || box._loading) return; box._loading = true;
+          fetch(img).then(function (r) { return r.blob(); }).then(function (b) { box._file = new File([b], img.split("/").pop(), { type: "image/png" }); }).catch(function () {}).then(function () { box._loading = false; });
+        };
+        var host = box.closest("details"); if (host) host.addEventListener("toggle", prep); else prep();
+        si.addEventListener("click", function () {
+          if (!box._file) { prep(); say("Preparing the image. Please try again in a moment, or use Download image."); return; }
+          navigator.share({ files: [box._file], title: title, text: text + " " + url }).catch(function () {});
+        });
+      }
+    }
     if (cp && navigator.clipboard && navigator.clipboard.writeText) {
       cp.hidden = false;
       cp.addEventListener("click", function () {
