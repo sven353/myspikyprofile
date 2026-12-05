@@ -83,4 +83,11 @@
   d.addEventListener("toggle", function (e) { if (e.target.classList && e.target.classList.contains("fb") && e.target.open) closeAll(e.target); }, true);
   d.addEventListener("click", function (e) { if (!e.target.closest(".fb")) closeAll(null); });
   d.addEventListener("keydown", function (e) { if (e.key !== "Escape") return; var o = d.querySelector(".fb[open]"); if (o) { o.removeAttribute("open"); var s = o.querySelector("summary"); if (s) s.focus(); } });
+  // Expandable chapters: a link or address that points at (or into) a closed chapter opens it.
+  var openFor = function () {
+    var h = location.hash && location.hash.length > 1 ? decodeURIComponent(location.hash.slice(1)) : "", t = h && d.getElementById(h);
+    for (var n = t; n; n = n.parentElement) if (n.tagName === "DETAILS") n.open = true;
+    if (t && t.closest && t.closest("details")) t.scrollIntoView();
+  };
+  openFor(); window.addEventListener("hashchange", openFor);
 })();

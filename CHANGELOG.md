@@ -1,5 +1,15 @@
 # Changelog
 
+## Stage 15
+- Four interactive educational Spiky Profiles (ADHD Alex, autism Sam, dyslexia Jordan, giftedness Taylor) from one reusable component: Linear (default) and Radar views of the same six activities, Scenario A, Scenario B and Compare, a visible 1 to 7 scale direction, an expandable table, scenario-aware radar, and Download, Cite and Share. Fictional values from the Stage 15 brief, labelled as such on every graph.
+- The earlier qualitative figures (fig-activation-engagement and the other three) stay on the pages, unchanged, as secondary "simpler view" illustrations. Their ids and image URLs are preserved.
+- Perspective pages: existing sections became native expandable chapters (full text stays in the server HTML); links to a chapter id open it.
+- Homepage: larger dark gradient hero panel, "Two things can be true." recognition cards with restrained depth, and a full-width "Same mind. Different conditions." chapter. Datasets unchanged.
+- How it works: connected journey "From curiosity to understanding." replaces the duplicate step selector; steps 3 and 4 are marked optional. One shared report component ("Three ways to understand yourself better.") with layered previews on the homepage and How it works.
+- For professionals: split hero with the existing report and card previews, compact use cases, larger resource previews. About: new H1, larger portrait, one ecosystem section "One idea. Different applications." Understand your mind: 2 x 2 perspective entry points with decorative miniatures, clinical and inclusive perspectives below.
+- Chart renderer: opt-in comparison-aware label placement (cmpAware). Eight new image assets (linear and radar per profile) with registry, alt text and image sitemap entries.
+- Not changed: /what-is-a-spiky-profile/ layout, legal pages, datasets, CTA destinations, canonicals, titles and descriptions, social cards.
+
 ## Stage 14
 - Homepage meta description updated; the homepage hero now says the personal discovery experience continues on Neurodisruptors.com, and the homepage links the free template. Title and CTA destinations unchanged.
 - Explainer opening definition rewritten (uneven pattern, not exclusive to neurodivergent people). New Q&A "Is this the same as a cognitive assessment profile?" on the explainer (anchor #assessment-profile), in the FAQ and summarised on the research page.

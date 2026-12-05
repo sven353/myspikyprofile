@@ -482,3 +482,30 @@ Facebook Sharing Debugger, LinkedIn Post Inspector, WhatsApp re-share, Search Co
 - The site has no analytics. Whether Neurodisruptors can attribute referrals from myspikyprofile.com is not verifiable from here; the owner should check its analytics for referrer or UTM reporting.
 - Proposed tagging for outbound CTA links: `utm_source=myspikyprofile&utm_medium=referral&utm_campaign=<page-or-cta>` (for example `home-hero`, `home-final`, `discover`). Not applied: it needs the owner's decision and a check that the app preserves it.
 - Checklist: Search Console (queries and pages for the homepage, explainer, research, template), Google Images and Bing Webmaster (image impressions), Neurodisruptors referrals from myspikyprofile.com, template PDF downloads (server logs or Netlify analytics if enabled), shares by channel from referrers.
+
+## Stage 15: visual experience, interactive profiles, editorial refinement
+
+Baseline origin/main 8db8df2 (identical tree to the Stage 14 commit).
+
+### Reusable educational profile component
+`tools/profile.mjs` holds the data, `profileFig()` in `tools/build.mjs` renders it (macro `{{figure:profile-<key>}}`), `tools/wave.mjs` renders the linear view and exports, `tools/radar.mjs` the radar view, and `src/assets/js/spiky-charts.js` plus `spiky-views.js` give the interaction (scenario buttons also switch the radar panes). To add a profile:
+1. Add an entry to `PROFILES`: key, person, heading, kicker, `scenarios` [A, B] labels, `activities` (6 to 8, fixed order shared by both views), `a` and `b` values 1 to 7, `insight`.
+2. Add two FIGURES entries (`profile-<key>`, `profile-<key>-radar`) and two ALT texts in `tools/figures.mjs`.
+3. Place `{{figure:profile-<key>}}`, build, then render the two PNGs (see below).
+Values are invented design examples. Nothing is derived from research, calculated or stored. The renderer draws values as given and never totals, averages or ranks them.
+
+PNG assets: the build writes the SVGs to `public/downloads`; the eight new PNGs in `src/downloads` were rendered from them with a headless Chromium at 2x (same method as `tools/export-png.cjs`, limited to the `*-fictional-profile-*` files so existing PNGs stay byte-identical).
+
+### New fictional datasets (for approval)
+ADHD, Alex: Engaging project 6,5,7,3,6,5 and Routine task 5,2,3,2,5,1 across Connecting ideas, Getting started, Sustaining attention, Tracking time, Solving problems, Finishing tasks. Autism, Sam: Quiet and predictable 6,5,7,4,6,4 and Busy and changing 5,1,5,2,6,2. Dyslexia, Jordan: Written information 6,2,6,3,2,5 and Accessible format 6,5,6,5,4,5. Giftedness, Taylor: Complex challenge 7,5,7,3,6,4 and Routine demands 6,2,5,2,6,2. Activity names are in `tools/profile.mjs`. They follow the brief's proposals exactly. They differ from the older three-level figures, which are kept as secondary illustrations; decide whether to retire those later.
+
+### Decisions needing approval
+- The first-person About heading ("I did not need a different mind...") is not used: it cannot be confirmed from approved founder content.
+- The About ecosystem diagram is the existing "How the names relate" graphic. The brief's five-entity diagram (adding mulfinger.com and Kuma Partners) is shown as five cards, not redrawn.
+- The key-insight sentences are shown in the Compare panel; scenario A and B panels use neutral wording written for this release.
+
+### Validation (Chromium only)
+Release checks pass; 22 IndexNow tests pass. All 17 pages at 320, 390, 768 and 1280 px: no horizontal overflow, no page errors, axe clean (1280 and 390) and axe clean on the profile panel during the scenario transition. On the four profile pages at all four widths: scenario switching moves both charts, the radar follows, no label overlaps or clipping in the line chart, no storage, no external requests, chapter deep links open, content present with JavaScript off, reduced motion switches immediately. WebKit and Firefox are not installed here, so Safari and Firefox are untested. Known residual: in the static exports and in a few frames, a label (for example "Tracking time" for Alex, "Handling interruptions" for Sam) touches the comparison line where both sides of the point are crossed by a line. Social card verification is unchanged from Stage 12 and 13 (assets matched production byte for byte); external platform previews cannot be tested from here. No ranking, indexing or AI-citation claims are made.
+
+### Not done or only partly done
+No consistent citation component was introduced beyond the existing refs list. The homepage hero keeps the compact row layout in a larger panel. Per-scenario downloads are not offered: Download follows the view (linear or radar, both scenarios).

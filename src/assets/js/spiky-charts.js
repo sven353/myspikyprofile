@@ -85,13 +85,32 @@
         if ((p === null || a < p) && (q === null || a < q) && (p !== null || q !== null)) return -1;
         if ((p === null || a > p) && (q === null || a > q) && (p !== null || q !== null)) return 1;
         return a >= 4 ? 1 : -1;
-      }), box = [], minTop = Infinity;
+      });
+      // Opt-in (cfg.cmpAware): with two lines drawn, each label takes the side (above or below its point) and, if needed, a small
+      // sideways shift where it touches neither line. dxs holds the shift per point.
+      var dxs = [];
+      if (cfg.cmpAware && cfg.cmp && cfg.cmp.length === n) side = side.map(function (sd, i) {
+        dxs[i] = 0;
+        if (!cfg.labels[i]) return sd;
+        var maxW = slot * (cfg.points ? 1.5 : 1.8), lines = wrap(cfg.labels[i], Math.max(8, Math.floor(maxW / CH)), 4), half = Math.max.apply(null, lines.map(function (l) { return l.length; })) * CH / 2, hgt = (lines.length - 1) * LH;
+        var hits = function (sg, dx) {
+          var y0 = sg > 0 ? cy(vals[i]) - 16 * k - hgt : cy(vals[i]) + 13 + 14 * k, t = y0 - 13 * k - 3, bt = y0 + hgt + 5, l = cx(i) + dx - half - 4, r = cx(i) + dx + half + 4, c = 0;
+          if (l < left || r > right) return 99;
+          [vals, cfg.cmp].forEach(function (ln) { for (var j = 0; j < n - 1; j++) for (var q = 0; q <= 20; q++) { var px = cx(j) + (cx(j + 1) - cx(j)) * q / 20, py = cy(ln[j]) + (cy(ln[j + 1]) - cy(ln[j])) * q / 20; if (px >= l && px <= r && py >= t && py <= bt) c++; } });
+          return c;
+        };
+        var best = [sd, 0, hits(sd, 0)];
+        if (best[2] > 0) [[-sd, 0], [sd, -half * .7], [sd, half * .7], [-sd, -half * .7], [-sd, half * .7], [sd, -half * 1.2], [sd, half * 1.2], [-sd, -half * 1.2], [-sd, half * 1.2]].forEach(function (o) { var h = hits(o[0], o[1]); if (h < best[2]) best = [o[0], o[1], h]; });
+        dxs[i] = best[1];
+        return best[0];
+      });
+      var box = [], minTop = Infinity;
       vals.forEach(function (v, i) {
         if (!cfg.labels[i]) { box[i] = { l: -1e9, r: -1e9, t: 0, b: 0 }; return; }
         var maxW = slot * (cfg.points ? 1.5 : 1.8);
         var lines = wrap(cfg.labels[i], Math.max(8, Math.floor(maxW / CH)), 4);
         var half = Math.max.apply(null, lines.map(function (l) { return l.length; })) * CH / 2;
-        var x = Math.min(Math.max(cx(i), left + half), right - half);
+        var x = Math.min(Math.max(cx(i) + (dxs[i] || 0), left + half), right - half);
         var y = cy(v), hgt = (lines.length - 1) * LH;
         var y0 = side[i] > 0 ? y - 16 * k - hgt : y + 13 + 14 * k;
         // Opt-in (cfg.avoidLine): slide a label sideways when its own incoming or outgoing segment crosses it.
@@ -246,7 +265,7 @@
     this.svg = svg;
     this.cfg = { layout: svg.getAttribute("data-layout") || "wave", labels: J(svg, "data-labels", []), head: J(svg, "data-head", null),
                  yAxis: J(svg, "data-axis", null), cmp: J(svg, "data-cmp", null), clean: true,
-                 avoidLine: svg.hasAttribute("data-avoid-line"), localSide: svg.hasAttribute("data-local-side"), plotH: +svg.getAttribute("data-plot-h") || null };
+                 avoidLine: svg.hasAttribute("data-avoid-line"), localSide: svg.hasAttribute("data-local-side"), cmpAware: svg.hasAttribute("data-cmp-aware"), plotH: +svg.getAttribute("data-plot-h") || null };
     this.sets = J(svg, "data-sets", {});
     this.cmpStates = J(svg, "data-cmp-states", null); this.avgVal = J(svg, "data-avg", null); this.avgLabel = svg.getAttribute("data-avg-label") || "";
     this.cur = this.sets[svg.getAttribute("data-state")].slice();

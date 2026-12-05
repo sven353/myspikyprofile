@@ -24,6 +24,7 @@ const NAV = [
 ];
 import { LOGO } from "./logo-data.mjs";
 import { FIGURES, bySlug, GALLERY, ALT } from "./figures.mjs";
+import * as P from "./profile.mjs";
 const logoSymbol = () => `<g class="lg-sym"><polyline points="${LOGO.nodes.map(([x, y]) => x + "," + y).join(" ")}" fill="none" stroke-width="${LOGO.sw}" stroke-linejoin="round" stroke-linecap="round"/>${LOGO.nodes.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="${LOGO.r}"/>`).join("")}</g>`;
 const wordmark = (cls = "") => `<svg class="logo ${cls}" viewBox="-8 -4 ${Math.round(LOGO.width) + 16} ${LOGO.height + 8}" aria-hidden="true" focusable="false">${logoSymbol()}<path class="lg-a" d="${LOGO.paths.my}"/><path class="lg-b" d="${LOGO.paths.spiky}"/><path class="lg-a" d="${LOGO.paths.profile}"/></svg>`;
 const extIcon = `<svg class="ext-ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4 2h6v6M10 2 3 9" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>`;
@@ -88,6 +89,10 @@ const DL = {
   "template-example": ["Reflection worksheet, fictional example", () => G.exportWorksheet(true)],
   journey: ["A professional discovery journey", () => G.exportSimple(G.journeyGraph, "From recognition to application.", "A professional discovery journey: recognition, understanding, reflection, application.", "An educational framework.", 1000)],
 };
+for (const p of Object.values(P.PROFILES)) {
+  DL["profile-" + p.key] = [p.heading, () => W.exportProfileLinear(p, P.QUAL)];
+  DL["profile-" + p.key + "-radar"] = [p.heading + " (radar view)", () => P.exportRadar(p)];
+}
 // ---------- Stage 7: sharing ----------
 // One component. Plain links and native platform URLs only: no SDK, no widget, no tracking. The links work without JavaScript;
 // site.js adds Copy link and native sharing where the browser supports them. Only public page URLs and fixed text are shared.
@@ -146,6 +151,7 @@ function figure(name, opts = {}) {
     spiky: () => spikyFig({ compact: true, dl: opts.dl }),
     "spiky-wide": () => spikyFig({ bare: true, dl: opts.dl }),
     "same-average": () => sameAvgFig(),
+    ...Object.fromEntries(Object.keys(P.PROFILES).map((k) => ["profile-" + k, () => profileFig(k)])),
     radar: () => simple("radar", G.radarGraph(), "A Spiky Profile, seen as a circle.", "The same invented eight-activity pattern as the line graph, drawn as a circle. The grey dashed outline is a fictional, relatively even profile, not a population average. An educational illustration, not a result and not a chart from anyone's report.", true, "fig-narrow fig-radar"),
     "radar-hero": () => simple("radar", G.radarGraph().replace('class="gfx gfx-graph"', 'class="gfx gfx-graph sig-desk"') + G.radarGraph(true).replace('class="gfx gfx-graph"', 'class="gfx gfx-graph sig-mob"'), "Every mind has its own shape.", "Perceived ease, not measured ability. The same invented pattern as the line graph below. The dashed outline is a fictional even profile, not a population average. An illustration, not a result.", true, "fig-radar fig-hero-radar"),
     gallery: () => gallery(false),
@@ -210,13 +216,52 @@ const STATE_UI = {
     panels: { ideas: "Taylor describes learning this concept as relatively easy.", paperwork: "Taylor describes organising the paperwork as demanding." },
     note: "Perceived ease only. Not IQ, ability measurement or identification, and no inference about giftedness or twice-exceptionality can be drawn from the shape." },
 };
+// Stage 15: reusable educational profile (linear and radar, two scenarios, compare, table, exports). Data: tools/profile.mjs.
+function profileFig(key) {
+  const p = P.PROFILES[key], f = bySlug["profile-" + key], r = bySlug["profile-" + key + "-radar"], id = `pf-${key}`, [sa, sb] = p.scenarios.map((x) => x.label);
+  const ST = [["a", sa, `${p.person} in the “${sa}” scenario. Each point shows how that activity feels, from more demanding to easier.`], ["b", sb, `${p.person} in the “${sb}” scenario. The same activities, in the same order, can feel different.`], ["compare", "Compare", p.insight]];
+  const sets = { a: p.a, b: p.b, compare: p.a };
+  const btns = ST.map(([k, b]) => `<button type="button" data-cond="${k}" aria-pressed="${k === "compare"}">${esc(b)}</button>`).join("");
+  const panels = ST.map(([k, b, t]) => `<div class="wv-panel" data-cond-panel="${k}"><p class="vw-h">${esc(b)}</p><p>${esc(t)}</p></div>`).join("");
+  const rad = ["a", "b", "compare"].map((k) => `<div data-rs="${k}"${k === "compare" ? "" : " hidden"}>${P.profileRadar(p, k).replace('class="gfx gfx-graph"', 'class="gfx gfx-graph sig-desk"')}${P.profileRadar(p, k, { compact: true }).replace('class="gfx gfx-graph"', 'class="gfx gfx-graph sig-mob"')}</div>`).join("");
+  const tbl = table(["Activity", sa, sb], p.activities.map((a, i) => [`${i + 1}. ${a}`, String(p.a[i]), String(p.b[i])]), `Invented values for ${p.person} from 1, feels more demanding, to 7, feels easier, in two scenarios`);
+  const rdl = `<p class="fig-dl">Radar view: <a href="/downloads/${r.slug}.svg" download>SVG</a> <span aria-hidden="true">·</span> <a href="/downloads/${r.slug}.png" download>PNG</a></p>`;
+  return `<figure class="fig fig-wave wv-profile" id="${f.id}" data-wave data-views data-dl-linear="/downloads/${f.slug}" data-dl-radar="/downloads/${r.slug}" data-dl-radar-cmp="/downloads/${r.slug}" aria-labelledby="${id}-h">
+<div class="wv-head"><p class="fig-kicker">${esc(p.kicker)}</p><h2 class="vw-title" id="${id}-h">${esc(p.heading)}</h2><p class="wv-sub">Fictional individual: ${esc(p.person)}. Scenarios: ${esc(sa)} / ${esc(sb)}.</p>
+<div class="wv-ctls"><div class="wv-seg wv-view" role="group" aria-label="Choose a view of the same values" data-view-seg hidden><button type="button" aria-pressed="true" data-view="linear">Linear view</button><button type="button" aria-pressed="false" data-view="radar">Radar view</button></div>
+<div class="wv-seg" role="group" aria-label="Choose a scenario to show" data-cond-seg>${btns}</div></div></div>
+<div class="wv-pane" data-view-pane="linear">
+${W.waveSvgs({ id, title: `${p.person}: perceived ease in two scenarios`, desc: P.desc(p), sets, state: "compare", cmp: p.b, cmpStates: ["compare"], labels: p.activities, localSide: true, cmpAware: true })}
+<ul class="wv-legend"><li><span class="key key-bright" aria-hidden="true"></span>${esc(sa)}</li><li><span class="key key-even" aria-hidden="true"></span>${esc(sb)}</li></ul>
+</div>
+<div class="wv-pane wv-radar" data-view-pane="radar" hidden><div class="wv-radar-gfx">${rad}</div></div>
+<p class="wv-key">${P.SCALE_NOTE} Orange: ${esc(sa)}. Grey: ${esc(sb)}.</p>
+<div class="wv-panels" aria-live="polite">${panels}</div>
+<figcaption><span class="fig-lead">${P.QUAL}</span> <span class="fig-note">${P.ORDER} Strengths and challenges vary within every group, and the shape of a profile establishes no diagnosis. ${key === "dyslexia" ? "No format is better for everyone: preferences differ. " : ""}${W.SCALE}</span></figcaption>
+<details class="data"><summary>Show the values as a table</summary>${tbl}</details>
+${downloads("profile-" + key, undefined, rdl)}</figure>`;
+}
+// Stage 15: expandable chapters. The existing h2 sections of an article become native details elements (full text stays in the HTML).
+function chapters(html) {
+  return html.replace(/(<article class="prose">)([\s\S]*?)(<\/article>)/, (_, a, inner, z) => {
+    const parts = inner.split(/<h2 id="([\w-]+)">([\s\S]*?)<\/h2>/); // [intro, id, title, body, id, title, body ...]
+    let out = parts[0] + '<h2 class="chap-lead" id="behind">Explore what lies behind the contrasts.</h2><div class="chaps">';
+    for (let i = 1; i < parts.length; i += 3) out += `<details class="chap" id="${parts[i]}"><summary><span class="chap-n" aria-hidden="true">${String((i + 2) / 3).padStart(2, "0")}</span><h3 class="chap-h">${parts[i + 1]}</h3><span class="chap-ico" aria-hidden="true"></span></summary><div class="chap-body">${parts[i + 2]}</div></details>`;
+    return a + out + "</div>" + z;
+  });
+}
+// Stage 15: small static preview of a page's fictional example (decorative, not a typical profile of any group).
+function miniature(key) {
+  const p = P.PROFILES[key], n = p.activities.length, sx = (i) => 10 + (i * 140) / (n - 1), sy = (v) => 6 + (7 - v) * 7, pts = (a) => a.map((v, i) => `${sx(i).toFixed(0)},${sy(v)}`).join(" ");
+  return `<svg class="mini" viewBox="0 0 160 50" aria-hidden="true" focusable="false"><line x1="6" x2="154" y1="${sy(4)}" y2="${sy(4)}" stroke="#bdb8ad" stroke-dasharray="3 4"/><polyline points="${pts(p.b)}" fill="none" stroke="#7d807e" stroke-width="1.8" stroke-linejoin="round"/><polyline points="${pts(p.a)}" fill="none" stroke="#D45B2C" stroke-width="2.4" stroke-linejoin="round"/>${p.a.map((v, i) => `<circle cx="${sx(i).toFixed(0)}" cy="${sy(v)}" r="2.6" fill="#D45B2C"/>`).join("")}</svg>`;
+}
 function stateFig(name) {
   const u = STATE_UI[name], f = bySlug[name], lines = name !== "gifted", first = u.btns[0][0];
   const btns = u.btns.map(([k, b], i) => `<button type="button" class="vw-btn" aria-pressed="${k === (lines ? "compare" : first)}" data-v="${k}">${esc(b)}</button>`).join("");
   const panels = u.btns.map(([k, b]) => `<div class="vw-p" data-v="${k}"><p class="vw-h">${esc(b)}</p><p>${esc(u.panels[k])}</p></div>`).join("");
   const chips = u.chips ? `<ul class="chips" aria-label="Demands in the busy environment">${u.chips.map((c) => `<li>${esc(c)}</li>`).join("")}</ul>` : "";
   return `<figure class="fig fig-vw ${lines ? "vw-lines" : "vw-bars"}" id="${f.id}" data-vw data-kind="${lines ? "lines" : "bars"}" data-view="${lines ? "compare" : "all"}">
-<p class="fig-kicker">${esc(u.kick)}</p><h2 class="vw-title">${esc(u.h)}</h2><p class="vw-who">${esc(u.who)}</p>
+<p class="fig-kicker">${esc(u.kick)}</p><h3 class="vw-title">${esc(u.h)}</h3><p class="vw-who">${esc(u.who)}</p>
 <div class="vw-btns" role="group" aria-label="${esc(u.group)}">${btns}</div>
 <div class="vw-main"><div class="fig-gfx">${G[name + "Graphic"]()}</div><div class="vw-side"><div class="vw-panels" aria-live="polite">${panels}</div>${chips}</div></div>
 <figcaption><span class="fig-note">${esc(u.note)}</span></figcaption>${downloads(name)}</figure>`;
@@ -229,7 +274,7 @@ function dyslexiaFig() {
   const btns = tabs.map(([k, b], i) => `<button type="button" class="vw-btn" aria-pressed="${i === 0}" data-v="${k}">${b}</button>`).join("");
   const panel = (k, head, body) => `<div class="vw-p dys-p" data-v="${k}"><p class="vw-h">${head}</p>${body}<p class="dys-tag">Same information</p></div>`;
   return `<figure class="fig fig-vw vw-dys" id="${f.id}" data-vw data-kind="panels" data-view="text">
-<p class="fig-kicker">Change the format, not the person.</p><h2 class="vw-title">Same information, different format.</h2>
+<p class="fig-kicker">Change the format, not the person.</p><h3 class="vw-title">Same information, different format.</h3>
 <p class="vw-who">Written, spoken and visual formats can place different demands on a person. Preferences are individual. Here Jordan understands a project readily in conversation but needs longer to process written instructions. A structured visual may help Jordan find the sequence. A preference for one format does not establish dyslexia.</p>
 <div class="vw-btns" role="group" aria-label="Choose a format">${btns}</div>
 <div class="vw-stage" aria-live="polite">
@@ -355,6 +400,8 @@ function discoverBlock() {
 // ---------- placeholders ----------
 function expand(s) {
   return s
+    .replace(/\{\{mini:([a-z]+)\}\}/g, (_, k) => miniature(k))
+    .replace(/\{\{reports\}\}/g, () => fs.readFileSync(SRC + "/content/reports.html", "utf8"))
     .replace(/\{\{figure:([a-z-]+)\}\}/g, (_, n) => figure(n))
     .replace(/\{\{icon:([a-z]+)\}\}/g, (_, n) => G.ICONS[n] || (warn("unknown icon " + n), ""))
     .replace(/\{\{ext:([A-Za-z]+)\|([^}|]+)(?:\|([^}]+))?\}\}/g, (_, k, t, c) => ext(k, t, c || ""))
@@ -453,7 +500,7 @@ const pages = [];
 for (const f of fs.readdirSync(SRC + "/pages").filter((x) => x.endsWith(".html")).sort()) {
   const raw = fs.readFileSync(SRC + "/pages/" + f, "utf8"), m = raw.match(/^<!--meta\s*([\s\S]*?)-->/);
   if (!m) { warn(f + ": no meta block"); continue; }
-  const meta = JSON.parse(m[1]); CURRENT = meta; const body = expand(raw.slice(m[0].length));
+  const meta = JSON.parse(m[1]); CURRENT = meta; let body = expand(raw.slice(m[0].length)); if (meta.chapters) body = chapters(body);
   // Stage 8: every primary call to action goes straight to the Neurodisruptors application while discovery is public.
   // /discover/ stays as the educational landing page, linked from the footer and from text links.
   const direct = (t) => CFG.discovery.status !== "public" || meta.path === "/discover/" ? t : t.replace(/<a class="(btn[^"]*)" href="\/discover\/">([^<]*)<\/a>/g, (_, c, l) => `<a class="${c}" href="${esc(CFG.discovery.url)}" rel="noopener">${l}${extIcon}<span class="visually-hidden"> (continues on ${esc(CFG.discovery.host)})</span></a>`);

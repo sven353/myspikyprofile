@@ -44,6 +44,11 @@
       cmpState(); shareUrls();
       if (firstFig && win.history && win.history.replaceState) { try { var u = new URL(win.location.href); if (v === "radar") u.searchParams.set("view", "radar"); else u.searchParams.delete("view"); win.history.replaceState(null, "", u.pathname + u.search + u.hash); } catch (e) {} }
     };
+    var cseg = fig.querySelector("[data-cond-seg]");
+    if (cseg) cseg.addEventListener("click", function (e) { // scenario buttons also drive the radar panes (the line graph is driven by spiky-charts.js)
+      var b = e.target.closest("button[data-cond]"); if (!b) return;
+      q(rad, "[data-rs]").forEach(function (p) { p.hidden = p.getAttribute("data-rs") !== b.getAttribute("data-cond"); });
+    });
     btns.forEach(function (b) { b.addEventListener("click", function () { set(b.getAttribute("data-view")); }); });
     seg.addEventListener("keydown", function (e) {
       var i = btns.indexOf(d.activeElement), t = null;
