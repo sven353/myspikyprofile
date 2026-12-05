@@ -1,0 +1,379 @@
+{
+ "chapters": [
+  {
+   "id": "understanding-spiky-profiles",
+   "label": "Understanding Spiky Profiles",
+   "title": "Understanding Spiky Profiles",
+   "items": [
+    {
+     "id": "what-is-a-spiky-profile",
+     "q": "What is a Spiky Profile?",
+     "a": "A Spiky Profile describes an uneven pattern of cognitive strengths and difficulties within one person. In My Spiky Profile, it describes differences in perceived ease across everyday cognitive activities. It is a descriptive concept, not a diagnosis.",
+     "more": "<p>Explore it step by step in <a href=\"/what-is-a-spiky-profile/\">What is a Spiky Profile?</a>.</p>",
+     "old": [
+      0
+     ]
+    },
+    {
+     "id": "is-everyones-cognitive-profile-different",
+     "q": "Is everyone’s cognitive profile different?",
+     "a": "Yes. People differ in their abilities, experiences, preferences and operating conditions. Some recognise relatively even patterns, while others experience more pronounced contrasts. Neither pattern is inherently better.",
+     "old": [
+      3
+     ]
+    },
+    {
+     "id": "spiky-profile-without-adhd-or-autism",
+     "q": "Can you have a Spiky Profile without ADHD or autism?",
+     "a": "Yes. Uneven cognitive patterns can occur in anyone. Research has documented differences between cognitive test scores within individuals without significant health problems. A spiky pattern alone cannot establish a diagnosis.",
+     "more": "<p>The research is summarised on the <a href=\"/research/\">research page</a>. For context on specific experiences, see <a href=\"/understand-your-mind/\">Understand your mind</a>.</p>",
+     "refs": "SCHRETLEN-2003",
+     "old": [
+      21
+     ]
+    },
+    {
+     "id": "what-does-a-spiky-profile-look-like",
+     "q": "What does a Spiky Profile look like?",
+     "a": "It can be illustrated as a line graph with peaks and troughs or as a radar chart. Both can represent the same underlying values. The shape helps visualise contrasts rather than measure overall capability.",
+     "fig": "radar"
+    },
+    {
+     "id": "spiky-profile-vs-neurodivergence",
+     "q": "Is a Spiky Profile the same as neurodivergence?",
+     "a": "No. A Spiky Profile describes a pattern of differences. Neurodivergence is a broader term used to describe ways of thinking and processing that diverge from prevailing cognitive norms. A spiky pattern alone does not establish neurodivergence.",
+     "more": "<p>See <a href=\"/understand-your-mind/\">Understand your mind</a> for how different experiences overlap and differ.</p>"
+    },
+    {
+     "id": "spiky-profile-intelligence-or-creativity",
+     "q": "Does a Spiky Profile mean I am more intelligent or creative?",
+     "a": "No. The shape of a self-reported profile does not establish intelligence, creativity, potential or overall capability.",
+     "old": [
+      8
+     ]
+    },
+    {
+     "id": "can-a-spiky-profile-change",
+     "q": "Can your Spiky Profile change over time?",
+     "a": "Your experience of cognitive ease, effort and energy may change with circumstances, health, recovery and support. Changes in perceived ease do not necessarily indicate changes in underlying cognitive ability.",
+     "old": [
+      10
+     ]
+    },
+    {
+     "id": "linear-vs-radar-spiky-profile",
+     "q": "What is the difference between a linear and a radar Spiky Profile?",
+     "a": "A linear graph highlights contrasts between activities, while a radar chart shows their overall arrangement. Both can represent the same data. The radar shape also depends on the order of its dimensions.",
+     "more": "<p><a href=\"/what-is-a-spiky-profile/#fig-circular-radar-chart\">See both views side by side</a> in the visual library.</p>"
+    }
+   ]
+  },
+  {
+   "id": "understanding-your-mind",
+   "label": "Understanding your mind",
+   "title": "Understanding your mind",
+   "items": [
+    {
+     "id": "good-at-some-things-struggle-with-others",
+     "q": "Why am I good at some things but struggle with others?",
+     "a": "Different activities draw on different cognitive demands. Being highly capable in one area does not mean every other activity will feel equally manageable. Uneven experiences are not, on their own, evidence of a condition.",
+     "old": [
+      23
+     ]
+    },
+    {
+     "id": "difficult-things-but-simple-tasks",
+     "q": "Why can I do difficult things but struggle with simple tasks?",
+     "a": "What appears simple from the outside may involve demands that feel particularly difficult to you. Interest, attention, working memory, energy and context can all influence perceived difficulty."
+    },
+    {
+     "id": "plan-complex-project-struggle-to-start",
+     "q": "Why can I plan a complex project but struggle to start a simple task?",
+     "a": "Planning and getting started involve different demands. Clarity, interest, deadlines and available energy may influence how manageable it feels to begin. This experience alone does not establish ADHD.",
+     "more": "<p>A worked example is on <a href=\"/understand-your-mind/adhd/\">ADHD and the Spiky Profile</a>.</p>",
+     "old": [
+      24
+     ]
+    },
+    {
+     "id": "focus-for-hours-on-some-things",
+     "q": "Why can I focus for hours on some things but not others?",
+     "a": "Attention can vary with interest, novelty, task demands, energy and environment. These differences can occur for many reasons and are not diagnostic on their own.",
+     "old": [
+      25
+     ]
+    },
+    {
+     "id": "good-at-something-still-exhausting",
+     "q": "Why can I be good at something and still find it exhausting?",
+     "a": "Performance and effort are different. An activity may produce excellent results while requiring considerable preparation, concentration or recovery. What others see does not necessarily reveal what it costs you.",
+     "fig": "effort",
+     "old": [
+      9
+     ]
+    },
+    {
+     "id": "environment-changes-difficulty",
+     "q": "Why does my environment change how difficult tasks feel?",
+     "a": "Noise, interruptions, predictability, autonomy, support and recovery can influence how demanding an activity feels. The same person may experience the same task differently in different environments.",
+     "more": "<p>See a worked example on <a href=\"/understand-your-mind/autism/\">autism and environment</a>.</p>",
+     "fig": "conditions",
+     "old": [
+      26
+     ]
+    },
+    {
+     "id": "better-under-pressure",
+     "q": "Why do I sometimes perform better under pressure?",
+     "a": "Urgency, clear priorities and immediate feedback may make some activities easier to engage with. Sustained pressure can also increase effort and exhaustion. Experiences differ between individuals."
+    },
+    {
+     "id": "easy-but-draining",
+     "q": "Can an activity feel easy and still drain my energy?",
+     "a": "Yes. Perceived ease and energy are different dimensions. An activity may feel manageable while leaving you depleted, just as a demanding activity may feel rewarding or energising.",
+     "fig": "matrix"
+    }
+   ]
+  },
+  {
+   "id": "the-discovery-experience",
+   "label": "The discovery experience",
+   "title": "The discovery experience",
+   "items": [
+    {
+     "id": "free-online-spiky-profile-test",
+     "q": "Is there a free online Spiky Profile test?",
+     "a": "Yes. My Spiky Profile offers a free online self-reflection experience. It explores perceived cognitive ease, effort and energy rather than measuring cognitive ability or providing a diagnosis. No registration or email address is required.",
+     "more": "<p>It has no right or wrong answers. <a href=\"/discover/\">Discover my Spiky Profile</a>.</p>",
+     "old": [
+      1
+     ]
+    },
+    {
+     "id": "how-my-spiky-profile-works",
+     "q": "How does My Spiky Profile work?",
+     "a": "You reflect on everyday cognitive activities and how they feel to you. Your answers are used to create a personal visual profile. You can then explore your operating conditions and communication preferences through optional next steps.",
+     "more": "<p>The full journey is on <a href=\"/how-it-works/\">How it works</a>.</p>"
+    },
+    {
+     "id": "need-to-be-neurodivergent",
+     "q": "Do I need to be neurodivergent to use My Spiky Profile?",
+     "a": "No. The experience is open to anyone interested in understanding their cognitive patterns, energy, effort and operating conditions.",
+     "old": [
+      4
+     ]
+    },
+    {
+     "id": "what-reports-will-i-receive",
+     "q": "What reports will I receive?",
+     "a": "The experience offers My Spiky Profile, followed by two optional resources: My Operating Profile and How to work with me. Each serves a different purpose and can be downloaded.",
+     "more": "<p><a href=\"/how-it-works/\">See the report previews</a>.</p>"
+    },
+    {
+     "id": "spiky-profile-vs-operating-profile",
+     "q": "What is the difference between My Spiky Profile and My Operating Profile?",
+     "a": "My Spiky Profile explores contrasts in perceived cognitive ease. My Operating Profile focuses on energy, effort, recovery and the conditions that may influence how you operate.",
+     "old": [
+      11
+     ]
+    },
+    {
+     "id": "how-to-work-with-me-card",
+     "q": "What is the How to work with me card?",
+     "a": "It is a one-page communication resource for sharing selected preferences and working conditions. You choose its content and approve it before it is created.",
+     "old": [
+      12
+     ]
+    },
+    {
+     "id": "free-printable-template",
+     "q": "Is there a free printable Spiky Profile template?",
+     "a": "Yes. Our free printable template includes a blank reflection worksheet, a fictional example and instructions. It is available without registration.",
+     "more": "<p><a href=\"/spiky-profile-template/\">Get the free Spiky Profile template</a>.</p>",
+     "old": [
+      20
+     ]
+    },
+    {
+     "id": "who-created-my-spiky-profile",
+     "q": "Who created My Spiky Profile?",
+     "a": "My Spiky Profile was created by Dr Sven Mulfinger as part of the Neurodisruptors initiative. It draws on his Non-Linear Operating System framework for exploring cognitive patterns, energy and operating conditions.",
+     "more": "<p>Read more <a href=\"/about/\">about the project</a>.</p>",
+     "old": [
+      19
+     ]
+    }
+   ]
+  },
+  {
+   "id": "science-and-clinical-assessment",
+   "label": "Science and clinical assessment",
+   "title": "Science and clinical assessment",
+   "items": [
+    {
+     "id": "same-as-cognitive-assessment-profile",
+     "q": "Is a Spiky Profile the same as a cognitive assessment profile?",
+     "a": "No. Standardised cognitive assessments measure performance under defined conditions and may compare results with established norms. My Spiky Profile explores self-reported experiences. The two approaches answer different questions and are not interchangeable.",
+     "old": [
+      2
+     ]
+    },
+    {
+     "id": "scientifically-validated",
+     "q": "Is My Spiky Profile scientifically validated?",
+     "a": "My Spiky Profile is an educational self-reflection experience, not a validated psychometric or clinical assessment. Research informs the concepts it explores, but this does not establish the validity of the tool as a measurement instrument.",
+     "more": "<p>See <a href=\"/research/\">the research behind the concepts</a>.</p>",
+     "old": [
+      13
+     ]
+    },
+    {
+     "id": "tell-me-adhd-or-autism",
+     "q": "Can My Spiky Profile tell me whether I have ADHD or autism?",
+     "a": "No. It cannot diagnose, confirm or exclude ADHD, autism or any other condition. If you are considering a clinical assessment, consult an appropriately qualified healthcare professional.",
+     "old": [
+      5
+     ]
+    },
+    {
+     "id": "identify-dyslexia-or-giftedness",
+     "q": "Can My Spiky Profile identify dyslexia or giftedness?",
+     "a": "No. It does not measure literacy, intellectual ability or the characteristics required for formal identification. Giftedness is not a clinical diagnosis.",
+     "more": "<p>Learn more about <a href=\"/understand-your-mind/dyslexia/\">dyslexia</a> and <a href=\"/understand-your-mind/giftedness/\">giftedness</a>.</p>"
+    },
+    {
+     "id": "cognitive-ability-vs-perceived-ease",
+     "q": "What is the difference between cognitive ability and perceived ease?",
+     "a": "Cognitive ability concerns what someone can do under defined conditions. Perceived ease concerns how manageable an activity feels to that person. The two are related but are not interchangeable.",
+     "old": [
+      22
+     ]
+    },
+    {
+     "id": "should-i-see-a-doctor",
+     "q": "Should I see a doctor if I recognise these experiences?",
+     "a": "Recognising these experiences does not necessarily indicate a health condition. If you are feeling unwell, distressed or concerned about your health or everyday functioning, speak to a doctor or another qualified healthcare professional.",
+     "more": "<p>If you or someone else is in immediate danger, contact your local emergency services.</p>",
+     "old": [
+      6
+     ]
+    },
+    {
+     "id": "professional-clinical-assessment",
+     "q": "Where can I get a professional clinical assessment?",
+     "a": "If you are seeking a clinical assessment, you may wish to contact Dr Andreina Mendez and her team, our medical partners. They can advise on the assessment services they provide and whether these are appropriate for your circumstances. You are also free to consult a qualified healthcare professional of your choice.",
+     "more": "<p>You do not need a diagnosis to explore your Spiky Profile.</p>",
+     "old": [
+      7
+     ]
+    },
+    {
+     "id": "research-supporting-spiky-profile",
+     "q": "What research supports the concept of a Spiky Profile?",
+     "a": "Research in neuropsychology has documented variability in cognitive performance within individuals. Research also explores group-level cognitive patterns associated with particular conditions. Neither establishes that a specific profile can identify a condition in an individual.",
+     "more": "<p>For example, Schretlen and colleagues examined within-person variability in adults without significant health problems, and Wilson (2024) reviewed group-level findings in autism and ADHD. Full sources are on the <a href=\"/research/\">research page</a>.</p>",
+     "refs": "SCHRETLEN-2003,WILSON-2024"
+    }
+   ]
+  },
+  {
+   "id": "everyday-life-and-work",
+   "label": "Everyday life and work",
+   "title": "Everyday life and work",
+   "items": [
+    {
+     "id": "help-at-work",
+     "q": "Can understanding my Spiky Profile help me at work?",
+     "a": "Reflecting on cognitive ease, effort and energy may help you describe your preferences, recognise demanding activities and explore more suitable working conditions. It does not predict job performance or suitability."
+    },
+    {
+     "id": "share-with-coach-or-psychologist",
+     "q": "Can I share my Spiky Profile with a coach or psychologist?",
+     "a": "Yes. You can choose to share your own reflections with a qualified professional as a starting point for conversation. The profile does not replace professional assessment or judgement.",
+     "more": "<p>Coaches and practitioners can read <a href=\"/for-coaches/\">how it is used in conversation</a>.</p>",
+     "old": [
+      14
+     ]
+    },
+    {
+     "id": "communicate-with-partner-or-family",
+     "q": "Can a Spiky Profile help me communicate with my partner or family?",
+     "a": "It may provide a shared vocabulary for discussing differences in experiences, preferences and support needs. It is a conversation resource rather than a way to categorise or judge another person."
+    },
+    {
+     "id": "employers-assess-employees",
+     "q": "Can employers use Spiky Profiles to assess employees?",
+     "a": "My Spiky Profile is not designed for recruitment, employee ranking, performance assessment or decisions about suitability for a role. Individuals should retain control over whether and with whom they share their reflections."
+    },
+    {
+     "id": "non-linear-operating-system",
+     "q": "What is the Non-Linear Operating System?",
+     "a": "The Non-Linear Operating System is a conceptual framework developed by Dr Sven Mulfinger for exploring cognitive patterns, energy and operating conditions. My Spiky Profile is a personal discovery experience informed by that framework.",
+     "more": "<p><a href=\"/about/\">About the framework and the project</a>.</p>"
+    },
+    {
+     "id": "similar-profiles-different-needs",
+     "q": "Can two people with similar Spiky Profiles have different needs?",
+     "a": "Yes. Similar visual patterns do not establish identical abilities, experiences or support needs. Personal circumstances and preferences remain important.",
+     "more": "<p><a href=\"/what-is-a-spiky-profile/\">Same average, different patterns</a> shows this with invented examples.</p>"
+    }
+   ]
+  },
+  {
+   "id": "privacy-and-practical-questions",
+   "label": "Privacy and practical questions",
+   "title": "Privacy and practical questions",
+   "items": [
+    {
+     "id": "how-much-does-it-cost",
+     "q": "How much does My Spiky Profile cost?",
+     "a": "The current discovery experience and its downloadable reports are free. Optional individual coaching is a separate service with its own terms.",
+     "old": [
+      17
+     ]
+    },
+    {
+     "id": "how-long-does-it-take",
+     "q": "How long does it take to complete My Spiky Profile?",
+     "a": "You can reflect at your own pace. The first experience explores cognitive activities, followed by optional further reflection. We do not currently publish a fixed completion time.",
+     "more": "<p>You can pause and come back later in the same browser.</p>",
+     "old": [
+      18
+     ]
+    },
+    {
+     "id": "account-or-email-address",
+     "q": "Do I need to create an account or provide an email address?",
+     "a": "No. You can complete the discovery experience and download your reports without creating an account or providing an email address."
+    },
+    {
+     "id": "what-happens-to-my-personal-information",
+     "q": "What happens to my personal information?",
+     "a": "The educational website and the discovery application have separate privacy notices. The discovery experience creates your answers and reports in your browser. Consult the current application privacy notice for storage, saving and deletion details.",
+     "more": "<p>This website has no forms, no accounts, no analytics and no tracking cookies. Our hosting provider keeps short-lived technical logs, as explained in the <a href=\"/privacy/\">privacy notice</a>. On the discovery application, your answers stay in the browser tab for up to 12 hours unless you choose to save them. We cannot retrieve your reports for you, so download them before you close the tab. The details are in the <a class=\"ext\" href=\"{{discoveryPrivacy}}\" rel=\"noopener\">My Spiky Profile privacy notice<span class=\"visually-hidden\"> (external site)</span></a>.</p>",
+     "old": [
+      16
+     ]
+    },
+    {
+     "id": "work-with-neurodisruptors-afterwards",
+     "q": "Do I have to work with Neurodisruptors afterwards?",
+     "a": "No. You can explore your discoveries independently or with a qualified professional of your choice. Coaching is entirely optional.",
+     "old": [
+      15
+     ]
+    },
+    {
+     "id": "sharing-this-website",
+     "q": "What happens when I share this website with someone?",
+     "a": "Sharing an educational page sends its public link and, where supported, a public preview image. It does not send your personal answers or reports."
+    },
+    {
+     "id": "myspikyprofile-vs-neurodisruptors",
+     "q": "What is the difference between MySpikyProfile.com and Neurodisruptors.com?",
+     "a": "MySpikyProfile.com provides educational resources, illustrations and explanations. Neurodisruptors.com is the home of the personal discovery application and the wider Non-Linear Operating System framework."
+    }
+   ]
+  }
+ ]
+}

@@ -91,3 +91,29 @@
   };
   openFor(); window.addEventListener("hashchange", openFor);
 })();
+
+// Stage 17: FAQ search, local only. No storage and no network requests.
+(function () {
+  var form = document.querySelector("[data-faq-search]"); if (!form) return;
+  var input = form.querySelector("input"), count = form.querySelector("[data-faq-count]"), empty = document.querySelector("[data-faq-empty]");
+  var qs = [].slice.call(document.querySelectorAll(".faq-q")), chs = [].slice.call(document.querySelectorAll("[data-faq-chapter]")), clears = [].slice.call(document.querySelectorAll("[data-faq-clear]"));
+  var norm = function (s) { return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[’']/g, "'"); };
+  var idx = qs.map(function (q) { return norm(q.querySelector(".faq-h").textContent + " " + q.querySelector(".faq-a-text").textContent); });
+  form.hidden = false;
+  var run = function () {
+    var terms = norm(input.value).split(/\s+/).filter(Boolean), shown = 0;
+    qs.forEach(function (q, i) { var ok = terms.every(function (t) { return idx[i].indexOf(t) > -1; }); q.hidden = !ok; if (ok) shown++; });
+    chs.forEach(function (c) { c.hidden = !c.querySelector(".faq-q:not([hidden])"); });
+    var on = terms.length > 0;
+    clears.forEach(function (b) { if (b.closest("form")) b.hidden = !on; });
+    if (empty) empty.hidden = !(on && shown === 0);
+    count.textContent = on ? (shown === 0 ? "No matching questions." : shown + " of " + qs.length + " questions") : "";
+  };
+  var clear = function () { input.value = ""; run(); input.focus(); };
+  input.addEventListener("input", run);
+  form.addEventListener("submit", function (e) { e.preventDefault(); });
+  form.addEventListener("keydown", function (e) { if (e.key === "Escape" && input.value) { e.preventDefault(); clear(); } });
+  clears.forEach(function (b) { b.addEventListener("click", clear); });
+  // A direct link to a question that the filter is hiding clears the filter first.
+  window.addEventListener("hashchange", function () { var t = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t && t.closest && (t.closest(".faq-q[hidden]") || t.closest("[data-faq-chapter][hidden]"))) { input.value = ""; run(); } });
+})();

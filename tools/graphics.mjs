@@ -10,6 +10,8 @@ export const C = {
 const FONT = "Inter, 'Helvetica Neue', Arial, sans-serif";
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 let uid = 0; const nid = (p) => `${p}-${++uid}`;
+// Stage 17: lets a page that re-uses figures generate their SVG ids in a separate range, so they cannot collide with ids created earlier.
+export const uidSwap = (v) => { const o = uid; uid = v; return o; };
 
 export const ACTIVITIES = [
   "Connecting unrelated ideas", "Starting routine tasks", "Finding clarity in chaos", "Estimating and tracking time",

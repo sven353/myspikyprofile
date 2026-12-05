@@ -1,5 +1,12 @@
 # Changelog
 
+## Stage 17
+- /faq/ rebuilt as a searchable, six-topic educational reference with 45 questions (supplied Oxford English wording), expandable answers in the initial HTML, stable descriptive anchors, per-answer sharing and "Copy link to this answer", four embedded existing figures, a medical partnership callout, "An answer worth sharing" and the existing Discover CTA.
+- All 27 earlier questions map into the 45; their `faq-all-N` anchors still resolve. Four answers keep useful earlier details as a second paragraph.
+- FAQPage structured data identical to the visible content, enforced by a build check. New title and description. Specific FAQ links added on research, how it works, the explainer and the template page.
+- Social sharing: investigated with live evidence, no defect found, no change made, `fb:app_id` not added. Live previews are untested.
+- New: `src/content/faq-library.json`. Changed: `tools/build.mjs`, `tools/graphics.mjs` (`uidSwap`), `editorial.css`, `editorial.js`, `src/pages/faq.html`, four narrow link edits.
+
 ## Stage 16B
 - /what-is-a-spiky-profile/ rebuilt as ten chapters: hero, Shapes, Effort, Energy, Conditions, Action, Visual library, Limits and FAQ, Sharing, Discovery. Visible prose fell from 1,785 to 1,161 words (-35 percent), with the detail moved into native disclosures. Title, canonical, H1, meta, structured data, sitemaps and social cards are unchanged.
 - Hero: one interactive figure, Radar first (`data-default-view="radar"`). `?view=linear` selects Linear, `?view=radar` still works, the canonical stays clean. 40/60 split, one toolbar, the fictional even comparison is a switch (off by default). The old hero radar and the Shapes copy of the same dataset left the reading flow; their anchors (`#fig-circular-radar-chart`, `#same-average`) stay as zero-size targets and `#fig-even-vs-spiky` is now the hero figure.

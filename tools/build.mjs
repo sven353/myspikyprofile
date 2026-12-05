@@ -10,6 +10,7 @@ import { CARDS } from "./social.mjs";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."), SRC = ROOT + "/src", OUT = ROOT + "/public";
 const CFG = JSON.parse(fs.readFileSync(ROOT + "/site.config.json", "utf8"));
 const FAQ = JSON.parse(fs.readFileSync(SRC + "/content/faq.json", "utf8"));
+const FAQLIB = JSON.parse(fs.readFileSync(SRC + "/content/faq-library.json", "utf8")).chapters; // Stage 17: the editorial FAQ library for /faq/
 const REFS = JSON.parse(fs.readFileSync(SRC + "/content/references.json", "utf8"));
 const V = CFG.assetVersion, SITE = CFG.siteUrl;
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -113,6 +114,10 @@ function shareMacro(kind) {
   if (kind === "sharing-strip") {
     const inv = "I came across this explanation of Spiky Profiles and thought you might find it interesting. It explains how different strengths, challenges and experiences can coexist within the same mind.";
     return `<section class="section band-paper ed-sharing" aria-labelledby="sharing-h" id="sharing"><div class="wrap ed-sharing-in"><div class="ed-sharing-copy"><p class="ed-label">Sharing</p><h2 id="sharing-h">Different minds. Better conversations.</h2><p>Know someone who might recognise themselves in this? Send them this page and start a different kind of conversation.</p></div><div class="ed-sharing-act">${shareBlock({ url: pageUrl, title: "Different minds. Better conversations.", text: inv, subject: "Different minds. Better conversations.", nativeLabel: "Share this page", copyLabel: "Copy invitation", copyText: inv + " " + pageUrl })}<p class="small">Only public educational content is shared.</p></div></div></section>`;
+  }
+  if (kind === "faq-share") {
+    const inv = "I found a page of plain answers about Spiky Profiles, cognitive differences and how the mind works, and thought it might explain something you have experienced.";
+    return `<section class="section band-paper ed-sharing faq-sharing" aria-labelledby="faq-share-h" id="faq-share"><div class="wrap ed-sharing-in"><div class="ed-sharing-copy"><p class="ed-label">Sharing</p><h2 id="faq-share-h">An answer worth sharing.</h2><p>Found an answer that explains something you have experienced? Share it with someone who might understand.</p><p class="small">Every answer above has its own link and share options. Only the public page link is shared, never answers, reports or personal data.</p></div><div class="ed-sharing-act">${shareBlock({ url: pageUrl, title: "Spiky Profile: Frequently Asked Questions", text: inv, subject: "Questions and answers about Spiky Profiles", nativeLabel: "Share this page", copyLabel: "Copy invitation", copyText: inv + " " + pageUrl })}<p><a class="btn btn-primary btn-lg" href="/discover/">Discover my Spiky Profile</a></p></div></div></section>`;
   }
   if (kind === "effort-moment") return `<aside class="ed-effort-moment" aria-labelledby="em-h"><div><h3 id="em-h">Does this remind you of someone?</h3><p>Sometimes understanding begins with seeing what others cannot.</p></div>${shareBlock({ url: `${SITE}${bySlug.effort.page}#${bySlug.effort.id}`, title: "Same result. Different cost.", text: "Does this remind you of someone? An illustration of how the same result can take very different effort, from My Spiky Profile:", nativeLabel: "Share this insight", copyLabel: "Copy link", copyText: `Does this remind you of someone? An illustration of how the same result can take very different effort, from My Spiky Profile: ${SITE}${bySlug.effort.page}#${bySlug.effort.id}`, image: `/downloads/${bySlug.effort.slug}.png` })}</aside>`;
   if (kind === "page") return `<details class="share-pop"><summary>Share this page</summary>${shareBlock({ url: pageUrl, title: head, text: `Does this remind you of someone? ${head}.` })}</details>`;
@@ -444,7 +449,29 @@ function libraryGallery() {
 }
 
 // ---------- FAQ and references ----------
+const plain = (h) => h.replace(/<span class="visually-hidden">[^<]*<\/span>/g, "").replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/\s+/g, " ").replace(/\s+([.,;:])/g, "$1").trim();
+const faqAnswer = (it) => `<p>${esc(it.a)}</p>${it.more ? expand(it.more) : ""}`; // the visible answer: direct answer first, optional depth second
+const FIGPOS = { radar: "radar", effort: "effort", matrix: "matrix", conditions: "conditions" };
+function faqTopics() {
+  const tones = ["terra", "sage", "blue", "terra", "sage", "blue"];
+  return `<nav class="faq-topics" aria-labelledby="faq-topics-h"><h2 id="faq-topics-h" class="faq-topics-h">Explore by topic</h2><ul>${FAQLIB.map((c, i) => `<li><a class="faq-topic faq-t-${tones[i]}" href="#${c.id}"><span>${esc(c.label)}</span><span class="faq-n">${c.items.length}</span></a></li>`).join("")}</ul></nav>`;
+}
+function faqNav() {
+  return `<nav class="ed-nav" aria-label="Topics on this page"><div class="wrap"><ul>${FAQLIB.map((c) => `<li><a href="#${c.id}">${esc(c.label)}</a></li>`).join("")}</ul></div><span class="ed-prog" aria-hidden="true"></span></nav>`;
+}
+function faqLibrary() {
+  const callout = `<aside class="faq-callout" aria-labelledby="faq-pro-h"><h3 id="faq-pro-h">When understanding needs professional support.</h3><p>My Spiky Profile is a starting point for personal reflection, not a medical assessment.</p><p>If you are feeling unwell, distressed or concerned about your health or everyday functioning, please speak to a qualified healthcare professional.</p><h4>Our medical partnership</h4><p>For those seeking a professional clinical assessment, we partner with Dr Andreina Mendez and her team. You can contact them directly to discuss your needs and the assessment services available.</p><p>You are always free to choose your own healthcare professional.</p><p><a class="ext btn btn-secondary" href="https://andreinamendez.com/" rel="noopener">Visit Dr Andreina Mendez’s website${extIcon}<span class="visually-hidden"> (external site)</span></a></p></aside>`;
+  let n = 0;
+  return FAQLIB.map((c, ci) => `<section class="section faq-chapter faq-c${ci % 3}" aria-labelledby="${c.id}" data-faq-chapter><div class="wrap faq-wrap"><header class="faq-chead"><p class="ed-label">Topic ${ci + 1} of ${FAQLIB.length}</p><h2 id="${c.id}">${esc(c.title)}</h2></header><div class="faq-list">${c.items.map((it) => {
+    n++; const url = `${SITE}/faq/#${it.id}`, fig = it.fig ? bySlug[it.fig] : null;
+    const al = (it.old || []).map((o) => `<span class="faq-alias" id="faq-all-${o}" aria-hidden="true"></span>`).join("");
+    return `<details class="faq-q" id="${it.id}" data-faq><summary><h3 class="faq-h">${esc(it.q)}</h3><span class="acc-ico" aria-hidden="true"></span></summary><div class="faq-a">${al}<div class="faq-a-text">${faqAnswer(it)}</div>${fig ? `<div class="faq-fig">${figure(it.fig)}<p class="faq-fig-link"><a href="${fig.page}#${fig.id}">Open the original figure and explanation</a></p></div>` : ""}${it.refs ? `<div class="faq-src"><p class="faq-src-h">Sources</p>${refs(it.refs)}</div>` : ""}<div class="faq-act">${shareBlock({ url, title: it.q, text: `${it.q} An answer from My Spiky Profile:`, subject: it.q, copyLabel: "Copy link to this answer" })}</div></div></details>`;
+  }).join("")}</div>${ci === 3 ? callout : ""}</div></section>`).join("");
+}
 function faq(which) {
+  if (which === "library") return faqLibrary();
+  if (which === "topics") return faqTopics();
+  if (which === "nav") return faqNav();
   const items = which === "home" ? FAQ.filter((f) => f.home) : FAQ;
   return `<div class="accordion">${items.map((f, i) => { const id = `faq-${which}-${i}`; return `<div class="acc-item"><h3 class="acc-h"><button type="button" class="acc-btn" aria-expanded="false" aria-controls="${id}">${esc(f.q)}<span class="acc-ico" aria-hidden="true"></span></button></h3><div class="acc-panel" id="${id}" role="region" aria-label="${esc(f.q)}"><div class="acc-inner">${expand(f.a)}</div></div></div>`; }).join("")}</div>`;
 }
@@ -519,6 +546,10 @@ function jsonld(meta) {
       parentOrganization: { "@type": "Organization", name: "Neurodisruptors", url: CFG.links.ndHome.url } });
   }
   graph.push({ "@type": meta.schemaType || "WebPage", "@id": url + "#webpage", url, name: meta.title, description: meta.description, inLanguage: "en-GB", isPartOf: { "@id": SITE + "/#website" }, ...(meta.schemaType === "Article" ? { headline: meta.ogTitle || meta.title.split(" | ")[0], author: PERSON_REF, publisher: { "@id": SITE + "/#organization" }, dateModified: meta.updated, datePublished: meta.updated, mainEntityOfPage: url } : {}) });
+  if (meta.path === "/faq/") { // Stage 17: FAQPage mirrors the visible questions and answers exactly (parity is verified in the release checks)
+    const wp = graph.find((n) => n["@id"] === url + "#webpage"); wp["@type"] = "FAQPage"; wp.dateModified = "2026-12-05";
+    wp.mainEntity = FAQLIB.flatMap((c) => c.items).map((it) => ({ "@type": "Question", "@id": `${url}#${it.id}`, name: it.q, acceptedAnswer: { "@type": "Answer", text: plain(faqAnswer(it)) } }));
+  }
   for (const f of pageFigs(meta)) graph.push({ "@type": "ImageObject", "@id": `${url}#${f.id}-image`, name: f.title, caption: f.title, contentUrl: `${SITE}/downloads/${f.slug}.png`, url: `${SITE}${f.page}#${f.id}`, encodingFormat: "image/png", inLanguage: "en-GB", creator: PERSON_REF, representativeOfPage: false });
   if (meta.breadcrumb) graph.push({ "@type": "BreadcrumbList", itemListElement: meta.breadcrumb.map(([n, p], i) => ({ "@type": "ListItem", position: i + 1, name: n, item: SITE + p })) });
   if (meta.path === "/about/") graph.find((n) => n["@id"] === url + "#webpage").about = PERSON_REF;
@@ -583,13 +614,15 @@ const pages = [];
 for (const f of fs.readdirSync(SRC + "/pages").filter((x) => x.endsWith(".html")).sort()) {
   const raw = fs.readFileSync(SRC + "/pages/" + f, "utf8"), m = raw.match(/^<!--meta\s*([\s\S]*?)-->/);
   if (!m) { warn(f + ": no meta block"); continue; }
-  const meta = JSON.parse(m[1]); CURRENT = meta; let body = expand(raw.slice(m[0].length)); if (meta.chapters) body = chapters(body);
+  const meta = JSON.parse(m[1]); CURRENT = meta; const uid0 = meta.path === "/faq/" ? G.uidSwap(5000) : null; // Stage 17: /faq/ re-uses figures, so its SVG ids come from a separate range
+  let body = expand(raw.slice(m[0].length)); if (meta.chapters) body = chapters(body);
   // Stage 8: every primary call to action goes straight to the Neurodisruptors application while discovery is public.
   // /discover/ stays as the educational landing page, linked from the footer and from text links.
   const direct = (t) => CFG.discovery.status !== "public" || meta.path === "/discover/" ? t : t.replace(/<a class="(btn[^"]*)" href="\/discover\/">([^<]*)<\/a>/g, (_, c, l) => `<a class="${c}" href="${esc(CFG.discovery.url)}" rel="noopener">${l}${extIcon}<span class="visually-hidden"> (continues on ${esc(CFG.discovery.host)})</span></a>`);
   const html = direct(`${head(meta)}\n<body class="page-${meta.bodyClass || "default"}${meta.ui === "editorial" ? " ed" + (meta.calm ? " ed-calm" : "") : ""}">\n${header(meta.nav)}\n<main id="main" tabindex="-1">\n${crumbs(meta)}\n${body}\n</main>\n${footer()}\n${body.includes("data-wave") ? `<script src="/assets/js/spiky-charts.js?v=${V}"></script>\n` : ""}${body.includes("data-views") ? `<script src="/assets/js/spiky-views.js?v=${V}" defer></script>\n` : ""}</body>\n</html>\n`);
   const dest = meta.path === "/404" ? OUT + "/404.html" : OUT + meta.path + "index.html";
   fs.mkdirSync(path.dirname(dest), { recursive: true }); fs.writeFileSync(dest, html);
+  if (uid0 !== null) G.uidSwap(uid0);
   pages.push({ meta, html, file: dest });
 }
 const today = new Date().toISOString().slice(0, 10);
@@ -628,6 +661,18 @@ for (const p of pages) {
 }
 for (const p of pages) for (const [, pth, id] of p.html.matchAll(/href="(\/[^"#?]*)#([^"]+)"/g)) {
   const t = pages.find((q) => q.meta.path === pth); if (t && !t.html.includes(`id="${id}"`)) warn(`${p.file.slice(OUT.length)}: missing anchor ${pth}#${id}`);
+}
+// Stage 17: FAQPage parity. Every visible FAQ question and answer must match the structured data exactly, and nothing may be schema-only.
+{
+  const fp = pages.find((q) => q.meta.path === "/faq/");
+  if (fp) {
+    const ld = JSON.parse(fp.html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]), me = (ld["@graph"].find((x) => x.mainEntity) || {}).mainEntity || [];
+    const vis = [...fp.html.matchAll(/<details class="faq-q" id="([^"]+)"[^>]*><summary><h3 class="faq-h">([\s\S]*?)<\/h3>[\s\S]*?<div class="faq-a-text">([\s\S]*?)<\/div><(?:div class="faq-(?:fig|src|act)"|\/div>)/g)];
+    const total = FAQLIB.reduce((a, c) => a + c.items.length, 0);
+    if (vis.length !== total || me.length !== total) warn(`/faq/: ${vis.length} visible questions, ${me.length} in FAQPage, ${total} in the library`);
+    for (const [, id, q, a] of vis) { const m = me.find((x) => x["@id"].endsWith("#" + id)); if (!m || m.name !== plain(q) || m.acceptedAnswer.text !== plain(a)) warn(`/faq/: FAQPage does not match visible content for #${id}`); }
+    for (const c of FAQLIB) for (const it of c.items) for (const o of it.old || []) if (!fp.html.includes(`id="faq-all-${o}"`)) warn(`/faq/: legacy anchor faq-all-${o} is missing`);
+  }
 }
 // IndexNow key file (see plugins/indexnow and README.md). It must be served at the site root, contain only the key,
 // stay out of the sitemap and not be blocked by robots.txt, otherwise search engines cannot verify the site.

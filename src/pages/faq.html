@@ -1,16 +1,27 @@
-<!--meta {"ui": "editorial", "path": "/faq/", "nav": "", "title": "Frequently Asked Questions | My Spiky Profile", "description": "Answers about My Spiky Profile: what a Spiky Profile is, who it is for, what it cannot tell you, cost, time and what happens to your information.", "breadcrumb": [["Home", "/"], ["FAQ", "/faq/"]]}-->
-<header class="page-hero">
-  <div class="wrap">
-    <p class="eyebrow">FAQ</p>
-    <h1>Questions and answers</h1>
-    <p class="lead">Plain answers about what My Spiky Profile is, what it is not and how the discovery experience works today.</p>
-      {{share:page}}
+<!--meta {"ui": "editorial", "path": "/faq/", "nav": "", "bodyClass": "faq", "schemaType": "FAQPage", "title": "Spiky Profile FAQ: Test, Meaning, ADHD & More", "description": "Find answers about Spiky Profiles, cognitive differences, ADHD, autism, our free online reflection experience and the science behind it.", "breadcrumb": [["Home", "/"], ["FAQ", "/faq/"]]}-->
+<header class="page-hero band-hero faq-hero">
+  <div class="wrap faq-hero-in">
+    <p class="eyebrow">My Spiky Profile / Questions &amp; answers</p>
+    <h1>Spiky Profile: Frequently Asked Questions</h1>
+    <p class="faq-statement">Different minds. Better questions.</p>
+    <p class="lead">Everything you need to know about Spiky Profiles, cognitive differences and understanding how your mind works.</p>
+    <form class="faq-search" role="search" data-faq-search hidden>
+      <label class="visually-hidden" for="faq-search-input">Search frequently asked questions</label>
+      <input id="faq-search-input" type="search" name="q" placeholder="Search frequently asked questions…" autocomplete="off" enterkeyhint="search" spellcheck="false">
+      <button type="button" class="faq-clear" data-faq-clear hidden>Clear search</button>
+      <p class="faq-count small" data-faq-count role="status" aria-live="polite"></p>
+    </form>
+    {{faq:topics}}
+    <p class="faq-meta small">Educational information, not medical advice. Last reviewed 5 December 2026.</p>
   </div>
 </header>
-<section class="section" aria-labelledby="all-q">
+{{faq:nav}}
+<div class="faq-empty" data-faq-empty hidden>
   <div class="wrap">
-    <h2 id="all-q" class="visually-hidden">All questions</h2>
-    {{faq:all}}
-    <p class="small">Something missing? Write to <a href="mailto:{{op:email}}">{{op:email}}</a>.</p>
+    <h2 class="faq-empty-h">No matching questions.</h2>
+    <p>Try a different word or explore the topics below.</p>
+    <p><button type="button" class="btn btn-secondary" data-faq-clear>Clear search</button></p>
   </div>
-</section>
+</div>
+{{faq:library}}
+{{share:faq-share}}

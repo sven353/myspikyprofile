@@ -32,7 +32,8 @@ wrong IndexNow key file.
 | --- | --- |
 | `site.config.json` | Central configuration: the discovery destination, every verified external link, the operator details |
 | `src/pages/` | One file per page. A `<!--meta ...-->` block at the top holds the address, title, description and breadcrumb |
-| `src/content/faq.json` | All FAQ questions and answers. `"home": true` also shows a question on the homepage |
+| `src/content/faq.json` | Homepage FAQ source. `"home": true` shows a question on the homepage. Superseded on /faq/ by `faq-library.json`, kept so every earlier question stays on file |
+| `src/content/faq-library.json` | The 45 questions of /faq/ in six topics. Each entry has a stable `id` (its anchor), the supplied answer `a`, optional depth `more` (HTML), optional `refs`, optional `fig` and `old` (the earlier `faq-all-N` anchors it keeps alive) |
 | `src/content/references.json` | Sources cited on the educational pages, with the date each link was checked |
 | `src/assets/css/site.css` | All styles. Design tokens (colours, type, spacing) are at the top |
 | `src/assets/js/site.js` | Site script: mobile menu, submenu, FAQ accordion, copy citation, effort slider, matrix selection |
@@ -563,3 +564,29 @@ Build and release checks, `npm test` (22 passed), axe on desktop and mobile incl
 
 ### Manual post-deploy checks
 Share sheet on a phone, WhatsApp and LinkedIn previews, Firefox and Safari rendering (`:has()` for the matrix), Search Console inspection.
+
+## Stage 17: FAQ authority, GEO and social sharing reliability
+
+### Social sharing investigation (17A)
+Checked from the live site with a real browser (the build sandbox cannot reach it): the social image at /assets/img/og-image.png is byte-identical to the build output, 1200 x 630, sharp, served as image/png over HTTPS, and the page metadata (title, description, type, URL, image, width, height, alt, Twitter card) is complete and absolute. A 206 response appears only for Range requests, which is valid. Nothing was changed on that evidence, no `fb:app_id` was added (none was supplied) and no image URL was versioned. Not tested: http and www variants, the Meta crawler user agents, Meta Sharing Debugger, LinkedIn Post Inspector and WhatsApp. These need the deployed canonical URL and have to be run by the owner.
+
+### FAQ architecture (17B, 17C)
+- /faq/ is rebuilt from `src/content/faq-library.json` by the `{{faq:topics}}`, `{{faq:nav}}` and `{{faq:library}}` macros in `tools/build.mjs`: hero with search and topic index, a sticky chapter navigation, six topics, 45 native `<details>` answers (all in the initial HTML), four embedded existing figures (radar, effort, matrix, conditions) with their original captions, downloads and a link to the original figure, the medical partnership callout in the clinical assessment topic, a sharing section and the existing Discover CTA.
+- Each answer: direct answer first, optional depth second, a stable descriptive id (its anchor) and share options (native share, LinkedIn, WhatsApp, email, "Copy link to this answer"). The shared URL is the canonical page plus the fragment, never answers or reports.
+- Search runs in the page (`editorial.js`): it filters questions and answers, shows a live count, an empty state and "Clear search", and makes no requests and uses no storage. Without JavaScript the search is hidden and topics and answers still work.
+- The 27 earlier questions all map into the 45. Their old `faq-all-N` anchors are kept as alias anchors inside the matching answer (`old` in the data). The homepage keeps using `faq.json`.
+- Four answers keep details from the earlier FAQ as a second paragraph: the emergency services line, "no diagnosis is needed to explore your Spiky Profile", the pause and return in the same browser, and the website privacy facts with the 12-hour browser retention and "download before you close the tab".
+- Structured data: FAQPage on /faq/ (the page node is typed FAQPage), 45 Question and Answer entries with plain text identical to the visible answer. The build fails if the visible and structured content differ, if the count differs from the library or if a legacy anchor is missing. No rich-result eligibility is claimed.
+- Research references stay verified: Schretlen (2003) and Wilson (2024) are cited only for within-person variability and group-level findings.
+- Contextual links added: research, how it works (report previews), the explainer (medical guidance) and the template page now point at the specific FAQ answer.
+- Title and description are the supplied ones. Canonical, robots.txt, sitemap, llms.txt and IndexNow are unchanged.
+- `tools/graphics.mjs` exports `uidSwap` so that /faq/ generates its SVG ids in a separate range. Other pages differ only in SVG id numbers.
+
+### Medical partnership (17D)
+The callout uses the supplied wording and links to https://andreinamendez.com/ . The partnership scope is owner-supplied and not independently confirmed. The partner's public site lists assessments for autism, ADHD, dyspraxia and giftedness, English and Spanish, in person in Madrid and London and remotely, but none of this is stated on our pages. Nothing is implied about diagnosis, referral, endorsement or review, and no personal data goes to the partner.
+
+### Validation (Chromium only; Firefox and WebKit were not run)
+Build and release checks, `npm test` (22 passed), axe on /faq/ at 1280 and 390 px (no violations, all answers open), no horizontal overflow at 320, 390, 768 and 1280 px, no console errors, search, empty state, clear, Escape, keyboard opening, direct hash opening, legacy anchor opening, no requests or storage during search, no-JS content.
+
+### Owner review gates
+Partnership scope and wording; the changed product and privacy statements (cost, completion time, account and email, personal information, who created it, employers, sharing); the live social previews after deployment; research claims.
