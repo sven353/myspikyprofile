@@ -47,6 +47,8 @@ document.addEventListener("DOMContentLoaded", function () {
     b.addEventListener("click", function () {
       var open = b.getAttribute("aria-expanded") !== "true"; b.setAttribute("aria-expanded", String(open)); b.closest(".pair").classList.toggle("open", open);
       var any = document.querySelector(".pair.open"); var n = document.querySelector(".rec-next"); if (n) n.classList.toggle("on", !!any);
+      var cue = b.querySelector(".pair-cue"); if (cue) cue.textContent = open ? "This resonates with me" : "Sounds like me";
+      if (open) { var rv = document.querySelector(".rec-reveal"); if (rv) rv.classList.add("on"); } // revealed once, stays; nothing is counted or stored
     });
   });
   // Report previews: the full-size page opens in a native dialog (focus is trapped, Escape closes, focus returns to the link).

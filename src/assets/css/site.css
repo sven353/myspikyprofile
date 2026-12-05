@@ -437,9 +437,9 @@ dl.facts dd { margin: 0; }
 /* motion: static by default, enhancement armed by script */
 @media (prefers-reduced-motion: no-preference) {
   .js .gfx-draw.armed .ln, .js .final-graphic.armed .ln { stroke-dasharray: 1; stroke-dashoffset: 1; }
-  .js .gfx-draw.armed.in .ln, .js .final-graphic.armed.in .ln { stroke-dashoffset: 0; transition: stroke-dashoffset 1.4s cubic-bezier(.4, 0, .2, 1); }
+  .js .gfx-draw.armed.in .ln, .js .final-graphic.armed.in .ln { stroke-dashoffset: 0; transition: stroke-dashoffset .8s cubic-bezier(.4, 0, .2, 1); }
   .js .gfx-draw.armed circle, .js .gfx-draw.armed rect[stroke] { opacity: 0; }
-  .js .gfx-draw.armed.in circle, .js .gfx-draw.armed.in rect[stroke] { opacity: 1; transition: opacity .4s 1s; }
+  .js .gfx-draw.armed.in circle, .js .gfx-draw.armed.in rect[stroke] { opacity: 1; transition: opacity .4s .6s; }
   .js .gfx-rv.armed .rv { opacity: 0; transform: translateY(6px); }
   .js .gfx-rv.armed.in .rv { opacity: 1; transform: none; transition: opacity .5s calc(var(--i, 0) * .16s), transform .5s calc(var(--i, 0) * .16s); }
   .js .gfx-rv.armed .grow { transform: scaleX(0); transform-box: fill-box; transform-origin: left center; }
@@ -622,6 +622,7 @@ main a:not(.btn):hover { text-decoration-thickness: 1px; }
 .fig-wave .sig-line { fill: none; stroke: var(--bright); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
 .fig-wave .sig-dot { fill: var(--bright); }
 .fig-wave .sig-dot--valley { fill: var(--ink); stroke: var(--bright); stroke-width: 2.5; }
+.fig-wave .sig-leader { stroke: rgba(242,240,235,.55); stroke-width: 1; fill: none; }
 .fig-wave .sig-plabel { font-family: var(--font); font-size: 14px; font-weight: 500; fill: #F2F0EB; paint-order: stroke; stroke: var(--ink); stroke-width: 6px; stroke-linejoin: round; }
 .fig-wave .sig-tick { font-family: var(--font); font-size: 13px; fill: var(--on-ink); }
 .fig-wave .sig-tick--t { letter-spacing: .06em; text-transform: uppercase; fill: #DADCD8; }

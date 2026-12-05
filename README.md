@@ -509,3 +509,33 @@ Release checks pass; 22 IndexNow tests pass. All 17 pages at 320, 390, 768 and 1
 
 ### Not done or only partly done
 No consistent citation component was introduced beyond the existing refs list. The homepage hero keeps the compact row layout in a larger panel. Per-scenario downloads are not offered: Download follows the view (linear or radar, both scenarios).
+
+## Stage 16A: homepage experience, visual storytelling and FAQ signposting
+
+Baseline origin/main 802138a (identical tree to the Stage 15 commit).
+
+### Layout and files
+Homepage copy is in `src/pages/index.html`. Section order: hero, recognition ("Two things can be true."), understanding ("Different shapes. Neither better."), conditions, reports, trust ("Understanding does not require a label."), final invitation. Styles are appended to `src/assets/css/editorial.css` under "Stage 16A" and are scoped to `.ed.page-home` or to classes that only the homepage uses (`cp-*`, `rp-home`, `trust-*`, `rec-reveal`, `rec-share`, `final-invite`). Other pages are unaffected except through the shared chart code described below.
+- `tools/compare.mjs` renders the two aligned graphs from `G.EVEN` and `G.SPIKY` (macro `{{figure:compare}}`). Figure id `fig-even-and-spiky-patterns`, not registered as a downloadable figure.
+- `{{reports:home}}` in `tools/build.mjs` reads `src/content/reports.html` and renders the homepage variant. `{{reports}}` (How it works) is unchanged. The copy for the three homepage reports is the `HOME_REPORTS` array.
+- `{{share:home-recognise}}` and `{{share:home-final}}` use the existing `shareBlock`. Only fixed text and https://myspikyprofile.com/ are shared.
+- `{{figure:final-art}}` draws the decorative radar and line from the existing illustrative shape.
+- `src/assets/js/site.js`: the first recognition selection reveals the message once and swaps the cue text. No storage, counts or analytics.
+
+### Shared chart change
+`src/assets/js/spiky-charts.js`: the opt-in `cmpAware` label placement now also considers the reference line of the conditions chart. For each label it searches wrap width, side, sideways shift and a vertical lift with a leader line, in order of smallest displacement, and scores crossings of any drawn line and overlaps with labels already placed. The conditions chart on the homepage and on /what-is-a-spiky-profile/ uses it. Profile charts already used it. State transition 420 ms.
+
+### Motion
+Section reveals use the existing 500 to 550 ms rules with 8 to 14 px movement. Graph line draw 800 ms, state transition 420 ms, report hover 250 ms, recognition message 500 ms. Everything is off under reduced motion and content is visible without JavaScript.
+
+### FAQ
+Three entries in `src/content/faq.json`: "Can My Spiky Profile diagnose ADHD, autism or dyslexia?" (replaces the ADHD or autism question and absorbs the dyslexia or giftedness question), "What should I do if I feel unwell or struggle with everyday life?" (replaces "Should I see a doctor?", adds one emergency sentence) and "Where can I seek a professional assessment?". The wording of the last answer is the owner's. The public site andreinamendez.com was checked on 5 December 2026 by search: it names Dr Andreina Mendez (MD MSc PhD, Medical Director) and describes adult autism, ADHD, dyspraxia and giftedness assessment in Madrid and online. Those services are deliberately not repeated on this site. The partner site does not mention My Spiky Profile in the pages that were checked, so the partnership rests on the owner's statement. No medical reviewer, sameAs, physician or organisation markup. The FAQ page has no FAQPage JSON-LD, so there is nothing to synchronise. The medical partner is not mentioned on the homepage.
+
+### Validation (Chromium only, performed 5 December 2026)
+Release checks pass, 22 IndexNow tests pass. All 17 pages at 320, 390, 768, 1280 and 1440 px: no horizontal overflow, no page errors, axe clean. Homepage: recognition selection by keyboard, one-time message, no storage, share text and URL, report viewer open, Escape and focus return, three previews focusable, no external requests, content visible with JavaScript off, reduced motion, axe after settling, during a condition switch and during the hero view switch. Label audit with real text bounds (overlap, clipping, line crossings) for the conditions chart in all three states, with and without the reference line, at six widths, and for the homepage hero and the four profile charts: no findings after the change. Safari, Firefox, real touch devices and native sharing sheets are untested.
+
+### Live checks still needed after deploy
+Social card source for the homepage is unchanged (1200 x 630 PNG, absolute URL, image/png). Not checked live: LinkedIn Post Inspector, Facebook Sharing Debugger, WhatsApp preview, Search Console. No ranking, indexing or citation claim is made.
+
+### Open observations
+The report viewer dialog button "Start your discovery" still points to /discover/ (the expectation-setting page), as before. Not changed because the brief keeps all destinations.

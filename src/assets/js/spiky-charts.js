@@ -88,31 +88,43 @@
       });
       // Opt-in (cfg.cmpAware): with two lines drawn, each label takes the side (above or below its point) and, if needed, a small
       // sideways shift where it touches neither line. dxs holds the shift per point.
-      var dxs = [];
-      if (cfg.cmpAware && cfg.cmp && cfg.cmp.length === n) side = side.map(function (sd, i) {
-        dxs[i] = 0;
+      var dxs = [], dys = [], wfs = [], placed = [];
+      if (cfg.cmpAware && ((cfg.cmp && cfg.cmp.length === n) || (cfg.ref && cfg.ref.length === n))) side = side.map(function (sd, i) {
+        dxs[i] = 0; dys[i] = 0; wfs[i] = 1;
         if (!cfg.labels[i]) return sd;
-        var maxW = slot * (cfg.points ? 1.5 : 1.8), lines = wrap(cfg.labels[i], Math.max(8, Math.floor(maxW / CH)), 4), half = Math.max.apply(null, lines.map(function (l) { return l.length; })) * CH / 2, hgt = (lines.length - 1) * LH;
-        var hits = function (sg, dx) {
-          var y0 = sg > 0 ? cy(vals[i]) - 16 * k - hgt : cy(vals[i]) + 13 + 14 * k, t = y0 - 13 * k - 3, bt = y0 + hgt + 5, l = cx(i) + dx - half - 4, r = cx(i) + dx + half + 4, c = 0;
-          if (l < left || r > right) return 99;
-          [vals, cfg.cmp].forEach(function (ln) { for (var j = 0; j < n - 1; j++) for (var q = 0; q <= 20; q++) { var px = cx(j) + (cx(j + 1) - cx(j)) * q / 20, py = cy(ln[j]) + (cy(ln[j + 1]) - cy(ln[j])) * q / 20; if (px >= l && px <= r && py >= t && py <= bt) c++; } });
-          return c;
-        };
-        var best = [sd, 0, hits(sd, 0)];
-        if (best[2] > 0) [[-sd, 0], [sd, -half * .7], [sd, half * .7], [-sd, -half * .7], [-sd, half * .7], [sd, -half * 1.2], [sd, half * 1.2], [-sd, -half * 1.2], [-sd, half * 1.2]].forEach(function (o) { var h = hits(o[0], o[1]); if (h < best[2]) best = [o[0], o[1], h]; });
-        dxs[i] = best[1];
+        var lns = [vals, cfg.cmp, cfg.ref].filter(function (ln) { return ln && ln.length === n; });
+        // Deterministic search over wrap width, side, sideways shift and a vertical lift (with a leader line), smallest displacement first.
+        // Score = lines crossed + overlap with labels already placed. Text widths use a safety margin over the average glyph width.
+        var best = null;
+        [1, .72, .55].forEach(function (wf) {
+          var maxW = slot * (cfg.points ? 1.5 : 1.8) * wf, lines = wrap(cfg.labels[i], Math.max(6, Math.floor(maxW / CH)), 5), half = Math.max.apply(null, lines.map(function (l) { return l.length; })) * CH / 2, hgt = (lines.length - 1) * LH, hw = half * 1.12 + 3;
+          var test = function (sg, dx, dy) {
+            var y0 = sg > 0 ? cy(vals[i]) - 16 * k - hgt - dy : cy(vals[i]) + 13 + 14 * k + dy, t = y0 - 13 * k - 3, bt = y0 + hgt + 5, l = cx(i) + dx - hw - 4, r = cx(i) + dx + hw + 4, c = 0;
+            if (l < left || r > right) return 1e6;
+            lns.forEach(function (ln) { for (var j = 0; j < n - 1; j++) for (var q = 0; q <= 24; q++) { var px = cx(j) + (cx(j + 1) - cx(j)) * q / 24, py = cy(ln[j]) + (cy(ln[j + 1]) - cy(ln[j])) * q / 24; if (px >= l && px <= r && py >= t && py <= bt) c++; } });
+            placed.forEach(function (b) { if (l < b.r + 4 && r > b.l - 4 && t < b.b + 4 && bt > b.t - 4) c += 40; });
+            return c;
+          };
+          [0, 18 * k, 36 * k, 54 * k, 72 * k].forEach(function (dy) { [sd, -sd].forEach(function (sg) { [0, -.7, .7, -1.3, 1.3, -2, 2, -2.7, 2.7].forEach(function (m) {
+            var dx = m * hw, sc = test(sg, dx, dy);
+            var cost = sc * 1000 + dy + Math.abs(dx) * .5 + (sg !== sd ? 6 : 0) + (1 - wf) * 60;
+            if (!best || cost < best[3]) best = [sg, dx, dy, cost, wf, hw, hgt];
+          }); }); });
+        });
+        dxs[i] = best[1]; dys[i] = best[2]; wfs[i] = best[4];
+        var y0b = best[0] > 0 ? cy(vals[i]) - 16 * k - best[6] - best[2] : cy(vals[i]) + 13 + 14 * k + best[2];
+        placed.push({ l: cx(i) + best[1] - best[5] - 4, r: cx(i) + best[1] + best[5] + 4, t: y0b - 13 * k - 3, b: y0b + best[6] + 5 });
         return best[0];
       });
       var box = [], minTop = Infinity;
       vals.forEach(function (v, i) {
         if (!cfg.labels[i]) { box[i] = { l: -1e9, r: -1e9, t: 0, b: 0 }; return; }
-        var maxW = slot * (cfg.points ? 1.5 : 1.8);
-        var lines = wrap(cfg.labels[i], Math.max(8, Math.floor(maxW / CH)), 4);
+        var maxW = slot * (cfg.points ? 1.5 : 1.8) * (wfs[i] || 1);
+        var lines = wfs[i] && wfs[i] < 1 ? wrap(cfg.labels[i], Math.max(6, Math.floor(maxW / CH)), 5) : wrap(cfg.labels[i], Math.max(8, Math.floor(maxW / CH)), 4);
         var half = Math.max.apply(null, lines.map(function (l) { return l.length; })) * CH / 2;
         var x = Math.min(Math.max(cx(i) + (dxs[i] || 0), left + half), right - half);
         var y = cy(v), hgt = (lines.length - 1) * LH;
-        var y0 = side[i] > 0 ? y - 16 * k - hgt : y + 13 + 14 * k;
+        var dy = dys[i] || 0, y0 = side[i] > 0 ? y - 16 * k - hgt - dy : y + 13 + 14 * k + dy;
         // Opt-in (cfg.avoidLine): slide a label sideways when its own incoming or outgoing segment crosses it.
         if (cfg.avoidLine) {
           var bt = y0 - 13 * k - 3, bb = y0 + hgt + 5;
@@ -141,6 +153,7 @@
         box[i] = { l: x - half, r: x + half, t: y0 - 13 * k, b: y0 + hgt + 4 };
         if (side[i] > 0) minTop = Math.min(minTop, y0 - 13 * k);
         if (side[i] < 0) lowest = Math.max(lowest, y0 + hgt + 6);
+        if (dy > 0) labs.push('<line class="sig-leader" x1="' + cx(i).toFixed(1) + '" y1="' + (y + (side[i] > 0 ? -9 : 9)).toFixed(1) + '" x2="' + Math.min(Math.max(cx(i), x - half), x + half).toFixed(1) + '" y2="' + (side[i] > 0 ? y0 + hgt + 5 : y0 - 13 * k).toFixed(1) + '"/>');
         labs.push('<text class="sig-plabel" text-anchor="middle"' + fsAttr(fs, 14) + '>' + tspans(lines, x, y0, LH) + "</text>");
       });
       // Keep peak labels clear of the heading (or of the top edge) at the top.
@@ -337,7 +350,7 @@
       var c = b.getAttribute("data-cond");
       btns.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
       sync(c, b.textContent);
-      charts.forEach(function (ch) { ch.to(ch.sets[c], 700); });
+      charts.forEach(function (ch) { ch.to(ch.sets[c], 420); });
     });
     seg.addEventListener("keydown", function (e) {
       var b = e.target.closest("button[data-cond]"), i = btns.indexOf(b), n = null;

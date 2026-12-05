@@ -23,16 +23,16 @@
   },
   {
     "home": true,
-    "q": "Can My Spiky Profile tell me whether I have ADHD or autism?",
-    "a": "<p>No. My Spiky Profile is not a diagnostic assessment and cannot confirm or exclude ADHD, autism or any other condition. If you are considering a clinical assessment, consult an appropriately qualified professional.</p>"
+    "q": "Can My Spiky Profile diagnose ADHD, autism or dyslexia?",
+    "a": "<p>No. My Spiky Profile is a personal self-reflection experience designed to help you explore cognitive ease, effort, energy and operating conditions. It is not a clinical assessment or diagnostic instrument.</p><p>It does not measure literacy skills or intellectual ability, and it cannot identify giftedness.</p>"
   },
   {
-    "q": "Should I see a doctor?",
-    "a": "<p>If you are feeling unwell, distressed or concerned about your health or everyday functioning, please speak to a doctor or another appropriately qualified healthcare professional. My Spiky Profile is not a substitute for medical advice, diagnosis or treatment.</p><p>If you want to know whether a condition such as ADHD, autism or dyslexia applies to you, a clinical assessment by a qualified professional is the route to an answer.</p>"
+    "q": "What should I do if I feel unwell or struggle with everyday life?",
+    "a": "<p>If you are experiencing distress, persistent difficulties or concerns about your mental or physical health, speak to a doctor or another appropriately qualified healthcare professional. Personal discovery can complement professional support, but it does not replace it.</p><p>If you or someone else is in immediate danger, contact your local emergency services.</p>"
   },
   {
-    "q": "Can it identify dyslexia or giftedness?",
-    "a": "<p>No. The experience does not measure literacy skills, intellectual ability or other characteristics required for formal identification. It can help you reflect on personal experiences that may be worth exploring further.</p>"
+    "q": "Where can I seek a professional assessment?",
+    "a": "<p>My Spiky Profile partners with <a class=\"ext\" href=\"https://andreinamendez.com/\" rel=\"noopener\">Dr Andreina Mendez<span class=\"visually-hidden\"> (external site)</span></a> and her team to provide a pathway to professional medical assessment where appropriate. You can learn more about their services and contact the team directly at <a class=\"ext\" href=\"https://andreinamendez.com/\" rel=\"noopener\">andreinamendez.com<span class=\"visually-hidden\"> (external site)</span></a>. A diagnosis is not required to explore your Spiky Profile.</p>"
   },
   {
     "q": "Does a Spiky Profile mean I am more intelligent or creative?",

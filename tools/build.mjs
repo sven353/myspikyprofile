@@ -4,6 +4,7 @@
 import fs from "node:fs"; import path from "node:path"; import { fileURLToPath } from "node:url";
 import * as G from "./graphics.mjs";
 import * as W from "./wave.mjs";
+import { comparePair } from "./compare.mjs";
 import { CARDS } from "./social.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."), SRC = ROOT + "/src", OUT = ROOT + "/public";
@@ -112,6 +113,8 @@ function shareMacro(kind) {
   if (kind === "page") return `<details class="share-pop"><summary>Share this page</summary>${shareBlock({ url: pageUrl, title: head, text: `Does this remind you of someone? ${head}.` })}</details>`;
   if (kind === "template") return `<details class="share-pop"><summary>Share the free worksheet</summary>${shareBlock({ url: pageUrl, title: head, text: "A free printable Spiky Profile worksheet for personal reflection, with a fictional example:" })}</details>`;
   if (kind === "invite") return `<div class="invite"><div><h3 class="invite-h">Different minds. Better conversations.</h3><p>What if someone close to you experiences the world differently? Discover your profiles independently and explore what you learn about each other.</p></div><details class="share-pop share-invite"><summary class="btn btn-secondary">Invite someone to discover their profile</summary>${shareBlock({ url: INVITE_URL, title: "Different minds. Better conversations.", text: INVITE_TEXT })}<p class="small">You choose who receives this link. Nothing about you, your answers or your results is shared.</p></details></div>`;
+  if (kind === "home-recognise") return `<div class="rec-share"><h3 class="invite-h">Does this remind you of someone?</h3><p>Sometimes understanding another person begins with recognising that their mind works differently.</p>${shareBlock({ url: INVITE_URL, title: "Does this remind you of someone?", text: "This made me think about how differently our minds work. Have a look:" })}<p class="small">Only this fixed message and the public address of this site are shared. Nothing you select here is included.</p></div>`;
+  if (kind === "home-final") return `<div class="final-invite"><h3 class="invite-h">Discover it together.</h3><p>Invite someone you care about to explore their own profile.</p><details class="share-pop"><summary>Invite someone</summary>${shareBlock({ url: INVITE_URL, title: "Different minds. Better conversations.", text: "Different minds. Better conversations. Explore your own Spiky Profile:" })}</details></div>`;
   if (kind === "insight" || kind === "conversation") {
     const t = kind === "insight" ? ["An insight worth sharing.", "Know someone who might find this useful? Send it to them."] : ["Understanding starts with a conversation.", "Working with a client, team or class? Share this free Spiky Profile reflection worksheet."];
     const text = kind === "insight" ? (m.shareText || `${head}. A neutral, educational explanation from My Spiky Profile:`) : "A free printable Spiky Profile reflection worksheet, with a fictional example:";
@@ -156,7 +159,8 @@ function figure(name, opts = {}) {
     "radar-hero": () => simple("radar", G.radarGraph().replace('class="gfx gfx-graph"', 'class="gfx gfx-graph sig-desk"') + G.radarGraph(true).replace('class="gfx gfx-graph"', 'class="gfx gfx-graph sig-mob"'), "Every mind has its own shape.", "Perceived ease, not measured ability. The same invented pattern as the line graph below. The dashed outline is a fictional even profile, not a population average. An illustration, not a result.", true, "fig-radar fig-hero-radar"),
     gallery: () => gallery(false),
     "gallery-compact": () => gallery(true),
-    compare: () => `<figure class="fig fig-compare"><div class="mini-pair"><div><p class="mini-h">Relatively even</p>${miniLine(G.EVEN, "grey")}</div><div><p class="mini-h">Spiky</p>${miniLine(G.SPIKY, "orange")}</div></div><figcaption><span class="fig-note">Illustrative shapes across the same eight activities. Neither shape is inherently better than the other.</span></figcaption></figure>`,
+    compare: () => comparePair(),
+    "final-art": () => finalArt(),
     effort: () => effortBlock(),
     matrix: () => simple("matrix", G.matrixGraph(), "Ease and energy are different.", "Ease describes how an activity feels to do. Energy describes what it gives or takes. Difficult activities do not always drain energy.", true, "fig-wide fig-split"),
     venn: () => simple("venn", G.vennGraph(), "Both can be true.", "The same activity may feel energising or draining depending on the circumstances.", true, "fig-narrow"),
@@ -375,7 +379,7 @@ function conditionsFig() {
   return `<figure class="fig fig-wave wv-cond" id="${f.id}" data-wave aria-labelledby="wv-cond-h">
 <p class="visually-hidden" id="wv-cond-h">Same mind, different conditions</p>
 <div class="wv-ctl"><div class="wv-seg" role="group" aria-label="Choose an operating condition" data-cond-seg>${btns}</div><button type="button" class="wv-compare" aria-pressed="true" data-ref-toggle hidden>Compare with Natural</button></div>
-${W.waveSvgs({ id: "wv-cond", title: "Same mind, different conditions: one illustrative profile under three conditions", desc: W.condDesc(), sets, cond: true, localSide: true })}
+${W.waveSvgs({ id: "wv-cond", title: "Same mind, different conditions: one illustrative profile under three conditions", desc: W.condDesc(), sets, cond: true, localSide: true, cmpAware: true })}
 <ul class="wv-legend"><li><span class="key key-bright" aria-hidden="true"></span><span data-cond-name>Natural</span></li><li class="wv-l-ref" data-cond-ref hidden><span class="key key-ref" aria-hidden="true"></span>Natural, for reference</li></ul>
 <div class="wv-panels" aria-live="polite">${panels}</div>
 <figcaption id="cap-cond"><span class="fig-note">Conceptual illustration of operating variability with invented values. Actual experiences differ between people and situations. Support does not guarantee an improvement. ${W.SCALE}</span></figcaption>
@@ -397,11 +401,34 @@ function discoverBlock() {
   return `<div class="discover-go"><p>The discovery experience is not open to the public at the moment. Nothing on this page collects your details.</p><p>${ext("ndFramework", "Learn about the framework on Neurodisruptors", "btn btn-secondary")}</p></div>`;
 }
 
+// Stage 16A: homepage variant of the shared report component. Same previews, same viewer (.shot-link), same fictional data.
+const HOME_REPORTS = [
+  ["01", "My Spiky Profile", null, "Discover your cognitive contrasts.", "Explore what comes naturally, what feels more demanding and which contrasting experiences coexist within your mind."],
+  ["02", "My Operating Profile", "Optional next step", "Understand your energy and operating conditions.", "Explore what gives you energy, what drains it and what helps you operate."],
+  ["03", "How to work with me", "Optional next step", "Turn personal understanding into better conversations.", "Explore how you work, communicate and collaborate."],
+];
+function reportsHome() {
+  const items = fs.readFileSync(SRC + "/content/reports.html", "utf8").match(/<li class="report">[\s\S]*?<\/li>/g) || [];
+  if (items.length !== HOME_REPORTS.length) { warn("reports.html: expected 3 reports"); return ""; }
+  return `<ol class="rp-home">${items.map((li, i) => {
+    const shot = (li.match(/<div class="shot rp-shot">[\s\S]*?<\/div>/) || [""])[0].replace(/<img class="rp-back"[^>]*>/, "").replace(/<span class="rp-back rp-back-sheet"[^>]*><\/span>/, "").replace('class="shot rp-shot"', `class="shot rp-shot rp-s${i + 1}"`).replace('sizes="(min-width: 56rem) 22rem, 90vw"', 'sizes="(min-width: 56rem) 24rem, (min-width: 40rem) 20rem, 86vw"').replace('loading="lazy" ', "");
+    const [n, t, opt, tag, d] = HOME_REPORTS[i];
+    return `<li class="rp-item">${shot}<div class="rp-text"><p class="rp-n">${n}${opt ? ` <span class="rp-opt">${opt}</span>` : ""}</p><h3>${esc(t)}</h3><p class="rp-tag">${esc(tag)}</p><p>${esc(d)}</p></div></li>`;
+  }).join("")}</ol>`;
+}
+// Decorative closing composition: the existing illustrative Spiky shape as a radar and as a line, no new values, hidden from assistive technology.
+function finalArt() {
+  const v = G.SPIKY, e = G.EVEN, cx = 150, cy = 150, R = 118, n = v.length, ang = (i) => -Math.PI / 2 + (i * 2 * Math.PI) / n;
+  const pt = (val, i) => `${(cx + (val / 7) * R * Math.cos(ang(i))).toFixed(1)},${(cy + (val / 7) * R * Math.sin(ang(i))).toFixed(1)}`;
+  const spokes = v.map((_, i) => `<line x1="${cx}" y1="${cy}" x2="${(cx + R * Math.cos(ang(i))).toFixed(1)}" y2="${(cy + R * Math.sin(ang(i))).toFixed(1)}" stroke="#F7F5F0" stroke-opacity=".22"/>`).join("");
+  const line = (vals, y0, h) => vals.map((x, i) => `${(350 + i * 40).toFixed(0)},${(y0 + ((7 - x) / 6) * h).toFixed(1)}`).join(" ");
+  return `<svg class="final-graphic" viewBox="0 0 660 300" aria-hidden="true" focusable="false"><circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#F7F5F0" stroke-opacity=".28"/><circle cx="${cx}" cy="${cy}" r="${(R * 4) / 7}" fill="none" stroke="#F7F5F0" stroke-opacity=".28" stroke-dasharray="4 5"/>${spokes}<polygon points="${e.map(pt).join(" ")}" fill="none" stroke="#F7F5F0" stroke-opacity=".6" stroke-width="2" stroke-dasharray="6 5"/><polygon class="ln" pathLength="1" points="${v.map(pt).join(" ")}" fill="#F7F5F0" fill-opacity=".12" stroke="#F7F5F0" stroke-width="3.5" stroke-linejoin="round"/><line x1="350" x2="630" y1="150" y2="150" stroke="#F7F5F0" stroke-opacity=".4" stroke-dasharray="3 6"/><polyline points="${line(e, 40, 220)}" fill="none" stroke="#F7F5F0" stroke-opacity=".6" stroke-width="2" stroke-dasharray="6 5"/><polyline class="ln" pathLength="1" points="${line(v, 40, 220)}" fill="none" stroke="#F7F5F0" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
+}
 // ---------- placeholders ----------
 function expand(s) {
   return s
     .replace(/\{\{mini:([a-z]+)\}\}/g, (_, k) => miniature(k))
-    .replace(/\{\{reports\}\}/g, () => fs.readFileSync(SRC + "/content/reports.html", "utf8"))
+    .replace(/\{\{reports(:home)?\}\}/g, (_, v) => (v ? reportsHome() : fs.readFileSync(SRC + "/content/reports.html", "utf8")))
     .replace(/\{\{figure:([a-z-]+)\}\}/g, (_, n) => figure(n))
     .replace(/\{\{icon:([a-z]+)\}\}/g, (_, n) => G.ICONS[n] || (warn("unknown icon " + n), ""))
     .replace(/\{\{ext:([A-Za-z]+)\|([^}|]+)(?:\|([^}]+))?\}\}/g, (_, k, t, c) => ext(k, t, c || ""))
@@ -409,7 +436,7 @@ function expand(s) {
     .replace(/\{\{op:([A-Za-z]+)\}\}/g, (_, k) => esc(CFG.operator[k] ?? (warn("unknown operator field " + k), "")))
     .replace(/\{\{faq:([a-z]+)\}\}/g, (_, w) => faq(w))
     .replace(/\{\{refs:([A-Za-z0-9,\- ]+)\}\}/g, (_, k) => refs(k))
-    .replace(/\{\{share:([a-z]+)\}\}/g, (_, k) => shareMacro(k))
+    .replace(/\{\{share:([a-z-]+)\}\}/g, (_, k) => shareMacro(k))
     .replace(/\{\{discover\}\}/g, () => discoverBlock())
     .replace(/\{\{discoveryPrivacy\}\}/g, () => esc(CFG.discovery.privacyUrl))
     .replace(/\{\{discoveryHost\}\}/g, () => esc(CFG.discovery.host))
