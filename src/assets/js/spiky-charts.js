@@ -350,7 +350,7 @@
       var c = b.getAttribute("data-cond");
       btns.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
       sync(c, b.textContent);
-      charts.forEach(function (ch) { ch.to(ch.sets[c], 420); });
+      charts.forEach(function (ch) { ch.to(ch.sets[c], 400); });
     });
     seg.addEventListener("keydown", function (e) {
       var b = e.target.closest("button[data-cond]"), i = btns.indexOf(b), n = null;

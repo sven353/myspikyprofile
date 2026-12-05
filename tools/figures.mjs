@@ -38,7 +38,11 @@ export const FIGURES = [
 ];
 // Stage 9: the six signature graphics are published as crawlable images (gallery) with a portrait copy for social distribution.
 export const GALLERY = ["radar", "same-average", "adhd", "autism", "effort", "template-blank"];
+// Stage 16B: the Visual Library on /what-is-a-spiky-profile/ shows the six gallery resources plus two existing figures (hidden effort, energy matrix). The first two are featured.
+export const LIBRARY = ["radar", "hidden", "matrix", "same-average", "effort", "adhd", "autism", "template-blank"];
 export const ALT = {
+  hidden: "Illustration of two people with the same visible result, where the effort behind the result is shown as mostly hidden for the second person.",
+  matrix: "Two by two matrix of invented examples: demanding or easy on one axis, draining or energising on the other, with one everyday activity in each quadrant.",
   "radar-chart": "Radar chart illustrating a Spiky Profile, showing differences in perceived cognitive ease across several cognitive activities.",
   "radar-comparison": "Radar chart illustrating a Spiky Profile with a fictional, relatively even profile as a grey dashed outline, showing differences in perceived cognitive ease across several cognitive activities.",
   radar: "Circular radar chart of an invented Spiky Profile across eight everyday activities, with some spokes reaching far out and others close to the centre, and a grey dashed outline for a more even profile",

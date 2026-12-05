@@ -12,9 +12,10 @@
   figs.forEach(function (fig, n) {
     var seg = fig.querySelector("[data-view-seg]"), lin = fig.querySelector('[data-view-pane="linear"]'), rad = fig.querySelector('[data-view-pane="radar"]'), tg = fig.querySelector("[data-cmp-toggle]");
     if (!seg || !lin || !rad) return;
-    var view = "linear", firstFig = n === 0;
+    var def = fig.getAttribute("data-default-view") === "radar" ? "radar" : "linear", view = def, firstFig = n === 0;
     var btns = q(seg, "button[data-view]");
     seg.hidden = false;
+    if (def === "radar") { lin.hidden = true; rad.hidden = false; rad.classList.add("wv-in"); }
 
     var cmpOn = function () { return !tg || tg.getAttribute("aria-checked") !== "false"; };
     var links = function () {
@@ -26,7 +27,7 @@
     };
     var shareUrls = function () {
       q(fig, ".share[data-url]").forEach(function (s) {
-        var old = s.getAttribute("data-url"), clean = old.replace(/\?[^#]*/, ""), next = view === "radar" ? clean.replace("#", "?view=radar#") : clean;
+        var old = s.getAttribute("data-url"), clean = old.replace(/\?[^#]*/, ""), next = view !== def ? clean.replace("#", "?view=" + view + "#") : clean;
         if (next === old) return;
         s.setAttribute("data-url", next);
         q(s, "a[href]").forEach(function (a) { var h = a.getAttribute("href"); a.setAttribute("href", h.split(encodeURIComponent(old)).join(encodeURIComponent(next))); });
@@ -42,7 +43,7 @@
       show.hidden = false;
       if (!reduce && !fromUrl) { show.classList.remove("wv-in"); void show.offsetWidth; show.classList.add("wv-in"); } else show.classList.add("wv-in");
       cmpState(); shareUrls();
-      if (firstFig && win.history && win.history.replaceState) { try { var u = new URL(win.location.href); if (v === "radar") u.searchParams.set("view", "radar"); else u.searchParams.delete("view"); win.history.replaceState(null, "", u.pathname + u.search + u.hash); } catch (e) {} }
+      if (firstFig && win.history && win.history.replaceState) { try { var u = new URL(win.location.href); if (v !== def) u.searchParams.set("view", v); else u.searchParams.delete("view"); win.history.replaceState(null, "", u.pathname + u.search + u.hash); } catch (e) {} }
     };
     var cseg = fig.querySelector("[data-cond-seg]");
     if (cseg) cseg.addEventListener("click", function (e) { // scenario buttons also drive the radar panes (the line graph is driven by spiky-charts.js)
@@ -57,6 +58,6 @@
     });
     if (tg) new MutationObserver(cmpState).observe(tg, { attributes: true, attributeFilter: ["aria-checked"] });
     cmpState();
-    if (firstFig && /(^|[?&])view=radar(&|$)/.test(win.location.search)) set("radar", true);
+    if (firstFig) { var mv = /(^|[?&])view=(radar|linear)(&|$)/.exec(win.location.search); if (mv && mv[2] !== def) set(mv[2], true); }
   });
 })();

@@ -1,5 +1,18 @@
 # Changelog
 
+## Stage 16B
+- /what-is-a-spiky-profile/ rebuilt as ten chapters: hero, Shapes, Effort, Energy, Conditions, Action, Visual library, Limits and FAQ, Sharing, Discovery. Visible prose fell from 1,785 to 1,161 words (-35 percent), with the detail moved into native disclosures. Title, canonical, H1, meta, structured data, sitemaps and social cards are unchanged.
+- Hero: one interactive figure, Radar first (`data-default-view="radar"`). `?view=linear` selects Linear, `?view=radar` still works, the canonical stays clean. 40/60 split, one toolbar, the fictional even comparison is a switch (off by default). The old hero radar and the Shapes copy of the same dataset left the reading flow; their anchors (`#fig-circular-radar-chart`, `#same-average`) stay as zero-size targets and `#fig-even-vs-spiky` is now the hero figure.
+- Shapes: same-average strip with both arithmetic means shown (4.0 each, from the existing source values), Even / Spiky / Compare and the shared-average switch unchanged, "Explore the research" disclosure with the Schretlen citation and its limits.
+- Effort: figure and slider reworked (five qualitative steps, "The result stays the same."), share moment ("Does this remind you of someone?"), "Why effort can be hidden" disclosure holding the existing explanation, `#ease` and the hidden-effort figure.
+- Energy: the four quadrants are native radio buttons (no JavaScript needed), selected example beside (desktop) or below (mobile) the matrix, border and tick as the selected indicator. Duplicate vertical selector removed. The Venn diagram sits in "Both can be true"; deep links open it.
+- Conditions: page-specific copy (the homepage keeps its 16A wording), 400 ms morph (shared chart code, so the homepage conditions chart also moved from 420 to 400 ms).
+- Action: connected Yourself / Others framework, expandable cards, "Explore the Non-Linear Operating System" disclosure linking to the verified framework page.
+- Visual library: gallery of the six existing resources plus the existing hidden-effort and energy-matrix figures; radar and hidden effort featured; Explore, Download (SVG, PNG, Portrait) and Share per card. Two new 1200 px WebP thumbnails. No new indexed images, no URL changes.
+- Limits and FAQ: six native disclosures with the brief's wording, no new FAQ schema; the full assessment answer stays at `#assessment-profile`.
+- Sharing strip (WhatsApp, LinkedIn, Email, Copy invitation; "Share this page" uses the device share sheet, or copies the invitation) and a single-CTA final strip.
+- Shared code: `tools/build.mjs` (hero, matrix, action, library, sharing macros), `spiky-views.js` (default view), `spiky-charts.js` (400 ms), `editorial.js`, `site.js` (copy invitation), `editorial.css`.
+
 ## Stage 16A
 - Homepage restructured as a discovery journey: hero, recognition, understanding, conditions, reports, trust, final invitation. Desktop width up to 1280 px on the homepage only. Linear stays the default graph view, Radar stays available. Datasets, scale, activity order and figure ids are unchanged.
 - Hero: new lead and microcopy, 45:55 layout, four-line headline at wide desktop. The full health guidance sits in an expandable note.

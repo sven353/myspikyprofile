@@ -24,7 +24,7 @@ const NAV = [
   ["about", "/about/", "About"],
 ];
 import { LOGO } from "./logo-data.mjs";
-import { FIGURES, bySlug, GALLERY, ALT } from "./figures.mjs";
+import { FIGURES, bySlug, GALLERY, LIBRARY, ALT } from "./figures.mjs";
 import * as P from "./profile.mjs";
 const logoSymbol = () => `<g class="lg-sym"><polyline points="${LOGO.nodes.map(([x, y]) => x + "," + y).join(" ")}" fill="none" stroke-width="${LOGO.sw}" stroke-linejoin="round" stroke-linecap="round"/>${LOGO.nodes.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="${LOGO.r}"/>`).join("")}</g>`;
 const wordmark = (cls = "") => `<svg class="logo ${cls}" viewBox="-8 -4 ${Math.round(LOGO.width) + 16} ${LOGO.height + 8}" aria-hidden="true" focusable="false">${logoSymbol()}<path class="lg-a" d="${LOGO.paths.my}"/><path class="lg-b" d="${LOGO.paths.spiky}"/><path class="lg-a" d="${LOGO.paths.profile}"/></svg>`;
@@ -100,16 +100,21 @@ for (const p of Object.values(P.PROFILES)) {
 let CURRENT = null;
 const INVITE_URL = (CFG.share && CFG.share.inviteUrl) || `${SITE}/`; // general educational invitation; direct discovery invitations use CFG.discovery.url (the Neurodisruptors application)
 const INVITE_TEXT = "Finally, something that explains it. Does this remind you of someone? Discover your own Spiky Profile for free.";
-function shareBlock({ url, text, title, subject, image }) {
+function shareBlock({ url, text, title, subject, image, nativeLabel = "Share", copyLabel = "Copy link", copyText }) {
   const u = encodeURIComponent(url), tt = encodeURIComponent(subject || title), body = encodeURIComponent(`${text} ${url}`);
   const a = (href, label, name, ext = true) => `<li><a class="share-act" href="${href}"${ext ? ' target="_blank" rel="noopener noreferrer"' : ""} aria-label="${name}${ext ? " (opens in a new tab)" : ""}">${label}</a></li>`;
-  return `<div class="share" data-share${image ? ` data-image="${image}"` : ""} data-url="${esc(url)}" data-title="${esc(title)}" data-text="${esc(text)}"><ul class="share-list"><li><button type="button" class="share-act" data-share-native hidden aria-label="Share using your device">Share</button></li>${a(`https://www.linkedin.com/sharing/share-offsite/?url=${u}`, "LinkedIn", "Share on LinkedIn")}${a(`https://wa.me/?text=${body}`, "WhatsApp", "Share on WhatsApp")}${a(`mailto:?subject=${tt}&body=${body}`, "Email", "Share by email", false)}<li><button type="button" class="share-act" data-share-copy hidden aria-label="Copy link to clipboard">Copy link</button></li>${image ? `<li><button type="button" class="share-act" data-share-image hidden aria-label="Share image">Share image</button></li><li><a class="share-act" href="${image}" download aria-label="Download image">Download image</a></li>` : ""}</ul><p class="share-status" role="status" aria-live="polite"></p></div>`;
+  return `<div class="share" data-share${image ? ` data-image="${image}"` : ""}${copyText ? ` data-copy-text="${esc(copyText)}"` : ""} data-url="${esc(url)}" data-title="${esc(title)}" data-text="${esc(text)}"><ul class="share-list"><li><button type="button" class="share-act" data-share-native hidden aria-label="${nativeLabel}${nativeLabel === "Share" ? " using your device" : ""}">${nativeLabel}</button></li>${a(`https://www.linkedin.com/sharing/share-offsite/?url=${u}`, "LinkedIn", "Share on LinkedIn")}${a(`https://wa.me/?text=${body}`, "WhatsApp", "Share on WhatsApp")}${a(`mailto:?subject=${tt}&body=${body}`, "Email", "Share by email", false)}<li><button type="button" class="share-act" data-share-copy hidden aria-label="${copyLabel} to clipboard">${copyLabel}</button></li>${image ? `<li><button type="button" class="share-act" data-share-image hidden aria-label="Share image">Share image</button></li><li><a class="share-act" href="${image}" download aria-label="Download image">Download image</a></li>` : ""}</ul><p class="share-status" role="status" aria-live="polite"></p></div>`;
 }
 function shareFig(f) {
   return `<div class="fig-share"><p class="fig-dl">Share this insight with someone who might understand.</p>${shareBlock({ url: `${SITE}${f.page}#${f.id}`, title: f.title, text: `Does this remind you of someone? ${f.title}. An illustration from My Spiky Profile.`, image: f.portrait ? `/downloads/${f.slug}-portrait.png` : null })}</div>`;
 }
 function shareMacro(kind) {
   const m = CURRENT || {}, pageUrl = SITE + (m.path || "/"), head = (m.title || "").split(" | ")[0];
+  if (kind === "sharing-strip") {
+    const inv = "I came across this explanation of Spiky Profiles and thought you might find it interesting. It explains how different strengths, challenges and experiences can coexist within the same mind.";
+    return `<section class="section band-paper ed-sharing" aria-labelledby="sharing-h" id="sharing"><div class="wrap ed-sharing-in"><div class="ed-sharing-copy"><p class="ed-label">Sharing</p><h2 id="sharing-h">Different minds. Better conversations.</h2><p>Know someone who might recognise themselves in this? Send them this page and start a different kind of conversation.</p></div><div class="ed-sharing-act">${shareBlock({ url: pageUrl, title: "Different minds. Better conversations.", text: inv, subject: "Different minds. Better conversations.", nativeLabel: "Share this page", copyLabel: "Copy invitation", copyText: inv + " " + pageUrl })}<p class="small">Only public educational content is shared.</p></div></div></section>`;
+  }
+  if (kind === "effort-moment") return `<aside class="ed-effort-moment" aria-labelledby="em-h"><div><h3 id="em-h">Does this remind you of someone?</h3><p>Sometimes understanding begins with seeing what others cannot.</p></div>${shareBlock({ url: `${SITE}${bySlug.effort.page}#${bySlug.effort.id}`, title: "Same result. Different cost.", text: "Does this remind you of someone? An illustration of how the same result can take very different effort, from My Spiky Profile:", nativeLabel: "Share this insight", copyLabel: "Copy link", copyText: `Does this remind you of someone? An illustration of how the same result can take very different effort, from My Spiky Profile: ${SITE}${bySlug.effort.page}#${bySlug.effort.id}`, image: `/downloads/${bySlug.effort.slug}.png` })}</aside>`;
   if (kind === "page") return `<details class="share-pop"><summary>Share this page</summary>${shareBlock({ url: pageUrl, title: head, text: `Does this remind you of someone? ${head}.` })}</details>`;
   if (kind === "template") return `<details class="share-pop"><summary>Share the free worksheet</summary>${shareBlock({ url: pageUrl, title: head, text: "A free printable Spiky Profile worksheet for personal reflection, with a fictional example:" })}</details>`;
   if (kind === "invite") return `<div class="invite"><div><h3 class="invite-h">Different minds. Better conversations.</h3><p>What if someone close to you experiences the world differently? Discover your profiles independently and explore what you learn about each other.</p></div><details class="share-pop share-invite"><summary class="btn btn-secondary">Invite someone to discover their profile</summary>${shareBlock({ url: INVITE_URL, title: "Different minds. Better conversations.", text: INVITE_TEXT })}<p class="small">You choose who receives this link. Nothing about you, your answers or your results is shared.</p></details></div>`;
@@ -153,6 +158,10 @@ function figure(name, opts = {}) {
   const f = {
     spiky: () => spikyFig({ compact: true, dl: opts.dl }),
     "spiky-wide": () => spikyFig({ bare: true, dl: opts.dl }),
+    "spiky-hero": () => spikyFig({ hero: true, dl: opts.dl }),
+    "matrix-control": () => matrixControl(),
+    action: () => actionFig(),
+    library: () => libraryGallery(),
     "same-average": () => sameAvgFig(),
     ...Object.fromEntries(Object.keys(P.PROFILES).map((k) => ["profile-" + k, () => profileFig(k)])),
     radar: () => simple("radar", G.radarGraph(), "A Spiky Profile, seen as a circle.", "The same invented eight-activity pattern as the line graph, drawn as a circle. The grey dashed outline is a fictional, relatively even profile, not a population average. An educational illustration, not a result and not a chart from anyone's report.", true, "fig-narrow fig-radar"),
@@ -175,6 +184,7 @@ function figure(name, opts = {}) {
     overlap: () => simple("overlap", G.overlapGraphic(), "Overlapping perspectives.", "The circles are the same size and their overlaps are not to scale. They do not show how common any experience is.", true, "fig-wide fig-split"),
     relmap: () => simple("relmap", G.relationMapGraph(), "How the names relate.", "Neurodisruptors publishes the framework and runs the discovery experience. My Spiky Profile is informed by the framework.", true, "fig-wide"),
     conditions: () => conditionsFig(),
+    "conditions-explainer": () => conditionsFig(true),
     "template-blank": () => tplFigure("template-blank", "Blank reflection worksheet", "The blank worksheet: eight activities, a seven-point scale from 1, feels more demanding, to 7, feels easier, and a mark for whether each activity gives, is neutral for or drains energy. Print it or copy it by hand.", true),
     "template-example": () => tplFigure("template-example", "Fictional example", "A fictional example. An invented person has marked the same eight activities. The values are illustrative, are not scores and do not describe any real person.", false),
   }[name];
@@ -297,16 +307,15 @@ function effortBlock() {
   const lv = G.EFFORT_LEVELS, d = G.EFFORT_DEFAULT;
   const rows = lv.map((l, i) => `<tr><th scope="row">${esc(l.label)}</th><td>${esc(l.text)}</td></tr>`).join("");
   return `<figure class="fig fig-wide fig-effort" id="fig-same-result-different-cost" aria-labelledby="cap-effort" data-levels="${esc(JSON.stringify(lv.map((l) => ({ label: l.label, w: l.w, text: l.text }))))}">
-<p class="fig-kicker">Two people, one result.</p>
-<p class="effort-hint">Change the effort required by Person B. The result remains unchanged.</p>
+<p class="fig-kicker visually-hidden">Two people, one result.</p>
 ${G.effortGraph()}
 <div class="effort-ctl" hidden>
-<label for="effort-range" class="effort-lab">Person B's effort, with the result held constant</label>
+<label for="effort-range" class="effort-lab">Change Person B’s effort</label>
 <input id="effort-range" class="effort-range" type="range" min="1" max="${lv.length}" step="1" value="${d + 1}" aria-valuetext="${esc(lv[d].label)}">
-<div class="effort-scale" aria-hidden="true"><span>${esc(lv[0].label)}</span><span>${esc(lv[lv.length - 1].label)}</span></div>
+<div class="effort-scale" aria-hidden="true">${["Little", "Moderate", "Noticeable", "Considerable", "Very high"].map((t) => `<span>${t}</span>`).join("")}</div>
 </div>
-<p class="effort-text" aria-live="polite" data-effort-text>${esc(lv[d].text)}</p>
-<figcaption id="cap-effort"><span class="fig-note">Fictional example of perceived effort, not a measured relationship. What someone achieves does not necessarily reveal how much effort it required. The bars are qualitative and carry no numbers.</span></figcaption>
+<p class="effort-take">The result stays the same.</p><p class="effort-text" aria-live="polite" data-effort-text>${esc(lv[d].text)}</p>
+<figcaption id="cap-effort"><span class="fig-note">Fictional, qualitative example. Not a measurement. Not a scale for evaluating people. The bars carry no numbers.</span></figcaption>
 <details class="data"><summary>Show the five effort levels as text</summary>${`<div class="table-wrap"><table><caption class="visually-hidden">Person B's five illustrative effort levels. The outcome is the same at every level.</caption><thead><tr><th scope="col">Person B's effort</th><th scope="col">What it means</th></tr></thead><tbody>${rows}</tbody></table></div>`}<p class="small">Person A completes the task with moderate effort. In every row the outcome is the same.</p></details>
 ${downloads("effort")}</figure>`;
 }
@@ -323,7 +332,8 @@ function sameAvgFig() {
   const panels = ST.map(([k, b, , t]) => `<div class="wv-panel" data-cond-panel="${k}"><p class="vw-h">${b}</p><p>${esc(t)}</p></div>`).join("");
   const tbl = table(["Rating", "Pattern A, even", "Pattern B, spiky"], [...A.map((v, i) => [G.SAME_LABELS[i], String(v), String(B[i])]), ["Total", "32", "32"], ["Arithmetic mean", m, m]], "Eight fictional ratings from 1, feels more demanding, to 7, feels easier, for two patterns. Both add up to 32 and have a mean of " + m);
   return `<figure class="fig fig-wave wv-same" id="${f.id}" data-wave aria-labelledby="wv-same-h">
-<h3 class="fig-kicker" id="wv-same-h">Same average. Different patterns.</h3>
+<h3 class="fig-kicker visually-hidden" id="wv-same-h">Same average. Different patterns.</h3>
+<div class="wv-means" role="group" aria-label="Both patterns have the same arithmetic mean"><p><span class="wv-mn">${m}</span><span class="wv-ml">Pattern A, even. Arithmetic mean.</span></p><p><span class="wv-mn">${m}</span><span class="wv-ml">Pattern B, spiky. Arithmetic mean.</span></p></div>
 <div class="wv-ctl"><div class="wv-seg" role="group" aria-label="Choose a pattern to show" data-cond-seg>${btns}</div>
 <button type="button" class="wv-switch" role="switch" aria-checked="true" data-avg-toggle><span class="wv-track" aria-hidden="true"><span class="wv-knob"></span></span>Show shared average</button></div>
 ${W.waveSvgs({ id: "wv-same", title: "Same average, different patterns: two fictional sets of ratings with the same mean", desc: W.sameDesc(), sets, state: "compare", cmp: A, cmpStates: ["compare"], avg: G.SAME_MEAN, labels: G.SAME_LABELS, localSide: true })}
@@ -334,27 +344,27 @@ ${W.waveSvgs({ id: "wv-same", title: "Same average, different patterns: two fict
 ${downloads("same-average")}</figure>`;
 }
 const RADAR_QUAL = "Illustrative profiles of perceived cognitive ease. Not population averages or diagnostic assessments.";
-function spikyFig({ compact = false, bare = false, dl = true } = {}) {
+function spikyFig({ compact = false, bare = false, dl = true, hero = false } = {}) {
   const f = bySlug.spiky, id = compact ? "wv-spiky-c" : "wv-spiky", rc = bySlug["radar-chart"], rm = bySlug["radar-comparison"];
   const tbl = table(["Activity", "Spiky Profile", "Relatively even profile"], G.ACTIVITIES.map((a, i) => [`${i + 1}. ${a}`, String(G.SPIKY[i]), String(G.EVEN[i])]), "Illustrative values from 1, feels more demanding, to 7, feels easier");
-  const rad = G.radarGraph({ theme: "dark" }).replace('class="gfx gfx-graph"', 'class="gfx gfx-graph sig-desk"') + G.radarGraph({ theme: "dark", compact: true }).replace('class="gfx gfx-graph"', 'class="gfx gfx-graph sig-mob"');
+  const rad = G.radarGraph({ theme: "dark", noteOn: !hero }).replace('class="gfx gfx-graph"', 'class="gfx gfx-graph sig-desk"') + G.radarGraph({ theme: "dark", compact: true, noteOn: !hero }).replace('class="gfx gfx-graph"', 'class="gfx gfx-graph sig-mob"');
   const rdl = `<p class="fig-dl">Radar view: <a href="/downloads/${rc.slug}.svg" download>SVG</a> <span aria-hidden="true">·</span> <a href="/downloads/${rc.slug}.png" download>PNG</a>. With the relatively even profile: <a href="/downloads/${rm.slug}.svg" download>SVG</a> <span aria-hidden="true">·</span> <a href="/downloads/${rm.slug}.png" download>PNG</a></p>`;
-  return `<figure class="fig fig-wave wv-spiky${compact ? " wv-compact" : ""}${bare ? " wv-bare" : ""}" id="${f.id}" data-wave data-views data-dl-linear="/downloads/${f.slug}" data-dl-radar="/downloads/${rc.slug}" data-dl-radar-cmp="/downloads/${rm.slug}" aria-labelledby="${id}-k">
+  return `<figure class="fig fig-wave wv-spiky${compact ? " wv-compact" : ""}${bare ? " wv-bare" : ""}${hero ? " wv-hero wv-nocmp" : ""}" id="${f.id}" data-wave data-views${hero ? ' data-default-view="radar"' : ""} data-dl-linear="/downloads/${f.slug}" data-dl-radar="/downloads/${rc.slug}" data-dl-radar-cmp="/downloads/${rm.slug}" aria-labelledby="${id}-k">
 <div class="wv-head"><p class="fig-kicker" id="${id}-k">Every mind has its own shape.</p>
-<div class="wv-ctls"><div class="wv-seg wv-view" role="group" aria-label="Choose a view of the same illustrative profile" data-view-seg hidden><button type="button" aria-pressed="true" data-view="linear">Linear view</button><button type="button" aria-pressed="false" data-view="radar">Radar view</button></div>
-<button type="button" class="wv-switch" role="switch" aria-checked="true" data-cmp-toggle><span class="wv-track" aria-hidden="true"><span class="wv-knob"></span></span>Show relatively even profile</button></div></div>
-<p class="wv-sub">Two ways to visualise cognitive differences.</p>
-<div class="wv-pane" data-view-pane="linear">
+<div class="wv-ctls"><div class="wv-seg wv-view" role="group" aria-label="Choose a view of the same illustrative profile" data-view-seg hidden>${hero ? `<button type="button" aria-pressed="true" data-view="radar">Radar view</button><button type="button" aria-pressed="false" data-view="linear">Linear view</button>` : `<button type="button" aria-pressed="true" data-view="linear">Linear view</button><button type="button" aria-pressed="false" data-view="radar">Radar view</button>`}</div>
+<button type="button" class="wv-switch" role="switch" aria-checked="${hero ? "false" : "true"}" data-cmp-toggle><span class="wv-track" aria-hidden="true"><span class="wv-knob"></span></span>Show relatively even profile</button></div></div>
+${hero ? "" : `<p class="wv-sub">Two ways to visualise cognitive differences.</p>`}
+<div class="wv-pane" data-view-pane="linear"${hero ? " hidden" : ""}>
 ${W.waveSvgs({ id, title: "Every mind has its own shape: an illustrative Spiky Profile and a relatively even profile", desc: W.spikyDesc(), sets: { natural: G.SPIKY }, cmp: G.EVEN, compact, localSide: true })}
 <ul class="wv-legend"><li><span class="key key-bright" aria-hidden="true"></span>Spiky Profile</li><li class="wv-l-cmp"><span class="key key-even" aria-hidden="true"></span>Relatively even profile</li></ul>
 </div>
-<div class="wv-pane wv-radar" data-view-pane="radar" hidden>
-<p class="fig-lead">An illustrative example of a Spiky Profile.</p>
+<div class="wv-pane wv-radar${hero ? " wv-in" : ""}" data-view-pane="radar"${hero ? ' data-cmp="off"' : " hidden"}>
+${hero ? "" : `<p class="fig-lead">An illustrative example of a Spiky Profile.</p>`}
 <div class="wv-radar-gfx">${rad}</div>
-<p class="wv-key">Different strengths. Different challenges.</p>
-<p class="fig-note">${RADAR_QUAL} The same eight activities, values and scale as the linear view, in the same fixed order. Source: myspikyprofile.com</p>
+${hero ? "" : `<p class="wv-key">Different strengths. Different challenges.</p>`}
+<p class="fig-note">${hero ? "Illustrative profile of perceived ease. Not measured ability. Neither shape is inherently better than the other." : `${RADAR_QUAL} The same eight activities, values and scale as the linear view, in the same fixed order. Source: myspikyprofile.com`}</p>
 </div>
-<figcaption id="cap-spiky"><span class="fig-lead">Different cognitive activities can feel very different within the same mind.</span> <span class="fig-note">Illustrative patterns. The grey line is a fictional comparison, not a population average or a neurotypical baseline. Neither shape is better. ${W.SCALE}</span></figcaption>
+<figcaption id="cap-spiky">${hero ? `<span class="fig-note">The grey line is a fictional comparison, not a population average or a neurotypical baseline. ${W.SCALE}</span>` : `<span class="fig-lead">Different cognitive activities can feel very different within the same mind.</span> <span class="fig-note">Illustrative patterns. The grey line is a fictional comparison, not a population average or a neurotypical baseline. Neither shape is better. ${W.SCALE}</span>`}</figcaption>
 <details class="data"><summary>How the two views relate</summary><p>The same cognitive profile can be represented in different ways. The linear view highlights peaks and troughs across activities, while the radar view reveals the overall pattern. Neither representation measures intelligence, potential or overall capability.</p><p>The shape of a radar chart depends partly on the order of its dimensions. Here the order is fixed and identical in both views, the filled area is decoration and carries no meaning, and no totals or averages are calculated.</p></details>
 <details class="data"><summary>Show the graph as a table</summary>${tbl}</details>
 ${dl === false ? "" : downloads("spiky", undefined, rdl)}</figure>`;
@@ -370,10 +380,11 @@ function relationshipsFig() {
 <figcaption><span class="fig-note">Other-regulation means adapting your own behaviour, never controlling another person. The four dimensions are an educational framework, not assessment scores or a validated scientific model.</span></figcaption>
 ${downloads("relationships")}</figure>`;
 }
-function conditionsFig() {
+function conditionsFig(explainer = false) {
   const f = bySlug.conditions, ST = Object.entries(G.STATES), sets = Object.fromEntries(ST.map(([k, s]) => [k, s.values]));
   const btns = ST.map(([k, s], i) => `<button type="button" data-cond="${k}" aria-pressed="${i === 0}">${s.label}</button>`).join("");
-  const panels = ST.map(([k, s]) => `<div class="wv-panel" data-cond-panel="${k}"><p class="vw-h">${s.label}</p><p>${esc(s.text)}</p></div>`).join("");
+  const EXP = { natural: "Familiar, everyday conditions.", supported: "Suitable support, recovery and environment may make some activities more manageable.", overloaded: "Pressure, insufficient recovery and competing demands may make activities more difficult." };
+  const panels = ST.map(([k, s]) => `<div class="wv-panel" data-cond-panel="${k}"><p class="vw-h">${s.label}</p><p>${esc(explainer ? EXP[k] : s.text)}</p></div>`).join("");
   const rows = G.ACTIVITIES.map((a, i) => `<tr><th scope="row">${i + 1}. ${esc(a)}</th>${ST.map(([k, s]) => `<td data-col="${k}">${s.values[i]}</td>`).join("")}</tr>`).join("");
   const tbl = `<div class="table-wrap"><table><caption class="visually-hidden">Illustrative values under three conditions, from 1, feels more demanding, to 7, feels easier. The selected condition is highlighted.</caption><thead><tr><th scope="col">Activity</th>${ST.map(([k, s]) => `<th scope="col" data-col="${k}">${s.label}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div>`;
   return `<figure class="fig fig-wave wv-cond" id="${f.id}" data-wave aria-labelledby="wv-cond-h">
@@ -382,9 +393,54 @@ function conditionsFig() {
 ${W.waveSvgs({ id: "wv-cond", title: "Same mind, different conditions: one illustrative profile under three conditions", desc: W.condDesc(), sets, cond: true, localSide: true, cmpAware: true })}
 <ul class="wv-legend"><li><span class="key key-bright" aria-hidden="true"></span><span data-cond-name>Natural</span></li><li class="wv-l-ref" data-cond-ref hidden><span class="key key-ref" aria-hidden="true"></span>Natural, for reference</li></ul>
 <div class="wv-panels" aria-live="polite">${panels}</div>
-<figcaption id="cap-cond"><span class="fig-note">Conceptual illustration of operating variability with invented values. Actual experiences differ between people and situations. Support does not guarantee an improvement. ${W.SCALE}</span></figcaption>
+<figcaption id="cap-cond"><span class="fig-note">${explainer ? "Invented scenarios, not measured effects or predictions. Support does not guarantee improvement. Scale from 1, feels more demanding, to 7, feels easier. The dashed midpoint is not an average." : `Conceptual illustration of operating variability with invented values. Actual experiences differ between people and situations. Support does not guarantee an improvement. ${W.SCALE}`}</span></figcaption>
 <details class="data"><summary>Show all three conditions as a table</summary>${tbl}</details>
 ${conditionsDl()}</figure>`;
+}
+
+
+// ---------- Stage 16B: explainer components ----------
+function matrixControl() {
+  const f = bySlug.matrix;
+  const Q = [["de", "Demanding and energising", "Learning a challenging new skill that genuinely interests you."], ["ee", "Easy and energising", "Sketching ideas for a project you enjoy."], ["dd", "Demanding and draining", "Completing detailed administration in a noisy environment."], ["ed", "Easy and draining", "Answering routine messages throughout the day."]];
+  const tiles = Q.map(([k, t], i) => `<label class="mx-q mx-${k}" for="mx-${k}"><input class="mx-in" type="radio" name="mx" id="mx-${k}" value="${k}"${i === 0 ? " checked" : ""}><span class="mx-t">${t}</span><span class="mx-tick" aria-hidden="true"></span></label>`).join("");
+  const panels = Q.map(([k, t, e]) => `<div class="mx-p" data-q="${k}"><p class="vw-h">${t}</p><p>${esc(e)}</p></div>`).join("");
+  return `<figure class="fig fig-mx" id="${f.id}" aria-labelledby="mx-k">
+<p class="fig-kicker visually-hidden" id="mx-k">Ease and energy are different.</p>
+<div class="mx">
+<fieldset class="mx-set"><legend class="visually-hidden">Choose a quadrant to read an example</legend>
+<p class="mx-y mx-yt">Gives energy</p><div class="mx-grid">${tiles}</div><p class="mx-y mx-yb">Drains energy</p>
+<p class="mx-x"><span>More demanding</span><span aria-hidden="true">→</span><span>Feels easier</span></p>
+</fieldset>
+<div class="mx-out" aria-live="polite" role="group" aria-label="Example for the selected quadrant">${panels}</div>
+</div>
+<figcaption><span class="fig-note">Examples for reflection. Experiences vary between people and situations. Horizontal axis: from more demanding to feels easier. Vertical axis: from drains energy to gives energy.</span></figcaption>
+${downloads("matrix")}</figure>`;
+}
+function actionFig() {
+  const f = bySlug.relationships, F = G.FOUR;
+  const short = ["Recognise your own patterns.", "Adapt how you operate.", "Recognise different experiences.", "Adapt how you interact."];
+  const card = (i, kind) => `<details class="ac ac-${kind}"><summary><span class="ac-h">${esc(F[i][0])}</span><span class="ac-s">${short[i]}</span></summary><div class="ac-b"><p>${esc(F[i][1])}</p><p class="aw-ex"><span>Example</span> ${esc(F[i][2])}</p></div></details>`;
+  return `<figure class="fig fig-action" id="${f.id}" aria-labelledby="ac-k">
+<p class="fig-kicker visually-hidden" id="ac-k">Understanding creates possibilities.</p>
+<div class="ac-grid">
+<div class="ac-col ac-you"><p class="ac-tag">Yourself</p>${card(0, "aw")}<span class="ac-link" aria-hidden="true"></span>${card(1, "reg")}</div>
+<div class="ac-col ac-oth"><p class="ac-tag">Others</p>${card(2, "aw")}<span class="ac-link" aria-hidden="true"></span>${card(3, "reg")}</div>
+</div>
+<figcaption><span class="fig-note">Other-regulation means adapting your own behaviour, never controlling another person. This is an educational framework, not a validated scientific model.</span></figcaption>
+${downloads("relationships")}</figure>`;
+}
+function libraryGallery() {
+  const FEAT = new Set(["radar", "hidden"]);
+  const items = LIBRARY.map((k) => {
+    const f = bySlug[k], png = path.join(SRC, "downloads", f.slug + ".png"); let w = 2400, h = 1800;
+    if (fs.existsSync(png)) { const b = fs.readFileSync(png); w = b.readUInt32BE(16); h = b.readUInt32BE(20); }
+    const base = `/downloads/${f.slug}`, ctx = `${f.page}#${f.id}`, ft = FEAT.has(k);
+    const dl = `<details class="lib-dl"><summary>Download</summary><ul><li><a href="${base}.svg" download>SVG<span class="visually-hidden">, ${esc(f.title)}</span></a></li><li><a href="${base}.png" download>PNG<span class="visually-hidden">, ${esc(f.title)}</span></a></li>${f.portrait ? `<li><a href="${base}-portrait.png" download>Portrait<span class="visually-hidden">, ${esc(f.title)}</span></a></li>` : ""}</ul></details>`;
+    const sh = `<details class="lib-dl lib-sh"><summary>Share</summary>${shareBlock({ url: SITE + ctx, title: f.title, text: `${f.title}. An educational illustration from My Spiky Profile:`, image: `${base}.png` })}</details>`;
+    return `<li class="lib-i${ft ? " lib-feat" : ""}"><figure class="lib-fig"><a class="lib-img" href="${ctx}"><img src="${base}.png" srcset="${base}-1200.webp 1200w, ${base}.png ${w}w" sizes="${ft ? "(min-width: 64rem) 560px, (min-width: 40rem) 90vw, 92vw" : "(min-width: 64rem) 360px, (min-width: 40rem) 45vw, 92vw"}" width="${w}" height="${h}" loading="lazy" decoding="async" alt="${esc(ALT[k])}"></a><figcaption><span class="gal-t">${esc(f.title)}</span><span class="lib-act"><a href="${ctx}">Explore<span class="visually-hidden"> ${esc(f.title)} in context</span></a>${dl}${sh}</span></figcaption></figure></li>`;
+  }).join("");
+  return `<ul class="lib">${items}</ul><p class="small">Illustrations with invented values. They are not results, scores or clinical data.</p>`;
 }
 
 // ---------- FAQ and references ----------

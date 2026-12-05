@@ -116,9 +116,13 @@ document.addEventListener("DOMContentLoaded", function () {
     var url = box.getAttribute("data-url"), title = box.getAttribute("data-title"), text = box.getAttribute("data-text");
     var nat = box.querySelector("[data-share-native]"), cp = box.querySelector("[data-share-copy]"), st = box.querySelector(".share-status");
     function say(t) { st.textContent = t; clearTimeout(box._t); box._t = setTimeout(function () { st.textContent = ""; }, 4000); }
-    if (nat && navigator.share) {
+    var cpText = box.getAttribute("data-copy-text");
+    if (nat && (navigator.share || (cpText && navigator.clipboard))) {
       nat.hidden = false;
-      nat.addEventListener("click", function () { navigator.share({ title: title, text: text, url: url }).catch(function () {}); });
+      nat.addEventListener("click", function () {
+        if (navigator.share) navigator.share({ title: title, text: text, url: url }).catch(function () {});
+        else navigator.clipboard.writeText(cpText).then(function () { say("Invitation copied. Paste it into a message."); }, function () { say("Could not copy. The link is " + url); });
+      });
     }
     // Share the educational image file where the browser supports sharing files. The image is a public, fixed file on this site.
     var si = box.querySelector("[data-share-image]"), img = box.getAttribute("data-image");
@@ -140,7 +144,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (cp && navigator.clipboard && navigator.clipboard.writeText) {
       cp.hidden = false;
       cp.addEventListener("click", function () {
-        navigator.clipboard.writeText(url).then(function () { say("Link copied."); }, function () { say("Could not copy. The link is " + url); });
+        navigator.clipboard.writeText(box.getAttribute("data-copy-text") || url).then(function () { say(box.getAttribute("data-copy-text") ? "Invitation copied." : "Link copied."); }, function () { say("Could not copy. The link is " + url); });
       });
     }
   });

@@ -539,3 +539,27 @@ Social card source for the homepage is unchanged (1200 x 630 PNG, absolute URL, 
 
 ### Open observations
 The report viewer dialog button "Start your discovery" still points to /discover/ (the expectation-setting page), as before. Not changed because the brief keeps all destinations.
+
+
+## Stage 16B: immersive explainer on What is a Spiky Profile
+
+Baseline origin/main 802138a. The release ZIP also carries the Stage 16A changes because 16A is not yet on origin/main.
+
+### Files
+- Page: `src/pages/what-is-a-spiky-profile.html` (brief wording). Components in `tools/build.mjs`: `spikyFig({hero})` (`{{figure:spiky-hero}}`), `matrixControl` (`{{figure:matrix-control}}`), `actionFig` (`{{figure:action}}`), `libraryGallery` (`{{figure:library}}`, list `LIBRARY` in `tools/figures.mjs`), `{{figure:conditions-explainer}}`, `{{share:sharing-strip}}`, `{{share:effort-moment}}`.
+- `tools/web-images.py` now builds WebP thumbnails for `LIBRARY`.
+- Styles are in the Stage 16B block at the end of `src/assets/css/editorial.css`.
+
+### Decisions and deviations
+- The hero figure is a dark ink panel with a warm radial glow on the light hero, because the shared wave and radar components are drawn for dark backgrounds.
+- The matrix quadrants use native radio inputs and CSS `:has()`; browsers without `:has()` show all four examples.
+- Narrow-width conditions labels use the existing row layout with a separate label column, not numbered points.
+- Exported SVG and PNG files keep their earlier wording (for example the four framework descriptions); only the on-page copy follows the brief.
+- The FAQ answers use the brief's first sentences, followed by the existing detail. The medical wording links to the main FAQ. No partner promotion was added.
+- The "Share this page" and "Share this insight" buttons fall back to copying the invitation where the device share sheet is missing. Fragment links do not produce their own social previews.
+
+### Validation (Chromium only; Firefox and WebKit were not run)
+Build and release checks, `npm test` (22 passed), axe on desktop and mobile including during a conditions transition (0 violations), label audits on the conditions and same-average graphs at 320 to 1440 px, keyboard, deep links, no JavaScript, reduced motion, width checks at 320, 390, 640 (about 200 percent zoom), 768 and 1280, no duplicate ids. No real-device or live social-preview testing.
+
+### Manual post-deploy checks
+Share sheet on a phone, WhatsApp and LinkedIn previews, Firefox and Safari rendering (`:has()` for the matrix), Search Console inspection.

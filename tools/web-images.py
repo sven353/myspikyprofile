@@ -5,7 +5,7 @@ from pathlib import Path
 from PIL import Image
 root = Path(__file__).resolve().parent.parent
 slugs = re.findall(r'slug: "([^"]+)"', (root / "tools" / "figures.mjs").read_text())
-gallery = re.search(r"GALLERY = \[(.*?)\]", (root / "tools" / "figures.mjs").read_text()).group(1)
+gallery = re.search(r"LIBRARY = \[(.*?)\]", (root / "tools" / "figures.mjs").read_text()).group(1)
 keys = re.findall(r'"([^"]+)"', gallery)
 fig = dict(re.findall(r'key: "([^"]+)".*?slug: "([^"]+)"', (root / "tools" / "figures.mjs").read_text()))
 for k in keys:

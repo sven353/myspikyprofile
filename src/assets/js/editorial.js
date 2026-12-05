@@ -49,7 +49,7 @@
       var ef = d.getElementById("fig-same-result-different-cost"), eg = ef && ef.querySelector("svg");
       if (eg && below(eg)) arm(eg, "bars");
       /* radar: outline and fill draw on load, because the hero shows it straight away */
-      var rg = d.querySelector("#fig-circular-radar-chart .fig-gfx");
+      var rg = d.querySelector(".wv-hero .wv-radar-gfx") || d.querySelector("#fig-circular-radar-chart .fig-gfx");
       if (rg) {
         qa("svg", rg).forEach(function (rf) { var polys = qa("polygon", rf), sp = polys[polys.length - 1]; if (sp) { sp.setAttribute("pathLength", "1"); sp.classList.add("ed-draw"); qa('circle[r="6"]', rf).forEach(function (c) { c.classList.add("ed-dot"); }); } });
         arm(rg, "radar");
