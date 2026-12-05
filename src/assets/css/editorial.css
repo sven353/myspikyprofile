@@ -666,3 +666,25 @@ body.ed .faq-topic { text-decoration: none; }
 .pub-link { color: var(--orange-text); font-weight: 650; text-decoration: underline; text-underline-offset: 3px; display: inline-flex; align-items: center; gap: .3em; min-height: 44px; }
 .pub-link:hover { color: var(--orange-strong); }
 .pub-link:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+/* 404 page: two columns on desktop, single column on mobile (label, headline, illustration, text, buttons, link) */
+.nf { padding: var(--s7) 0 var(--s8); }
+.nf-grid { display: grid; gap: var(--s4); grid-template-columns: minmax(0, 1fr); }
+.nf-label { margin: 0; }
+.nf-h { margin: 0; font-size: clamp(2.1rem, 1.3rem + 3.2vw, 3.6rem); line-height: 1.06; letter-spacing: -.03em; text-wrap: balance; }
+.nf-fig { margin: var(--s3) 0; }
+.nf-fig img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; border-radius: 12px; box-shadow: 0 8px 24px rgba(34, 38, 37, .12); }
+.nf-text .lead { margin: 0 0 var(--s3); max-width: 34rem; }
+.nf-cta { display: flex; flex-wrap: wrap; gap: var(--s3); margin-top: var(--s2); }
+.nf-more { margin: var(--s3) 0 0; }
+.nf-more a { font-weight: 600; text-decoration: underline; text-underline-offset: .2em; }
+@media (min-width: 60rem) {
+  .nf { padding: var(--s8) 0 var(--s9); }
+  .nf-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--s7); align-items: start; grid-template-areas: "label fig" "head fig" "text fig" "cta fig" "more fig" ". fig"; }
+  .nf-label { grid-area: label; align-self: end; }
+  .nf-h { grid-area: head; }
+  .nf-text { grid-area: text; }
+  .nf-cta { grid-area: cta; }
+  .nf-more { grid-area: more; }
+  .nf-fig { grid-area: fig; margin: 0; align-self: center; }
+}

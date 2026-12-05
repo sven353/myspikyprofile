@@ -1,5 +1,8 @@
 # Changelog
 
+## Stage 19
+- Custom 404 page with the supplied copy and illustration (WebP, 3:2, plus a 768 px variant), two columns on desktop and a single column on mobile. Still noindex, outside the sitemap and served with a real 404 by Netlify. No analytics added.
+
 ## Stage 18
 - Homepage signature graph rebuilt: new `plot` linear layout with a label column and a separate plotting area (no label-line collisions), numbered 1 to 7 scale with direction and a marked midpoint, dominant orange profile, thin grey dashed comparison, supplied wording, refined Linear / Radar control and "Show comparison", "Understanding this graph" disclosure, data table restored, lighter panel shadow, 42 / 58 hero columns.
 - Motion: one-time draw-in of the orange line, comparison fade, 0.24 s view fade. Static with no JavaScript, reduced motion and print.

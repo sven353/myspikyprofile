@@ -639,3 +639,34 @@ Outstanding verification steps
 Next steps
 - After Pinterest confirms the claim, enable Rich Pins only if wanted. The existing Open Graph and Article data are already in place.
 - No other work is planned for this change.
+
+## Stage 19: custom 404 page
+
+Current stage: Stage 19 (custom 404). Stage 18 and the Pinterest verification tag are on main.
+
+Completed
+- `src/pages/404.html` rewritten. Label "404 · Page not found", headline "Even our website has a spiky profile.", the supplied supporting text, primary button "Discover your Spiky Profile" (to `/discover/`, the existing entry to the profile tool), secondary button "Back to the homepage" (`https://myspikyprofile.com/`) and the text link to `https://neurodisruptors.com/spiky-profile/`. Title "Page Not Found | MySpikyProfile". Existing header, footer, logo, buttons and type are reused.
+- Layout: one grid in `editorial.css` (block "404 page"). From 60 rem two columns (text left, illustration right). Below that a single column in the order label, headline, illustration, text, buttons, link. Headline, text and links are HTML, not image text.
+- Optional mini graph not added. The illustration already carries the joke and a second graph would duplicate it.
+
+New assets
+- `src/assets/img/myspikyprofile-404-cognitive-detour.webp` (1536 x 1024, 3:2, 415 KB, converted from the supplied illustration, not regenerated or cropped) and `myspikyprofile-404-cognitive-detour-768.webp` (768 x 512, 120 KB) for srcset. Alt text as supplied. Root-relative paths, so it loads on deeply nested missing URLs.
+
+Routing and HTTP status
+- Netlify serves `404.html` from the publish root with a genuine HTTP 404 for unknown paths and does not redirect them. `netlify.toml` needed no change and no catch-all redirect exists. The page is `noindex` and is not in `sitemap.xml`. Valid routes and existing redirects are untouched.
+
+Analytics
+- None added. The site has no analytics provider and the privacy notice says there is none. Tracking 404 visits or clicks would need a new provider and a privacy change, so it is left for an owner decision.
+
+Link checks
+- `https://neurodisruptors.com/spiky-profile/` loads (title "Spiky Cognitive Profiles: Strengths, Effort and Performance | Neurodisruptors"). The footer already links to Neurodisruptors, `https://mulfinger.com/` and `https://www.kuma.partners/` from `site.config.json`. The brief names www.mulfinger.com, but the configured and checked canonical is non-www, so it was left as is.
+
+Validation (Chromium only, local server that mimics Netlify's 404 behaviour)
+- Build and release checks pass, `npm test` passes, axe clean. HTTP 404 returned for a deeply nested missing URL, and the illustration loads there. No horizontal overflow at 320, 390, 768, 1024, 1280 and 1440 px. One h1. Valid pages return 200.
+
+Outstanding
+- Live 404 status, live image load and the Neurodisruptors link on production are unverified until deployed. Firefox and Safari not tested. No deployment was made.
+
+Next steps
+- Owner uploads, then the live 404 is checked with `curl -I https://myspikyprofile.com/no-such-page`.
+- Decide whether 404 analytics is wanted at all.
