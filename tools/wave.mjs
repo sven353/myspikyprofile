@@ -20,12 +20,13 @@ const wavecfg = (extra = {}) => ({ layout: "wave", fs: 14.5, tfs: 12.5, labels: 
 const rowscfg = (extra = {}) => ({ layout: "rows", fs: 15, tfs: 13, labels: ACTIVITIES, yAxis: AXIS, clean: true, avoidLine: true, ...extra });
 
 // Pre-rendered markup, readable without JavaScript. data-* attributes let the browser redraw at the exact type size.
-export function waveSvgs({ id, title, desc, sets, state = "natural", cmp = null, cmpStates = null, avg = null, avgLabel = "", cond = false, compact = false, localSide = false, cmpAware = false, labels = ACTIVITIES }) {
+export function waveSvgs({ plot = false, id, title, desc, sets, state = "natural", cmp = null, cmpStates = null, avg = null, avgLabel = "", cond = false, compact = false, localSide = false, cmpAware = false, labels = ACTIVITIES }) {
   const vals = sets[state], showCmp = cmp && (!cmpStates || cmpStates.includes(state)), extra = { labels, ...(showCmp ? { cmp } : {}), ...(avg ? { avg, avgLabel } : {}), ...(localSide ? { localSide: true } : {}), ...(cmpAware ? { cmpAware: true } : {}) };
   const one = (layout, cls, cfg) => {
     const r = render({ ...cfg, ...(cond && state !== "natural" ? { ref: sets.natural } : {}) }, vals);
     return `<svg class="sig ${cls}" id="${id}-${layout}" viewBox="${r.viewBox}" role="img" aria-labelledby="${id}-${layout}-t" aria-describedby="${id}-${layout}-d" data-layout="${layout}" data-avoid-line${localSide ? " data-local-side" : ""}${cmpAware ? " data-cmp-aware" : ""}${cond ? " data-cond-chart" : ""} data-labels="${attr(labels)}" data-axis="${attr(AXIS)}" data-sets="${attr(sets)}"${cmp ? ` data-cmp="${attr(cmp)}"` : ""}${cmpStates ? ` data-cmp-states="${attr(cmpStates)}"` : ""}${avg ? ` data-avg="${avg}" data-avg-label="${esc(avgLabel)}" data-avg-on` : ""} data-state="${state}"><title id="${id}-${layout}-t">${esc(title)}</title><desc id="${id}-${layout}-d">${esc(desc)}</desc>${r.inner}</svg>`;
   };
+  if (plot) return one("plot", "sig-plot sig-always", { layout: "plot", fs: 14, tfs: 12, labels: ACTIVITIES, yAxis: AXIS, clean: true, ...extra });
   return (compact ? "" : one("wave", "sig-desk", wavecfg(extra))) + one("rows", compact ? "sig-mob sig-always" : "sig-mob", rowscfg(extra));
 }
 export const spikyDesc = () => `Perceived ease across eight activities, from 1, feels more demanding, to 7, feels easier. Illustrative Spiky Profile, then the relatively even comparison in brackets: ${ACTIVITIES.map((a, i) => `${a}, ${SPIKY[i]} (${EVEN[i]})`).join("; ")}.`;
@@ -58,7 +59,7 @@ function frame({ title, sub, foot, panels, legend = [] }) {
 }
 export function exportSpiky() {
   return frame({ title: "Every mind has its own shape.", sub: "Different cognitive activities can feel very different within the same mind. " + SCALE,
-    legend: [[60, "line", "Spiky Profile"], [330, "cmp", "Relatively even profile"]],
+    legend: [[60, "line", "Illustrative Spiky Profile"], [390, "cmp", "Fictional comparison"]],
     panels: [{ vals: SPIKY, cfg: { cmp: EVEN, localSide: true } }],
     foot: "Illustrative patterns, not population averages, a neurotypical baseline or diagnostic profiles. The grey line is a fictional comparison. Neither shape is better." });
 }

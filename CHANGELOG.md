@@ -1,5 +1,13 @@
 # Changelog
 
+## Stage 18
+- Homepage signature graph rebuilt: new `plot` linear layout with a label column and a separate plotting area (no label-line collisions), numbered 1 to 7 scale with direction and a marked midpoint, dominant orange profile, thin grey dashed comparison, supplied wording, refined Linear / Radar control and "Show comparison", "Understanding this graph" disclosure, data table restored, lighter panel shadow, 42 / 58 hero columns.
+- Motion: one-time draw-in of the orange line, comparison fade, 0.24 s view fade. Static with no JavaScript, reduced motion and print.
+- Radar: same renderer and data, single shared legend, scale direction line.
+- Medium article card on /about/, /what-is-a-spiky-profile/ and /research/ (with the non-peer-reviewed note), Article structured data linked to the existing Person. Cover image not reused, existing graphic used instead.
+- Linear export legend names aligned. Social metadata and image unchanged and verified against the live site.
+- Changed: `tools/build.mjs`, `tools/wave.mjs`, `tools/graphics.mjs`, `spiky-charts.js`, `editorial.css`, three pages and `index.html`.
+
 ## Stage 17
 - /faq/ rebuilt as a searchable, six-topic educational reference with 45 questions (supplied Oxford English wording), expandable answers in the initial HTML, stable descriptive anchors, per-answer sharing and "Copy link to this answer", four embedded existing figures, a medical partnership callout, "An answer worth sharing" and the existing Discover CTA.
 - All 27 earlier questions map into the 45; their `faq-all-N` anchors still resolve. Four answers keep useful earlier details as a second paragraph.

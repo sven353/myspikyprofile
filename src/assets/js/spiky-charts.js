@@ -228,6 +228,42 @@
     else o = o.concat(dots, labels);
     return { viewBox: "0 0 " + W + " " + Math.round(y), inner: o.join("") };
   }
+
+  // Stage 18: the homepage signature graph. A dedicated label column on the left and a plotting area on the right,
+  // with the scale (1 to 7), the direction of the scale and a distinguishable midpoint at 4. Labels never enter the plotting area.
+  function plotClean(cfg, vals) {
+    var fs = cfg.fs || 14, LH = fs * 1.3, tfs = cfg.tfs || 12, W = 560, x0 = 244, x1 = W - 18, n = vals.length, o = [], labels = [], pts = [], cmpPts = null, tk = tfs / 12;
+    var hx = function (v) { return x0 + (v - 1) / 6 * (x1 - x0); };
+    var y = 6, ax = cfg.yAxis || null, half = Math.max(8, Math.floor(((x1 - x0) / 2 - 8) / (tfs * 0.56)));
+    if (ax) {
+      var tl = wrap(ax.ticks[4], half, 2), tr = wrap(ax.ticks[0], half, 2), lines = Math.max(tl.length, tr.length);
+      o.push('<text class="sig-tick sig-tick--dir" text-anchor="start"' + fsAttr(tfs, 12) + '>' + tspans(tl, x0, y + tfs, tfs * 1.2) + '</text>');
+      o.push('<text class="sig-tick sig-tick--dir" text-anchor="end"' + fsAttr(tfs, 12) + '>' + tspans(tr, x1, y + tfs, tfs * 1.2) + '</text>');
+      y += tfs + (lines - 1) * tfs * 1.2 + 9;
+      o.push('<path class="sig-arrow" d="M' + x0 + ' ' + y + 'H' + x1 + 'm-7 -4 7 4 -7 4"/>');
+      y += 10;
+      for (var t = 1; t <= 7; t++) o.push('<text class="sig-tick sig-tick--n' + (t === 4 ? " sig-tick--mid" : "") + '" text-anchor="middle"' + fsAttr(tfs, 12) + ' x="' + hx(t).toFixed(1) + '" y="' + (y + tfs).toFixed(1) + '">' + t + '</text>');
+      y += tfs + 8;
+    }
+    var top = y, rows = [];
+    vals.forEach(function (v, i) {
+      var lines = wrap(cfg.labels[i], Math.max(10, Math.floor((x0 - 26) / (fs * 0.55))), 4), h = Math.max(lines.length * LH, 26 * (fs / 14)) + 20, cy = y + h / 2;
+      labels.push('<text class="sig-plabel" text-anchor="start"' + fsAttr(fs, 14) + '>' + tspans(lines, 0, cy - (lines.length - 1) * LH / 2 + fs * 0.34, LH) + '</text>');
+      pts.push([hx(v), cy]); rows.push(cy);
+      if (cfg.cmp && cfg.cmp.length === n) (cmpPts = cmpPts || []).push([hx(cfg.cmp[i]), cy]);
+      y += h;
+    });
+    var bottom = y;
+    for (var g = 1; g <= 7; g++) o.push('<line class="' + (g === 4 ? "sig-mid" : "sig-grid") + '" x1="' + hx(g).toFixed(1) + '" x2="' + hx(g).toFixed(1) + '" y1="' + (top - 2) + '" y2="' + bottom + '"/>');
+    rows.forEach(function (cy) { o.push('<line class="sig-rowline" x1="' + x0 + '" x2="' + x1 + '" y1="' + cy.toFixed(1) + '" y2="' + cy.toFixed(1) + '"/>'); });
+    var P = function (a) { return a.map(function (q) { return q[0].toFixed(1) + "," + q[1].toFixed(1); }).join(" "); };
+    if (cmpPts) o.push('<g class="sig-cmp"><polyline class="sig-cmp__l" points="' + P(cmpPts) + '"/>' + cmpPts.map(function (q) { return '<circle class="sig-cmp__d" cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="3.5"/>'; }).join("") + "</g>");
+    o.push('<polyline class="sig-line" pathLength="1" points="' + P(pts) + '"/>');
+    o.push('<g class="sig-dots">' + pts.map(function (q) { return '<circle class="sig-dot" cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="6.5"/>'; }).join("") + "</g>");
+    o = o.concat(labels);
+    o.push('<text class="sig-tick sig-tick--m" text-anchor="middle"' + fsAttr(tfs, 12) + ' x="' + hx(4).toFixed(1) + '" y="' + (bottom + tfs + 6).toFixed(1) + '">Midpoint</text>');
+    return { viewBox: "0 0 " + W + " " + Math.round(bottom + tfs + 14), inner: o.join("") };
+  }
   function points(cfg, vals, at, dots, labs) {
     return vals.map(function (v, i) {
       var p = at(i);
@@ -250,12 +286,12 @@
   }
 
 
-  function render(cfg, vals) { return cfg.layout === "rows" ? rowsClean(cfg, vals) : wave(cfg, vals); }
+  function render(cfg, vals) { return cfg.layout === "plot" ? plotClean(cfg, vals) : cfg.layout === "rows" ? rowsClean(cfg, vals) : wave(cfg, vals); }
   function unitsFor(svg, layoutW, px) {
     var w = svg && svg.getBoundingClientRect ? svg.getBoundingClientRect().width : 0;
     return w > 0 ? px * layoutW / w : null;
   }
-  function layoutWidth(cfg) { return cfg.layout === "rows" ? 360 : (cfg.yAxis && cfg.labels && cfg.labels.length ? 916 : 800); }
+  function layoutWidth(cfg) { return cfg.layout === "plot" ? 560 : cfg.layout === "rows" ? 360 : (cfg.yAxis && cfg.labels && cfg.labels.length ? 916 : 800); }
   // Shared chart typography: --chart-label and --chart-tick on :root (CSS pixels).
   function fitType(svg, cfg) {
     if (typeof getComputedStyle === "undefined") return cfg;
@@ -367,6 +403,17 @@
       sync(cur.getAttribute("data-cond"), cur.textContent);
       charts.forEach(function (ch) { ch.draw(ch.cur); });
     });
+  });
+  // Stage 18: the orange profile draws once, when the graph first becomes visible. Without JavaScript, with reduced motion,
+  // without IntersectionObserver or in print, the finished graph is shown. Only the line and comparison fade; no value is animated.
+  Array.prototype.forEach.call(doc.querySelectorAll("[data-draw]"), function (box) {
+    if (reduce.matches || !("IntersectionObserver" in root)) return;
+    try {
+      box.classList.add("wv-pre");
+      var done = false, go = function () { if (done) return; done = true; box.classList.add("wv-go"); root.setTimeout(function () { box.classList.remove("wv-pre", "wv-go"); }, 1600); };
+      var io = new root.IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); go(); } }, { threshold: 0.3 });
+      io.observe(box);
+    } catch (e) { box.classList.remove("wv-pre"); }
   });
   var refit = function () { all.forEach(function (ch) { if (ch.svg.getBoundingClientRect().width) ch.draw(ch.cur); }); };
   refit();

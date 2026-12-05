@@ -599,3 +599,70 @@ body.ed .faq-topic { text-decoration: none; }
 .faq-fig .effort-scale span { flex: 1 1 0; min-width: 0; text-align: center; font-size: var(--fs-xs); }
 .faq-fig .effort-scale span:first-child { text-align: left; } .faq-fig .effort-scale span:last-child { text-align: right; }
 @media (max-width: 30rem) { .faq-fig .effort-scale span { font-size: .68rem; letter-spacing: -.01em; white-space: nowrap; } }
+
+/* ===== Stage 18: homepage signature graph ===== */
+@media (min-width: 60rem) { .ed.page-home .hero-grid { grid-template-columns: 42fr 58fr; gap: clamp(2rem, 3.5vw, 4rem); } }
+.ed.page-home .hero-fig { transform: none; margin-right: 0; }
+.ed.page-home .hero-fig .fig.wv-home { border-radius: 16px; background: linear-gradient(180deg, #2b3130, #212625); box-shadow: 0 6px 18px -14px rgba(20, 24, 23, .45); padding: clamp(1.1rem, .6rem + 2.2vw, 2.25rem); }
+.wv-home .wv-top { margin-bottom: var(--s4); }
+.wv-home .wv-eye { font-size: var(--fs-xs); font-weight: 650; letter-spacing: .16em; text-transform: uppercase; color: var(--bright); margin: 0 0 var(--s2); }
+.wv-home .wv-h { font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.1rem); letter-spacing: -.03em; line-height: 1.12; color: #fff; margin: 0; }
+.wv-home .wv-sup { margin: var(--s2) 0 0; color: var(--on-ink); font-size: var(--fs-m); }
+.wv-home .wv-ctls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3) var(--s5); margin-bottom: var(--s4); }
+.wv-home .wv-seg button { min-width: 6rem; }
+.wv-home .wv-switch { min-height: 44px; }
+.wv-home .wv-pane { margin: 0; }
+.wv-home .wv-pane svg.sig-plot { display: block; width: 100%; height: auto; overflow: visible; }
+.wv-home .sig-plabel { font-size: 14px; font-weight: 500; fill: #F6F4EF; stroke: none; paint-order: normal; }
+.wv-home .sig-tick { fill: var(--on-ink); }
+.wv-home .sig-tick--dir { fill: #E4E3DE; font-weight: 500; }
+.wv-home .sig-tick--mid, .wv-home .sig-tick--m { fill: #fff; font-weight: 650; }
+.wv-home .sig-arrow { fill: none; stroke: rgba(245, 242, 236, .5); stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+.wv-home .sig-grid { stroke: rgba(255, 255, 255, .09); stroke-width: 1; }
+.wv-home .sig-rowline { stroke: rgba(255, 255, 255, .06); stroke-width: 1; }
+.wv-home .sig-mid { stroke: rgba(255, 255, 255, .55); stroke-width: 1.25; stroke-dasharray: 4 5; }
+.wv-home .sig-line { stroke: var(--bright); stroke-width: 3.75; stroke-linejoin: round; stroke-linecap: round; fill: none; }
+.wv-home .sig-dot { fill: var(--bright); stroke: #212625; stroke-width: 2; }
+.wv-home .sig-cmp__l { stroke: #A7ABA8; stroke-width: 1.5; stroke-dasharray: 5 5; opacity: .9; fill: none; }
+.wv-home .sig-cmp__d { fill: #212625; stroke: #A7ABA8; stroke-width: 1.4; }
+.wv-home.wv-nocmp .sig-cmp { opacity: 0; }
+.wv-home .sig-cmp { transition: opacity .25s ease; }
+.wv-home .wv-legend { margin-top: var(--s4); }
+.wv-home .key-bright { border-top-width: 4px; }
+.wv-home .key-even { border-top: 2px dashed #A7ABA8; }
+.wv-home .wv-key { margin: var(--s4) 0 var(--s1); color: #fff; font-size: var(--fs-l); font-weight: 650; letter-spacing: -.01em; }
+.wv-home .wv-qual { margin: 0 0 var(--s3); color: var(--on-ink); font-size: var(--fs-s); }
+.ed.page-home .hero-fig .wv-home .data { display: block; border-top: 1px solid var(--ed-line-ink); }
+.wv-home .data summary { color: #fff; min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 600; font-size: var(--fs-s); }
+.wv-home .data p { color: var(--on-ink); font-size: var(--fs-s); }
+.wv-home .data summary:focus-visible, .wv-home .wv-seg button:focus-visible, .wv-home .wv-switch:focus-visible { outline: 3px solid var(--bright); outline-offset: 3px; }
+.wv-home .wv-radar-gfx svg { width: 100%; height: auto; }
+.wv-home .wv-dir { margin: var(--s2) 0 0; text-align: center; color: var(--on-ink); font-size: var(--fs-s); }
+/* motion: the orange profile draws once; the comparison fades in. Pure CSS transitions, only while JavaScript has marked the figure. */
+.wv-home .sig-line { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.wv-home.wv-pre .sig-line { stroke-dashoffset: 1; }
+.wv-home.wv-pre .sig-dots, .wv-home.wv-pre .sig-cmp { opacity: 0; }
+.wv-home.wv-pre.wv-go .sig-line { stroke-dashoffset: 0; transition: stroke-dashoffset .9s var(--ed-ease); }
+.wv-home.wv-pre.wv-go .sig-dots { opacity: 1; transition: opacity .35s ease .55s; }
+.wv-home.wv-pre.wv-go .sig-cmp { opacity: 1; transition: opacity .4s ease; }
+.wv-home.wv-pre.wv-nocmp .sig-cmp { opacity: 0; }
+.wv-home .wv-pane.wv-in { animation: wvSwap .24s ease-out; }
+@keyframes wvSwap { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .wv-home .wv-pane.wv-in { animation: none; } .wv-home .sig-line { stroke-dasharray: none; } .wv-home .sig-cmp { transition: none; } }
+@media print { .wv-home .sig-line { stroke-dashoffset: 0 !important; stroke-dasharray: none; } .wv-home .sig-dots, .wv-home .sig-cmp { opacity: 1 !important; } }
+@media (max-width: 44rem) { .wv-home .sig-line { stroke-width: 6px; } .wv-home .sig-dot { r: 9.5px; stroke-width: 3px; } .wv-home .sig-cmp__l { stroke-width: 2.6px; } .wv-home .sig-cmp__d { r: 5px; stroke-width: 2px; } .wv-home .sig-mid { stroke-width: 2px; } }
+
+/* Stage 18: publication card (further reading) */
+.pub-band { padding: var(--s6) 0; }
+.pub-card { display: grid; gap: var(--s5); max-width: 62rem; margin-inline: auto; padding: clamp(1rem, .6rem + 1.6vw, 1.75rem); background: var(--paper); border: 1px solid var(--ed-line); border-radius: 14px; align-items: center; }
+@media (min-width: 44rem) { .pub-card { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s6); } }
+.pub-img { margin: 0; background: #fff; border: 1px solid var(--ed-line); border-radius: 10px; overflow: hidden; }
+.pub-img img { display: block; width: 100%; height: auto; max-height: 18rem; object-fit: contain; }
+.pub-body { max-width: 36rem; }
+.pub-body h2 { font-size: clamp(1.25rem, 1rem + .9vw, 1.65rem); letter-spacing: -.02em; line-height: 1.2; margin: 0 0 var(--s3); }
+.pub-body p { margin: 0 0 var(--s3); }
+.pub-meta { font-size: var(--fs-s); color: var(--muted); }
+.pub-note { font-size: var(--fs-s); border-left: 3px solid var(--orange); padding-left: var(--s3); }
+.pub-link { color: var(--orange-text); font-weight: 650; text-decoration: underline; text-underline-offset: 3px; display: inline-flex; align-items: center; gap: .3em; min-height: 44px; }
+.pub-link:hover { color: var(--orange-strong); }
+.pub-link:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }

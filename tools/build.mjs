@@ -164,6 +164,7 @@ function figure(name, opts = {}) {
     spiky: () => spikyFig({ compact: true, dl: opts.dl }),
     "spiky-wide": () => spikyFig({ bare: true, dl: opts.dl }),
     "spiky-hero": () => spikyFig({ hero: true, dl: opts.dl }),
+    "spiky-home": () => spikyFig({ home: true, dl: opts.dl }),
     "matrix-control": () => matrixControl(),
     action: () => actionFig(),
     library: () => libraryGallery(),
@@ -349,11 +350,28 @@ ${W.waveSvgs({ id: "wv-same", title: "Same average, different patterns: two fict
 ${downloads("same-average")}</figure>`;
 }
 const RADAR_QUAL = "Illustrative profiles of perceived cognitive ease. Not population averages or diagnostic assessments.";
-function spikyFig({ compact = false, bare = false, dl = true, hero = false } = {}) {
+function spikyFig({ compact = false, bare = false, dl = true, hero = false, home = false } = {}) {
   const f = bySlug.spiky, id = compact ? "wv-spiky-c" : "wv-spiky", rc = bySlug["radar-chart"], rm = bySlug["radar-comparison"];
-  const tbl = table(["Activity", "Spiky Profile", "Relatively even profile"], G.ACTIVITIES.map((a, i) => [`${i + 1}. ${a}`, String(G.SPIKY[i]), String(G.EVEN[i])]), "Illustrative values from 1, feels more demanding, to 7, feels easier");
+  const tbl = table(["Activity", "Illustrative Spiky Profile", "Fictional comparison"], G.ACTIVITIES.map((a, i) => [`${i + 1}. ${a}`, String(G.SPIKY[i]), String(G.EVEN[i])]), "Illustrative values from 1, feels more demanding, to 7, feels easier");
   const rad = G.radarGraph({ theme: "dark", noteOn: !hero }).replace('class="gfx gfx-graph"', 'class="gfx gfx-graph sig-desk"') + G.radarGraph({ theme: "dark", compact: true, noteOn: !hero }).replace('class="gfx gfx-graph"', 'class="gfx gfx-graph sig-mob"');
   const rdl = `<p class="fig-dl">Radar view: <a href="/downloads/${rc.slug}.svg" download>SVG</a> <span aria-hidden="true">·</span> <a href="/downloads/${rc.slug}.png" download>PNG</a>. With the relatively even profile: <a href="/downloads/${rm.slug}.svg" download>SVG</a> <span aria-hidden="true">·</span> <a href="/downloads/${rm.slug}.png" download>PNG</a></p>`;
+  if (home) { // Stage 18: the homepage signature graph. One dataset, two views, one optional comparison.
+    const radH = G.radarGraph({ theme: "dark", noteOn: false, legendOn: false }).replace('class="gfx gfx-graph"', 'class="gfx gfx-graph sig-desk"') + G.radarGraph({ theme: "dark", compact: true, noteOn: false, legendOn: false }).replace('class="gfx gfx-graph"', 'class="gfx gfx-graph sig-mob"');
+    return `<figure class="fig fig-wave wv-spiky wv-home" id="${f.id}" data-wave data-views data-draw data-dl-linear="/downloads/${f.slug}" data-dl-radar="/downloads/${rc.slug}" data-dl-radar-cmp="/downloads/${rm.slug}" aria-labelledby="wv-home-h">
+<div class="wv-top"><p class="wv-eye">The shape of a mind</p><h2 class="wv-h" id="wv-home-h">Every mind has its own shape.</h2><p class="wv-sup">Different strengths. Different challenges. One mind.</p></div>
+<div class="wv-ctls"><div class="wv-seg wv-view" role="group" aria-label="Choose a view of the same illustrative profile" data-view-seg hidden><button type="button" aria-pressed="true" data-view="linear">Linear</button><button type="button" aria-pressed="false" data-view="radar">Radar</button></div>
+<button type="button" class="wv-switch" role="switch" aria-checked="true" data-cmp-toggle><span class="wv-track" aria-hidden="true"><span class="wv-knob"></span></span>Show comparison</button></div>
+<div class="wv-pane" data-view-pane="linear">
+${W.waveSvgs({ plot: true, id, title: "Every mind has its own shape: an illustrative Spiky Profile and a fictional comparison", desc: W.spikyDesc(), sets: { natural: G.SPIKY }, cmp: G.EVEN, localSide: true })}
+</div>
+<div class="wv-pane wv-radar" data-view-pane="radar" data-cmp="on" hidden><div class="wv-radar-gfx">${radH}</div><p class="wv-dir"><span>Feels more demanding</span> <span aria-hidden="true">→</span> <span>Feels easier</span><span class="wv-dir-n"> (centre to outer ring)</span></p></div>
+<ul class="wv-legend"><li><span class="key key-bright" aria-hidden="true"></span>Illustrative Spiky Profile</li><li class="wv-l-cmp"><span class="key key-even" aria-hidden="true"></span>Fictional comparison</li></ul>
+<p class="wv-key">Neither shape is better than the other.</p>
+<p class="wv-qual" id="cap-spiky">Illustrative patterns of perceived cognitive ease. Not measured ability or diagnostic results.</p>
+<details class="data wv-understand"><summary>Understanding this graph</summary><p>The graph illustrates how different cognitive activities might feel within the same mind. The values are invented examples, ranging from 1, feels more demanding, to 7, feels easier.</p><p>The grey line represents a fictional, relatively even profile. It is not a population average or a neurotypical baseline.</p><p>The linear and radar views represent the same activities, values and scale. The radar shape also depends on the order of its dimensions.</p><p>Neither representation measures intelligence, potential or overall capability.</p></details>
+<details class="data wv-table"><summary>Show the graph as a table</summary>${tbl}</details>
+${dl === false ? "" : downloads("spiky", undefined, rdl)}</figure>`;
+  }
   return `<figure class="fig fig-wave wv-spiky${compact ? " wv-compact" : ""}${bare ? " wv-bare" : ""}${hero ? " wv-hero wv-nocmp" : ""}" id="${f.id}" data-wave data-views${hero ? ' data-default-view="radar"' : ""} data-dl-linear="/downloads/${f.slug}" data-dl-radar="/downloads/${rc.slug}" data-dl-radar-cmp="/downloads/${rm.slug}" aria-labelledby="${id}-k">
 <div class="wv-head"><p class="fig-kicker" id="${id}-k">Every mind has its own shape.</p>
 <div class="wv-ctls"><div class="wv-seg wv-view" role="group" aria-label="Choose a view of the same illustrative profile" data-view-seg hidden>${hero ? `<button type="button" aria-pressed="true" data-view="radar">Radar view</button><button type="button" aria-pressed="false" data-view="linear">Linear view</button>` : `<button type="button" aria-pressed="true" data-view="linear">Linear view</button><button type="button" aria-pressed="false" data-view="radar">Radar view</button>`}</div>
@@ -448,6 +466,12 @@ function libraryGallery() {
   return `<ul class="lib">${items}</ul><p class="small">Illustrations with invented values. They are not results, scores or clinical data.</p>`;
 }
 
+// Stage 18: one reusable publication card for the Medium article (further reading, not scientific evidence).
+const PUB = { url: "https://medium.com/@Sven_23843/why-can-the-difficult-feel-easy-and-the-easy-feel-impossible-b6065de24047", title: "Why can the difficult feel easy, and the easy feel impossible?", headline: "Why Can the Difficult Feel Easy, and the Easy Feel Impossible?", published: "2026-12-05", fig: "hidden" };
+function publication(kind = "") {
+  const f = bySlug[PUB.fig], base = `/downloads/${f.slug}`, research = kind === "research";
+  return `<section class="section pub-band" aria-labelledby="pub-h"><div class="wrap"><article class="pub-card"><div class="pub-img"><img src="${base}-1200.webp" width="1200" height="1101" loading="lazy" decoding="async" alt="${esc(ALT.hidden)}"></div><div class="pub-body"><p class="ed-label">Further reading</p><h2 id="pub-h">${esc(PUB.title)}</h2><p>Explore cognitive variability, hidden effort and the relationship between My Spiky Profile and the Non-Linear Operating System.</p><p class="pub-meta">Dr Sven Mulfinger · Medium · December 2026</p>${research ? `<p class="pub-note">An editorial perspective on the framework and its applications. Not a peer-reviewed scientific publication.</p>` : ""}<p><a class="pub-link" href="${PUB.url}" rel="noopener">Read the article on Medium <span aria-hidden="true">↗</span><span class="visually-hidden"> (external site)</span></a></p></div></article></div></section>`;
+}
 // ---------- FAQ and references ----------
 const plain = (h) => h.replace(/<span class="visually-hidden">[^<]*<\/span>/g, "").replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/\s+/g, " ").replace(/\s+([.,;:])/g, "$1").trim();
 const faqAnswer = (it) => `<p>${esc(it.a)}</p>${it.more ? expand(it.more) : ""}`; // the visible answer: direct answer first, optional depth second
@@ -511,6 +535,7 @@ function finalArt() {
 function expand(s) {
   return s
     .replace(/\{\{mini:([a-z]+)\}\}/g, (_, k) => miniature(k))
+    .replace(/\{\{publication(?::([a-z]+))?\}\}/g, (_, k) => publication(k || ""))
     .replace(/\{\{reports(:home)?\}\}/g, (_, v) => (v ? reportsHome() : fs.readFileSync(SRC + "/content/reports.html", "utf8")))
     .replace(/\{\{figure:([a-z-]+)\}\}/g, (_, n) => figure(n))
     .replace(/\{\{icon:([a-z]+)\}\}/g, (_, n) => G.ICONS[n] || (warn("unknown icon " + n), ""))
@@ -551,6 +576,11 @@ function jsonld(meta) {
     wp.mainEntity = FAQLIB.flatMap((c) => c.items).map((it) => ({ "@type": "Question", "@id": `${url}#${it.id}`, name: it.q, acceptedAnswer: { "@type": "Answer", text: plain(faqAnswer(it)) } }));
   }
   for (const f of pageFigs(meta)) graph.push({ "@type": "ImageObject", "@id": `${url}#${f.id}-image`, name: f.title, caption: f.title, contentUrl: `${SITE}/downloads/${f.slug}.png`, url: `${SITE}${f.page}#${f.id}`, encodingFormat: "image/png", inLanguage: "en-GB", creator: PERSON_REF, representativeOfPage: false });
+  if (["/about/", "/what-is-a-spiky-profile/", "/research/"].includes(meta.path)) { // Stage 18: the external Medium article, linked to the existing author entity
+    const wp = graph.find((n) => n["@id"] === url + "#webpage"), aid = `${PUB.url}#article`;
+    graph.push({ "@type": "Article", "@id": aid, url: PUB.url, headline: PUB.headline, author: PERSON_REF, datePublished: PUB.published, inLanguage: "en", publisher: { "@type": "Organization", name: "Medium" } });
+    wp.mentions = { "@id": aid };
+  }
   if (meta.breadcrumb) graph.push({ "@type": "BreadcrumbList", itemListElement: meta.breadcrumb.map(([n, p], i) => ({ "@type": "ListItem", position: i + 1, name: n, item: SITE + p })) });
   if (meta.path === "/about/") graph.find((n) => n["@id"] === url + "#webpage").about = PERSON_REF;
   // Define the Person once per page graph wherever it is referenced (founder, author, creator, about).

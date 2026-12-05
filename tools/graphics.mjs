@@ -110,7 +110,7 @@ export function radarGraph(arg = false) {
   return radarSvg({
     dimensions: ACTIVITIES, scale: { min: 1, max: 7, rings: [1, 4, 7], low: "feels more demanding", high: "feels easier" },
     series: [{ key: "spiky", label: "Spiky Profile (illustrative)", values: SPIKY, kind: "profile" }, { key: "even", label: "Relatively even profile (fictional)", values: EVEN, kind: "comparison" }],
-    compare: o.compare !== false, compact: o.compact === true, noteOn: o.noteOn !== false, theme: RADAR_THEMES[o.theme || "light"], className: "gfx-graph",
+    compare: o.compare !== false, compact: o.compact === true, noteOn: o.noteOn !== false, legendOn: o.legendOn !== false, theme: RADAR_THEMES[o.theme || "light"], className: "gfx-graph",
     text: {
       title: "Circular Spiky Profile radar chart: an illustrative pattern across eight activities",
       desc: `A circular chart with eight spokes, one for each activity, and rings for 1, feels more demanding, 4, the midpoint, and 7, feels easier. The invented Spiky Profile reaches far out on some spokes and close to the centre on others: ${ACTIVITIES.map((a, i) => `${a}, ${SPIKY[i]}`).join("; ")}.${o.compare !== false ? " A grey dashed outline shows a fictional, relatively even profile." : ""} Illustration only, not a measurement.`,

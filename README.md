@@ -590,3 +590,34 @@ Build and release checks, `npm test` (22 passed), axe on /faq/ at 1280 and 390 p
 
 ### Owner review gates
 Partnership scope and wording; the changed product and privacy statements (cost, completion time, account and email, personal information, who created it, employers, sharing); the live social previews after deployment; research claims.
+
+## Stage 18: homepage signature graph and Medium article
+
+### Graph architecture
+- The homepage figure is `{{figure:spiky-home}}` (`spikyFig({ home: true })` in `tools/build.mjs`). Other pages keep `spiky`, `spiky-wide` and `spiky-hero` unchanged.
+- New linear layout `plot` in `src/assets/js/spiky-charts.js` (`plotClean`, 560-unit canvas, same renderer in Node and the browser): a dedicated label column (x 0 to 244) and a separate plotting area. Labels are wrapped to the column, centred on their data point, and never enter the plot. Row height follows the number of wrapped lines, so the graph grows taller on narrow screens instead of shrinking. Scale 1 to 7 with numbered ticks, restrained grid, row guides, direction line ("Feels more demanding" to "Feels easier") and a distinct dashed midpoint at 4, labelled "Midpoint". Same eight activities, values, order and scale (`ACTIVITIES`, `SPIKY`, `EVEN` in `graphics.mjs`).
+- Orange profile: 3.75 unit line (6 on small screens) with filled points. Comparison: thin grey dashed line with small hollow points, switchable with "Show comparison".
+- Radar: existing renderer and data. The in-chart legend is off on the homepage (`legendOn: false`) because the figure has one shared legend, and a scale direction line sits below it.
+- Panel: warm-ink gradient, 16 px corners, light shadow. Hero columns 42 / 58 from 60 rem. Mobile: copy and CTA first, then the graph.
+- Wording is the supplied wording. "Understanding this graph" and "Show the graph as a table" are native disclosures (the table was hidden on the homepage before and is visible again). Focus rings are the brand orange on the dark panel.
+
+### Motion
+The orange line draws once (0.9 s) when the figure first becomes 30 percent visible; points and the comparison fade in. Pure CSS transitions toggled by `wv-pre` and `wv-go`, added by `spiky-charts.js` only when `IntersectionObserver` exists and reduced motion is off. Without JavaScript, with reduced motion, if the observer fails and in print the finished graph is shown. Switching Linear and Radar uses a 0.24 s fade of the pane. No data value is animated. The primary CTA is never delayed.
+
+### Downloads and sharing
+No new infrastructure and no new or changed URLs. The linear export (`exportSpiky`) keeps its URL and now uses the same legend names ("Illustrative Spiky Profile", "Fictional comparison"). The existing view-aware download and share links in `spiky-views.js` work unchanged.
+
+### Medium article
+- Verified live in a browser on 5 December 2026: title "Why Can the Difficult Feel Easy, and the Easy Feel Impossible?", byline "Dr. Sven Mulfinger", published 5 December 2026, URL as supplied. The supplied byline "Dr Sven Mulfinger" is used on the card.
+- Cover image: the live cover (1.1 MB PNG) was not reused. The sandbox cannot download from Medium and authorisation to reuse it was not confirmed, so the card uses the existing approved "Effort is not always visible" graphic (`spiky-profile-hidden-cognitive-effort-1200.webp`) with its existing alt text. Swap in the cover later if the owner supplies the file.
+- `{{publication}}` and `{{publication:research}}` macros render one reusable card on /about/ (after the founder), /what-is-a-spiky-profile/ (after the chapters, before the sharing and final sections) and /research/ (own section before the final call to action, with the "not a peer-reviewed scientific publication" note). Not on the homepage.
+- Structured data: an Article node (headline, author = the existing Person `https://mulfinger.com/#sven-mulfinger`, datePublished, publisher Medium) referenced from the page with `mentions`. No new Person, no `sameAs` change, no ratings or citations.
+
+### Social regression
+Home metadata and image unchanged. The live /assets/img/social/home.png (1200 x 630, image/png, 200) has the same SHA-256 as the build (cb2e644b...). `fb:app_id` still not added. Not tested: Meta crawler user agents, http and www variants, Meta Sharing Debugger, LinkedIn Post Inspector, WhatsApp. No cache refresh is claimed.
+
+### Validation (Chromium only; Firefox and WebKit were not run)
+Build and release checks, `npm test` (22 passed), axe (no violations) on the homepage, about, research and explainer at 1280, 390 and 320 px, no horizontal overflow at 320, 390, 768, 1024, 1280 and 1440 px, no console errors, no-JavaScript, reduced motion, keyboard (view buttons, disclosures), draw-in sampling.
+
+### Known limitations
+Cover image fallback; the Medium article is outside the build, so its details can change; live social previews untested.
