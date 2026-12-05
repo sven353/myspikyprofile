@@ -621,3 +621,21 @@ Build and release checks, `npm test` (22 passed), axe (no violations) on the hom
 
 ### Known limitations
 Cover image fallback; the Medium article is outside the build, so its details can change; live social previews untested.
+
+## Stage 18a: Pinterest domain verification
+
+Current stage: Stage 18 (graph and publication) is live on main. This is a technical-only addition on top of it.
+
+Completed
+- The Pinterest verification tag `<meta name="p:domain_verify" content="4f8c6cba3740c12141b1fcd81f0eccc5"/>` is written by the shared head template in `tools/build.mjs`, directly after `theme-color`. It is static HTML, not injected by JavaScript.
+- Because it sits in the shared template, every page and every future build carries it. Do not remove it while the Pinterest claim is wanted.
+- No change to design, content, canonicals, robots, structured data or social metadata. One line changed.
+
+Outstanding verification steps
+- The owner uploads the changed file and Netlify deploys it.
+- Confirm on the live site: `curl -s https://myspikyprofile.com/ | grep p:domain_verify` returns the tag.
+- In Pinterest business settings (Claim, Websites) run the claim for myspikyprofile.com.
+
+Next steps
+- After Pinterest confirms the claim, enable Rich Pins only if wanted. The existing Open Graph and Article data are already in place.
+- No other work is planned for this change.
