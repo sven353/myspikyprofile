@@ -59,6 +59,9 @@ Live production checks (same-origin, 2026-12-06): robots.txt matches the build; 
 | Broken links | pass for internal links; external links not crawled |
 | Google Search Console and Bing verification tokens | not verified: no google-site-verification or msvalidate meta in the built pages; verification may be by DNS. Only the Pinterest p:domain_verify tag is present. Do not remove any existing token. |
 
+### External-link policy (added to this audit)
+Pass: all 269 external anchors in the built site have target="_blank", rel containing noopener and an accessible new-tab note; no internal link opens a new tab; downloads, #anchors and mailto unchanged; links are plain crawlable anchors with JavaScript disabled (Chromium test); a click on a provider link opened a new tab and an internal link stayed in the same tab. No nofollow added. SEO note: Neurodisruptors, Mulfinger and Kuma Partners links are ordinary followed external links.
+
 ## 4. GEO readiness
 - Server-generated semantic HTML: pass. All guides are static HTML with complete tables and figure text; the GUIDE-02 table is complete with JavaScript off (tested).
 - Definitions and distinctions (self-reflection, screening, assessment, diagnosis; ease, effort, energy, conditions): present in GUIDE-01 and GUIDE-02 and on /what-is-a-spiky-profile/. Not re-read line by line in this stage.
@@ -152,6 +155,8 @@ Not ready: /guides/, both GUIDE-01 editions and GUIDE-02, for the reasons in sec
 ## 17. Bing Webmaster Tools
 1. Confirm the site is added (import from Search Console is possible) and the sitemap is submitted.
 2. URL Submission for the approved guides. IndexNow is configured in the repository (plugin ./plugins/indexnow, key file in the site root, 22 tests pass); it submits new, changed and deleted URLs after a production deploy. It never guarantees indexing. Check the plugin log after deploy.
+
+Update 6 December 2026: Bing reports the home page as discovered but not crawled (discovered 3 December). The follow-up investigation is in docs/seo/BING-INVESTIGATION-STAGE-29.md. No technical fault found; five checks need owner action in Bing Webmaster Tools and Netlify.
 
 ## 18. Post-deployment checklist
 - /robots.txt, /sitemap.xml, /llms.txt return 200 and match the build.

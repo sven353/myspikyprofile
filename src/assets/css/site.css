@@ -56,9 +56,9 @@ li { margin-bottom: var(--s2); }
 .skip:focus { top: var(--s4); color: var(--white); }
 
 /* wordmark */
-.logo { display: block; height: 1.8rem; width: auto; overflow: visible; }
-.lg-a { fill: var(--ink); } .lg-b, .lg-sym circle { fill: var(--orange); } .lg-sym polyline { stroke: var(--orange); }
-.logo.on-dark .lg-a { fill: var(--white); } .logo.on-dark .lg-b, .logo.on-dark .lg-sym circle { fill: var(--bright); } .logo.on-dark .lg-sym polyline { stroke: var(--bright); }
+.logo { display: block; height: 2.1rem; width: auto; overflow: visible; }
+.lg-a { fill: var(--ink); } .lg-b, .lg-sym circle { fill: var(--orange); } .lg-sym polyline { stroke: var(--orange); } .lg-ref { stroke: var(--ink); fill: none; }
+.logo.on-dark .lg-a { fill: var(--white); } .logo.on-dark .lg-b, .logo.on-dark .lg-sym circle { fill: var(--bright); } .logo.on-dark .lg-sym polyline { stroke: var(--bright); } .logo.on-dark .lg-ref { stroke: var(--white); }
 
 /* buttons */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 44px; padding: .65rem 1.25rem; font: inherit; font-weight: 650; font-size: var(--fs-s); line-height: 1.2; text-decoration: none; border: 2px solid transparent; border-radius: var(--radius); cursor: pointer; text-align: center; }
@@ -109,7 +109,7 @@ html:has(.ed-nav) { scroll-padding-top: calc(var(--hdr-h) + 3.25rem + .75rem); }
 @media (max-width: 52rem) {
   :root { --hdr-h: 3.75rem; }
   .header-inner { gap: var(--s3); }
-  .logo { height: 1.85rem; }
+  .logo { height: 2.1rem; }
   .hdr-actions { margin-left: auto; }
   .menu-toggle { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; justify-content: center; padding: 0 .9rem; background: var(--paper); border: 1.5px solid var(--ink); border-radius: var(--radius); font: inherit; font-size: var(--fs-s); font-weight: 650; color: var(--ink); cursor: pointer; }
   .menu-close-label { display: none; }
@@ -327,7 +327,7 @@ dl.facts dd { margin: 0; }
 .site-footer a:hover { color: var(--bright); text-decoration: underline; }
 .f-top { display: grid; gap: var(--s6); grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 60rem) { .f-top { grid-template-columns: 18rem minmax(0, 1fr); gap: var(--s8); } }
-.f-brand .logo { height: 2.6rem; }
+.f-brand .logo { height: 3rem; }
 .f-tag { margin-top: var(--s4); font-weight: 600; }
 .f-small { color: var(--on-ink); }
 .f-nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr)); gap: var(--s5); }

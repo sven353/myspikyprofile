@@ -60,7 +60,7 @@
       "verification": "not verified",
       "verifiedOn": null,
       "source": "https://neurodiversatsea.org/tools/spiky-profile/",
-      "basis": "Provider page could not be retrieved in this review. Facts are as previously supplied.",
+      "basis": "The organisation is confirmed as a seafarers' neurodiversity charity. The spiky profile tool page itself could not be retrieved in this review, so the format, price and output are as previously supplied and not verified.",
       "group": "free"
     },
     {
@@ -96,7 +96,7 @@
       "verification": "partly verified",
       "verifiedOn": "2026-12-06",
       "source": "https://exceptionalindividuals.com/candidates/neurodiversity-resources/spiky-profile/",
-      "basis": "Search extract of the provider's own page, read on 2026-12-06; the full page was not opened. Confirmed: 20 questions, six categories, six potential profiles, a registration form. Free access was not confirmed in the extract.",
+      "basis": "Search extracts of the provider's own pages, read on 2026-12-06; the full page was not opened. Confirmed: 20 questions across six categories (Analytical, Relationships, Situational, Numerical, Verbal, Visual), a maximum of 16 per category, results aggregated to a profile match, and a clinical review credit to a named counselling psychologist. Free access was not confirmed in the extracts.",
       "group": "free"
     },
     {
@@ -134,14 +134,14 @@
       "verification": "verified in part",
       "verifiedOn": "2026-12-06",
       "source": "https://geniuswithin.org/xv3c",
-      "basis": "Search extract of the provider's own page, read on 2026-12-06; the full page was not opened. Confirmed: £42 (£35 plus VAT) for 12 months, 66 questions, 13 categories, about 10 minutes, up to 450 recommendations. The earlier note about a £45 package was not found and was removed.",
+      "basis": "Search extracts of the provider's own pages and its shop listing, read on 2026-12-06; the full pages were not opened. Confirmed: £42 (£35 plus VAT) for 12 months, 66 questions, 13 categories, about 10 minutes. A provider blog states that the platform holds BPS accreditation; that claim is the provider's own and was not checked with the BPS. The earlier note about a £45 package was not found and was removed.",
       "group": "paid"
     },
     {
       "name": "Do-IT Neurodiversity Profiler +",
       "type": "Trait and wellbeing screening",
       "format": "Modular questionnaire for adults aged 16 and over",
-      "price": "About £72 including VAT (third-party reports)",
+      "price": "Not publicly disclosed on the provider page; third-party listings differ",
       "free": false,
       "purpose": "Neurodivergent traits and support needs",
       "output": "Individualised report and recommendations",
@@ -149,11 +149,11 @@
         3
       ],
       "url": "https://doitprofiler.com/personal-profilers/neurodiversity-profiler/",
-      "priceNote": "Not confirmed on the provider's own page. Two independent pages list £60 plus VAT (about £72) and a reseller lists £70. The £99 figure in the earlier draft could not be confirmed and was removed. Check the current price with the provider.",
+      "priceNote": "Not confirmed on the provider's own page. Third-party pages list £60 plus VAT, £70 and from £82.50 plus VAT per licence, so the figures differ. The £99 figure in the earlier draft could not be confirmed and was removed. Ask the provider for the current price.",
       "verification": "partly verified",
       "verifiedOn": "2026-12-06",
       "source": "https://doitprofiler.com/personal-profilers/neurodiversity-profiler/",
-      "basis": "Provider description of the product as an adult profiler for people aged 16 and over was read in a search extract. The price comes from third-party pages. The duration of about 60 minutes was not confirmed and was removed.",
+      "basis": "Provider description of the product as an adult profiler for people aged 16 and over was read in a search extract. Prices come from third-party pages and disagree. The duration of about 60 minutes was not confirmed and was removed. One third-party database reports that Lexxic acquired Do-IT Solutions in November 2024; this was not confirmed on a provider page.",
       "group": "paid"
     },
     {

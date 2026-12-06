@@ -1,9 +1,21 @@
 # Changelog
 
+## Stage 30 (Logo: vertical six-node identity)
+- Status: ready for upload, not deployed. No indexing, robots.txt, sitemap or crawler change. Details: docs/BRAND.md.
+- Done: new vector master (tools/make-logos.py), canonical files myspikyprofile-logo, -logo-white, -symbol, -favicon, social icon 1024, favicons 16/32/48/180/192/512. Header, footer, figures, download SVG and PNG exports, social cards and the worksheet PDF regenerate from the one master. Header height is unchanged.
+- Stage 29 content included in the same ZIP: reference and DOI check of ten references (checked 2026-12-06), Schretlen DOI added, Do-IT price wording corrected, provider basis notes tightened.
+- Bing investigation: home page shows Discovered but not crawled in Bing Webmaster Tools. 12 production checks run, no technical fault found, five checks (Bingbot-specific response, Netlify security rules, Bing verification and property, IndexNow responses, DNS) need owner action. Report: docs/seo/BING-INVESTIGATION-STAGE-29.md. No SEO configuration changed.
+- Colour: production orange #D45B2C kept. The brief quoted #D45125.
+- Upload: delivered as several ZIP files of at most 80 files each because GitHub's browser upload accepts 100 files. Baseline for the packages is main at cee4bcd (identical to 32b7b6f). Two files are deleted by hand: src/downloads/same-outcome-different-cost-two-colleagues.png and src/downloads/six-methods-for-exploring-cognitive-profiles.png.
+- Outstanding: Stage 29 titles, shared-figure image controls, crawler documentation and per-article release decisions are not finished. Squirrel Coach and Spiky Minds remain unverified. Bing home page status Discovered but not crawled needs the owner checks listed in docs/seo/BING-INVESTIGATION-STAGE-29.md.
+- Next steps: upload all packages, confirm the deploy, then finish Stage 29 (titles, shared-figure image controls, crawler notes, per-article release decisions). Indexing stays off until you approve each article. Do not start GUIDE-03.
+
 ## Stage 28 (Release audit: SEO, GEO and AI discoverability)
 - Status: audit only, not deployed. No indexing, robots.txt, sitemap or crawler-permission change. Full report: docs/seo/RELEASE-AUDIT-STAGE-28.md. New read-only tool: tools/seo-audit.mjs.
 - Indexing status: hub and the three guides stay noindex, follow, pending your explicit approval. Blockers: Stage 27 not deployed, no recorded editorial approval, GUIDE-02 providers partly unverified, hub figure images without X-Robots-Tag, Search Console and Bing verification not visible in the repository.
 - Crawler policy: robots.txt allows all user agents including training crawlers. Unchanged. Decision needed from the owner.
+- Global link policy (included in this stage): tools/external-links.mjs runs in the build on every generated page, so articles, tables, the finder table and future guides inherit it. Every external http(s) link (Neurodisruptors, Mulfinger and Kuma Partners count as external) gets target="_blank" and rel="noopener", an accessible "opens in a new tab" note and, in running text only, the existing icon. Header, footer, navigation and tables get the accessible note without an icon. Existing rel tokens (for example noreferrer on share links) are kept, nothing like nofollow is added. Internal links, chapter anchors, mailto and links with a download attribute are untouched. Plain anchors in static HTML, so no script is needed and the CSP is unaffected. Build check "link policy" fails the release on a violation. Test: 18 hub tests including 269 external links across all pages.
+- Outstanding: 269 external anchors counted in this build; an anchor created by hand in a script is not covered, none exist today.  Downloads keep their download attribute (245 download anchors, none altered); the click-through of a download inside the closed Download menu was not exercised in the browser, only the attribute was checked.
 - Next steps: upload Stage 27, resolve the blockers, then approve indexing per page. Do not start GUIDE-03.
 
 ## Stage 27 (GUIDE-02 improvements)

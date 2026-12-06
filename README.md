@@ -40,7 +40,7 @@ wrong IndexNow key file.
 | `src/assets/js/spiky-charts.js` | Shared graph renderer and interaction (even vs spiky switch, Natural/Supported/Overloaded selector, Compare with Natural). Loaded only on pages that contain a wave graph |
 | `src/assets/fonts/` | Inter, self-hosted, SIL Open Font License (licence file included) |
 | `src/assets/img/` | Founder photograph, book cover, example report pages, logo and social image |
-| `src/assets/img/brand/` | Wordmarks (horizontal and compact, light and dark) and the mark, as SVG and PNG |
+| `src/assets/img/brand/` | Logo master outputs, symbol, favicon, social icon (see docs/BRAND.md) |
 | `src/downloads/` | High-resolution PNG versions of the downloadable graphics |
 | `src/root/` | Files served at the site root: favicons, the web manifest and the IndexNow key file |
 | `tools/build.mjs` | The build and release checks |
@@ -88,6 +88,10 @@ Educational claims cite their source in `src/content/references.json`.
 Deploy previews and branch deploys are not indexed. Every page carries a canonical address on myspikyprofile.com.
 
 ## IndexNow
+
+Current stage: Stage 30 (logo and brand asset system) with Stage 29 corrections, ready for upload, not deployed. Outstanding: the rest of Stage 29 and the Bing owner checks. Next: upload, verify the deploy, finish Stage 29, then wait for per-article indexing approval.
+
+Bing crawl status and the checks run on 6 December 2026 are in docs/seo/BING-INVESTIGATION-STAGE-29.md.
 
 IndexNow tells participating search engines (Bing, Yandex, Naver, Seznam and others) when a page is new, changed or
 deleted. Google does not use it. The site stays fully static and the plugin has no dependencies.
@@ -744,3 +748,6 @@ GUIDE-02 titles, overview counts, table layout, finder, provider verification an
 
 ## Stage 28: release audit
 Read docs/seo/RELEASE-AUDIT-STAGE-28.md before enabling indexing. To switch a guide to index: set its indexing value in src/content/hub/guides.json (and guides.indexing in site.config.json for the hub), remove its X-Robots-Tag blocks from netlify.toml, add the guide to src/root/llms.txt, rebuild, run the tests and the post-deployment checklist in the report. Run `node tools/seo-audit.mjs` after a build for the URL inventory. Crawler policy: robots.txt is open to all user agents; changing training-crawler rules needs owner approval.
+
+### Global external-link policy
+Applied centrally in tools/external-links.mjs from tools/build.mjs, to every page. External means http(s) outside myspikyprofile.com, so neurodisruptors.com, mulfinger.com and kuma.partners are external. External links get target="_blank", rel="noopener" (other rel tokens are preserved, nofollow is never added), a visually hidden "opens in a new tab" note and, in body text, the external-link icon. Header, footer, navigation and tables carry the note without the icon. Internal links, #anchors, mailto and download links are unchanged. Authors write ordinary anchors, or use the existing ext helper and macros, and the build does the rest. Release check and the "Stage 28 link policy" test fail on any external link without target and rel or any internal link that opens a new tab. Current stage 28, outstanding and next steps are in CHANGELOG.md.
