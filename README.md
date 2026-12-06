@@ -732,3 +732,6 @@ Tests: `npm test` runs tools/test-hub.mjs, which checks the inventory, that prod
 
 ## Stage 24: Knowledge Hub launch
 Hub and two GUIDE-01 editions are published but noindex. To allow indexing set the edition's `indexing` to `index` in src/content/hub/guides.json (landing page: site.config.json guides.indexing). The 14 other guides show Coming soon as plain text until their status is `published`. See docs/knowledge-hub/WORKFLOW.md. Nothing is deployed by Claude.
+
+## Stage 25: GUIDE-02
+Provider comparison data lives in src/content/hub/assessment-providers.json (single source for the table and the finder). Publishing and indexing follow docs/knowledge-hub/WORKFLOW.md.

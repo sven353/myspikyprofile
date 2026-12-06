@@ -1,5 +1,13 @@
 # Changelog
 
+## Stage 25 (GUIDE-02)
+- Status: ready for upload, not deployed. GUIDE-02 "Spiky Profile Tests and Assessments: The 2026 Guide" is published at /guides/spiky-profile-tests-compared/ (existing route kept), noindex, follow, with a canonical, no sitemap entry and no JSON-LD until its `indexing` is set to `index`.
+- Comparison table built from one data file (src/content/hub/assessment-providers.json). The table is complete without JavaScript. An optional finder (question and free-only filter, live result count, empty state) is unhidden by editorial.js. Order is never changed and every provider stays reachable.
+- New figures: six complementary methods (equal weight, numbers are identifiers) and same outcome, different cost. Meter widths use classes, because the CSP forbids inline styles. No inline script is used.
+- Hub: 13 guides remain Coming soon. Social card guide-assessments added.
+- Provider facts are as supplied in the master text and were not independently re-verified (see docs/knowledge-hub/RESEARCH-GAPS.md).
+- Not built: the editorial hero image (owner artwork needed).
+
 ## Stage 24
 - Status: ready for upload, not deployed. Knowledge Hub opens with GUIDE-01 in two editions: Essential guide (/guides/complete-guide-to-spiky-profiles/) and Scientific evidence review (/guides/spiky-profile-scientific-evidence/), plus the hub at /guides/. The Guides menu item is active.
 - Both articles are live but noindex, follow, with a self-referencing canonical, no sitemap entry and no Article or BreadcrumbList JSON-LD until indexing is set to "index" per edition (see docs/knowledge-hub/WORKFLOW.md).

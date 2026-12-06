@@ -58,6 +58,9 @@ function heroCard({ bg, dark = false, head, size = 56, width = 20, y0 = 186, sup
 }
 
 export const CARDS = [
+  { slug: "guide-assessments", path: "/guides/spiky-profile-tests-compared/", alt: "A warm paper card with six equal tiles and the headline: Spiky Profile tests and assessments. The 2026 guide.",
+    svg: () => card({ bg: T.paper, head: "Spiky Profile tests and assessments", width: 17, size: 56, sub: "The 2026 guide. No rankings.",
+      art: [0, 1, 2, 3, 4, 5].map((i) => `<rect x="${640 + (i % 3) * 170}" y="${190 + Math.floor(i / 3) * 170}" width="150" height="150" rx="14" fill="#fff" stroke="rgba(34,38,37,.18)"/><text x="${715 + (i % 3) * 170}" y="${285 + Math.floor(i / 3) * 170}" font-size="40" font-weight="700" text-anchor="middle" fill="${C.orange}">0${i + 1}</text>`).join("") }) },
   { slug: "guide-essential", path: "/guides/complete-guide-to-spiky-profiles/", alt: "A warm paper card with an illustrative uneven line and the headline: What is a Spiky Profile? The essential guide.",
     svg: () => card({ bg: T.paper, head: "What is a Spiky Profile?", width: 16, size: 64, sub: "The essential guide. Illustrative profile shown.",
       art: graph({ vals: SPIKY, cmp: EVEN, x: 640, y: 190, w: 500 }) }) },

@@ -56,3 +56,11 @@ Open verification gaps:
 - No Gemini dossier was supplied.
 - Published and updated dates are set to 2026-12-06. Adjust if the upload happens later.
 - Only Chromium was tested. Firefox and WebKit were not available.
+
+## Stage 25 (GUIDE-02) open verification
+- Every provider fact (prices, durations, item counts, certifications, "clinically reviewed", 26,000 learners, PATOSS) is taken from the master text and was not re-checked against the provider pages on release. Owner or a later stage must verify before indexing is enabled.
+- Provider links in the table go to the URLs given in the master. Standardised and clinical rows have no link by design.
+- The Genius Finder price discrepancy (GBP 42 versus packages from GBP 45) is shown as a table note.
+- Not verified: Squirrel Coach and Exceptional Individuals data-handling statements, Do-IT age and device advice, Lexxic use of Do-IT profiling.
+- Neutrality: the author owns My Spiky Profile, which is listed first in the article's order. The disclosure appears before the comparison and in the evidence note.
+- Hero image (still life of profile sheets and a magnifying glass, 3:2, WebP, spiky-profile-assessments-comparison-2026.webp) not created.

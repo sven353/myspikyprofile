@@ -85,10 +85,12 @@
   },
   {
    "id": "GUIDE-02",
-   "title": "Spiky Profile Tests and Assessments Compared",
+   "title": "Spiky Profile Tests and Assessments: The 2026 Guide",
    "route": "/guides/spiky-profile-tests-compared/",
    "category": "foundations",
-   "status": "review",
+   "status": "published",
+   "indexing": "noindex",
+   "summary": "Free tools, paid profilers and professional assessments compared by purpose, method, cost and limits. No rankings.",
    "existingOverlap": [
     {
      "route": "/how-it-works/",

@@ -119,3 +119,9 @@
 })();
 // Stage 24: on narrow screens the guide contents start collapsed so the first explanation comes first. Without JavaScript they stay open.
 (function () { var t = document.querySelector(".g-toc-d"); if (t && window.matchMedia && window.matchMedia("(max-width: 63.99rem)").matches) t.removeAttribute("open"); })();
+// Stage 24: GUIDE-02 finder. The table is complete without this script; the controls stay hidden unless it runs. No storage, no requests.
+(function () { var f = document.getElementById("prov-find"), t = document.getElementById("prov-table"); if (!f || !t) return; f.hidden = false;
+  var o = document.getElementById("prov-obj"), c = document.getElementById("prov-free"), n = document.getElementById("prov-count"), e = document.getElementById("prov-empty"), r = [].slice.call(t.tBodies[0].rows);
+  function u() { var k = 0; r.forEach(function (x) { var ok = (!o.value || x.getAttribute("data-methods").split(" ").indexOf(o.value) > -1) && (!c.checked || x.getAttribute("data-free") === "1"); x.hidden = !ok; if (ok) k++; });
+    n.textContent = "Showing " + k + " of " + r.length + " providers. The order is the order of the article."; e.hidden = k > 0; t.parentNode.hidden = k === 0; }
+  o.addEventListener("change", u); c.addEventListener("change", u); u(); })();

@@ -5,7 +5,7 @@ Generated from src/content/hub/guides.json. Do not edit by hand.
 | ID | Planned route | Category | Primary intent | Secondary intents | Existing overlap | Status |
 |---|---|---|---|---|---|---|
 | GUIDE-01 | /guides/complete-guide-to-spiky-profiles/ | foundations | What is a spiky profile? (broad, complete overview) | spiky profile meaning; uneven cognitive profile; spiky cognitive profile explained; strengths and difficulties in the same person | /what-is-a-spiky-profile/ (high) | published |
-| GUIDE-02 | /guides/spiky-profile-tests-compared/ | foundations | Which test should I use? (comparison of approaches) | spiky profile test; cognitive profile test; self-reflection versus formal assessment; online profile tests | /how-it-works/ (low); /discover/ (low) | review |
+| GUIDE-02 | /guides/spiky-profile-tests-compared/ | foundations | Which test should I use? (comparison of approaches) | spiky profile test; cognitive profile test; self-reflection versus formal assessment; online profile tests | /how-it-works/ (low); /discover/ (low) | published |
 | GUIDE-03 | /guides/spiky-profile-examples/ | foundations | What might my Spiky Profile look like? (visual examples) | spiky profile example; example of an uneven cognitive profile; spiky profile graph example | /what-is-a-spiky-profile/ (medium); /spiky-profile-template/ (medium); /understand-your-mind/adhd/ (low) | review |
 | GUIDE-04 | /guides/how-to-create-your-own-spiky-profile/ | foundations | How do I make a spiky profile? (method) | spiky profile template; how to map my strengths and difficulties; self-reflection worksheet | /spiky-profile-template/ (high); /discover/ (medium) | review |
 | GUIDE-05 | /guides/adhd-and-the-spiky-profile/ | neurodivergence | ADHD and uneven cognitive strengths | adhd spiky profile; adhd strengths and difficulties; interest-based variability | /understand-your-mind/adhd/ (high) | drafting |
@@ -24,7 +24,7 @@ Generated from src/content/hub/guides.json. Do not edit by hand.
 
 GUIDE-01 What Is a Spiky Profile?: Keep /what-is-a-spiky-profile/ as the canonical page for the definition. The guide is the long, structured overview that routes readers to every other guide and must not repeat the explainer. Author decision: build as a new guide, or promote the explainer into the hub and add the missing sections to it.
 
-GUIDE-02 Spiky Profile Tests and Assessments Compared: No overlap with existing educational pages. Must stay neutral and must not read as a sales page for My Spiky Profile.
+GUIDE-02 Spiky Profile Tests and Assessments: The 2026 Guide: No overlap with existing educational pages. Must stay neutral and must not read as a sales page for My Spiky Profile.
 
 GUIDE-03 Spiky Profile Examples: Existing fictional profiles stay where they are. The guide curates new, labelled fictional examples and links to the existing ones. Examples must not be tied to a diagnosis.
 

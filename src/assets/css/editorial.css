@@ -926,3 +926,16 @@ body.ed .faq-topic { text-decoration: none; }
 .g-ed-l a span, .g-ed-l .g-ed-now { display: inline; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; }
 .g-ed-l .is-current a, .g-ed-l .is-current a:hover { color: #fff; }
 .g-ed-l .is-current a { text-decoration: underline; text-underline-offset: .2em; }
+.gf-w1 { width: 20%; } .gf-w2 { width: 40%; } .gf-w3 { width: 60%; } .gf-w4 { width: 80%; } .gf-w5 { width: 100%; }
+.gt-find { margin: var(--s5) 0 var(--s3); padding: var(--s4); border: 1px solid var(--ed-line); border-radius: 12px; background: #fff; }
+.gt-find[hidden], .gt-empty[hidden], .table-wrap[hidden], tr[hidden] { display: none; }
+.gt-h { margin: 0 0 var(--s3); font-weight: 700; }
+.gt-ctl { display: flex; flex-wrap: wrap; gap: var(--s3) var(--s5); align-items: center; }
+.gt-ctl label { font-weight: 600; font-size: var(--fs-s); } .gt-ctl select { font: inherit; padding: .5rem .7rem; border: 1px solid var(--ed-line); border-radius: 8px; background: var(--paper); max-width: 100%; }
+.gt-chk { display: inline-flex; gap: .5rem; align-items: center; } .gt-ctl select:focus-visible, .gt-chk input:focus-visible { outline: 3px solid var(--orange-strong); outline-offset: 2px; }
+.gt-count { margin: var(--s3) 0 0; font-size: var(--fs-s); color: var(--muted); } .gt-empty { margin: var(--s2) 0 0; font-weight: 600; }
+.gf-methods { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s3); } @media (min-width: 40rem) { .gf-methods { grid-template-columns: 1fr 1fr; } } @media (min-width: 64rem) { .gf-methods { grid-template-columns: 1fr 1fr 1fr; } }
+.gf-methods li { margin: 0; padding: var(--s3) var(--s4); border: 1px solid var(--ed-line); border-radius: 10px; background: var(--paper); display: grid; gap: .2rem; } .gf-methods li span:not(.gf-ln) { color: var(--muted); font-size: var(--fs-s); }
+@media (min-width: 64rem) { .g-body.prose .table-wrap.wide { width: min(54rem, calc(100vw - 24rem)) !important; max-width: none !important; } }
+.g-body .wide table { min-width: 44rem; }
+.g-body p a, .g-body li a { overflow-wrap: anywhere; }

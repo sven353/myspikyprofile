@@ -33,9 +33,9 @@ t("production: hub public, noindex, two live editions, outside the sitemap", () 
   assert.ok(/User-agent: \*\nAllow: \//.test(rd(ROOT + "/public/robots.txt")), "production robots.txt unchanged");
   assert.ok(/href="\/about\/"[^>]*>Dr\. Sven Mulfinger/.test(rd(ROOT + "/public/index.html")), "homepage About link");
 });
-t("hub: exactly 14 Coming soon entries, plain text, no link, no button, no handler", () => {
+t("hub: every unpublished guide is a Coming soon entry, plain text, no link, no button, no handler", () => {
   const h = rd(ROOT + "/public/guides/index.html"), items = h.match(/<li[^>]*class="is-soon"[\s\S]*?<\/li>/g) || [];
-  assert.equal(items.length, 14);
+  assert.equal(items.length, inv.guides.filter((g) => g.status !== "published").length);
   for (const li of items) { assert.ok(/Coming soon/.test(li)); assert.ok(!/<a[\s>]|<button|onclick|href=|role="link"|tabindex/i.test(li), "soon item is inert: " + li.slice(0, 80)); }
   const live = inv.guides.filter((g) => g.status !== "published").map((g) => g.route);
   for (const r of live) assert.ok(!h.includes('href="' + r + '"'), "no link to " + r);
@@ -101,5 +101,14 @@ t("status change: publishing a guide generates its page, link and sitemap entry;
   let out = ""; try { execFileSync("node", [tmp + "/tools/build.mjs"], { cwd: tmp, stdio: "pipe" }); } catch (e) { out = String(e.stdout || e); }
   assert.ok(fs.existsSync(P + g.route + "index.html"), "published guide page is generated: " + out.slice(0, 300)); { const land = rd(P + "/guides/index.html"); assert.ok(land.includes('href="' + g.route + '"')); assert.ok(!new RegExp('<li[^>]*class="is-soon"(?:(?!</li>)[\\s\\S])*' + g.title.replace(/[?.]/g, "\\$&") + '').test(land)); }
   fs.rmSync(tmp, { recursive: true, force: true });
+});
+t("GUIDE-02: all providers in one data-driven table, no inline script or style (CSP), no ranking", () => {
+  const h = rd(ROOT + "/public/guides/spiky-profile-tests-compared/index.html"), pv = JSON.parse(rd(ROOT + "/src/content/hub/assessment-providers.json")).providers;
+  assert.equal((h.match(/<tr data-free=/g) || []).length, pv.length);
+  for (const p of pv) assert.ok(h.includes(p.name.replace(/&/g, "&amp;")), p.name);
+  assert.ok(!/<script(?![^>]*\bsrc=)[^>]*>/.test(h), "inline script"); assert.ok(!/ style="/.test(h), "inline style attribute");
+  assert.ok(/id="prov-find" hidden/.test(h), "finder hidden until script runs");
+  assert.ok(!/\b(best (tool|test|assessment)|top-rated|our winner|#1|number one)\b/i.test(h.replace(/<[^>]+>/g, " ")), "no ranking language");
+  assert.ok(!/\u2014/.test(h));
 });
 console.log(n + " hub tests passed");

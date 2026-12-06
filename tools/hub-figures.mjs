@@ -2,6 +2,8 @@
 // and their text stays real text at 320 px. Every value here is invented for illustration and every figure says so. No figure draws study data.
 // The interactive linear and radar graphs and the same-average figure are not rebuilt here: they come from the existing figure library.
 // Usage in a guide: {{hubfig:name|caption text}}. The caption is the figure marker text from the editorial master document.
+import fs from "node:fs"; import path from "node:path"; import { fileURLToPath } from "node:url";
+const PROV = JSON.parse(fs.readFileSync(path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../src/content/hub/assessment-providers.json"), "utf8"));
 export function createHubFigures({ esc }) {
   const fig = (id, kicker, body, caption, note, details = "") => `<figure class="fig gf gf-${id}" id="fig-${id}" aria-labelledby="fig-${id}-k">
 <p class="fig-kicker" id="fig-${id}-k">${esc(kicker)}</p>
@@ -28,7 +30,7 @@ ${lineChart([{ values: A }, { values: B }], { title: "Two fictional profiles wit
     tbl(["Activity", "Profile A", "Profile B"], [...A.map((v, i) => [`Activity ${i + 1}`, String(v), String(B[i])]), ["Arithmetic mean", mean(A), mean(B)], ["Range", String(range(A)), String(range(B))]], "Eight fictional ratings for two profiles. Profile B is two points lower than Profile A at every activity, so the range is the same and the mean is different."));
 
   // ---------- paired qualitative meters ----------
-  const meter = (label, level) => `<span class="gf-meter" role="img" aria-label="${esc(label)}: ${["", "very low", "low", "medium", "high", "very high"][level]} in this illustration"><i style="width:${level * 20}%"></i></span>`;
+  const meter = (label, level) => `<span class="gf-meter" role="img" aria-label="${esc(label)}: ${["", "very low", "low", "medium", "high", "very high"][level]} in this illustration"><i class="gf-w${level}"></i></span>`;
   const pair = (cols, rows, id) => `<div class="gf-pair" role="group" aria-label="${esc(cols[0].t)} compared with ${esc(cols[1].t)}">
 <div class="gf-pair-h"><p class="gf-col"><strong>${esc(cols[0].t)}</strong><span>${esc(cols[0].s)}</span></p><p class="gf-col"><strong>${esc(cols[1].t)}</strong><span>${esc(cols[1].s)}</span></p></div>
 ${rows.map(([l, a, b, ta, tb]) => `<div class="gf-row"><p class="gf-rl">${esc(l)}</p><div class="gf-cell"><span class="gf-ct">${esc(ta)}</span>${a ? meter(`${cols[0].t}, ${l}`, a) : `<span class="gf-meter gf-meter--full" aria-hidden="true"><i></i></span>`}</div><div class="gf-cell"><span class="gf-ct">${esc(tb)}</span>${b ? meter(`${cols[1].t}, ${l}`, b) : `<span class="gf-meter gf-meter--full" aria-hidden="true"><i></i></span>`}</div></div>`).join("")}</div>`;
@@ -69,5 +71,30 @@ ${rows.map(([l, a, b, ta, tb]) => `<div class="gf-row"><p class="gf-rl">${esc(l)
     `<ol class="gf-tl"><li class="gf-tl-open"><span class="gf-y">Before 2020</span><strong>Origin of the term</strong><span>Not established. Doyle (2020) refers to earlier chapters by Grant (2009) and Doyle (2017), which have not been examined here.</span></li>${TL.map(([y, who, what]) => `<li><span class="gf-y">${y}</span><strong>${esc(who)}</strong><span>${esc(what)}</span></li>`).join("")}</ol>`,
     cap, "Publication years are those of the cited papers. The list is a selection, not a complete history, and does not show who first used the term.");
 
-  return { elevation, outcomes, conditions, lenses, dispersion, timeline };
+
+  // ---------- GUIDE-02: comparison table with an optional finder. The table is complete without JavaScript; the controls are unhidden by script. ----------
+  const providers = (cap) => {
+    const P = PROV.providers, M = PROV.methods;
+    const row = (p) => `<tr data-free="${p.free ? "1" : "0"}" data-methods="${p.methods.join(" ")}"><th scope="row">${p.url ? `<a class="ext" href="${esc(p.url)}" rel="noopener">${esc(p.name)}</a>` : esc(p.name)}</th><td>${esc(p.type)}</td><td>${esc(p.format)}</td><td>${esc(p.price)}${p.priceNote ? ' <a href="#price-note" aria-label="Price note">*</a>' : ""}</td><td>${esc(p.purpose)}</td><td>${esc(p.output)}</td></tr>`;
+    return `<div class="gt-find" id="prov-find" hidden><p class="gt-h" id="prov-h">What would you like to understand?</p>
+<div class="gt-ctl"><label for="prov-obj">Question</label><select id="prov-obj"><option value="">All questions</option>${M.map((m, i) => `<option value="${i + 1}">${esc(m[1])} (${esc(m[0])})</option>`).join("")}</select>
+<label class="gt-chk"><input type="checkbox" id="prov-free"> Show free tools only</label></div>
+<p class="gt-count" id="prov-count" role="status" aria-live="polite"></p><p class="gt-empty" id="prov-empty" hidden>No provider matches both choices. Clear one of them to see more.</p></div>
+<div class="table-wrap wide" tabindex="0" role="region" aria-label="${esc(cap)}"><table id="prov-table"><caption class="visually-hidden">${esc(cap)}</caption><thead><tr>${["Tool", "Assessment type", "Format and duration", "Advertised price", "Main purpose", "Main output"].map((h) => `<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${P.map(row).join("")}</tbody></table></div>
+<p class="small" id="price-note">* ${esc(P.find((p) => p.priceNote).priceNote)}</p>`;
+  };
+
+  // ---------- GUIDE-02: six complementary methods, equal visual weight, no ranking ----------
+  const methods = (cap) => fig("six-complementary-methods", "Six methods, six different questions.",
+    `<ol class="gf-methods">${PROV.methods.map(([t, q], i) => `<li><span class="gf-ln" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span><strong>${esc(t)}</strong><span>${esc(q)}</span></li>`).join("")}</ol>`,
+    cap, "The numbers identify the methods. They are not ranks, and no method is universally preferable.");
+
+  // ---------- GUIDE-02: same outcome, different cost, labelled bars ----------
+  const costRows = [["Observed performance", 5, 5, "High", "High"], ["Subjective ease", 5, 1, "High", "Low"], ["Effort required", 1, 5, "Low", "High"], ["Energy afterwards", 5, 1, "High", "Low"]];
+  const outcomecost = (cap) => fig("same-outcome-different-cost", "Same outcome. Different cost.",
+    pair([{ t: "Colleague A", s: "Finds the activity easy" }, { t: "Colleague B", s: "Needs preparation and recovery" }], costRows),
+    cap, "Fictional example. Bar lengths are illustrative, not measured data or assessment scores.",
+    tbl(["Lens", "Colleague A", "Colleague B"], costRows.map((r) => [r[0], r[3], r[4]]), "Two fictional colleagues deliver equally excellent presentations with different internal experiences."));
+
+  return { providers, methods, outcomecost, elevation, outcomes, conditions, lenses, dispersion, timeline };
 }

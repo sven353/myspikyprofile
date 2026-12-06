@@ -1,0 +1,26 @@
+{
+  "_help": "Single data source for the GUIDE-02 comparison table and the finder. Order is the order of the article and is never changed by a filter. methods: 1 self-reflection, 2 strengths profiling, 3 trait screening, 4 digital cognitive tasks, 5 cognitive assessment, 6 diagnostic assessment. All facts are provider-advertised and were not independently verified (see docs/knowledge-hub/RESEARCH-GAPS.md).",
+  "checked": "2026-12-06",
+  "methods": [
+    ["Self-reflection", "How do I experience things?"],
+    ["Strengths profiling", "What are my working preferences?"],
+    ["Trait screening", "What warrants investigation?"],
+    ["Digital cognitive tasks", "How do I perform on these tasks?"],
+    ["Cognitive assessment", "What are my measured abilities?"],
+    ["Diagnostic assessment", "Do I meet diagnostic criteria?"]
+  ],
+  "providers": [
+    {"name": "My Spiky Profile", "type": "Self-reflection", "format": "Online, with optional deeper exploration", "price": "Free", "free": true, "purpose": "Ease, effort, energy and operating conditions", "output": "Visual profile, optional Operating Profile and communication card", "methods": [1], "url": "https://myspikyprofile.com/discover/"},
+    {"name": "NeurodiversAtSea", "type": "Self-reflection", "format": "16 self-ratings, immediate visual feedback", "price": "Free", "free": true, "purpose": "Everyday strengths and difficulties", "output": "Interactive chart, PDF and separate Working Passport tool", "methods": [1], "url": "https://neurodiversatsea.org/tools/spiky-profile/"},
+    {"name": "Squirrel Coach", "type": "Leadership profiling", "format": "64 items, approximately 8 minutes", "price": "Free", "free": true, "purpose": "Leadership behaviour and archetypes", "output": "Archetype profile and optional emailed PDF", "methods": [2], "url": "https://squirrelcoach.com/spiky-profile"},
+    {"name": "Exceptional Individuals", "type": "Career profiling", "format": "Online self-assessment", "price": "Free", "free": true, "purpose": "Career strengths and workplace support", "output": "Visual profile and career-related insights", "methods": [2], "url": "https://exceptionalindividuals.com/candidates/neurodiversity-resources/spiky-profile/"},
+    {"name": "Spiky Minds", "type": "Workplace self-reflection", "format": "Short online questionnaire", "price": "Free", "free": true, "purpose": "Energising and draining work activities", "output": "Personal work-style profile", "methods": [1, 2], "url": "https://allmindsthrive.com/en/discover-your-spiky-profile/"},
+    {"name": "My Genius Finder", "type": "Workplace development", "format": "66 statements, approximately 10 minutes", "price": "£42 for 12 months", "priceNote": "Genius Finder's individual product page lists £42 (£35 plus VAT), whilst its FAQ refers to packages starting at £45. Confirm the current offer before purchasing.", "free": false, "purpose": "Workplace skills and development", "output": "Personalised report, strategies and action plan", "methods": [2], "url": "https://geniusfinder.com/products/individuals"},
+    {"name": "Do-IT Neurodiversity Profiler +", "type": "Trait and wellbeing screening", "format": "Modular questionnaire, approximately 60 minutes", "price": "£99 including VAT", "free": false, "purpose": "Neurodivergent traits and support needs", "output": "Individualised report and recommendations", "methods": [3], "url": "https://doitprofiler.com/personal-profilers/neurodiversity-profiler/"},
+    {"name": "Cognassist", "type": "Digital cognitive screening", "format": "Cognitive tasks, approximately 30 to 40 minutes", "price": "Institutional pricing", "free": false, "purpose": "Cognitive performance and support needs", "output": "Cognitive profile and support recommendations", "methods": [4], "url": "https://cognassist.com/platform/assess/"},
+    {"name": "Genius Within Positive Assessment", "type": "Professional cognitive assessment", "format": "Psychologist-led assessment", "price": "Quotation required", "free": false, "purpose": "Cognitive strengths and difficulties", "output": "Professional cognitive profile", "methods": [5], "url": "https://geniuswithin.org/our-services/assessments/"},
+    {"name": "Lexxic", "type": "Professional assessment services", "format": "Screening, workplace needs or diagnostic assessment", "price": "Contact provider", "free": false, "purpose": "Individual and organisational support", "output": "Report appropriate to the selected service", "methods": [3, 5, 6], "url": "https://lexxic.com/assessments"},
+    {"name": "Standardised cognitive testing", "type": "Psychometric assessment", "format": "Professionally administered cognitive tasks", "price": "Varies", "free": false, "purpose": "Measured cognitive abilities", "output": "Standardised scores and interpretation", "methods": [5], "url": null},
+    {"name": "Clinical diagnostic assessment", "type": "Diagnostic evaluation", "format": "Interviews, history and relevant assessment", "price": "Varies", "free": false, "purpose": "Investigation of a specific condition", "output": "Clinical findings and diagnosis where appropriate", "methods": [6], "url": null}
+  ]
+}
