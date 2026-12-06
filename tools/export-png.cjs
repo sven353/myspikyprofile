@@ -36,15 +36,18 @@ const css = `@font-face{font-family:Inter;src:url('${FONT}') format('woff2');fon
   }
   const dark = markSVG({ bg: C.ink, line: C.bright, size: 64, rounded: 14 }), light = markSVG({ bg: C.paper, line: C.orange, size: 64, rounded: 14 });
   fs.writeFileSync(SRC + "/assets/img/brand/myspikyprofile-mark-dark.svg", dark); fs.writeFileSync(SRC + "/assets/img/brand/myspikyprofile-mark-light.svg", light);
-  fs.writeFileSync(SRC + "/root/favicon.svg", dark);
-  await render(dark, 32, 32, SRC + "/root/favicon-32.png", 1, true);
+  const BR = SRC + "/assets/img/brand", fav = fs.readFileSync(BR + "/myspikyprofile-favicon.svg", "utf8"); // authoritative favicon master (tools/make-logos.py)
+  fs.writeFileSync(SRC + "/root/favicon.svg", fav);
+  for (const n of [16, 32, 48]) await render(fav, n, n, `${SRC}/root/favicon-${n}.png`, 1, true);
   await render(markSVG({ bg: C.ink, line: C.bright, size: 64, rounded: 0 }), 180, 180, SRC + "/root/apple-touch-icon.png");
-  await render(dark, 192, 192, SRC + "/assets/img/logo-mark-192.png", 1, true);
-  await render(dark, 512, 512, SRC + "/assets/img/logo-mark-512.png", 1, true);
-  for (const n of ["wordmark-light", "wordmark-dark", "wordmark-compact-light", "wordmark-compact-dark", "symbol-light", "symbol-dark"]) {
-    const svg = fs.readFileSync(`${SRC}/assets/img/brand/myspikyprofile-${n}.svg`, "utf8"), v = svg.match(/viewBox="(-?[\d.]+) (-?[\d.]+) ([\d.]+) ([\d.]+)"/);
-    const w = n.startsWith("symbol") ? 440 : Math.round(+v[3] * 0.2), h = Math.round(w * (+v[4]) / (+v[3]));
-    await render(svg, w, h, `${SRC}/assets/img/brand/myspikyprofile-${n}.png`, n.startsWith("symbol") ? 2 : 6, !n.endsWith("dark") || n.startsWith("symbol"));
+  await render(fav, 192, 192, SRC + "/assets/img/logo-mark-192.png", 1, true);
+  await render(fav, 512, 512, SRC + "/assets/img/logo-mark-512.png", 1, true);
+  await render(markSVG({ bg: C.ink, line: C.bright, size: 64, rounded: 0 }), 1024, 1024, BR + "/myspikyprofile-social-icon-1024.png"); // square profile icon for Pinterest, LinkedIn, Product Hunt
+  for (const n of ["wordmark-light", "wordmark-dark", "wordmark-compact-light", "wordmark-compact-dark", "symbol-light", "symbol-dark", "logo", "logo-white", "symbol"]) {
+    const svg = fs.readFileSync(`${BR}/myspikyprofile-${n}.svg`, "utf8"), v = svg.match(/viewBox="(-?[\d.]+) (-?[\d.]+) ([\d.]+) ([\d.]+)"/);
+    const sym = n.startsWith("symbol"), master = n === "logo" || n === "logo-white";
+    const w = sym ? 440 : master ? 1800 : Math.round(+v[3] * 0.2), h = Math.round(w * (+v[4]) / (+v[3]));
+    await render(svg, w, h, `${BR}/myspikyprofile-${n}.png`, sym ? 2 : master ? 2 : 6, !n.endsWith("dark") || sym);
   }
   const graph = spikyGraph({ compact: true }).replace(/fill="#62645F"/g, 'fill="#C9CBC7"').replace(/stroke="#D8D5CF"/g, 'stroke="rgba(255,255,255,.16)"').replace(/stroke="#F7F5F0"/g, `stroke="${C.ink}"`).replace(/fill="#F7F5F0"/g, `fill="${C.ink}"`).replace(/#D45B2C/g, C.bright).replace(/#858884/g, "#A7ABA8");
   const lg = logoGroup({ my: "#FFFFFF", accent: C.bright, h: 44 });

@@ -1,6 +1,6 @@
 // Stage 21 Knowledge Hub tests. Run: node tools/test-hub.mjs   (also part of npm test)
 // Builds production and preview, then checks that unapproved guides cannot reach production and that the preview is self-consistent.
-import assert from "node:assert/strict"; import fs from "node:fs"; import path from "node:path"; import { execFileSync } from "node:child_process"; import { fileURLToPath } from "node:url";
+import { externalLinks, auditExternal, isExternal } from "./external-links.mjs"; import assert from "node:assert/strict"; import fs from "node:fs"; import path from "node:path"; import { execFileSync } from "node:child_process"; import { fileURLToPath } from "node:url";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."), rd = (f) => fs.readFileSync(f, "utf8");
 const build = (env) => execFileSync("node", [ROOT + "/tools/build.mjs"], { cwd: ROOT, stdio: "pipe", env: { ...process.env, ...env } });
 const inv = JSON.parse(rd(ROOT + "/src/content/hub/guides.json")), res = JSON.parse(rd(ROOT + "/src/content/hub/resources.json"));
@@ -150,6 +150,35 @@ t("GUIDE-02: all providers in one data-driven table, no inline script or style (
     assert.ok(!/<text[^>]*>0[1-6]<\/text>/.test(rd(ROOT + `/public/downloads/${m.slug}.svg`)), "no numerals in Figure 01");
     const nt = rd(ROOT + "/netlify.toml"); for (const sl of [m.slug, o.slug]) for (const e of ["png", "svg"]) assert.ok(nt.includes(`for = "/downloads/${sl}.${e}"`), "noindex header " + sl + "." + e);
     assert.ok(!rd(ROOT + "/public/sitemap.xml").includes(m.slug) && !rd(ROOT + "/public/sitemap.xml").includes("tests-compared"), "GUIDE-02 and its images stay out of the sitemap");
+  });
+  t("Stage 28 link policy: external links open in a new tab, internal links do not, downloads and anchors untouched, no JavaScript needed", () => {
+    const x = externalLinks('<p><a href="https://neurodisruptors.com/">N</a> <a href="https://mulfinger.com/" rel="noopener noreferrer author">M</a> <a href="https://www.kuma.partners/">K</a> <a href="https://doi.org/10.1/x">D</a> <a href="/about/">A</a> <a href="#refs">R</a> <a href="mailto:a@b.c">E</a> <a href="/downloads/f.svg" download>S</a> <a href="https://example.org/f.pdf" download>P</a> <a href="https://myspikyprofile.com/faq/">own</a></p><table><tr><td><a href="https://x.org/">T</a></td></tr></table><footer><a href="https://y.org/">F</a></footer>');
+    for (const h of ["neurodisruptors.com", "mulfinger.com", "kuma.partners", "doi.org", "x.org", "y.org"]) assert.ok(new RegExp(`<a href="https://[^"]*${h.replace(".", "\\.")}[^"]*"[^>]*target="_blank"[^>]*rel="[^"]*noopener`).test(x) || new RegExp(`<a[^>]*href="https://[^"]*${h.replace(".", "\\.")}[^"]*"[^>]*target="_blank"`).test(x), h);
+    assert.ok(/rel="noopener noreferrer author"/.test(x), "existing rel tokens kept"); assert.ok(!/nofollow|sponsored/.test(x), "no nofollow or sponsored added");
+    for (const keep of ['<a href="/about/">A</a>', '<a href="#refs">R</a>', '<a href="mailto:a@b.c">E</a>', '<a href="/downloads/f.svg" download>S</a>', '<a href="https://example.org/f.pdf" download>P</a>', '<a href="https://myspikyprofile.com/faq/">own</a>']) assert.ok(x.includes(keep), "unchanged: " + keep);
+    assert.ok(/<td><a [^>]*>T<span class="visually-hidden"> \(opens in a new tab\)<\/span><\/a>/.test(x), "no icon in tables, accessible note kept"); assert.ok(/F<span class="visually-hidden">/.test(x) && !/F<svg/.test(x), "no icon in the footer");
+    assert.ok(/N<svg class="ext-ico"[^>]*>[\s\S]*?<span class="visually-hidden"> \(opens in a new tab\)/.test(x), "icon and note in running text"); assert.equal(externalLinks(x), x, "idempotent"); assert.deepEqual(auditExternal(x), []);
+    assert.ok(isExternal("https://neurodisruptors.com/") && isExternal("https://www.kuma.partners/") && !isExternal("https://myspikyprofile.com/a") && !isExternal("https://www.myspikyprofile.com/a") && !isExternal("/a"));
+    let n = 0; const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(d + "/" + e.name) : [d + "/" + e.name]);
+    for (const f of walk(ROOT + "/public").filter((f) => f.endsWith(".html"))) { const h = rd(f); assert.deepEqual(auditExternal(h), [], f); for (const m of h.matchAll(/<a\b[^>]*>/g)) { const hr = (/ href="([^"]*)"/.exec(m[0]) || [])[1]; if (hr && isExternal(hr)) { n++; assert.ok(/ target="_blank"/.test(m[0]) && /rel="[^"]*noopener/.test(m[0]), hr); } else if (hr && /^(\/|#|mailto:)/.test(hr)) assert.ok(!/ target="_blank"/.test(m[0]), "internal in same tab " + hr); } }
+    assert.ok(n > 200, "external links audited: " + n);
+    const g2 = rd(ROOT + "/public/guides/spiky-profile-tests-compared/index.html"); assert.ok(/<table id="prov-table"[\s\S]*?<\/table>/.exec(g2)[0].match(/target="_blank"/g).length >= 9, "provider table links open in a new tab"); assert.ok(/doi\.org[^>]*target="_blank"/.test(g2), "DOI links open in a new tab");
+    assert.ok(!/<script[^>]*>[^<]*target\s*=\s*["']_blank/.test(g2), "policy does not depend on a script");
+  });
+  t("Stage 30 brand: six-node vertical symbol, one master, no old W symbol, assets and references exist", () => {
+    const L = JSON.parse(fs.readFileSync(ROOT + "/tools/logo-data.mjs", "utf8").replace(/^[^{]*/, "").replace(/;\s*$/, ""));
+    assert.equal(L.nodes.length, 6); const left = L.nodes.filter(([x]) => x < L.ref.x), right = L.nodes.filter(([x]) => x > L.ref.x);
+    assert.equal(left.length, 3); assert.equal(right.length, 3); assert.ok(new Set(L.nodes.map(([x]) => Math.abs(x - L.ref.x))).size === 6, "distances from the reference line are unequal");
+    const B = ROOT + "/src/assets/img/brand/myspikyprofile-";
+    for (const n of ["logo", "logo-white", "symbol", "favicon"]) { const v = fs.readFileSync(B + n + ".svg", "utf8"); assert.ok(!/<image\b/.test(v) && !/data:image/.test(v), n + " is vector, not an embedded raster"); assert.ok(/<circle/.test(v)); }
+    for (const n of ["logo", "logo-white", "symbol"]) assert.ok(fs.existsSync(B + n + ".png"), n + ".png");
+    assert.ok(fs.readFileSync(B + "logo.png").readUInt32BE(16) >= 3000, "horizontal master PNG is at least 3000 px wide");
+    assert.ok(fs.readFileSync(B + "social-icon-1024.png").readUInt32BE(16) === 1024);
+    for (const f of ["favicon.svg", "favicon-16.png", "favicon-32.png", "favicon-48.png", "apple-touch-icon.png"]) assert.ok(fs.existsSync(ROOT + "/src/root/" + f), f);
+    const home = rd(ROOT + "/public/index.html"); assert.ok(/class="lg-ref"/.test(home) && (home.match(/<circle cx=/g) || []).length >= 6, "header wordmark carries the six-node symbol and reference line");
+    for (const r of ["/favicon-16.png", "/favicon-32.png", "/favicon-48.png", "/apple-touch-icon.png", "/assets/img/logo-mark-512.png"]) assert.ok(fs.existsSync(ROOT + "/public" + r), r + " is published");
+    assert.ok(/"logo":\s*"https:\/\/myspikyprofile\.com\/assets\/img\/logo-mark-512\.png"/.test(home), "Organization logo URL unchanged");
+    assert.ok(!/12\.0,21\.0 22\.0,45\.1/.test(fs.readFileSync(ROOT + "/public/favicon.svg", "utf8")), "old W favicon geometry is gone");
   });
 }
 console.log(n + " hub tests passed");

@@ -42,7 +42,8 @@ import * as P from "./profile.mjs";
 import { createHub } from "./hub.mjs";
 import { SPECS as HSPECS, exportHub, hubCsv, hubJson } from "./figure-specs.mjs";
 import { createHubFigures } from "./hub-figures.mjs";
-const logoSymbol = () => `<g class="lg-sym"><polyline points="${LOGO.nodes.map(([x, y]) => x + "," + y).join(" ")}" fill="none" stroke-width="${LOGO.sw}" stroke-linejoin="round" stroke-linecap="round"/>${LOGO.nodes.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="${LOGO.r}"/>`).join("")}</g>`;
+import { externalLinks, auditExternal } from "./external-links.mjs";
+const logoSymbol = () => `<g class="lg-sym"><line class="lg-ref" x1="${LOGO.ref.x}" x2="${LOGO.ref.x}" y1="${LOGO.ref.y1}" y2="${LOGO.ref.y2}" stroke-width="${LOGO.ref.sw}" stroke-dasharray="${LOGO.ref.dash}" stroke-opacity=".75"/><polyline points="${LOGO.nodes.map(([x, y]) => x + "," + y).join(" ")}" fill="none" stroke-width="${LOGO.sw}" stroke-linejoin="round" stroke-linecap="round"/>${LOGO.nodes.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="${LOGO.r}"/>`).join("")}</g>`;
 const wordmark = (cls = "") => `<svg class="logo ${cls}" viewBox="-8 -4 ${Math.round(LOGO.width) + 16} ${LOGO.height + 8}" aria-hidden="true" focusable="false">${logoSymbol()}<path class="lg-a" d="${LOGO.paths.my}"/><path class="lg-b" d="${LOGO.paths.spiky}"/><path class="lg-a" d="${LOGO.paths.profile}"/></svg>`;
 const extIcon = `<svg class="ext-ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4 2h6v6M10 2 3 9" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>`;
 function ext(key, text, cls = "") {
@@ -638,7 +639,9 @@ ${meta.noindex ? `<meta name="robots" content="noindex, follow">${meta.live ? `\
 <meta name="theme-color" content="#222625">
 <meta name="p:domain_verify" content="4f8c6cba3740c12141b1fcd81f0eccc5"/>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-16.png" sizes="16x16" type="image/png">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
@@ -693,7 +696,7 @@ for (const [dir, f] of pageFiles) {
   // Stage 8: every primary call to action goes straight to the Neurodisruptors application while discovery is public.
   // /discover/ stays as the educational landing page, linked from the footer and from text links.
   const direct = (t) => CFG.discovery.status !== "public" || meta.path === "/discover/" ? t : t.replace(/<a class="(btn[^"]*)" href="\/discover\/">([^<]*)<\/a>/g, (_, c, l) => `<a class="${c}" href="${esc(CFG.discovery.url)}" rel="noopener">${l}${extIcon}<span class="visually-hidden"> (continues on ${esc(CFG.discovery.host)})</span></a>`);
-  const html = direct(`${head(meta)}\n<body class="page-${meta.bodyClass || "default"}${meta.ui === "editorial" ? " ed" + (meta.calm ? " ed-calm" : "") : ""}">\n${header(meta.nav)}\n<main id="main" tabindex="-1">\n${crumbs(meta)}\n${body}\n</main>\n${footer()}\n${body.includes("data-wave") ? `<script src="/assets/js/spiky-charts.js?v=${V}"></script>\n` : ""}${body.includes("data-views") ? `<script src="/assets/js/spiky-views.js?v=${V}" defer></script>\n` : ""}</body>\n</html>\n`);
+  const html = externalLinks(direct(`${head(meta)}\n<body class="page-${meta.bodyClass || "default"}${meta.ui === "editorial" ? " ed" + (meta.calm ? " ed-calm" : "") : ""}">\n${header(meta.nav)}\n<main id="main" tabindex="-1">\n${crumbs(meta)}\n${body}\n</main>\n${footer()}\n${body.includes("data-wave") ? `<script src="/assets/js/spiky-charts.js?v=${V}"></script>\n` : ""}${body.includes("data-views") ? `<script src="/assets/js/spiky-views.js?v=${V}" defer></script>\n` : ""}</body>\n</html>\n`));
   const dest = meta.path === "/404" ? OUT + "/404.html" : OUT + meta.path + "index.html";
   fs.mkdirSync(path.dirname(dest), { recursive: true }); fs.writeFileSync(dest, html);
   if (uid0 !== null) G.uidSwap(uid0);
@@ -713,6 +716,7 @@ for (const p of pages) {
   FORBIDDEN.forEach((re) => { const x = text.match(re); if (x) warn(`${rel}: forbidden text "${x[0]}"`); });
   const h1 = (h.match(/<h1[\s>]/g) || []).length; if (h1 !== 1) warn(`${rel}: ${h1} h1 elements`);
   if (titles.has(p.meta.title)) warn(`${rel}: duplicate title`); titles.set(p.meta.title, rel);
+  for (const bad of auditExternal(h)) warn(`${rel}: link policy: ${bad}`);
   if (descs.has(p.meta.description)) warn(`${rel}: duplicate description`); descs.set(p.meta.description, rel);
   if ((!p.meta.noindex || p.meta.live) && (p.meta.description.length < 70 || p.meta.description.length > 170)) warn(`${rel}: description length ${p.meta.description.length}`);
   if (CFG.discovery.status === "public" && p.meta.path !== "/discover/" && /<a class="btn[^"]*" href="\/discover\/"/.test(h)) warn(`${rel}: a primary button still points to /discover/ instead of the application`);
