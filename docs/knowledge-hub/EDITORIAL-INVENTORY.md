@@ -2,9 +2,9 @@
 
 Generated from src/content/hub/guides.json and resources.json. Do not edit by hand.
 
-## GUIDE-01 The Complete Guide to Spiky Profiles
+## GUIDE-01 What Is a Spiky Profile?
 
-Route /guides/complete-guide-to-spiky-profiles/. Category foundations. Status review.
+Route /guides/complete-guide-to-spiky-profiles/. Category foundations. Status published.
 
 Primary intent: What is a spiky profile? (broad, complete overview)
 
@@ -28,7 +28,7 @@ Proposed visuals:
 - Diagram: capability, effort, energy and environment
 - Contents map of the hub
 
-Related guides: GUIDE-03, GUIDE-13, GUIDE-14, GUIDE-04. Resources: RES-01.
+Related guides: GUIDE-13, GUIDE-03, GUIDE-04, GUIDE-14. Resources: RES-01.
 
 Author input needed:
 - Confirm the preferred definition wording

@@ -29,3 +29,12 @@ netlify.toml sets the deploy-preview and branch-deploy contexts to this command 
 ## Checks before any publication
 
 node tools/build.mjs, npm test, node spiky-docs/checks/predeploy.mjs where present, and a review of the preview in a browser.
+
+## Stage 24: editions, indexing and Coming soon
+GUIDE-01 has two editions in guides.json (editions array). Each has its own status and indexing value.
+- status published: the page is built, linked from the hub and related guides, and the Coming soon label is removed.
+- indexing noindex (current): the page is live with a self-referencing canonical and noindex, follow. It is not in the sitemap and has no Article or BreadcrumbList JSON-LD.
+- indexing index: change the value to "index" for that edition and rebuild. The page gains index, follow, Article and BreadcrumbList JSON-LD and a sitemap entry.
+- Hub landing page: site.config.json guides.indexing, same values.
+- Every guide that is not published appears only as a title with the words Coming soon, as plain text. No page, link, sitemap entry or structured data exists for it, and its URL returns 404.
+- Publishing another guide needs only status "published" in guides.json.

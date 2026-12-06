@@ -117,3 +117,5 @@
   // A direct link to a question that the filter is hiding clears the filter first.
   window.addEventListener("hashchange", function () { var t = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t && t.closest && (t.closest(".faq-q[hidden]") || t.closest("[data-faq-chapter][hidden]"))) { input.value = ""; run(); } });
 })();
+// Stage 24: on narrow screens the guide contents start collapsed so the first explanation comes first. Without JavaScript they stay open.
+(function () { var t = document.querySelector(".g-toc-d"); if (t && window.matchMedia && window.matchMedia("(max-width: 63.99rem)").matches) t.removeAttribute("open"); })();

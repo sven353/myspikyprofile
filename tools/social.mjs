@@ -58,6 +58,12 @@ function heroCard({ bg, dark = false, head, size = 56, width = 20, y0 = 186, sup
 }
 
 export const CARDS = [
+  { slug: "guide-essential", path: "/guides/complete-guide-to-spiky-profiles/", alt: "A warm paper card with an illustrative uneven line and the headline: What is a Spiky Profile? The essential guide.",
+    svg: () => card({ bg: T.paper, head: "What is a Spiky Profile?", width: 16, size: 64, sub: "The essential guide. Illustrative profile shown.",
+      art: graph({ vals: SPIKY, cmp: EVEN, x: 640, y: 190, w: 500 }) }) },
+  { slug: "guide-scientific", path: "/guides/spiky-profile-scientific-evidence/", alt: "A dark card with two illustrative lines that share an average but differ in shape and the headline: Scientific evidence and the limits of assessment.",
+    svg: () => card({ bg: T.ink, dark: true, fg: "#fff", head: "Scientific evidence and the limits of assessment", width: 19, size: 52, sub: "A critical narrative review",
+      art: graph({ vals: [7, 1, 6, 2, 7, 2, 6, 1], cmp: [4, 4, 5, 3, 4, 5, 3, 4], dark: true, x: 660, y: 190, w: 500 }).replace(/#A7ABA8/g, T.sage) }) },
   { slug: "research", path: "/research/", alt: "A dark card with an orange and a sage line that share the same average but have different shapes, and the headline: Same average. Different patterns. The science behind Spiky Profiles.",
     svg: () => card({ bg: T.ink, dark: true, fg: "#fff", head: "Same average. Different patterns.", width: 17, size: 62, sub: "The science behind Spiky Profiles",
       art: graph({ vals: [7, 1, 6, 2, 7, 2, 6, 1], cmp: [4, 4, 5, 3, 4, 5, 3, 4], dark: true, x: 640, y: 190, w: 520 }).replace(/#A7ABA8/g, T.sage) }) },

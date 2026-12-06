@@ -39,3 +39,20 @@ Twenty further candidate sources were identified for a second pass (keys: SHENHA
 
 ## Preview protection
 Netlify reports no password protection and no SSO on the project, so deploy previews would be public. Preview contexts were removed from netlify.toml. Drafts can be viewed only through the local preview build (GUIDES_PREVIEW=1 node tools/build.mjs). A noindex tag is not access control.
+
+## Stage 24 corrections log and open gaps
+Corrections applied to the master texts (original, correction, source):
+1. Scientific review section 4: "adults without identified neurological or psychiatric conditions" changed to "adults without significant health problems". Source: Schretlen, Munro, Anthony and Pearlson (2003), abstract, PMID 14632245.
+2. Schretlen reference: "et al." replaced by the full author list. Source: same record.
+3. Miyake reference: "et al." in the essential guide replaced by the full author list and subtitle. Source: doi 10.1006/cogp.1999.0734.
+4. Carroll reference: the abbreviated title replaced by the full title, authors and pages from the register. Source: Aston University open-access record.
+5. NAGC: the single generic reference replaced by two documents, NAGC-2019 (definition of giftedness) and NAGC-2E (twice-exceptional position statement).
+6. Dr and Dr. normalised to the site style "Dr.". Page ranges follow the register style.
+Open verification gaps:
+- Grant (2009) and Doyle (2017), the chapters Doyle (2020) cites for the term, have not been read. The origin of the term is stated as not established.
+- NAGC-2E has no publication year in the register.
+- The canonical destinations of neurodisruptors.com, mulfinger.com and kuma.partners could not be fetched. The links use the URLs in site.config.json. Owner to confirm.
+- The "attention regulation" wording in the master has no primary source in the register.
+- No Gemini dossier was supplied.
+- Published and updated dates are set to 2026-12-06. Adjust if the upload happens later.
+- Only Chromium was tested. Firefox and WebKit were not available.

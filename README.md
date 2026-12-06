@@ -729,3 +729,6 @@ Tests: `npm test` runs tools/test-hub.mjs, which checks the inventory, that prod
 - Publishing one guide: set its status to published in src/content/hub/guides.json, add published and reviewed dates to its meta block, and set guides.status to public in site.config.json when the first guide is ready. Run node tools/build.mjs and npm test. Do not publish a guide whose status is review without the author's approval.
 - Sources: add a source to src/content/hub/source-register.json only after checking it against its primary page, then add it to references.json. Never cite an unverified entry. Run node tools/hub-docs.mjs to refresh the readable register.
 - GUIDE-01 review pack: docs/knowledge-hub/guide-01/.
+
+## Stage 24: Knowledge Hub launch
+Hub and two GUIDE-01 editions are published but noindex. To allow indexing set the edition's `indexing` to `index` in src/content/hub/guides.json (landing page: site.config.json guides.indexing). The 14 other guides show Coming soon as plain text until their status is `published`. See docs/knowledge-hub/WORKFLOW.md. Nothing is deployed by Claude.

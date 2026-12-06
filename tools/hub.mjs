@@ -30,9 +30,15 @@ export function createHub(ctx) {
   const GD = read("guides.json"), RD = read("resources.json"), GUIDES = GD.guides, RES = RD.resources, STATUSES = GD.statuses;
   const byId = Object.fromEntries(GUIDES.map((g) => [g.id, g])), resById = Object.fromEntries(RES.map((r) => [r.id, r]));
   const hubOn = CFG.guides?.status === "public" || preview;
+  // Stage 24: a guide can have editions (GUIDE-01 has an essential and a scientific edition). Each edition is one public page with its own
+  // status and indexing value. ENTRIES lists every page-sized unit; a guide without editions is one entry. Keys: "GUIDE-01", "GUIDE-01:scientific".
+  const ENTRIES = GUIDES.flatMap((g) => g.editions ? g.editions.map((e, i) => ({ ...g, ...e, key: i ? `${g.id}:${e.key}` : g.id, edKey: e.key, guide: g })) : [{ ...g, key: g.id, guide: g }]);
+  const byKey = Object.fromEntries(ENTRIES.map((e) => [e.key, e]));
   const published = (g) => g.status === "published";
+  const entryFor = (meta) => ENTRIES.find((e) => e.id === meta.guideId && (e.edKey || null) === (meta.edition || (e.guide.editions ? "essential" : null)));
+  const indexable = (e) => e && e.indexing === "index";
   const STATE_LABEL = { planned: "In preparation", drafting: "In preparation", review: "In review", approved: "Approved", published: "Published" };
-  const chip = (g) => `<span class="hub-chip hub-chip--${published(g) ? "live" : "soon"}">${STATE_LABEL[g.status]}</span>`;
+  const chip = (g) => published(g) ? `<span class="hub-chip hub-chip--live">${g.label || "Published"}</span>` : `<span class="hub-chip hub-chip--soon">${preview ? STATE_LABEL[g.status] : "Coming soon"}</span>`;
   const internal = (g) => (g.existingOverlap || []).filter((o) => EXISTING[o.route] && (o.degree === "high" || o.degree === "medium"))[0];
   const num = (g) => g.id.replace("GUIDE-", "");
 
@@ -41,23 +47,23 @@ export function createHub(ctx) {
 
   // ---------- question navigation ----------
   const questions = () => {
+    const [ess, sci] = [byKey["GUIDE-01"], byKey["GUIDE-01:scientific"]];
     const rows = [
-      ["01", "What is a Spiky Profile?", "The concept, in plain language.", "/what-is-a-spiky-profile/", null],
-      ["02", "Which test should I use?", "Compare the approaches. Guide in preparation.", "#guide-02", "soon"],
-      ["03", "What might mine look like?", "Three fictional examples, linear and radar.", "#examples", null],
-    ];
-    if (!preview) { const g1 = byId["GUIDE-01"], g2 = byId["GUIDE-02"]; if (published(g1)) { rows[0][3] = g1.route; rows[0][2] = "The complete guide, from definition to your own profile."; } if (published(g2)) { rows[1][3] = g2.route; rows[1][2] = "Compare the approaches."; } else rows.splice(1, 1); }
-    return `<ol class="hub-qs">${rows.map(([n, t, d, h, s]) => `<li><a href="${h}"><span class="hub-q-n" aria-hidden="true">${n}</span><span class="hub-q-b"><span class="hub-q-t">${t}</span><span class="hub-q-d">${d}</span></span><span class="hub-q-a" aria-hidden="true">→</span></a></li>`).join("")}</ol>`;
+      ["01", "What is a Spiky Profile?", "The essential guide, in everyday language.", published(ess) ? ess.route : null],
+      ["02", "What does the research say?", "The scientific evidence review, with its limits.", published(sci) ? sci.route : null],
+      ["03", "What might mine look like?", "Three fictional examples, linear and radar.", "#examples"],
+    ].filter((r) => r[3]);
+    return `<ol class="hub-qs">${rows.map(([n, t, d, h]) => `<li><a href="${h}"><span class="hub-q-n" aria-hidden="true">${n}</span><span class="hub-q-b"><span class="hub-q-t">${t}</span><span class="hub-q-d">${d}</span></span><span class="hub-q-a" aria-hidden="true">→</span></a></li>`).join("")}</ol>`;
   };
 
-  // ---------- featured foundational guide ----------
+  // ---------- featured foundational guide: both editions ----------
   const featured = () => {
-    const g = byId["GUIDE-01"], ex = internal(g), toc = `<div class="hub-feat-toc"><p class="hub-feat-toc-h" id="feat-toc-h">${published(g) ? "What it covers" : "What it will cover"}</p><ol aria-labelledby="feat-toc-h">${g.outline.map((o) => `<li>${esc(o)}</li>`).join("")}</ol></div>`;
-    const lead = `<p class="hub-feat-lead">One structured route from the first definition to your own profile, with a link onward to every other guide.</p>`;
-    const act = published(g)
-      ? `<p class="hub-feat-now"><a class="btn btn-primary" href="${g.route}">Read the complete guide</a></p>`
-      : `<p class="hub-feat-state">${chip(g)} <span>Guide ${num(g)} of ${GUIDES.length}. Not yet published.</span></p>
-<p class="hub-feat-now">Available now: <a href="${ex.route}">${esc(EXISTING[ex.route])}</a>, the short explainer.${preview ? ` <a href="/guides/preview-article/">See the article template</a> (preview only).` : ""}</p>`;
+    const g = byId["GUIDE-01"], eds = ENTRIES.filter((e) => e.id === "GUIDE-01"), live = eds.filter(published);
+    const toc = `<div class="hub-feat-toc"><p class="hub-feat-toc-h" id="feat-toc-h">Two editions of one guide</p><ol aria-labelledby="feat-toc-h">${eds.map((e) => `<li>${published(e) ? `<a href="${e.route}"><span class="hub-feat-ed">${esc(e.label)}</span> <span class="hub-feat-sum">${esc(e.summary)}</span></a>` : `<span class="hub-feat-ed">${esc(e.label)}</span> <span class="hub-soon">Coming soon</span>`}</li>`).join("")}</ol></div>`;
+    const lead = `<p class="hub-feat-lead">Start with the essential guide for everyday understanding, or read the scientific evidence review for the research and the limits of assessment.</p>`;
+    const act = live.length
+      ? `<p class="hub-feat-now">${live.map((e, i) => `<a class="btn ${i ? "btn-light" : "btn-primary"}" href="${e.route}">${esc(e.label === "Essential guide" ? "Read the essential guide" : "Read the scientific review")}</a>`).join(" ")}</p>`
+      : `<p class="hub-feat-state"><span class="hub-soon">Coming soon</span></p>`;
     return `<div class="hub-feat-grid"><div class="hub-feat-copy"><p class="ed-label">Start here</p><h2 id="feat-h">${esc(g.title)}</h2>
 ${lead}
 ${act}</div>
@@ -93,9 +99,15 @@ ${EXAMPLES.map((e, i) => `<div class="hub-ex-panel" role="tabpanel" id="hex-${e.
   };
 
   // ---------- guide lists by theme ----------
-  const list = (cat) => `<ol class="hub-gl">${GUIDES.filter((g) => g.category === cat && (preview || published(g))).map((g) => {
+  // Production shows the complete planned inventory. A published page is a link. Every other guide is its title and the words Coming soon:
+  // no link, no anchor, no intent text and no button. The preview keeps the editorial status, intent and the existing page it points to.
+  const list = (cat) => `<ol class="hub-gl">${ENTRIES.filter((g) => g.category === cat).map((g) => {
+    const n = g.id.replace("GUIDE-", ""), id = g.edKey && g.key !== g.id ? `guide-${n}-${g.edKey}` : `guide-${n}`;
+    if (!preview) return published(g)
+      ? `<li id="${id}"><span class="hub-g-n" aria-hidden="true">${n}</span><div class="hub-g-b"><h3 class="hub-g-t"><a href="${g.route}">${esc(g.title)}</a></h3>${g.summary ? `<p class="hub-g-i">${esc(g.summary)}</p>` : ""}<p class="hub-g-s">${chip(g)}</p></div></li>`
+      : `<li id="${id}" class="is-soon"><span class="hub-g-n" aria-hidden="true">${n}</span><div class="hub-g-b"><h3 class="hub-g-t">${esc(g.title)} <span class="hub-soon">Coming soon</span></h3></div></li>`;
     const ex = internal(g);
-    return `<li id="guide-${num(g)}"><span class="hub-g-n" aria-hidden="true">${num(g)}</span><div class="hub-g-b"><h3 class="hub-g-t">${published(g) ? `<a href="${g.route}">${esc(g.title)}</a>` : esc(g.title)}</h3><p class="hub-g-i">${esc(g.primaryIntent)}</p><p class="hub-g-s">${chip(g)}${ex && !published(g) ? ` <span class="hub-g-now">Meanwhile: <a href="${ex.route}">${esc(EXISTING[ex.route])}</a></span>` : ""}</p></div></li>`;
+    return `<li id="${id}"><span class="hub-g-n" aria-hidden="true">${n}</span><div class="hub-g-b"><h3 class="hub-g-t">${published(g) ? `<a href="${g.route}">${esc(g.title)}</a>` : esc(g.title)}</h3><p class="hub-g-i">${esc(g.summary || g.primaryIntent)}</p><p class="hub-g-s">${chip(g)}${ex && !published(g) ? ` <span class="hub-g-now">Meanwhile: <a href="${ex.route}">${esc(EXISTING[ex.route])}</a></span>` : ""}</p></div></li>`;
   }).join("")}</ol>`;
   const catHead = (cat) => `<div class="hub-cat-head"><p class="ed-label">${CAT[cat].label}</p><p class="hub-cat-lead">${esc(CAT[cat].lead)}</p></div>`;
 
@@ -112,39 +124,42 @@ ${EXAMPLES.map((e, i) => `<div class="hub-ex-panel" role="tabpanel" id="hex-${e.
   // ---------- article shell ----------
   const slugify = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   function shell(meta, body, refsHtml) {
-    const g = meta.guideId && byId[meta.guideId], cat = CAT[meta.category || (g && g.category)] || CAT.foundations;
+    const me = entryFor(meta), g = me && me.guide, cat = CAT[meta.category || (g && g.category)] || CAT.foundations;
     const text = body.replace(/<[^>]+>/g, " "), words = text.split(/\s+/).filter(Boolean).length, mins = Math.max(1, Math.round(words / 220));
     const toc = []; body = body.replace(/<h2>([\s\S]*?)<\/h2>/g, (_, t) => { const id = slugify(t.replace(/<[^>]+>/g, "")); toc.push([id, t]); return `<h2 id="${id}">${t}</h2>`; });
     const url = SITE + meta.path, cite = `Mulfinger, S. (${(meta.published || "2026").slice(0, 4)}). ${meta.headline || meta.title}. My Spiky Profile. ${url}`;
-    // Stage 23.1: progressive publication. In a production build a link to a guide that is not published becomes plain text and the guide
-    // is left out of related guides. The preview keeps the complete editorial linking plan. Links appear on their own once the target is published.
-    if (!preview) body = body.replace(/<a href="(\/guides\/[a-z0-9-]+\/)(?:#[^"]*)?"[^>]*>([\s\S]*?)<\/a>/g, (m, h, t) => { const tg = GUIDES.find((x) => x.route === h); return tg && !published(tg) ? t : m; });
-    const rel = (meta.related || []).map((id) => byId[id]).filter(Boolean).filter((r) => preview || published(r)), rs = (meta.resources || []).map((id) => resById[id]).filter(Boolean);
-    const pub = meta.published ? `Published <time datetime="${meta.published}">${meta.published}</time>` : "Not published", rev = meta.reviewed ? `Reviewed <time datetime="${meta.reviewed}">${meta.reviewed}</time>` : "Not yet reviewed";
+    // Progressive publication. In a production build a link in the text to a page that is not published becomes plain text. The preview keeps the
+    // complete editorial linking plan. Links appear on their own once the target is published.
+    if (!preview) body = body.replace(/<a href="(\/guides\/[a-z0-9-]+\/)(?:#[^"]*)?"[^>]*>([\s\S]*?)<\/a>/g, (m, h, t) => { const tg = ENTRIES.find((x) => x.route === h); return tg && !published(tg) ? t : m; });
+    // Related guides: a published page is a link. In production every other guide is shown as its title and the words Coming soon, never as a link.
+    const rel = (meta.related || []).map((k) => byKey[k]).filter(Boolean), rs = (meta.resources || []).map((id) => resById[id]).filter(Boolean);
+    const relLi = (r) => published(r) ? `<li><a href="${r.route}">${esc(r.title)}</a></li>` : `<li>${esc(r.title)} <span class="hub-soon">${preview ? STATE_LABEL[r.status] : "Coming soon"}</span></li>`;
+    const pub = meta.published ? `Published <time datetime="${meta.published}">${meta.published}</time>` : "Not published", rev = meta.reviewed ? `Reviewed <time datetime="${meta.reviewed}">${meta.reviewed}</time>` : "Editorial review in progress";
+    // Reader choice: two crawlable links, the current edition identified for everyone, not by colour alone.
+    const eds = g && g.editions ? ENTRIES.filter((e) => e.id === g.id) : [];
+    const choice = eds.length > 1 ? `<nav class="g-ed" aria-labelledby="g-ed-h"><p class="g-ed-h" id="g-ed-h">Two editions of this guide</p><ul class="g-ed-l">${eds.map((e) => { const cur = e.key === me.key; return `<li${cur ? ' class="is-current"' : ""}>${published(e) ? `<a href="${e.route}"${cur ? ' aria-current="page"' : ""}>${esc(e.label)}${cur ? '<span class="g-ed-now"> (you are here)</span>' : ""}</a>` : `<span>${esc(e.label)} <span class="hub-soon">Coming soon</span></span>`}</li>`; }).join("")}</ul><p class="g-ed-d">The essential guide focuses on everyday understanding. The scientific evidence review examines research and assessment limitations.</p></nav>` : "";
     return `<article class="g-article" aria-labelledby="g-h">
 <header class="g-head"><div class="wrap g-head-in"><p class="ed-label">${cat.label}</p><h1 id="g-h">${esc(meta.headline || meta.title)}</h1><p class="g-sub">${esc(meta.subtitle || "")}</p>
-<p class="g-by"><span>By <a href="/about/">Dr. Sven Mulfinger</a></span><span>${pub}</span><span>${rev}</span><span>${mins} min read</span></p>${meta.heroFigure ? `<div class="g-hero">${meta.heroFigure}</div>` : ""}</div></header>
-<div class="wrap g-layout"><nav class="g-toc" aria-labelledby="g-toc-h"><h2 id="g-toc-h" class="g-toc-h">In this guide</h2><ol>${toc.map(([id, t]) => `<li><a href="#${id}">${t}</a></li>`).join("")}<li><a href="#references">References</a></li></ol></nav>
+<p class="g-by"><span>By <a href="/about/">Dr. Sven Mulfinger</a></span><span>${pub}</span><span>${rev}</span><span>${mins} min read</span></p>${choice}${meta.heroFigure ? `<div class="g-hero">${meta.heroFigure}</div>` : ""}</div></header>
+<div class="wrap g-layout"><nav class="g-toc" aria-labelledby="g-toc-h"><details class="g-toc-d" open><summary id="g-toc-h" class="g-toc-h">In this guide</summary><ol>${toc.map(([id, t]) => `<li><a href="#${id}">${t}</a></li>`).join("")}<li><a href="#references">${esc(meta.refsHeading || "References")}</a></li></ol></details></nav>
 <div class="g-body prose">${body}</div></div>
 <div class="wrap g-after">
-<section class="g-refs" id="references" aria-labelledby="refs-h"><h2 id="refs-h">References</h2>${refsHtml}<p class="small">${esc(meta.evidenceNote || "Published research, the author's professional observations and the author's own conceptual framework are labelled separately in the text.")}</p></section>
-${rel.length ? `<section class="g-rel" aria-labelledby="rel-h"><h2 id="rel-h">Related guides</h2><ul>${rel.map((r) => `<li>${published(r) ? `<a href="${r.route}">${esc(r.title)}</a>` : esc(r.title)} ${chip(r)}</li>`).join("")}</ul></section>` : ""}
+<section class="g-refs" id="references" aria-labelledby="refs-h"><h2 id="refs-h">${esc(meta.refsHeading || "References")}</h2>${refsHtml}<p class="small">${esc(meta.evidenceNote || "Published research and the author's own conceptual framework are labelled separately in the text.")}</p></section>
+${rel.length ? `<section class="g-rel" aria-labelledby="rel-h"><h2 id="rel-h">Related guides</h2><ul>${rel.map(relLi).join("")}</ul></section>` : ""}
 ${rs.length ? `<section class="g-res" aria-labelledby="gres-h"><h2 id="gres-h">Free resources to keep</h2><ul class="hub-shelf hub-shelf--s">${rs.map(resourceCard).join("")}</ul></section>` : ""}
 <section class="g-cite" aria-labelledby="cite-h"><h2 id="cite-h">Cite and share</h2><p class="cite-text">${esc(cite)}</p><button type="button" class="cite-copy" hidden>Copy citation</button>
 ${shareBlock({ url, title: meta.headline || meta.title, text: `${meta.headline || meta.title}. A guide from My Spiky Profile:`, pin: `${SITE}${meta.pinImage || "/assets/img/og-image.png"}` })}</section>
-<section class="g-cta" aria-labelledby="gcta-h"><h2 id="gcta-h">Curious about your own pattern?</h2><p>A Spiky Profile is a personal self-reflection, free and without an email address. It is not a clinical assessment.</p><p><a class="btn btn-primary btn-lg" href="/discover/">Discover my Spiky Profile</a></p></section>
+${meta.noCta ? "" : `<section class="g-cta" aria-labelledby="gcta-h"><h2 id="gcta-h">Curious about your own pattern?</h2><p>A Spiky Profile is a personal self-reflection, free and without an email address. It is not a clinical assessment.</p><p><a class="btn btn-primary btn-lg" href="/discover/">Discover my Spiky Profile</a></p></section>`}
 </div></article>`;
   }
 
-  // Stage 23.1: the public landing page shows only what exists. Sections with no published guide and the resource shelf (no files exist yet) are removed. Previews keep everything.
+  // The public landing page shows the complete planned inventory. Only the resource shelf is removed while no resource file exists. Previews keep everything.
   const landing = (html) => {
     if (preview) return html;
-    const anyIn = (c) => GUIDES.some((g) => g.category === c && published(g));
     const drop = (h, id) => h.replace(new RegExp(`<section[^>]*id="${id}"[\\s\\S]*?</section>\\s*`), "");
-    for (const [c, id] of [["foundations", "foundations"], ["neurodivergence", "neurodivergence"], ["everyday", "everyday-life"]]) if (!anyIn(c)) html = drop(html, id);
     if (!RES.some((r) => r.file && fs.existsSync(`${SRC}/downloads/${r.file}`))) html = drop(html, "resources");
     return html;
   };
-  const navOk = (k) => preview || (k === "resources" ? RES.some((r) => r.file && fs.existsSync(`${SRC}/downloads/${r.file}`)) : ({ foundations: "foundations", neurodivergence: "neurodivergence", everyday: "everyday" }[k] ? GUIDES.some((g) => g.category === k && published(g)) : true));
-  return { GUIDES, RES, STATUSES, byId, hubOn, published, shell, landing, navOk, macro: { graph, questions, featured, examples, facets, list, catHead, resources } };
+  const navOk = (k) => preview || (k === "resources" ? RES.some((r) => r.file && fs.existsSync(`${SRC}/downloads/${r.file}`)) : true);
+  return { GUIDES, RES, STATUSES, ENTRIES, byId, byKey, hubOn, published, indexable, entryFor, shell, landing, navOk, macro: { graph, questions, featured, examples, facets, list, catHead, resources } };
 }

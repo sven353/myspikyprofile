@@ -1,5 +1,5 @@
 {
- "_help": "Editorial inventory. status moves planned > drafting > review > approved > published. Only published guides are built into production. See docs/knowledge-hub/WORKFLOW.md.",
+ "_help": "Editorial inventory. status moves planned > drafting > review > approved > published. Only published guides are built into production. See docs/knowledge-hub/WORKFLOW.md. A guide may have editions (GUIDE-01 has two). Each edition has its own status and its own indexing value. indexing 'noindex' (default) keeps a published page out of search results and out of the sitemap; set it to 'index' to enable both. See docs/knowledge-hub/WORKFLOW.md.",
  "statuses": [
   "planned",
   "drafting",
@@ -10,10 +10,10 @@
  "guides": [
   {
    "id": "GUIDE-01",
-   "title": "The Complete Guide to Spiky Profiles",
+   "title": "What Is a Spiky Profile?",
    "route": "/guides/complete-guide-to-spiky-profiles/",
    "category": "foundations",
-   "status": "review",
+   "status": "published",
    "existingOverlap": [
     {
      "route": "/what-is-a-spiky-profile/",
@@ -49,10 +49,10 @@
     "Contents map of the hub"
    ],
    "relatedGuides": [
-    "GUIDE-03",
     "GUIDE-13",
-    "GUIDE-14",
-    "GUIDE-04"
+    "GUIDE-03",
+    "GUIDE-04",
+    "GUIDE-14"
    ],
    "resources": [
     "RES-01"
@@ -61,6 +61,26 @@
     "Confirm the preferred definition wording",
     "Confirm which parts are his own framework and which are published research",
     "Decision on new guide versus promoting the explainer"
+   ],
+   "editions": [
+    {
+     "key": "essential",
+     "label": "Essential guide",
+     "title": "What Is a Spiky Profile?",
+     "route": "/guides/complete-guide-to-spiky-profiles/",
+     "status": "published",
+     "indexing": "noindex",
+     "summary": "Everyday understanding: what a Spiky Profile is, what it can show and what it cannot."
+    },
+    {
+     "key": "scientific",
+     "label": "Scientific evidence review",
+     "title": "The Spiky Profile: Scientific Evidence, Cognitive Variability and the Limits of Assessment",
+     "route": "/guides/spiky-profile-scientific-evidence/",
+     "status": "published",
+     "indexing": "noindex",
+     "summary": "A critical narrative review of the research, the psychometric debates and the limits of assessment."
+    }
    ]
   },
   {

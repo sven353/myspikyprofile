@@ -40,6 +40,7 @@ import { LOGO } from "./logo-data.mjs";
 import { FIGURES, bySlug, GALLERY, LIBRARY, ALT } from "./figures.mjs";
 import * as P from "./profile.mjs";
 import { createHub } from "./hub.mjs";
+import { createHubFigures } from "./hub-figures.mjs";
 const logoSymbol = () => `<g class="lg-sym"><polyline points="${LOGO.nodes.map(([x, y]) => x + "," + y).join(" ")}" fill="none" stroke-width="${LOGO.sw}" stroke-linejoin="round" stroke-linecap="round"/>${LOGO.nodes.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="${LOGO.r}"/>`).join("")}</g>`;
 const wordmark = (cls = "") => `<svg class="logo ${cls}" viewBox="-8 -4 ${Math.round(LOGO.width) + 16} ${LOGO.height + 8}" aria-hidden="true" focusable="false">${logoSymbol()}<path class="lg-a" d="${LOGO.paths.my}"/><path class="lg-b" d="${LOGO.paths.spiky}"/><path class="lg-a" d="${LOGO.paths.profile}"/></svg>`;
 const extIcon = `<svg class="ext-ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4 2h6v6M10 2 3 9" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>`;
@@ -550,6 +551,7 @@ function finalArt() {
 function expand(s) {
   return s
     .replace(/\{\{mini:([a-z]+)\}\}/g, (_, k) => miniature(k))
+    .replace(/\{\{hubfig:([a-z]+)\|([^}]*)\}\}/g, (_, n, cap) => (HUBFIG[n] ? HUBFIG[n](cap) : (warn("unknown hubfig " + n), "")))
     .replace(/\{\{hub:([a-zA-Z]+)(?::([a-z-]+))?\}\}/g, (_, n, a) => (HUB.macro[n] ? HUB.macro[n](a) : (warn("unknown hub macro " + n), "")))
     .replace(/\{\{publication(?::([a-z]+))?\}\}/g, (_, k) => publication(k || ""))
     .replace(/\{\{reports(:home)?\}\}/g, (_, v) => (v ? reportsHome() : fs.readFileSync(SRC + "/content/reports.html", "utf8")))
@@ -614,7 +616,7 @@ function head(meta) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(meta.title)}</title>
 <meta name="description" content="${esc(meta.description)}">
-${meta.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${url}">\n<meta name="robots" content="index, follow">`}
+${meta.noindex ? `<meta name="robots" content="noindex, follow">${meta.live ? `\n<link rel="canonical" href="${url}">` : ""}` : `<link rel="canonical" href="${url}">\n<meta name="robots" content="index, follow">`}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="My Spiky Profile">
 <meta property="og:title" content="${esc(meta.ogTitle || meta.title)}">
@@ -657,6 +659,7 @@ const LEGACY = new Set(["spiky", "conditions", "conditions-natural", "conditions
 for (const [n, [, fn]] of Object.entries(DL)) { const svg = fn(); if (LEGACY.has(n)) fs.writeFileSync(`${OUT}/downloads/my-spiky-profile-${n}.svg`, svg); fs.writeFileSync(`${OUT}/downloads/${bySlug[n].slug}.svg`, svg); }
 for (const f of fs.readdirSync(SRC + "/downloads")) { fs.copyFileSync(SRC + "/downloads/" + f, OUT + "/downloads/" + f); const m = f.match(/^my-spiky-profile-(.+)\.png$/); if (m && bySlug[m[1]]) fs.copyFileSync(SRC + "/downloads/" + f, OUT + `/downloads/${bySlug[m[1]].slug}.png`); }
 
+const HUBFIG = createHubFigures({ esc });
 const HUB = createHub({ esc, W, P, table, shareBlock, SITE, CFG, SRC, extIcon, spikyFig, warn, preview: PREVIEW });
 const pages = [];
 const pageFiles = fs.readdirSync(SRC + "/pages").filter((x) => x.endsWith(".html")).sort().map((f) => ["pages", f]);
@@ -665,11 +668,15 @@ for (const [dir, f] of pageFiles) {
   const raw = fs.readFileSync(SRC + "/" + dir + "/" + f, "utf8"), m = raw.match(/^<!--meta\s*([\s\S]*?)-->/);
   if (!m) { warn(f + ": no meta block"); continue; }
   const meta = JSON.parse(m[1]);
-  // Stage 21: workflow gate. A guide is built for production only when its inventory status is "published". Preview builds include everything and mark it noindex.
+  // Stage 21 and 24: workflow gate. A guide page is built for production only when its inventory status (per edition) is "published".
+  // Stage 24: a built page stays noindex until its indexing value is "index" (src/content/hub/guides.json, and site.config.json guides.indexing for
+  // the landing page). meta.live marks a page that is publicly reachable even while it is noindex: it keeps a self-referencing canonical and its checks.
   if (dir === "guides") {
-    const g = meta.guideId && HUB.byId[meta.guideId], live = !PREVIEW && (meta.path === "/guides/" ? CFG.guides?.status === "public" : !!g && HUB.published(g));
+    const me = meta.guideId ? HUB.entryFor(meta) : null, landing = meta.path === "/guides/";
+    const live = !PREVIEW && (landing ? CFG.guides?.status === "public" : !!me && HUB.published(me));
     if (!live && !PREVIEW) continue;
-    if (PREVIEW || !live) meta.noindex = true;
+    if (PREVIEW) meta.noindex = true;
+    else { meta.live = true; if (!(landing ? CFG.guides?.indexing === "index" : HUB.indexable(me))) meta.noindex = true; }
     meta.ui = "editorial"; meta.bodyClass = "hub"; meta.nav = meta.nav || "all";
   }
   CURRENT = meta;
@@ -703,9 +710,9 @@ for (const p of pages) {
   const h1 = (h.match(/<h1[\s>]/g) || []).length; if (h1 !== 1) warn(`${rel}: ${h1} h1 elements`);
   if (titles.has(p.meta.title)) warn(`${rel}: duplicate title`); titles.set(p.meta.title, rel);
   if (descs.has(p.meta.description)) warn(`${rel}: duplicate description`); descs.set(p.meta.description, rel);
-  if (!p.meta.noindex && (p.meta.description.length < 70 || p.meta.description.length > 170)) warn(`${rel}: description length ${p.meta.description.length}`);
+  if ((!p.meta.noindex || p.meta.live) && (p.meta.description.length < 70 || p.meta.description.length > 170)) warn(`${rel}: description length ${p.meta.description.length}`);
   if (CFG.discovery.status === "public" && p.meta.path !== "/discover/" && /<a class="btn[^"]*" href="\/discover\/"/.test(h)) warn(`${rel}: a primary button still points to /discover/ instead of the application`);
-  if (!p.meta.noindex) { // Stage 7: social metadata. The image must exist as a 1200 x 630 PNG at an absolute HTTPS URL.
+  if (!p.meta.noindex || p.meta.live) { // Stage 7: social metadata. The image must exist as a 1200 x 630 PNG at an absolute HTTPS URL.
     const og = (n) => (h.match(new RegExp(`<meta (?:property|name)="${n}" content="([^"]*)"`)) || [])[1];
     const img = og("og:image"); if (!img || !img.startsWith(SITE + "/")) warn(`${rel}: og:image is not an absolute URL on this site`);
     else { const f = OUT + img.slice(SITE.length); if (!fs.existsSync(f)) { if (!process.env.BOOTSTRAP) warn(`${rel}: og:image file missing ${img}`); } else { const b = fs.readFileSync(f); if (b.readUInt32BE(16) !== 1200 || b.readUInt32BE(20) !== 630) warn(`${rel}: og:image is not 1200 x 630`); } }

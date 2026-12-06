@@ -18,13 +18,41 @@ t("resource library has 7 resources and no file is claimed before it exists", ()
   for (const r of res.resources || res) assert.ok(r.file === null || fs.existsSync(ROOT + "/src" + r.file), r.id);
 });
 build({ GUIDES_PREVIEW: "" });
-t("production: hub closed and no hub output", () => {
-  assert.equal(cfg.guides.status, "closed");
-  assert.ok(!fs.existsSync(ROOT + "/public/guides"));
-  assert.ok(!/\/guides\//.test(rd(ROOT + "/public/sitemap.xml")));
-  for (const f of ["index.html", "about/index.html", "faq/index.html"]) assert.ok(!/href="\/guides\//.test(rd(ROOT + "/public/" + f)), f + " links to the hub");
-  assert.ok(/href="\/about\/"[^>]*>Dr\. Sven Mulfinger/.test(rd(ROOT + "/public/index.html")), "homepage About link");
+t("production: hub public, noindex, two live editions, outside the sitemap", () => {
+  assert.equal(cfg.guides.status, "public");
+  assert.notEqual(cfg.guides.indexing, "index");
+  const P = ROOT + "/public/guides/";
+  for (const f of ["index.html", "complete-guide-to-spiky-profiles/index.html", "spiky-profile-scientific-evidence/index.html"]) {
+    const h = rd(P + f);
+    assert.match(h, /<meta name="robots" content="noindex, follow">/, f);
+    assert.match(h, /<link rel="canonical" href="https:\/\/myspikyprofile\.com\/guides\//, f + " canonical");
+    assert.ok(!/application\/ld\+json[^<]*"@type":"Article"/.test(h), f + " no Article JSON-LD while noindex");
+    assert.ok(!/\u2014/.test(h), f + " no em dash");
+  }
+  assert.ok(!/\/guides\//.test(rd(ROOT + "/public/sitemap.xml")), "no guide URL in the sitemap while noindex");
   assert.ok(/User-agent: \*\nAllow: \//.test(rd(ROOT + "/public/robots.txt")), "production robots.txt unchanged");
+  assert.ok(/href="\/about\/"[^>]*>Dr\. Sven Mulfinger/.test(rd(ROOT + "/public/index.html")), "homepage About link");
+});
+t("hub: exactly 14 Coming soon entries, plain text, no link, no button, no handler", () => {
+  const h = rd(ROOT + "/public/guides/index.html"), items = h.match(/<li[^>]*class="is-soon"[\s\S]*?<\/li>/g) || [];
+  assert.equal(items.length, 14);
+  for (const li of items) { assert.ok(/Coming soon/.test(li)); assert.ok(!/<a[\s>]|<button|onclick|href=|role="link"|tabindex/i.test(li), "soon item is inert: " + li.slice(0, 80)); }
+  const live = inv.guides.filter((g) => g.status !== "published").map((g) => g.route);
+  for (const r of live) assert.ok(!h.includes('href="' + r + '"'), "no link to " + r);
+});
+t("reader choice: two crawlable links, current edition identified, on both articles", () => {
+  for (const [f, cur, other] of [["complete-guide-to-spiky-profiles", "Essential guide", "/guides/spiky-profile-scientific-evidence/"], ["spiky-profile-scientific-evidence", "Scientific evidence review", "/guides/complete-guide-to-spiky-profiles/"]]) {
+    const h = rd(ROOT + "/public/guides/" + f + "/index.html");
+    assert.ok(h.includes('aria-current="page"') && h.includes(cur + '<span class="g-ed-now"> (you are here)'), f);
+    assert.ok(h.includes('<a href="' + other + '">'), f + " links to the other edition");
+  }
+});
+t("figures: eight concept figures have ids, captions and no raw markers", () => {
+  const e = rd(ROOT + "/public/guides/complete-guide-to-spiky-profiles/index.html"), sc = rd(ROOT + "/public/guides/spiky-profile-scientific-evidence/index.html");
+  for (const h of [e, sc]) { assert.ok(!/\*\[Figure|\{\{|\[Figure \d/.test(h), "raw marker"); for (const m of h.match(/<figure class="fig gf[\s\S]*?<\/figure>/g) || []) assert.ok(/<figcaption>/.test(m) && /id="fig-/.test(m) && /aria-labelledby|role="img"/.test(m)); }
+  for (const id of ["same-shape-different-level", "same-outcome-different-experience", "five-lens-framework", "same-person-different-conditions"]) assert.ok(e.includes('id="fig-' + id + '"'), id);
+  for (const id of ["selected-research-developments", "dispersion-across-domains-and-time"]) assert.ok(sc.includes('id="fig-' + id + '"'), id);
+  assert.ok(/illustrative|fictional|Invented/i.test(sc));
 });
 build({ GUIDES_PREVIEW: "1" });
 t("preview: noindex, outside the sitemap, robots disallow", () => {
@@ -32,7 +60,7 @@ t("preview: noindex, outside the sitemap, robots disallow", () => {
   assert.match(rd(ROOT + "/public-preview/robots.txt"), /Disallow: \//);
   for (const f of ["guides/index.html", "guides/preview-article/index.html"]) {
     const h = rd(ROOT + "/public-preview/" + f);
-    assert.match(h, /<meta name="robots" content="noindex">/, f); assert.ok(!/rel="canonical"/.test(h), f + " canonical"); assert.match(h, /Preview build/, f + " banner");
+    assert.match(h, /<meta name="robots" content="noindex(, follow)?">/, f); assert.ok(!/rel="canonical"/.test(h), f + " canonical"); assert.match(h, /Preview build/, f + " banner");
   }
 });
 t("preview: landing page has the required components", () => {
@@ -57,23 +85,21 @@ t("netlify.toml defines no preview contexts (previews are unprotected)", () => {
   assert.doesNotMatch(toml, /^\s*command\s*=.*GUIDES_PREVIEW/m);
   assert.match(toml, /\[build\]\s+command = "node tools\/build\.mjs"\s+publish = "public"/);
 });
-t("progressive publication: only GUIDE-01 published, in a throw-away copy", () => {
+t("status change: publishing a guide generates its page, link and sitemap entry; indexing switch adds JSON-LD", () => {
   const tmp = fs.mkdtempSync("/tmp/hub-prog-"), skip = new Set(["node_modules", "public", "public-preview", ".git"]);
   fs.cpSync(ROOT, tmp, { recursive: true, filter: (s) => !skip.has(path.basename(s)) });
   const gp = tmp + "/src/content/hub/guides.json", j = JSON.parse(rd(gp));
-  for (const g of j.guides) g.status = g.id === "GUIDE-01" ? "published" : g.status === "published" ? "drafting" : g.status;
+  for (const e of j.guides[0].editions) e.indexing = "index";
   fs.writeFileSync(gp, JSON.stringify(j));
-  fs.writeFileSync(tmp + "/site.config.json", rd(tmp + "/site.config.json").replace(/("guides":\s*\{\s*"status":\s*)"closed"/, '$1"public"'));
+  fs.writeFileSync(tmp + "/site.config.json", rd(tmp + "/site.config.json").replace(/"indexing":\s*"noindex"/, '"indexing": "index"'));
   execFileSync("node", [tmp + "/tools/build.mjs"], { cwd: tmp, stdio: "pipe" });
-  const P = tmp + "/public", g1 = rd(P + "/guides/complete-guide-to-spiky-profiles/index.html"), land = rd(P + "/guides/index.html");
-  assert.ok(!fs.existsSync(P + "/guides/spiky-profile-examples/index.html"), "unpublished guide has no page");
-  assert.ok(!/href="\/guides\/(adhd|autism|dyslexia|giftedness|spiky-profile-examples|how-to)/.test(g1), "links to unpublished guides are plain text");
-  assert.ok(/ADHD and the Spiky Profile/.test(g1), "link text is kept");
-  assert.ok(!/In preparation|In review/.test(land), "landing page lists only what exists");
-  assert.ok(land.includes('href="/guides/complete-guide-to-spiky-profiles/"'));
-  assert.match(g1, /<link rel="canonical" href="https:\/\/myspikyprofile.com\/guides\/complete-guide-to-spiky-profiles\/">/);
-  assert.match(g1, /"@type":"Article"/); assert.match(g1, /"@type":"BreadcrumbList"/);
-  const sm = rd(P + "/sitemap.xml"); assert.ok(sm.includes("/guides/complete-guide-to-spiky-profiles/") && !sm.includes("adhd-and-the"));
+  const P = tmp + "/public", g1 = rd(P + "/guides/complete-guide-to-spiky-profiles/index.html"), sc = rd(P + "/guides/spiky-profile-scientific-evidence/index.html");
+  for (const h of [g1, sc]) { assert.match(h, /<meta name="robots" content="index, follow">/); assert.match(h, /"@type":"Article"/); assert.match(h, /"@type":"BreadcrumbList"/); }
+  const sm = rd(P + "/sitemap.xml"); assert.ok(sm.includes("/guides/complete-guide-to-spiky-profiles/") && sm.includes("/guides/spiky-profile-scientific-evidence/") && !sm.includes("adhd-and"));
+  // publish one more guide: page, link, sitemap, label removed
+  const j2 = JSON.parse(rd(gp)), g = j2.guides.find((x) => x.id === "GUIDE-13"); g.status = "published"; fs.writeFileSync(gp, JSON.stringify(j2));
+  let out = ""; try { execFileSync("node", [tmp + "/tools/build.mjs"], { cwd: tmp, stdio: "pipe" }); } catch (e) { out = String(e.stdout || e); }
+  assert.ok(fs.existsSync(P + g.route + "index.html"), "published guide page is generated: " + out.slice(0, 300)); { const land = rd(P + "/guides/index.html"); assert.ok(land.includes('href="' + g.route + '"')); assert.ok(!new RegExp('<li[^>]*class="is-soon"(?:(?!</li>)[\\s\\S])*' + g.title.replace(/[?.]/g, "\\$&") + '').test(land)); }
   fs.rmSync(tmp, { recursive: true, force: true });
 });
 console.log(n + " hub tests passed");

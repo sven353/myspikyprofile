@@ -1,5 +1,14 @@
 # Changelog
 
+## Stage 24
+- Status: ready for upload, not deployed. Knowledge Hub opens with GUIDE-01 in two editions: Essential guide (/guides/complete-guide-to-spiky-profiles/) and Scientific evidence review (/guides/spiky-profile-scientific-evidence/), plus the hub at /guides/. The Guides menu item is active.
+- Both articles are live but noindex, follow, with a self-referencing canonical, no sitemap entry and no Article or BreadcrumbList JSON-LD until indexing is set to "index" per edition (see docs/knowledge-hub/WORKFLOW.md).
+- The other 14 guides appear as a title plus Coming soon in plain text. No link, page, sitemap entry or structured data. Their URLs return 404.
+- New reader choice at the top of both articles, collapsible contents on narrow screens, and six new conceptual figures (tools/hub-figures.mjs) next to the existing interactive graphs. All figure data is invented and labelled.
+- Two new social cards. Master texts implemented without rewriting; corrections are logged in docs/knowledge-hub/RESEARCH-GAPS.md.
+- Tests: 12 hub tests (tools/test-hub.mjs) cover the 14 inert entries, reader choice, figures, noindex and the publish and indexing switches.
+- Not changed: the other guides, robots.txt, crawler permissions, assessment, scoring and research environments.
+
 ## Stage 23.1
 - Status: ready for review, not published. GUIDE-01 is in review. Production output is unchanged until the owner publishes.
 - Baseline: origin/main c2d2b7c, whose tree is identical to the Stage 22 commit cba9a14.
