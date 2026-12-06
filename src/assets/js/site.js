@@ -30,6 +30,23 @@ document.addEventListener("DOMContentLoaded", function () {
     });
     li.addEventListener("focusout", function (e) { if (li.classList.contains("open") && e.relatedTarget && !li.contains(e.relatedTarget)) { li.classList.remove("open"); b.setAttribute("aria-expanded", "false"); } });
   });
+  // Knowledge Hub: example profile tabs. Without JavaScript every profile is shown in turn.
+  document.querySelectorAll("[data-hub-tabs]").forEach(function (root) {
+    var tabs = [].slice.call(root.querySelectorAll('[role="tab"]')), panels = [].slice.call(root.querySelectorAll('[role="tabpanel"]')), bar = root.querySelector(".hub-tabs");
+    if (!tabs.length) return; bar.hidden = false; root.classList.add("is-tabbed");
+    function pick(i, focus) {
+      tabs.forEach(function (t, k) { t.setAttribute("aria-selected", String(k === i)); t.tabIndex = k === i ? 0 : -1; panels[k].hidden = k !== i; });
+      if (focus) tabs[i].focus(); window.dispatchEvent(new Event("resize"));
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener("click", function () { pick(i); });
+      t.addEventListener("keydown", function (e) {
+        var k = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+        if (k) { e.preventDefault(); pick((i + k + tabs.length) % tabs.length, true); } else if (e.key === "Home") { e.preventDefault(); pick(0, true); } else if (e.key === "End") { e.preventDefault(); pick(tabs.length - 1, true); }
+      });
+    });
+    pick(0);
+  });
   // FAQ accordion
   document.querySelectorAll(".acc-btn").forEach(function (b) {
     b.addEventListener("click", function () { var p = document.getElementById(b.getAttribute("aria-controls")), open = b.getAttribute("aria-expanded") !== "true"; b.setAttribute("aria-expanded", String(open)); p.classList.toggle("open", open); });

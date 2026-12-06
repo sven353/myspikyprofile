@@ -1,0 +1,111 @@
+{
+ "_help": "Resource library. file stays null until a publication-ready PDF exists in src/downloads. The build never renders a download button for a resource without an existing file. PDFs are Stage 24.",
+ "resources": [
+  {
+   "id": "RES-01",
+   "title": "Understanding Your Spiky Profile",
+   "slug": "understanding-your-spiky-profile",
+   "description": "A short orientation to the idea, the graph and its limits.",
+   "format": "PDF",
+   "pages": 4,
+   "status": "planned",
+   "file": null,
+   "relatedGuides": [
+    "GUIDE-01",
+    "GUIDE-13"
+   ],
+   "availableNow": null
+  },
+  {
+   "id": "RES-02",
+   "title": "Create Your Own Spiky Profile",
+   "slug": "create-your-own-spiky-profile",
+   "description": "A step-by-step worksheet for mapping your own activities.",
+   "format": "PDF",
+   "pages": 4,
+   "status": "planned",
+   "file": null,
+   "relatedGuides": [
+    "GUIDE-04"
+   ],
+   "availableNow": {
+    "label": "The printable worksheet is available now",
+    "route": "/spiky-profile-template/"
+   }
+  },
+  {
+   "id": "RES-03",
+   "title": "Spiky Profile Examples",
+   "slug": "spiky-profile-examples",
+   "description": "Fictional profiles in linear and radar form, with notes on reading each.",
+   "format": "PDF",
+   "pages": 6,
+   "status": "planned",
+   "file": null,
+   "relatedGuides": [
+    "GUIDE-03"
+   ],
+   "availableNow": null
+  },
+  {
+   "id": "RES-04",
+   "title": "Ease, Effort and Energy",
+   "slug": "ease-effort-and-energy",
+   "description": "A reflection worksheet for the three questions behind any activity.",
+   "format": "PDF",
+   "pages": 3,
+   "status": "planned",
+   "file": null,
+   "relatedGuides": [
+    "GUIDE-11",
+    "GUIDE-09"
+   ],
+   "availableNow": null
+  },
+  {
+   "id": "RES-05",
+   "title": "Design Your Environment",
+   "slug": "design-your-environment",
+   "description": "Notes for adjusting space, format and routine to the way you work.",
+   "format": "PDF",
+   "pages": 4,
+   "status": "planned",
+   "file": null,
+   "relatedGuides": [
+    "GUIDE-10",
+    "GUIDE-07"
+   ],
+   "availableNow": null
+  },
+  {
+   "id": "RES-06",
+   "title": "Good Days and Bad Days",
+   "slug": "good-days-and-bad-days",
+   "description": "A simple log for noticing what helps and what does not.",
+   "format": "PDF",
+   "pages": 3,
+   "status": "planned",
+   "file": null,
+   "relatedGuides": [
+    "GUIDE-12",
+    "GUIDE-11"
+   ],
+   "availableNow": null
+  },
+  {
+   "id": "RES-07",
+   "title": "How to Work With Me",
+   "slug": "how-to-work-with-me",
+   "description": "A conversation starter for sharing what helps with a colleague or manager.",
+   "format": "PDF",
+   "pages": 2,
+   "status": "planned",
+   "file": null,
+   "relatedGuides": [
+    "GUIDE-15",
+    "GUIDE-10"
+   ],
+   "availableNow": null
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+// Stage 21 Knowledge Hub tests. Run: node tools/test-hub.mjs   (also part of npm test)
+// Builds production and preview, then checks that unapproved guides cannot reach production and that the preview is self-consistent.
+import assert from "node:assert/strict"; import fs from "node:fs"; import path from "node:path"; import { execFileSync } from "node:child_process"; import { fileURLToPath } from "node:url";
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."), rd = (f) => fs.readFileSync(f, "utf8");
+const build = (env) => execFileSync("node", [ROOT + "/tools/build.mjs"], { cwd: ROOT, stdio: "pipe", env: { ...process.env, ...env } });
+const inv = JSON.parse(rd(ROOT + "/src/content/hub/guides.json")), res = JSON.parse(rd(ROOT + "/src/content/hub/resources.json"));
+const cfg = JSON.parse(rd(ROOT + "/site.config.json"));
+let n = 0; const t = (name, fn) => { fn(); n++; console.log("ok " + name); };
+
+t("inventory has 15 guides with unique ids and routes", () => {
+  assert.equal(inv.guides.length, 15);
+  assert.equal(new Set(inv.guides.map((g) => g.id)).size, 15);
+  assert.equal(new Set(inv.guides.map((g) => g.route)).size, 15);
+  for (const g of inv.guides) { assert.ok(inv.statuses.includes(g.status), g.id + " status"); assert.ok(g.primaryIntent && g.outline?.length, g.id + " fields"); }
+});
+t("resource library has 7 resources and no file is claimed before it exists", () => {
+  assert.equal((res.resources || res).length, 7);
+  for (const r of res.resources || res) assert.ok(r.file === null || fs.existsSync(ROOT + "/src" + r.file), r.id);
+});
+build({ GUIDES_PREVIEW: "" });
+t("production: hub closed and no hub output", () => {
+  assert.equal(cfg.guides.status, "closed");
+  assert.ok(!fs.existsSync(ROOT + "/public/guides"));
+  assert.ok(!/\/guides\//.test(rd(ROOT + "/public/sitemap.xml")));
+  for (const f of ["index.html", "about/index.html", "faq/index.html"]) assert.ok(!/href="\/guides\//.test(rd(ROOT + "/public/" + f)), f + " links to the hub");
+  assert.ok(/href="\/about\/"[^>]*>Dr\. Sven Mulfinger/.test(rd(ROOT + "/public/index.html")), "homepage About link");
+  assert.ok(/User-agent: \*\nAllow: \//.test(rd(ROOT + "/public/robots.txt")), "production robots.txt unchanged");
+});
+build({ GUIDES_PREVIEW: "1" });
+t("preview: noindex, outside the sitemap, robots disallow", () => {
+  assert.ok(!/\/guides\//.test(rd(ROOT + "/public-preview/sitemap.xml")));
+  assert.match(rd(ROOT + "/public-preview/robots.txt"), /Disallow: \//);
+  for (const f of ["guides/index.html", "guides/preview-article/index.html"]) {
+    const h = rd(ROOT + "/public-preview/" + f);
+    assert.match(h, /<meta name="robots" content="noindex">/, f); assert.ok(!/rel="canonical"/.test(h), f + " canonical"); assert.match(h, /Preview build/, f + " banner");
+  }
+});
+t("preview: landing page has the required components", () => {
+  const h = rd(ROOT + "/public-preview/guides/index.html");
+  assert.equal((h.match(/<h1/g) || []).length, 1);
+  for (const s of ["data-hub-tabs", "hub-shelf", "wv-home", "Foundations", "Neurodivergence"]) assert.ok(h.includes(s), s);
+  assert.ok(!/download[^>]*\.pdf/i.test(h), "no PDF download link before a PDF exists");
+  assert.ok(!/—/.test(h), "no em dash");
+});
+t("preview: no unpublished guide has a page", () => {
+  for (const g of inv.guides.filter((x) => x.status !== "published")) assert.ok(!fs.existsSync(ROOT + "/public-preview" + g.route + "index.html"), g.id);
+});
+t("netlify preview contexts do not touch production", () => {
+  const toml = rd(ROOT + "/netlify.toml");
+  assert.match(toml, /\[context\.deploy-preview\][^\[]*GUIDES_PREVIEW=1[^\[]*public-preview/);
+  assert.match(toml, /\[build\]\s+command = "node tools\/build\.mjs"\s+publish = "public"/);
+});
+console.log(n + " hub tests passed");

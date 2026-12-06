@@ -700,3 +700,17 @@ Outstanding
 
 Next steps
 - Supply the guide to review, then publish the first guides and switch `guides.status` to `public`.
+
+## Stage 21: Knowledge Hub architecture and flagship Guides landing page
+
+Status: ready for review. Nothing is published. The hub is built only when `GUIDES_PREVIEW=1`, or when site.config.json `guides.status` is `public` and a guide is `published`. Production currently builds 18 pages with no hub output, no Guides menu and no hub sitemap entries.
+
+Where things live
+- tools/hub.mjs: hub renderer and `{{hub:...}}` macros.
+- src/guides/index.html: landing page. src/guides/preview-article.html: demo article (template "guide", noindex).
+- src/content/hub/guides.json: inventory of 15 guides with status, overlap, intents, outline, research, visuals and author input. resources.json: seven planned resources, `file: null` until a PDF exists.
+- docs/knowledge-hub/: ROUTE-MAP.md and EDITORIAL-INVENTORY.md (run `node tools/hub-docs.mjs`) and WORKFLOW.md (statuses, approval, publication, preview).
+
+Preview: `GUIDES_PREVIEW=1 node tools/build.mjs`, output in public-preview/. Never upload public-preview/. Netlify deploy previews and branch deploys use it through netlify.toml contexts.
+
+Tests: `npm test` runs tools/test-hub.mjs, which checks the inventory, that production has no hub output, and that the preview is noindex, outside the sitemap and free of fake downloads.

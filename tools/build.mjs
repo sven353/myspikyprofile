@@ -7,7 +7,7 @@ import * as W from "./wave.mjs";
 import { comparePair } from "./compare.mjs";
 import { CARDS } from "./social.mjs";
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."), SRC = ROOT + "/src", OUT = ROOT + "/public";
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."), SRC = ROOT + "/src", PREVIEW = process.env.GUIDES_PREVIEW === "1", OUT = ROOT + (PREVIEW ? "/public-preview" : "/public"); // Stage 21: GUIDES_PREVIEW=1 builds the whole site plus the unpublished Knowledge Hub into public-preview/
 const CFG = JSON.parse(fs.readFileSync(ROOT + "/site.config.json", "utf8"));
 const FAQ = JSON.parse(fs.readFileSync(SRC + "/content/faq.json", "utf8"));
 const FAQLIB = JSON.parse(fs.readFileSync(SRC + "/content/faq-library.json", "utf8")).chapters; // Stage 17: the editorial FAQ library for /faq/
@@ -26,19 +26,20 @@ const NAV = [
     ["faq", "/faq/", "Frequently asked questions", "Short, honest answers"],
   ] },
   { k: "guides", label: "Guides", guides: true, sub: [
-    ["foundations", "/guides/foundations/", "Foundations", "Start with the core ideas"],
-    ["neurodivergence", "/guides/neurodivergence/", "Neurodivergence", "ADHD, autism, dyslexia and giftedness"],
-    ["everyday", "/guides/everyday-life/", "Everyday life", "Energy, environment and collaboration"],
-    ["resources", "/guides/resources/", "Free resources and templates", "Worksheets to keep"],
+    ["foundations", "/guides/#foundations", "Foundations", "Start with the core ideas"],
+    ["neurodivergence", "/guides/#neurodivergence", "Neurodivergence", "ADHD, autism, dyslexia and giftedness"],
+    ["everyday", "/guides/#everyday-life", "Everyday life", "Energy, environment and collaboration"],
+    ["resources", "/guides/#resources", "Free resources and templates", "Worksheets to keep"],
     ["all", "/guides/", "Explore all guides", "Every guide in one place"],
   ] },
   { k: "pro", href: "/for-coaches/", label: "For professionals" },
 ];
 // Stage 20: the Guides menu is public only when site.config.json guides.status is "public". GUIDES_PREVIEW=1 shows it in a local preview build only.
-const GUIDES_ON = CFG.guides?.status === "public" || process.env.GUIDES_PREVIEW === "1";
+const GUIDES_ON = CFG.guides?.status === "public" || PREVIEW;
 import { LOGO } from "./logo-data.mjs";
 import { FIGURES, bySlug, GALLERY, LIBRARY, ALT } from "./figures.mjs";
 import * as P from "./profile.mjs";
+import { createHub } from "./hub.mjs";
 const logoSymbol = () => `<g class="lg-sym"><polyline points="${LOGO.nodes.map(([x, y]) => x + "," + y).join(" ")}" fill="none" stroke-width="${LOGO.sw}" stroke-linejoin="round" stroke-linecap="round"/>${LOGO.nodes.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="${LOGO.r}"/>`).join("")}</g>`;
 const wordmark = (cls = "") => `<svg class="logo ${cls}" viewBox="-8 -4 ${Math.round(LOGO.width) + 16} ${LOGO.height + 8}" aria-hidden="true" focusable="false">${logoSymbol()}<path class="lg-a" d="${LOGO.paths.my}"/><path class="lg-b" d="${LOGO.paths.spiky}"/><path class="lg-a" d="${LOGO.paths.profile}"/></svg>`;
 const extIcon = `<svg class="ext-ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4 2h6v6M10 2 3 9" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>`;
@@ -115,10 +116,10 @@ for (const p of Object.values(P.PROFILES)) {
 let CURRENT = null;
 const INVITE_URL = (CFG.share && CFG.share.inviteUrl) || `${SITE}/`; // general educational invitation; direct discovery invitations use CFG.discovery.url (the Neurodisruptors application)
 const INVITE_TEXT = "Finally, something that explains it. Does this remind you of someone? Discover your own Spiky Profile for free.";
-function shareBlock({ url, text, title, subject, image, nativeLabel = "Share", copyLabel = "Copy link", copyText }) {
+function shareBlock({ url, text, title, subject, image, pin, nativeLabel = "Share", copyLabel = "Copy link", copyText }) {
   const u = encodeURIComponent(url), tt = encodeURIComponent(subject || title), body = encodeURIComponent(`${text} ${url}`);
   const a = (href, label, name, ext = true) => `<li><a class="share-act" href="${href}"${ext ? ' target="_blank" rel="noopener noreferrer"' : ""} aria-label="${name}${ext ? " (opens in a new tab)" : ""}">${label}</a></li>`;
-  return `<div class="share" data-share${image ? ` data-image="${image}"` : ""}${copyText ? ` data-copy-text="${esc(copyText)}"` : ""} data-url="${esc(url)}" data-title="${esc(title)}" data-text="${esc(text)}"><ul class="share-list"><li><button type="button" class="share-act" data-share-native hidden aria-label="${nativeLabel}${nativeLabel === "Share" ? " using your device" : ""}">${nativeLabel}</button></li>${a(`https://www.linkedin.com/sharing/share-offsite/?url=${u}`, "LinkedIn", "Share on LinkedIn")}${a(`https://wa.me/?text=${body}`, "WhatsApp", "Share on WhatsApp")}${a(`mailto:?subject=${tt}&body=${body}`, "Email", "Share by email", false)}<li><button type="button" class="share-act" data-share-copy hidden aria-label="${copyLabel} to clipboard">${copyLabel}</button></li>${image ? `<li><button type="button" class="share-act" data-share-image hidden aria-label="Share image">Share image</button></li><li><a class="share-act" href="${image}" download aria-label="Download image">Download image</a></li>` : ""}</ul><p class="share-status" role="status" aria-live="polite"></p></div>`;
+  return `<div class="share" data-share${image ? ` data-image="${image}"` : ""}${copyText ? ` data-copy-text="${esc(copyText)}"` : ""} data-url="${esc(url)}" data-title="${esc(title)}" data-text="${esc(text)}"><ul class="share-list"><li><button type="button" class="share-act" data-share-native hidden aria-label="${nativeLabel}${nativeLabel === "Share" ? " using your device" : ""}">${nativeLabel}</button></li>${a(`https://www.linkedin.com/sharing/share-offsite/?url=${u}`, "LinkedIn", "Share on LinkedIn")}${a(`https://wa.me/?text=${body}`, "WhatsApp", "Share on WhatsApp")}${pin ? a(`https://www.pinterest.com/pin/create/button/?url=${u}&media=${encodeURIComponent(pin)}&description=${encodeURIComponent(text)}`, "Pinterest", "Share on Pinterest") : ""}${a(`mailto:?subject=${tt}&body=${body}`, "Email", "Share by email", false)}<li><button type="button" class="share-act" data-share-copy hidden aria-label="${copyLabel} to clipboard">${copyLabel}</button></li>${image ? `<li><button type="button" class="share-act" data-share-image hidden aria-label="Share image">Share image</button></li><li><a class="share-act" href="${image}" download aria-label="Download image">Download image</a></li>` : ""}</ul><p class="share-status" role="status" aria-live="polite"></p></div>`;
 }
 function shareFig(f) {
   return `<div class="fig-share"><p class="fig-dl">Share this insight with someone who might understand.</p>${shareBlock({ url: `${SITE}${f.page}#${f.id}`, title: f.title, text: `Does this remind you of someone? ${f.title}. An illustration from My Spiky Profile.`, image: f.portrait ? `/downloads/${f.slug}-portrait.png` : null })}</div>`;
@@ -364,15 +365,15 @@ ${W.waveSvgs({ id: "wv-same", title: "Same average, different patterns: two fict
 ${downloads("same-average")}</figure>`;
 }
 const RADAR_QUAL = "Illustrative profiles of perceived cognitive ease. Not population averages or diagnostic assessments.";
-function spikyFig({ compact = false, bare = false, dl = true, hero = false, home = false } = {}) {
+function spikyFig({ compact = false, bare = false, dl = true, hero = false, home = false, hub = false } = {}) {
   const f = bySlug.spiky, id = compact ? "wv-spiky-c" : "wv-spiky", rc = bySlug["radar-chart"], rm = bySlug["radar-comparison"];
   const tbl = table(["Activity", "Illustrative Spiky Profile", "Fictional comparison"], G.ACTIVITIES.map((a, i) => [`${i + 1}. ${a}`, String(G.SPIKY[i]), String(G.EVEN[i])]), "Illustrative values from 1, feels more demanding, to 7, feels easier");
   const rad = G.radarGraph({ theme: "dark", noteOn: !hero }).replace('class="gfx gfx-graph"', 'class="gfx gfx-graph sig-desk"') + G.radarGraph({ theme: "dark", compact: true, noteOn: !hero }).replace('class="gfx gfx-graph"', 'class="gfx gfx-graph sig-mob"');
   const rdl = `<p class="fig-dl">Radar view: <a href="/downloads/${rc.slug}.svg" download>SVG</a> <span aria-hidden="true">·</span> <a href="/downloads/${rc.slug}.png" download>PNG</a>. With the relatively even profile: <a href="/downloads/${rm.slug}.svg" download>SVG</a> <span aria-hidden="true">·</span> <a href="/downloads/${rm.slug}.png" download>PNG</a></p>`;
   if (home) { // Stage 18: the homepage signature graph. One dataset, two views, one optional comparison.
     const radH = G.radarGraph({ theme: "dark", noteOn: false, legendOn: false }).replace('class="gfx gfx-graph"', 'class="gfx gfx-graph sig-desk"') + G.radarGraph({ theme: "dark", compact: true, noteOn: false, legendOn: false }).replace('class="gfx gfx-graph"', 'class="gfx gfx-graph sig-mob"');
-    return `<figure class="fig fig-wave wv-spiky wv-home" id="${f.id}" data-wave data-views data-draw data-dl-linear="/downloads/${f.slug}" data-dl-radar="/downloads/${rc.slug}" data-dl-radar-cmp="/downloads/${rm.slug}" aria-labelledby="wv-home-h">
-<div class="wv-top"><p class="wv-eye">The shape of a mind</p><h2 class="wv-h" id="wv-home-h">Every mind has its own shape.</h2><p class="wv-sup">Different strengths. Different challenges. One mind.</p></div>
+    return `<figure class="fig fig-wave wv-spiky wv-home" id="${f.id}" data-wave data-views data-draw data-dl-linear="/downloads/${f.slug}" data-dl-radar="/downloads/${rc.slug}" data-dl-radar-cmp="/downloads/${rm.slug}" ${hub ? 'aria-label="An illustrative Spiky Profile and a fictional comparison"' : 'aria-labelledby="wv-home-h"'}>
+${hub ? '<div class="wv-top"><p class="wv-eye">An illustrative Spiky Profile</p><p class="wv-sup">Different strengths. Different challenges. One mind.</p></div>' : '<div class="wv-top"><p class="wv-eye">The shape of a mind</p><h2 class="wv-h" id="wv-home-h">Every mind has its own shape.</h2><p class="wv-sup">Different strengths. Different challenges. One mind.</p></div>'}
 <div class="wv-ctls"><div class="wv-seg wv-view" role="group" aria-label="Choose a view of the same illustrative profile" data-view-seg hidden><button type="button" aria-pressed="true" data-view="linear">Linear</button><button type="button" aria-pressed="false" data-view="radar">Radar</button></div>
 <button type="button" class="wv-switch" role="switch" aria-checked="true" data-cmp-toggle><span class="wv-track" aria-hidden="true"><span class="wv-knob"></span></span>Show comparison</button></div>
 <div class="wv-pane" data-view-pane="linear">
@@ -549,6 +550,7 @@ function finalArt() {
 function expand(s) {
   return s
     .replace(/\{\{mini:([a-z]+)\}\}/g, (_, k) => miniature(k))
+    .replace(/\{\{hub:([a-zA-Z]+)(?::([a-z-]+))?\}\}/g, (_, n, a) => (HUB.macro[n] ? HUB.macro[n](a) : (warn("unknown hub macro " + n), "")))
     .replace(/\{\{publication(?::([a-z]+))?\}\}/g, (_, k) => publication(k || ""))
     .replace(/\{\{reports(:home)?\}\}/g, (_, v) => (v ? reportsHome() : fs.readFileSync(SRC + "/content/reports.html", "utf8")))
     .replace(/\{\{figure:([a-z-]+)\}\}/g, (_, n) => figure(n))
@@ -584,7 +586,7 @@ function jsonld(meta) {
       founder: PERSON_REF,
       parentOrganization: { "@type": "Organization", name: "Neurodisruptors", url: CFG.links.ndHome.url } });
   }
-  graph.push({ "@type": meta.schemaType || "WebPage", "@id": url + "#webpage", url, name: meta.title, description: meta.description, inLanguage: "en-GB", isPartOf: { "@id": SITE + "/#website" }, ...(meta.schemaType === "Article" ? { headline: meta.ogTitle || meta.title.split(" | ")[0], author: PERSON_REF, publisher: { "@id": SITE + "/#organization" }, dateModified: meta.updated, datePublished: meta.updated, mainEntityOfPage: url } : {}) });
+  graph.push({ "@type": meta.schemaType || "WebPage", "@id": url + "#webpage", url, name: meta.title, description: meta.description, inLanguage: "en-GB", isPartOf: { "@id": SITE + "/#website" }, ...(meta.schemaType === "Article" ? { headline: meta.ogTitle || meta.title.split(" | ")[0], author: PERSON_REF, publisher: { "@id": SITE + "/#organization" }, dateModified: meta.updated, datePublished: meta.published || meta.updated, mainEntityOfPage: url } : {}) });
   if (meta.path === "/faq/") { // Stage 17: FAQPage mirrors the visible questions and answers exactly (parity is verified in the release checks)
     const wp = graph.find((n) => n["@id"] === url + "#webpage"); wp["@type"] = "FAQPage"; wp.dateModified = "2026-12-05";
     wp.mainEntity = FAQLIB.flatMap((c) => c.items).map((it) => ({ "@type": "Question", "@id": `${url}#${it.id}`, name: it.q, acceptedAnswer: { "@type": "Answer", text: plain(faqAnswer(it)) } }));
@@ -655,12 +657,27 @@ const LEGACY = new Set(["spiky", "conditions", "conditions-natural", "conditions
 for (const [n, [, fn]] of Object.entries(DL)) { const svg = fn(); if (LEGACY.has(n)) fs.writeFileSync(`${OUT}/downloads/my-spiky-profile-${n}.svg`, svg); fs.writeFileSync(`${OUT}/downloads/${bySlug[n].slug}.svg`, svg); }
 for (const f of fs.readdirSync(SRC + "/downloads")) { fs.copyFileSync(SRC + "/downloads/" + f, OUT + "/downloads/" + f); const m = f.match(/^my-spiky-profile-(.+)\.png$/); if (m && bySlug[m[1]]) fs.copyFileSync(SRC + "/downloads/" + f, OUT + `/downloads/${bySlug[m[1]].slug}.png`); }
 
+const HUB = createHub({ esc, W, P, table, shareBlock, SITE, CFG, SRC, extIcon, spikyFig, warn, preview: PREVIEW });
 const pages = [];
-for (const f of fs.readdirSync(SRC + "/pages").filter((x) => x.endsWith(".html")).sort()) {
-  const raw = fs.readFileSync(SRC + "/pages/" + f, "utf8"), m = raw.match(/^<!--meta\s*([\s\S]*?)-->/);
+const pageFiles = fs.readdirSync(SRC + "/pages").filter((x) => x.endsWith(".html")).sort().map((f) => ["pages", f]);
+if (HUB.hubOn) pageFiles.push(...fs.readdirSync(SRC + "/guides").filter((x) => x.endsWith(".html")).sort().map((f) => ["guides", f]));
+for (const [dir, f] of pageFiles) {
+  const raw = fs.readFileSync(SRC + "/" + dir + "/" + f, "utf8"), m = raw.match(/^<!--meta\s*([\s\S]*?)-->/);
   if (!m) { warn(f + ": no meta block"); continue; }
-  const meta = JSON.parse(m[1]); CURRENT = meta; const uid0 = meta.path === "/faq/" ? G.uidSwap(5000) : null; // Stage 17: /faq/ re-uses figures, so its SVG ids come from a separate range
+  const meta = JSON.parse(m[1]);
+  // Stage 21: workflow gate. A guide is built for production only when its inventory status is "published". Preview builds include everything and mark it noindex.
+  if (dir === "guides") {
+    const g = meta.guideId && HUB.byId[meta.guideId], live = !PREVIEW && (meta.path === "/guides/" ? CFG.guides?.status === "public" : !!g && HUB.published(g));
+    if (!live && !PREVIEW) continue;
+    if (PREVIEW || !live) meta.noindex = true;
+    meta.ui = "editorial"; meta.bodyClass = "hub"; meta.nav = meta.nav || "all";
+  }
+  CURRENT = meta;
+  const uid0 = meta.path === "/faq/" ? G.uidSwap(5000) : null;
   let body = expand(raw.slice(m[0].length)); if (meta.chapters) body = chapters(body);
+  if (dir === "guides" && meta.template === "guide") { const hm = body.match(/<!--hero-->([\s\S]*?)<!--\/hero-->/); if (hm) { meta.heroFigure = hm[1]; body = body.replace(hm[0], ""); } }
+  if (dir === "guides" && meta.template === "guide") body = HUB.shell(meta, body, meta.refs ? refs(meta.refs) : "<p class=\"small\">No references for this preview.</p>");
+  if (dir === "guides" && PREVIEW) body = `<p class="hub-preview-bar" role="note">Preview build. Not published and not indexed.</p>\n` + body;
   // Stage 8: every primary call to action goes straight to the Neurodisruptors application while discovery is public.
   // /discover/ stays as the educational landing page, linked from the footer and from text links.
   const direct = (t) => CFG.discovery.status !== "public" || meta.path === "/discover/" ? t : t.replace(/<a class="(btn[^"]*)" href="\/discover\/">([^<]*)<\/a>/g, (_, c, l) => `<a class="${c}" href="${esc(CFG.discovery.url)}" rel="noopener">${l}${extIcon}<span class="visually-hidden"> (continues on ${esc(CFG.discovery.host)})</span></a>`);
@@ -672,7 +689,7 @@ for (const f of fs.readdirSync(SRC + "/pages").filter((x) => x.endsWith(".html")
 }
 const today = new Date().toISOString().slice(0, 10);
 fs.writeFileSync(OUT + "/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${pages.filter((p) => !p.meta.noindex).map((p) => `  <url><loc>${SITE + p.meta.path}</loc><lastmod>${p.meta.updated || today}</lastmod>${pageFigs(p.meta, true).map((f) => `<image:image><image:loc>${SITE}/downloads/${f.slug}.png</image:loc></image:image>`).join("")}</url>`).join("\n")}\n</urlset>\n`);
-fs.writeFileSync(OUT + "/robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
+fs.writeFileSync(OUT + "/robots.txt", PREVIEW ? `User-agent: *\nDisallow: /\n` : `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`); // the preview site is never indexable
 
 // ---------- release checks ----------
 const FORBIDDEN = [/rc2|rc3|nlos-research|invitation[- ]code|access code|\/admin|lab-ops|lab-export|SPIKY_SECRET|LAB_ADMIN/i, /—/, /\.netlify\.app/];
@@ -729,7 +746,7 @@ for (const p of pages) for (const [, pth, id] of p.html.matchAll(/href="(\/[^"#?
     if (!fs.existsSync(kf)) warn(`IndexNow key file ${k}.txt is missing from the site root (src/root/${k}.txt)`);
     else if (fs.readFileSync(kf, "utf8") !== k) warn(`IndexNow key file ${k}.txt must contain only the key, with no extra characters or line break`);
     if (fs.readFileSync(OUT + "/sitemap.xml", "utf8").includes(k)) warn("the IndexNow key file must not be listed in the sitemap");
-    for (const [, d] of fs.readFileSync(OUT + "/robots.txt", "utf8").matchAll(/^\s*Disallow:\s*(\S+)/gim)) if (`/${k}.txt`.startsWith(d)) warn(`robots.txt disallows ${d}, which blocks the IndexNow key file`);
+    if (!PREVIEW) for (const [, d] of fs.readFileSync(OUT + "/robots.txt", "utf8").matchAll(/^\s*Disallow:\s*(\S+)/gim)) if (`/${k}.txt`.startsWith(d)) warn(`robots.txt disallows ${d}, which blocks the IndexNow key file`);
   }
 }
 if (errors.length) { console.error("Build checks failed:\n  " + errors.join("\n  ")); if (!process.env.BOOTSTRAP) process.exit(1); }
