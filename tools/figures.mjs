@@ -1,3 +1,4 @@
+import { SPECS, hasCsv, citeText } from "./figure-specs.mjs";
 // Figure registry (Stage 2 foundation for the Stage 4 image sitemap, ImageObject metadata and citation block).
 // key: internal name used by {{figure:key}} and the download files my-spiky-profile-<key>.svg/png (kept for existing links).
 // slug: descriptive filename, published as a second copy at /downloads/<slug>.svg|png and used by the page links.
@@ -60,4 +61,6 @@ export const ALT = {
   effort: "Two fictional people complete the same task with equal results but report different levels of effort, shown as equal outcome bars and unequal effort bars",
   "template-blank": "Blank printable Spiky Profile reflection worksheet with eight activities, a seven-point scale and a mark for energy",
 };
+// Stage 26: Knowledge Hub figures. Defined once in tools/figure-specs.mjs (data, wording, alt text), registered here so the downloads, ImageObject and image sitemap machinery picks them up.
+for (const [key, h] of Object.entries(SPECS)) { FIGURES.push({ key, id: h.id, slug: h.slug, title: h.title, page: h.source, pages: h.pages, hub: true, csv: hasCsv(key), cite: citeText(key) }); ALT[key] = h.alt; }
 export const bySlug = Object.fromEntries(FIGURES.map((f) => [f.key, f]));

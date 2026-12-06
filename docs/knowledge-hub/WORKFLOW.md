@@ -38,3 +38,6 @@ GUIDE-01 has two editions in guides.json (editions array). Each has its own stat
 - Hub landing page: site.config.json guides.indexing, same values.
 - Every guide that is not published appears only as a title with the words Coming soon, as plain text. No page, link, sitemap entry or structured data exists for it, and its URL returns 404.
 - Publishing another guide needs only status "published" in guides.json.
+
+## Stage 26: figures
+Figures live in tools/figure-specs.mjs. Never draw bar widths with style attributes (CSP). Qualitative levels are labelled fictional. Every new figure needs a spec, alt text, a takeaway, limits, verified source keys only, and a regenerated registry.

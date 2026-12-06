@@ -40,6 +40,7 @@ import { LOGO } from "./logo-data.mjs";
 import { FIGURES, bySlug, GALLERY, LIBRARY, ALT } from "./figures.mjs";
 import * as P from "./profile.mjs";
 import { createHub } from "./hub.mjs";
+import { SPECS as HSPECS, exportHub, hubCsv, hubJson } from "./figure-specs.mjs";
 import { createHubFigures } from "./hub-figures.mjs";
 const logoSymbol = () => `<g class="lg-sym"><polyline points="${LOGO.nodes.map(([x, y]) => x + "," + y).join(" ")}" fill="none" stroke-width="${LOGO.sw}" stroke-linejoin="round" stroke-linecap="round"/>${LOGO.nodes.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="${LOGO.r}"/>`).join("")}</g>`;
 const wordmark = (cls = "") => `<svg class="logo ${cls}" viewBox="-8 -4 ${Math.round(LOGO.width) + 16} ${LOGO.height + 8}" aria-hidden="true" focusable="false">${logoSymbol()}<path class="lg-a" d="${LOGO.paths.my}"/><path class="lg-b" d="${LOGO.paths.spiky}"/><path class="lg-a" d="${LOGO.paths.profile}"/></svg>`;
@@ -155,10 +156,10 @@ function shareMacro(kind) {
 }
 const ED = () => !!CURRENT && CURRENT.ui === "editorial"; // pages opted in to the editorial design system (editorial.css and editorial.js)
 function downloads(name, label = "Download, cite or share this figure", extra = "") {
-  const base = `/downloads/${bySlug[name].slug}`, f = bySlug[name], url = `${SITE}${f.page}#${f.id}`, text = `Mulfinger, S. (2026). ${f.title}. My Spiky Profile. ${url}`;
+  const base = `/downloads/${bySlug[name].slug}`, f = bySlug[name], url = `${SITE}${f.page}#${f.id}`, text = f.cite || `Mulfinger, S. (2026). ${f.title}. My Spiky Profile. ${url}`;
   if (ED()) {
-    const dl = `<p class="fig-dl">Download: <a href="${base}.svg" download>SVG</a> <span aria-hidden="true">·</span> <a href="${base}.png" download>PNG, high resolution</a>${f.portrait ? ` <span aria-hidden="true">·</span> <a href="${base}-portrait.png" download>Portrait, 1080 × 1350</a>` : ""}${f.social ? ` <span aria-hidden="true">·</span> <a href="/assets/img/social/${f.social}.png" download>Social graphic, 1200 × 630</a>` : ""}</p>${extra}`;
-    return `<div class="fig-bar" role="group" aria-label="Figure actions"><details class="fb"><summary>Download</summary><div class="fb-panel">${dl}</div></details><details class="fb"><summary>Cite</summary><div class="fb-panel"><p class="cite-text">${esc(text)}</p><button type="button" class="cite-copy" hidden>Copy citation</button></div></details><details class="fb"><summary>Share</summary><div class="fb-panel">${shareFig(f)}</div></details></div>`;
+    const dl = `<p class="fig-dl">Download: <a href="${base}.svg" download>SVG</a> <span aria-hidden="true">·</span> <a href="${base}.png" download>PNG, high resolution</a>${f.csv ? ` <span aria-hidden="true">·</span> <a href="${base}.csv" download>CSV data</a>` : ""}${f.hub ? ` <span aria-hidden="true">·</span> <a href="${base}.json" download>JSON metadata</a>` : ""}${f.portrait ? ` <span aria-hidden="true">·</span> <a href="${base}-portrait.png" download>Portrait, 1080 × 1350</a>` : ""}${f.social ? ` <span aria-hidden="true">·</span> <a href="/assets/img/social/${f.social}.png" download>Social graphic, 1200 × 630</a>` : ""}</p>${extra}`;
+    return `<div class="fig-bar" role="group" aria-label="Figure actions"><details class="fb"><summary>Download</summary><div class="fb-panel">${dl}</div></details><details class="fb"><summary>Cite</summary><div class="fb-panel"><p class="cite-text">${esc(text)}</p>${f.hub ? `<p class="small">This cites the illustration. Cite the scientific sources separately from the guide's reference list.</p>` : ""}<button type="button" class="cite-copy" hidden>Copy citation</button></div></details><details class="fb"><summary>Share</summary><div class="fb-panel">${shareFig(f)}</div></details></div>`;
   }
   return `<details class="fig-more"><summary>${label}</summary><div class="fig-more-in"><p class="fig-dl">Download: <a href="${base}.svg" download>SVG</a> <span aria-hidden="true">·</span> <a href="${base}.png" download>PNG, high resolution</a>${f.portrait ? ` <span aria-hidden="true">·</span> <a href="${base}-portrait.png" download>Portrait, 1080 × 1350</a>` : ""}${f.social ? ` <span aria-hidden="true">·</span> <a href="/assets/img/social/${f.social}.png" download>Social graphic, 1200 × 630</a>` : ""}</p>${extra}<p class="cite-text">${esc(text)}</p><button type="button" class="cite-copy" hidden>Copy citation</button>${shareFig(f)}</div></details>`;
 }
@@ -178,6 +179,7 @@ const activityList = `<ol class="act-list">${G.ACTIVITIES.map((a) => `<li>${esc(
 function figure(name, opts = {}) {
   const f = {
     spiky: () => spikyFig({ compact: true, dl: opts.dl }),
+    signature: () => spikyFig({ home: true, hub: true, dl: opts.dl }),
     "spiky-wide": () => spikyFig({ bare: true, dl: opts.dl }),
     "spiky-hero": () => spikyFig({ hero: true, dl: opts.dl }),
     "spiky-home": () => spikyFig({ home: true, dl: opts.dl }),
@@ -378,7 +380,7 @@ ${hub ? '<div class="wv-top"><p class="wv-eye">An illustrative Spiky Profile</p>
 <div class="wv-ctls"><div class="wv-seg wv-view" role="group" aria-label="Choose a view of the same illustrative profile" data-view-seg hidden><button type="button" aria-pressed="true" data-view="linear">Linear</button><button type="button" aria-pressed="false" data-view="radar">Radar</button></div>
 <button type="button" class="wv-switch" role="switch" aria-checked="true" data-cmp-toggle><span class="wv-track" aria-hidden="true"><span class="wv-knob"></span></span>Show comparison</button></div>
 <div class="wv-pane" data-view-pane="linear">
-${W.waveSvgs({ plot: true, id, title: "Every mind has its own shape: an illustrative Spiky Profile and a fictional comparison", desc: W.spikyDesc(), sets: { natural: G.SPIKY }, cmp: G.EVEN, localSide: true })}
+${W.waveSvgs({ plot: true, id, title: "Every mind has its own shape: an illustrative Spiky Profile and a fictional comparison", desc: W.spikyDesc(), sets: { natural: G.SPIKY }, cmp: G.EVEN, localSide: true, plotMob: hub })}
 </div>
 <div class="wv-pane wv-radar" data-view-pane="radar" data-cmp="on" hidden><div class="wv-radar-gfx">${radH}</div><p class="wv-dir"><span>Feels more demanding</span> <span aria-hidden="true">→</span> <span>Feels easier</span><span class="wv-dir-n"> (centre to outer ring)</span></p></div>
 <ul class="wv-legend"><li><span class="key key-bright" aria-hidden="true"></span>Illustrative Spiky Profile</li><li class="wv-l-cmp"><span class="key key-even" aria-hidden="true"></span>Fictional comparison</li></ul>
@@ -551,7 +553,7 @@ function finalArt() {
 function expand(s) {
   return s
     .replace(/\{\{mini:([a-z]+)\}\}/g, (_, k) => miniature(k))
-    .replace(/\{\{hubfig:([a-z]+)\|([^}]*)\}\}/g, (_, n, cap) => (HUBFIG[n] ? HUBFIG[n](cap) : (warn("unknown hubfig " + n), "")))
+    .replace(/\{\{hubfig:([a-z]+)(?:#(\d+))?\|([^}]*)\}\}/g, (_, n, num, cap) => (HUBFIG[n] ? HUBFIG[n](cap, num) : (warn("unknown hubfig " + n), "")))
     .replace(/\{\{hub:([a-zA-Z]+)(?::([a-z-]+))?\}\}/g, (_, n, a) => (HUB.macro[n] ? HUB.macro[n](a) : (warn("unknown hub macro " + n), "")))
     .replace(/\{\{publication(?::([a-z]+))?\}\}/g, (_, k) => publication(k || ""))
     .replace(/\{\{reports(:home)?\}\}/g, (_, v) => (v ? reportsHome() : fs.readFileSync(SRC + "/content/reports.html", "utf8")))
@@ -572,7 +574,7 @@ function expand(s) {
 // ---------- head ----------
 // Figures that belong to a page: its own, plus the six gallery images on pages that show the gallery.
 function pageFigs(meta, withStates = false) {
-  const own = FIGURES.filter((x) => x.page === meta.path && (withStates || !x.state)), extra = meta.gallery ? GALLERY.map((k) => bySlug[k]).filter((f) => !own.includes(f)) : [];
+  const own = FIGURES.filter((x) => (x.page === meta.path || (x.pages || []).includes(meta.path)) && (withStates || !x.state)), extra = meta.gallery ? GALLERY.map((k) => bySlug[k]).filter((f) => !own.includes(f)) : [];
   return [...own, ...extra];
 }
 const PERSON_ID = "https://mulfinger.com/#sven-mulfinger"; // stable @id, shared with mulfinger.com
@@ -656,10 +658,12 @@ fs.cpSync(SRC + "/assets", OUT + "/assets", { recursive: true });
 for (const f of fs.readdirSync(SRC + "/root")) fs.copyFileSync(SRC + "/root/" + f, OUT + "/" + f);
 fs.mkdirSync(OUT + "/downloads", { recursive: true });
 const LEGACY = new Set(["spiky", "conditions", "conditions-natural", "conditions-supported", "conditions-overloaded", "effort", "matrix", "venn", "dimensions", "relationships", "journey"]); // keys whose my-spiky-profile-<key> URLs already exist
+for (const k of Object.keys(HSPECS)) DL[k] = [HSPECS[k].title, () => exportHub(k)];
+for (const k of Object.keys(HSPECS)) { const f = bySlug[k]; if (hubCsv(k)) fs.writeFileSync(`${OUT}/downloads/${f.slug}.csv`, hubCsv(k)); fs.writeFileSync(`${OUT}/downloads/${f.slug}.json`, hubJson(k)); }
 for (const [n, [, fn]] of Object.entries(DL)) { const svg = fn(); if (LEGACY.has(n)) fs.writeFileSync(`${OUT}/downloads/my-spiky-profile-${n}.svg`, svg); fs.writeFileSync(`${OUT}/downloads/${bySlug[n].slug}.svg`, svg); }
 for (const f of fs.readdirSync(SRC + "/downloads")) { fs.copyFileSync(SRC + "/downloads/" + f, OUT + "/downloads/" + f); const m = f.match(/^my-spiky-profile-(.+)\.png$/); if (m && bySlug[m[1]]) fs.copyFileSync(SRC + "/downloads/" + f, OUT + `/downloads/${bySlug[m[1]].slug}.png`); }
 
-const HUBFIG = createHubFigures({ esc });
+const HUBFIG = createHubFigures({ esc, downloads });
 const HUB = createHub({ esc, W, P, table, shareBlock, SITE, CFG, SRC, extIcon, spikyFig, warn, preview: PREVIEW });
 const pages = [];
 const pageFiles = fs.readdirSync(SRC + "/pages").filter((x) => x.endsWith(".html")).sort().map((f) => ["pages", f]);

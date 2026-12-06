@@ -733,5 +733,8 @@ Tests: `npm test` runs tools/test-hub.mjs, which checks the inventory, that prod
 ## Stage 24: Knowledge Hub launch
 Hub and two GUIDE-01 editions are published but noindex. To allow indexing set the edition's `indexing` to `index` in src/content/hub/guides.json (landing page: site.config.json guides.indexing). The 14 other guides show Coming soon as plain text until their status is `published`. See docs/knowledge-hub/WORKFLOW.md. Nothing is deployed by Claude.
 
+## Stage 26: figures, registry and image SEO
+Hub figures are defined once in `tools/figure-specs.mjs` (data, statistics, wording, alt text, citation). `tools/hub-figures.mjs` renders them on the page, `exportHub()` produces the standalone SVG (PNG via `tools/export-png.cjs`), and the build writes CSV and JSON next to them. `node tools/figure-registry.mjs` regenerates `docs/figures/registry.json` and `FIGURE-INVENTORY.md`. Macro: `{{hubfig:name#N|caption}}`. To add a figure: add a spec, a renderer entry in `createHubFigures`, then run the build, `node tools/export-png.cjs`, and revert unrelated regenerated PNGs. Figures reach ImageObject and the image sitemap through `FIGURES` and `pageFigs` only when the host page is indexable.
+
 ## Stage 25: GUIDE-02
 Provider comparison data lives in src/content/hub/assessment-providers.json (single source for the table and the finder). Publishing and indexing follow docs/knowledge-hub/WORKFLOW.md.

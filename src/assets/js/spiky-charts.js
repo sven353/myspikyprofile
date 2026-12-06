@@ -205,6 +205,10 @@
       o.push('<text class="sig-tick" text-anchor="end"' + fsAttr(tfs, 10.5) + '>' + tspans(tr.map(function (s, i) { return i === tr.length - 1 ? s + " \u2192" : s; }), x1 + 6, y + 11 * tk2, 12 * tk2) + "</text>");
       y += tr.length * 12 * tk2 + 14;
     }
+    if (cfg.numScale) { // Stage 26: the complete 1 to 7 scale above the plotting area, with the midpoint distinguishable
+      for (var t = 1; t <= 7; t++) o.push('<text class="sig-tick sig-tick--n' + (t === 4 ? " sig-tick--mid" : "") + '" text-anchor="middle"' + fsAttr(tfs, 10.5) + ' x="' + hx(t).toFixed(1) + '" y="' + (y + 11 * tk2).toFixed(1) + '">' + t + '</text>');
+      y += 11 * tk2 + 6;
+    }
     var top = y;
     vals.forEach(function (v, i) {
       var missing = v === null || v === undefined;
@@ -218,6 +222,7 @@
       y += h + 12;
     });
     if (cfg.band) o.push('<rect class="sig-band" x="' + hx(cfg.band[0]).toFixed(1) + '" y="' + (top - 4) + '" width="' + (hx(cfg.band[1]) - hx(cfg.band[0])).toFixed(1) + '" height="' + (y - 4 - top) + '"/>');
+    if (cfg.numScale) for (var g = 1; g <= 7; g++) if (g !== 4) o.push('<line class="sig-grid" x1="' + hx(g).toFixed(1) + '" x2="' + hx(g).toFixed(1) + '" y1="' + (top - 4) + '" y2="' + (y - 8) + '"/>');
     o.push('<line class="sig-mid" x1="' + hx(4).toFixed(1) + '" x2="' + hx(4).toFixed(1) + '" y1="' + (top - 4) + '" y2="' + (y - 8) + '"/>');
     if (cfg.avg) o.push('<line class="sig-avg" x1="' + hx(cfg.avg).toFixed(1) + '" x2="' + hx(cfg.avg).toFixed(1) + '" y1="' + (top - 4) + '" y2="' + (y - 8) + '"/>');
     if (refPts.length > 1) o.push('<polyline class="sig-ref" points="' + refPts.map(function (q) { return q[0].toFixed(1) + "," + q[1].toFixed(1); }).join(" ") + '"/>');
@@ -314,7 +319,7 @@
     this.svg = svg;
     this.cfg = { layout: svg.getAttribute("data-layout") || "wave", labels: J(svg, "data-labels", []), head: J(svg, "data-head", null),
                  yAxis: J(svg, "data-axis", null), cmp: J(svg, "data-cmp", null), clean: true,
-                 avoidLine: svg.hasAttribute("data-avoid-line"), localSide: svg.hasAttribute("data-local-side"), cmpAware: svg.hasAttribute("data-cmp-aware"), plotH: +svg.getAttribute("data-plot-h") || null };
+                 avoidLine: svg.hasAttribute("data-avoid-line"), localSide: svg.hasAttribute("data-local-side"), cmpAware: svg.hasAttribute("data-cmp-aware"), plotH: +svg.getAttribute("data-plot-h") || null, numScale: svg.hasAttribute("data-num-scale") };
     this.sets = J(svg, "data-sets", {});
     this.cmpStates = J(svg, "data-cmp-states", null); this.avgVal = J(svg, "data-avg", null); this.avgLabel = svg.getAttribute("data-avg-label") || "";
     this.cur = this.sets[svg.getAttribute("data-state")].slice();

@@ -96,6 +96,8 @@ t("status change: publishing a guide generates its page, link and sitemap entry;
   const P = tmp + "/public", g1 = rd(P + "/guides/complete-guide-to-spiky-profiles/index.html"), sc = rd(P + "/guides/spiky-profile-scientific-evidence/index.html");
   for (const h of [g1, sc]) { assert.match(h, /<meta name="robots" content="index, follow">/); assert.match(h, /"@type":"Article"/); assert.match(h, /"@type":"BreadcrumbList"/); }
   const sm = rd(P + "/sitemap.xml"); assert.ok(sm.includes("/guides/complete-guide-to-spiky-profiles/") && sm.includes("/guides/spiky-profile-scientific-evidence/") && !sm.includes("adhd-and"));
+  for (const slug of ["spiky-profile-same-mean-different-dispersion", "spiky-profile-same-unevenness-different-overall-level", "five-lens-framework-cognitive-experience-operating-conditions"]) { assert.ok(sm.includes(`/downloads/${slug}.png`), "image sitemap lists " + slug); assert.ok(g1.includes(`/downloads/${slug}.png`) || sc.includes(`/downloads/${slug}.png`), "ImageObject or img " + slug); }
+  assert.match(sc, /"@type":"ImageObject"[^}]*selected-research-developments-cognitive-profiles\.png/, "scientific edition ImageObject for the timeline figure");
   // publish one more guide: page, link, sitemap, label removed
   const j2 = JSON.parse(rd(gp)), g = j2.guides.find((x) => x.id === "GUIDE-13"); g.status = "published"; fs.writeFileSync(gp, JSON.stringify(j2));
   let out = ""; try { execFileSync("node", [tmp + "/tools/build.mjs"], { cwd: tmp, stdio: "pipe" }); } catch (e) { out = String(e.stdout || e); }
@@ -111,4 +113,27 @@ t("GUIDE-02: all providers in one data-driven table, no inline script or style (
   assert.ok(!/\b(best (tool|test|assessment)|top-rated|our winner|#1|number one)\b/i.test(h.replace(/<[^>]+>/g, " ")), "no ranking language");
   assert.ok(!/\u2014/.test(h));
 });
+{
+  const FS = await import(ROOT + "/tools/figure-specs.mjs"), { SPECS, stats } = FS, near = (a, b) => Math.abs(a - b) < 0.005;
+  t("Stage 26 statistics: same mean, different range and standard deviation, verified programmatically", () => {
+    const [a, b] = SPECS["hub-sameavg"].series.map((r) => stats(r.vals)); assert.equal(a.mean, 4); assert.equal(b.mean, 4); assert.equal(a.range, 2); assert.equal(b.range, 6); assert.ok(near(a.sd, 0.7071) && near(b.sd, 2.5495), "sd " + a.sd + " " + b.sd);
+    const [h, l] = SPECS["hub-elevation"].series.map((r) => stats(r.vals)); assert.equal(h.mean, 5); assert.equal(l.mean, 3); assert.equal(h.range, l.range); assert.ok(near(h.sd, l.sd), "equal sd");
+    for (const k of ["hub-sameavg", "hub-elevation", "hub-dispersion"]) for (const r of SPECS[k].series) assert.ok(r.vals.every((v) => Number.isInteger(v) && v >= 1 && v <= 7), k + " ratings on the 1 to 7 scale");
+  });
+  t("Stage 26 figures: every figure has id, alt, caption text, SVG, PNG and JSON assets, and no invented references", () => {
+    const REF = JSON.parse(rd(ROOT + "/src/content/hub/source-register.json")).sources.filter((x) => String(x.status).startsWith("verified")).map((x) => x.key); for (const [k, s] of Object.entries(SPECS)) {
+      for (const f of ["id", "slug", "title", "question", "takeaway", "alt", "limits", "classification", "licence", "version"]) assert.ok(s[f], k + " " + f);
+      for (const e of ["svg", "png"]) assert.ok(fs.existsSync(ROOT + `/public/downloads/${s.slug}.${e}`), k + " " + e);
+      assert.ok(fs.existsSync(ROOT + `/public/downloads/${s.slug}.json`), k + " json"); for (const r of s.refs) assert.ok(REF.includes(r), k + " unknown reference " + r);
+      const svg = rd(ROOT + `/public/downloads/${s.slug}.svg`); assert.ok(/<title>/.test(svg) && /myspikyprofile\.com/.test(svg) && /Takeaway/.test(svg), k + " standalone svg is self-explanatory"); assert.ok(!/\u2014/.test(svg));
+    }
+  });
+  t("Stage 26 pages: figures use no inline style or script and appear once per page with their id", () => {
+    for (const f of ["complete-guide-to-spiky-profiles", "spiky-profile-scientific-evidence", "spiky-profile-tests-compared"]) { const h = rd(ROOT + `/public/guides/${f}/index.html`);
+      const gfs = (h.match(/<figure class="fig gf [\s\S]*?<\/figure>/g) || []).join(""); assert.ok(gfs.length > 500, f + " has Stage 26 figures"); assert.ok(!/ style="/.test(gfs), f + " inline style in Stage 26 figures"); assert.ok(!/<script(?![^>]*\bsrc=)[^>]*>(?!\s*\{)/.test(h.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, "")), f + " inline script");
+      for (const s of Object.values(SPECS)) { const c = (h.match(new RegExp(`<figure[^>]*id="${s.id}"`, "g")) || []).length; assert.ok(c <= 1, f + " duplicate id " + s.id); }
+      for (const img of h.match(/<img [^>]*gf-?[^>]*>|<img [^>]*\/downloads\/[^>]*>/g) || []) assert.ok(/ alt="[^"]{20,}"/.test(img) && / width="\d+"/.test(img) && / height="\d+"/.test(img), "img alt and size " + img.slice(0, 80)); }
+    const sm = rd(ROOT + "/public/sitemap.xml"); assert.ok(!/spiky-profile-same-mean-different-dispersion/.test(sm), "no image sitemap entry for noindex guides");
+  });
+}
 console.log(n + " hub tests passed");
