@@ -42,12 +42,19 @@ t("preview: landing page has the required components", () => {
   assert.ok(!/download[^>]*\.pdf/i.test(h), "no PDF download link before a PDF exists");
   assert.ok(!/—/.test(h), "no em dash");
 });
-t("preview: no unpublished guide has a page", () => {
-  for (const g of inv.guides.filter((x) => x.status !== "published")) assert.ok(!fs.existsSync(ROOT + "/public-preview" + g.route + "index.html"), g.id);
+t("preview: drafts exist only in the local preview, planned guides have no page", () => {
+  for (const g of inv.guides.filter((x) => x.status === "planned")) assert.ok(!fs.existsSync(ROOT + "/public-preview" + g.route + "index.html"), g.id);
+  for (const g of inv.guides.filter((x) => ["drafting", "review", "approved"].includes(x.status))) assert.ok(fs.existsSync(ROOT + "/public-preview" + g.route + "index.html"), g.id);
 });
-t("netlify preview contexts do not touch production", () => {
+t("production: unapproved drafts are never built or listed", () => {
+  const prod = ROOT + "/public";
+  for (const g of inv.guides.filter((x) => x.status !== "published")) assert.ok(!fs.existsSync(prod + g.route + "index.html"), g.id);
+  assert.ok(!/\/guides\//.test(rd(prod + "/sitemap.xml")), "no guide URL in the production sitemap");
+});
+t("netlify.toml defines no preview contexts (previews are unprotected)", () => {
   const toml = rd(ROOT + "/netlify.toml");
-  assert.match(toml, /\[context\.deploy-preview\][^\[]*GUIDES_PREVIEW=1[^\[]*public-preview/);
+  assert.doesNotMatch(toml, /\[context\.(deploy-preview|branch-deploy)\]/);
+  assert.doesNotMatch(toml, /^\s*command\s*=.*GUIDES_PREVIEW/m);
   assert.match(toml, /\[build\]\s+command = "node tools\/build\.mjs"\s+publish = "public"/);
 });
 console.log(n + " hub tests passed");

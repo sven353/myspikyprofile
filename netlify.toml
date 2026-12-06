@@ -85,12 +85,5 @@
 # No redirects are needed. Netlify serves 404.html for unknown addresses. www and the netlify.app address are
 # handled by setting myspikyprofile.com as the primary domain (see README.md).
 
-# Stage 21: the Knowledge Hub preview. Deploy previews and branch deploys build the preview site (all hub pages noindex,
-# robots.txt disallows everything). The production context keeps the default build, which does not output the hub.
-[context.deploy-preview]
-  command = "GUIDES_PREVIEW=1 node tools/build.mjs"
-  publish = "public-preview"
-
-[context.branch-deploy]
-  command = "GUIDES_PREVIEW=1 node tools/build.mjs"
-  publish = "public-preview"
+# Stage 22: no preview contexts. Netlify reports no password or SSO protection on this project, so a deploy preview of
+# unapproved guides would be publicly reachable. The hub preview (GUIDES_PREVIEW=1 node tools/build.mjs) is local only.

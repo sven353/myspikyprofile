@@ -714,3 +714,11 @@ Where things live
 Preview: `GUIDES_PREVIEW=1 node tools/build.mjs`, output in public-preview/. Never upload public-preview/. Netlify deploy previews and branch deploys use it through netlify.toml contexts.
 
 Tests: `npm test` runs tools/test-hub.mjs, which checks the inventory, that production has no hub output, and that the preview is noindex, outside the sitemap and free of fake downloads.
+
+
+## Stage 22: Content First (first drafts of all fifteen guides)
+- Drafts live in src/guides/<slug>.html with statuses in src/content/hub/guides.json. Statuses: review for GUIDE-01, 02, 03, 04 and 11, drafting for the rest. Production builds only guides whose status is published, so none of them is live.
+- View drafts locally with GUIDES_PREVIEW=1 node tools/build.mjs and serve public-preview/. Netlify previews are not access protected, so netlify.toml has no preview contexts. Do not add them back unless Netlify password or SSO protection is switched on and verified.
+- A guide cannot be published while it links to an unpublished guide (release check). Publish in linked batches or edit the links.
+- To publish a guide, the author sets status published, adds published and reviewed dates to its meta and sets guides.status to public in site.config.json once the first batch is ready.
+- Open research points and author decisions are in docs/knowledge-hub/RESEARCH-GAPS.md.

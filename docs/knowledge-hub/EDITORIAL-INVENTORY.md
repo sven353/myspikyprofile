@@ -4,7 +4,7 @@ Generated from src/content/hub/guides.json and resources.json. Do not edit by ha
 
 ## GUIDE-01 The Complete Guide to Spiky Profiles
 
-Route /guides/complete-guide-to-spiky-profiles/. Category foundations. Status planned.
+Route /guides/complete-guide-to-spiky-profiles/. Category foundations. Status review.
 
 Primary intent: What is a spiky profile? (broad, complete overview)
 
@@ -37,7 +37,7 @@ Author input needed:
 
 ## GUIDE-02 Spiky Profile Tests and Assessments Compared
 
-Route /guides/spiky-profile-tests-compared/. Category foundations. Status planned.
+Route /guides/spiky-profile-tests-compared/. Category foundations. Status review.
 
 Primary intent: Which test should I use? (comparison of approaches)
 
@@ -67,7 +67,7 @@ Author input needed:
 
 ## GUIDE-03 Spiky Profile Examples
 
-Route /guides/spiky-profile-examples/. Category foundations. Status planned.
+Route /guides/spiky-profile-examples/. Category foundations. Status review.
 
 Primary intent: What might my Spiky Profile look like? (visual examples)
 
@@ -95,7 +95,7 @@ Author input needed:
 
 ## GUIDE-04 How to Create Your Own Spiky Profile
 
-Route /guides/how-to-create-your-own-spiky-profile/. Category foundations. Status planned.
+Route /guides/how-to-create-your-own-spiky-profile/. Category foundations. Status review.
 
 Primary intent: How do I make a spiky profile? (method)
 
@@ -124,7 +124,7 @@ Author input needed:
 
 ## GUIDE-05 ADHD and the Spiky Profile
 
-Route /guides/adhd-and-the-spiky-profile/. Category neurodivergence. Status planned.
+Route /guides/adhd-and-the-spiky-profile/. Category neurodivergence. Status drafting.
 
 Primary intent: ADHD and uneven cognitive strengths
 
@@ -154,7 +154,7 @@ Author input needed:
 
 ## GUIDE-06 Autism and the Spiky Profile
 
-Route /guides/autism-and-the-spiky-profile/. Category neurodivergence. Status planned.
+Route /guides/autism-and-the-spiky-profile/. Category neurodivergence. Status drafting.
 
 Primary intent: Autism and uneven cognitive strengths
 
@@ -183,7 +183,7 @@ Author input needed:
 
 ## GUIDE-07 Dyslexia and Uneven Cognitive Strengths
 
-Route /guides/dyslexia-and-uneven-cognitive-strengths/. Category neurodivergence. Status planned.
+Route /guides/dyslexia-and-uneven-cognitive-strengths/. Category neurodivergence. Status drafting.
 
 Primary intent: Dyslexia and uneven cognitive strengths
 
@@ -210,7 +210,7 @@ Author input needed:
 
 ## GUIDE-08 Giftedness and Twice-Exceptionality
 
-Route /guides/giftedness-and-twice-exceptionality/. Category neurodivergence. Status planned.
+Route /guides/giftedness-and-twice-exceptionality/. Category neurodivergence. Status drafting.
 
 Primary intent: What is twice-exceptionality?
 
@@ -237,7 +237,7 @@ Author input needed:
 
 ## GUIDE-09 Why Difficult Things Can Feel Easy and Easy Things Feel Impossible
 
-Route /guides/why-difficult-things-feel-easy/. Category everyday. Status planned.
+Route /guides/why-difficult-things-feel-easy/. Category everyday. Status drafting.
 
 Primary intent: Why is something easy for me hard for others, and the reverse?
 
@@ -265,7 +265,7 @@ Author input needed:
 
 ## GUIDE-10 Understanding Your Spiky Profile at Work
 
-Route /guides/spiky-profile-at-work/. Category everyday. Status planned.
+Route /guides/spiky-profile-at-work/. Category everyday. Status drafting.
 
 Primary intent: How do I use my strengths and difficulties at work?
 
@@ -292,7 +292,7 @@ Author input needed:
 
 ## GUIDE-11 Cognitive Ease, Effort and Energy
 
-Route /guides/cognitive-ease-effort-and-energy/. Category everyday. Status planned.
+Route /guides/cognitive-ease-effort-and-energy/. Category everyday. Status review.
 
 Primary intent: What is the difference between ease, effort and energy?
 
@@ -319,7 +319,7 @@ Author input needed:
 
 ## GUIDE-12 Can Your Spiky Profile Change Over Time?
 
-Route /guides/can-your-spiky-profile-change/. Category everyday. Status planned.
+Route /guides/can-your-spiky-profile-change/. Category everyday. Status drafting.
 
 Primary intent: Does my cognitive profile change over time?
 
@@ -347,7 +347,7 @@ Author input needed:
 
 ## GUIDE-13 How to Read a Spiky Profile Graph
 
-Route /guides/how-to-read-a-spiky-profile-graph/. Category foundations. Status planned.
+Route /guides/how-to-read-a-spiky-profile-graph/. Category foundations. Status drafting.
 
 Primary intent: How do I read a spiky profile graph?
 
@@ -374,7 +374,7 @@ Author input needed:
 
 ## GUIDE-14 Spiky Profiles Without a Diagnosis
 
-Route /guides/spiky-profiles-without-a-diagnosis/. Category neurodivergence. Status planned.
+Route /guides/spiky-profiles-without-a-diagnosis/. Category neurodivergence. Status drafting.
 
 Primary intent: Can I have a spiky profile without a diagnosis?
 
@@ -401,7 +401,7 @@ Author input needed:
 
 ## GUIDE-15 Explaining Your Spiky Profile to Others
 
-Route /guides/explaining-your-spiky-profile-to-others/. Category everyday. Status planned.
+Route /guides/explaining-your-spiky-profile-to-others/. Category everyday. Status drafting.
 
 Primary intent: How do I explain my strengths and difficulties to others?
 

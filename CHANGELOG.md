@@ -1,5 +1,15 @@
 # Changelog
 
+## Stage 22
+- Status: ready for review, not published. The fifteen guides exist as first drafts in src/guides/. GUIDE-01, 02, 03, 04 and 11 are in review and the other ten are drafting. None is approved. Production output is unchanged: none of them is built into public/.
+- No visual redesign. Existing header, landing page, article template, graph components and publishing architecture are reused. One shared figure rule added in editorial.css so the effort scale does not overflow by 1 px at 320 px inside guides.
+- Radar view in the example profiles no longer repeats the scale. The scale appears once in the direction line and the caption keeps the disclaimer.
+- Preview protection: Netlify reports no password and no SSO, so the deploy-preview and branch-deploy contexts were removed from netlify.toml. Drafts are viewable only in the local preview build. tools/test-hub.mjs now asserts that no preview context exists, that drafts are built only into public-preview/ and that production contains no unapproved guide and no guide URL in the sitemap.
+- Guide meta now sets schemaType Article. When a guide is published it gets Article (author linked to the existing Person node) and BreadcrumbList markup, a canonical URL, index and follow, and a sitemap entry. Checked on a throw-away copy with one guide marked published.
+- New docs/knowledge-hub/RESEARCH-GAPS.md. EDITORIAL-INVENTORY.md regenerated.
+- No new references were added. A second set of sources is listed in RESEARCH-GAPS.md as still to be re-verified.
+- Tested in Chromium only. axe: no violations on the landing page and eight guides at 320, 390, 768 and 1280 px, no horizontal overflow, keyboard path through the hero, question links and example tabs confirmed at 320 px.
+
 ## Stage 21
 - Status: ready for review, not published. The Knowledge Hub exists only in the preview build. Production output is unchanged except for one homepage author link.
 - Flagship landing page at /guides/ (hero with the signature Spiky Profile graph, question routes, featured complete guide, three fictional example profiles with Linear and Radar views, Capability/Effort/Energy/Environment section, three category sections, resource shelf, author and editorial principles, final call to action).

@@ -13,7 +13,7 @@
    "title": "The Complete Guide to Spiky Profiles",
    "route": "/guides/complete-guide-to-spiky-profiles/",
    "category": "foundations",
-   "status": "planned",
+   "status": "review",
    "existingOverlap": [
     {
      "route": "/what-is-a-spiky-profile/",
@@ -68,7 +68,7 @@
    "title": "Spiky Profile Tests and Assessments Compared",
    "route": "/guides/spiky-profile-tests-compared/",
    "category": "foundations",
-   "status": "planned",
+   "status": "review",
    "existingOverlap": [
     {
      "route": "/how-it-works/",
@@ -123,7 +123,7 @@
    "title": "Spiky Profile Examples",
    "route": "/guides/spiky-profile-examples/",
    "category": "foundations",
-   "status": "planned",
+   "status": "review",
    "existingOverlap": [
     {
      "route": "/what-is-a-spiky-profile/",
@@ -179,7 +179,7 @@
    "title": "How to Create Your Own Spiky Profile",
    "route": "/guides/how-to-create-your-own-spiky-profile/",
    "category": "foundations",
-   "status": "planned",
+   "status": "review",
    "existingOverlap": [
     {
      "route": "/spiky-profile-template/",
@@ -233,7 +233,7 @@
    "title": "ADHD and the Spiky Profile",
    "route": "/guides/adhd-and-the-spiky-profile/",
    "category": "neurodivergence",
-   "status": "planned",
+   "status": "drafting",
    "existingOverlap": [
     {
      "route": "/understand-your-mind/adhd/",
@@ -283,7 +283,7 @@
    "title": "Autism and the Spiky Profile",
    "route": "/guides/autism-and-the-spiky-profile/",
    "category": "neurodivergence",
-   "status": "planned",
+   "status": "drafting",
    "existingOverlap": [
     {
      "route": "/understand-your-mind/autism/",
@@ -332,7 +332,7 @@
    "title": "Dyslexia and Uneven Cognitive Strengths",
    "route": "/guides/dyslexia-and-uneven-cognitive-strengths/",
    "category": "neurodivergence",
-   "status": "planned",
+   "status": "drafting",
    "existingOverlap": [
     {
      "route": "/understand-your-mind/dyslexia/",
@@ -379,7 +379,7 @@
    "title": "Giftedness and Twice-Exceptionality",
    "route": "/guides/giftedness-and-twice-exceptionality/",
    "category": "neurodivergence",
-   "status": "planned",
+   "status": "drafting",
    "existingOverlap": [
     {
      "route": "/understand-your-mind/giftedness/",
@@ -426,7 +426,7 @@
    "title": "Why Difficult Things Can Feel Easy and Easy Things Feel Impossible",
    "route": "/guides/why-difficult-things-feel-easy/",
    "category": "everyday",
-   "status": "planned",
+   "status": "drafting",
    "existingOverlap": [
     {
      "route": "/what-is-a-spiky-profile/",
@@ -478,7 +478,7 @@
    "title": "Understanding Your Spiky Profile at Work",
    "route": "/guides/spiky-profile-at-work/",
    "category": "everyday",
-   "status": "planned",
+   "status": "drafting",
    "existingOverlap": [
     {
      "route": "/for-coaches/",
@@ -530,7 +530,7 @@
    "title": "Cognitive Ease, Effort and Energy",
    "route": "/guides/cognitive-ease-effort-and-energy/",
    "category": "everyday",
-   "status": "planned",
+   "status": "review",
    "existingOverlap": [
     {
      "route": "/what-is-a-spiky-profile/",
@@ -582,7 +582,7 @@
    "title": "Can Your Spiky Profile Change Over Time?",
    "route": "/guides/can-your-spiky-profile-change/",
    "category": "everyday",
-   "status": "planned",
+   "status": "drafting",
    "existingOverlap": [],
    "overlapRecommendation": "No existing page covers this question.",
    "primaryIntent": "Does my cognitive profile change over time?",
@@ -625,7 +625,7 @@
    "title": "How to Read a Spiky Profile Graph",
    "route": "/guides/how-to-read-a-spiky-profile-graph/",
    "category": "foundations",
-   "status": "planned",
+   "status": "drafting",
    "existingOverlap": [
     {
      "route": "/what-is-a-spiky-profile/",
@@ -673,7 +673,7 @@
    "title": "Spiky Profiles Without a Diagnosis",
    "route": "/guides/spiky-profiles-without-a-diagnosis/",
    "category": "neurodivergence",
-   "status": "planned",
+   "status": "drafting",
    "existingOverlap": [
     {
      "route": "/faq/",
@@ -724,7 +724,7 @@
    "title": "Explaining Your Spiky Profile to Others",
    "route": "/guides/explaining-your-spiky-profile-to-others/",
    "category": "everyday",
-   "status": "planned",
+   "status": "drafting",
    "existingOverlap": [
     {
      "route": "/for-coaches/",

@@ -838,3 +838,9 @@ body.ed .faq-topic { text-decoration: none; }
 .g-cta { padding: var(--s6); background: var(--ed-ink); color: #fff; border-radius: 12px; } .g-cta h2 { color: #fff; font-size: var(--fs-xl, 1.6rem); }
 @media (min-width: 64rem) { .g-layout { grid-template-columns: 14rem minmax(0, 1fr); gap: var(--s8); } .g-toc { position: sticky; top: calc(var(--hdr-h, 0px) + 1.5rem); align-self: start; } }
 @media (prefers-reduced-motion: reduce) { .hub-q-a { transition: none; } }
+
+/* Stage 22: the shared effort figure keeps its scale labels on one line inside guides at 320 px, as on the FAQ and explainer pages */
+.g-article .fig-effort .effort-scale { gap: .25rem; }
+.g-article .fig-effort .effort-scale span { flex: 1 1 0; min-width: 0; text-align: center; font-size: var(--fs-xs); }
+.g-article .fig-effort .effort-scale span:first-child { text-align: left; } .g-article .fig-effort .effort-scale span:last-child { text-align: right; }
+@media (max-width: 30rem) { .g-article .fig-effort .effort-scale span { font-size: .68rem; letter-spacing: -.01em; white-space: nowrap; } }
