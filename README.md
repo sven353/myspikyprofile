@@ -670,3 +670,33 @@ Outstanding
 Next steps
 - Owner uploads, then the live 404 is checked with `curl -I https://myspikyprofile.com/no-such-page`.
 - Decide whether 404 analytics is wanted at all.
+
+## Stage 20: global header and navigation refinement
+
+Current stage: Stage 20. The header is rebuilt. The guide-improvement brief that came with it still has its placeholders (GUIDE-[NUMBER], [ARTICLE TITLE]) and the repository contains no guides and no Stage 5 editorial inventory, so no guide was reviewed or changed.
+
+Navigation architecture
+- Desktop: logo, Understand (menu), Guides (menu, hidden in production), For professionals (direct link), Discover my profile (the only primary button). Defined in `NAV` in `tools/build.mjs`, rendered by `header()`.
+- Understand menu: What is a Spiky Profile?, How it works, Understand your mind, Our perspective (`/research/`), Frequently asked questions, each with a one-line description. ADHD, autism, dyslexia and giftedness stay reachable from Understand your mind and the footer.
+- Guides menu: Foundations, Neurodivergence, Everyday life, Free resources and templates, Explore all guides. It is only built when `guides.status` in `site.config.json` is `public` (currently `closed`) or when `GUIDES_PREVIEW=1` is set for a local preview build. A preview build deliberately fails the broken-link check because the guide pages do not exist yet. Set `public` only when those pages are published.
+- About moved out of the primary navigation. It stays in the footer (every page) and is now linked from the author name on the Medium card on the explainer and research pages. Links to neurodisruptors.com, mulfinger.com and kuma.partners are unchanged in the footer.
+- Page nav keys: `research.html` now uses `research` and `faq.html` uses `faq`, so the menu marks the current page.
+
+Implementation decisions
+- Menus are buttons with `aria-expanded` and `aria-controls` over real HTML lists, so every link is in the source. Click or tap opens one menu at a time. Escape closes and returns focus to the button. Tabbing out closes. There is no hover dependence with JavaScript. Without JavaScript the lists show on hover and focus on desktop and in full on mobile.
+- Header height 76 px on desktop and 60 px on mobile (`--hdr-h`). The header is sticky. The chapter bar on pages that have one (`.ed-nav`) sits below it and anchor scrolling allows for both.
+- Mobile (up to 52 rem): logo, menu button and, from 36 rem, the Discover button. Below 36 rem the Discover button moves into the menu panel so nothing is squeezed. Menu sections open as accordions.
+- Colours, type and tokens unchanged. No new dependencies.
+
+Validation (Chromium only; Firefox and Safari not run)
+- Build, release checks and `npm test` pass (22 of 22).
+- No header overflow or overlap at 16 widths from 320 to 1440 px on four page types, no horizontal scroll, axe clean with the menus open, keyboard tab order, Escape and menu navigation checked, no-JavaScript rendering checked.
+- Before and after screenshots at 1280, 768 and 375 px and both dropdowns were produced for review. The Guides menu was captured from a local preview build only.
+
+Outstanding
+- Guides menu cannot go live until guide pages exist. The Guides landing page and menu targets are placeholders (`/guides/...`).
+- The guide-improvement brief needs its guide number and title.
+- Safari and Firefox untested. Contextual About links beyond the footer and the Medium card are not added to the homepage.
+
+Next steps
+- Supply the guide to review, then publish the first guides and switch `guides.status` to `public`.

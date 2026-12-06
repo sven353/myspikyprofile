@@ -14,15 +14,21 @@ document.addEventListener("DOMContentLoaded", function () {
   document.addEventListener("keydown", function (e) {
     if (e.key !== "Escape") return;
     if (toggle && toggle.getAttribute("aria-expanded") === "true") setMenu(false, true);
-    document.querySelectorAll(".has-sub.open").forEach(function (li) { li.classList.remove("open"); var b = li.querySelector(".sub-toggle"); b.setAttribute("aria-expanded", "false"); b.focus(); });
+    document.querySelectorAll(".has-sub.open").forEach(function (li) { li.classList.remove("open"); var b = li.querySelector(".nav-trigger"); b.setAttribute("aria-expanded", "false"); b.focus(); });
   });
   document.addEventListener("click", function (e) {
     if (toggle && nav && toggle.getAttribute("aria-expanded") === "true" && !nav.contains(e.target) && !toggle.contains(e.target)) setMenu(false);
-    document.querySelectorAll(".has-sub.open").forEach(function (li) { if (!li.contains(e.target)) { li.classList.remove("open"); li.querySelector(".sub-toggle").setAttribute("aria-expanded", "false"); } });
+    document.querySelectorAll(".has-sub.open").forEach(function (li) { if (!li.contains(e.target)) { li.classList.remove("open"); li.querySelector(".nav-trigger").setAttribute("aria-expanded", "false"); } });
   });
-  // Submenu for Understand your mind
-  document.querySelectorAll(".sub-toggle").forEach(function (b) {
-    b.addEventListener("click", function () { var li = b.closest(".has-sub"), open = !li.classList.contains("open"); li.classList.toggle("open", open); b.setAttribute("aria-expanded", String(open)); });
+  // Menus (Understand, Guides): click or tap to open, one at a time. Escape closes and returns focus. Tabbing out closes.
+  document.querySelectorAll(".nav-trigger").forEach(function (b) {
+    var li = b.closest(".has-sub");
+    b.addEventListener("click", function () {
+      var open = !li.classList.contains("open");
+      document.querySelectorAll(".has-sub.open").forEach(function (o) { o.classList.remove("open"); o.querySelector(".nav-trigger").setAttribute("aria-expanded", "false"); });
+      li.classList.toggle("open", open); b.setAttribute("aria-expanded", String(open));
+    });
+    li.addEventListener("focusout", function (e) { if (li.classList.contains("open") && e.relatedTarget && !li.contains(e.relatedTarget)) { li.classList.remove("open"); b.setAttribute("aria-expanded", "false"); } });
   });
   // FAQ accordion
   document.querySelectorAll(".acc-btn").forEach(function (b) {

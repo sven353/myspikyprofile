@@ -18,12 +18,24 @@ const errors = [], warn = (m) => errors.push(m);
 
 // ---------- shared pieces ----------
 const NAV = [
-  ["spiky", "/what-is-a-spiky-profile/", "The Spiky Profile"],
-  ["how", "/how-it-works/", "How it works"],
-  ["mind", "/understand-your-mind/", "Understand your mind", [["ADHD", "/understand-your-mind/adhd/"], ["Autism", "/understand-your-mind/autism/"], ["Dyslexia", "/understand-your-mind/dyslexia/"], ["Giftedness", "/understand-your-mind/giftedness/"]]],
-  ["pro", "/for-coaches/", "For professionals"],
-  ["about", "/about/", "About"],
+  { k: "understand", label: "Understand", sub: [
+    ["spiky", "/what-is-a-spiky-profile/", "What is a Spiky Profile?", "The idea, in plain language"],
+    ["how", "/how-it-works/", "How it works", "What the reflection asks and what you get"],
+    ["mind", "/understand-your-mind/", "Understand your mind", "ADHD, autism, dyslexia and giftedness"],
+    ["research", "/research/", "Our perspective", "Research, evidence and limits"],
+    ["faq", "/faq/", "Frequently asked questions", "Short, honest answers"],
+  ] },
+  { k: "guides", label: "Guides", guides: true, sub: [
+    ["foundations", "/guides/foundations/", "Foundations", "Start with the core ideas"],
+    ["neurodivergence", "/guides/neurodivergence/", "Neurodivergence", "ADHD, autism, dyslexia and giftedness"],
+    ["everyday", "/guides/everyday-life/", "Everyday life", "Energy, environment and collaboration"],
+    ["resources", "/guides/resources/", "Free resources and templates", "Worksheets to keep"],
+    ["all", "/guides/", "Explore all guides", "Every guide in one place"],
+  ] },
+  { k: "pro", href: "/for-coaches/", label: "For professionals" },
 ];
+// Stage 20: the Guides menu is public only when site.config.json guides.status is "public". GUIDES_PREVIEW=1 shows it in a local preview build only.
+const GUIDES_ON = CFG.guides?.status === "public" || process.env.GUIDES_PREVIEW === "1";
 import { LOGO } from "./logo-data.mjs";
 import { FIGURES, bySlug, GALLERY, LIBRARY, ALT } from "./figures.mjs";
 import * as P from "./profile.mjs";
@@ -35,18 +47,20 @@ function ext(key, text, cls = "") {
   return `<a class="ext ${cls}" href="${esc(l.url)}" rel="noopener">${text}${extIcon}<span class="visually-hidden"> (external site)</span></a>`;
 }
 function header(active) {
-  const items = NAV.map(([k, href, label, sub]) => {
-    const cur = k === active ? ' aria-current="page"' : "";
-    if (!sub) return `<li><a href="${href}"${cur}>${label}</a></li>`;
-    return `<li class="has-sub"><a href="${href}"${cur}>${label}</a><button class="sub-toggle" type="button" aria-expanded="false" aria-controls="sub-${k}"><span class="visually-hidden">Show the ${label.toLowerCase()} pages</span><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
-<ul class="sub" id="sub-${k}">${sub.map(([t, h]) => `<li><a href="${h}">${t}</a></li>`).join("")}</ul></li>`;
+  const chev = `<svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>`;
+  const items = NAV.filter((n) => !n.guides || GUIDES_ON).map((n) => {
+    if (!n.sub) return `<li><a href="${n.href}"${n.k === active ? ' aria-current="page"' : ""}>${n.label}</a></li>`;
+    const here = n.sub.some(([k]) => k === active);
+    return `<li class="has-sub${here ? " here" : ""}"><button class="nav-trigger" type="button" aria-expanded="false" aria-controls="sub-${n.k}"><span>${n.label}</span>${chev}</button>
+<ul class="sub" id="sub-${n.k}" aria-label="${n.label}">${n.sub.map(([k, h, t, d]) => `<li><a href="${h}"${k === active ? ' aria-current="page"' : ""}><span class="sub-t">${t}</span><span class="sub-d">${d}</span></a></li>`).join("")}</ul></li>`;
   }).join("");
   return `<a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap header-inner">
 <a class="brand" href="/" aria-label="My Spiky Profile, home">${wordmark()}</a>
-<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="menu-open-label">Menu</span><span class="menu-close-label">Close</span></button>
 <nav class="site-nav" id="site-nav" aria-label="Main"><ul class="nav-list">${items}</ul>
-<a class="btn btn-primary btn-nav" href="/discover/">Discover my profile</a></nav>
+<a class="btn btn-primary btn-nav btn-nav-panel" href="/discover/">Discover my profile</a></nav>
+<div class="hdr-actions"><a class="btn btn-primary btn-nav btn-nav-bar" href="/discover/">Discover my profile</a>
+<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="menu-open-label">Menu</span><span class="menu-close-label">Close</span></button></div>
 </div></header>`;
 }
 function footer() {
@@ -470,7 +484,7 @@ function libraryGallery() {
 const PUB = { url: "https://medium.com/@Sven_23843/why-can-the-difficult-feel-easy-and-the-easy-feel-impossible-b6065de24047", title: "Why can the difficult feel easy, and the easy feel impossible?", headline: "Why Can the Difficult Feel Easy, and the Easy Feel Impossible?", published: "2026-12-05", fig: "hidden" };
 function publication(kind = "") {
   const f = bySlug[PUB.fig], base = `/downloads/${f.slug}`, research = kind === "research";
-  return `<section class="section pub-band" aria-labelledby="pub-h"><div class="wrap"><article class="pub-card"><div class="pub-img"><img src="${base}-1200.webp" width="1200" height="1101" loading="lazy" decoding="async" alt="${esc(ALT.hidden)}"></div><div class="pub-body"><p class="ed-label">Further reading</p><h2 id="pub-h">${esc(PUB.title)}</h2><p>Explore cognitive variability, hidden effort and the relationship between My Spiky Profile and the Non-Linear Operating System.</p><p class="pub-meta">Dr Sven Mulfinger · Medium · December 2026</p>${research ? `<p class="pub-note">An editorial perspective on the framework and its applications. Not a peer-reviewed scientific publication.</p>` : ""}<p><a class="pub-link" href="${PUB.url}" rel="noopener">Read the article on Medium <span aria-hidden="true">↗</span><span class="visually-hidden"> (external site)</span></a></p></div></article></div></section>`;
+  return `<section class="section pub-band" aria-labelledby="pub-h"><div class="wrap"><article class="pub-card"><div class="pub-img"><img src="${base}-1200.webp" width="1200" height="1101" loading="lazy" decoding="async" alt="${esc(ALT.hidden)}"></div><div class="pub-body"><p class="ed-label">Further reading</p><h2 id="pub-h">${esc(PUB.title)}</h2><p>Explore cognitive variability, hidden effort and the relationship between My Spiky Profile and the Non-Linear Operating System.</p><p class="pub-meta">${kind === "about" ? "Dr Sven Mulfinger" : '<a href="/about/">Dr Sven Mulfinger</a>'} · Medium · December 2026</p>${research ? `<p class="pub-note">An editorial perspective on the framework and its applications. Not a peer-reviewed scientific publication.</p>` : ""}<p><a class="pub-link" href="${PUB.url}" rel="noopener">Read the article on Medium <span aria-hidden="true">↗</span><span class="visually-hidden"> (external site)</span></a></p></div></article></div></section>`;
 }
 // ---------- FAQ and references ----------
 const plain = (h) => h.replace(/<span class="visually-hidden">[^<]*<\/span>/g, "").replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/\s+/g, " ").replace(/\s+([.,;:])/g, "$1").trim();

@@ -1,5 +1,8 @@
 # Changelog
 
+## Stage 20
+- Global header rebuilt: Understand menu with descriptions, For professionals link, one Discover my profile button, About moved to the footer and the author link on the Medium card, sticky 76 px header, accessible menus (click, tap, keyboard, Escape), calmer mobile menu. Guides menu built but hidden until `guides.status` is `public`.
+
 ## Stage 19
 - Custom 404 page with the supplied copy and illustration (WebP, 3:2, plus a 768 px variant), two columns on desktop and a single column on mobile. Still noindex, outside the sitemap and served with a real 404 by Netlify. No analytics added.
 

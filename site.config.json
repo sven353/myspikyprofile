@@ -7,6 +7,7 @@
     "_help": "IndexNow key. The same value must be the name and the only content of src/root/<key>.txt, which is served at the site root. The key is public by design. The build fails if the file is missing or wrong. See README.md, IndexNow.",
     "key": "9b23ad85af874c2b99bc6e8bdcaa729e"
   },
+  "guides": { "status": "closed", "_help": "closed: the Guides menu is not shown. public: show it, only once the guides it links to are published." },
   "discovery": {
     "status": "public",
     "_status_help": "public: /discover/ links to the url below. closed: /discover/ shows the honest temporary page and links to the framework instead. Never put a research, invitation-only or admin address here.",
