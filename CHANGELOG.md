@@ -1,5 +1,11 @@
 # Changelog
 
+## Stage 28 (Release audit: SEO, GEO and AI discoverability)
+- Status: audit only, not deployed. No indexing, robots.txt, sitemap or crawler-permission change. Full report: docs/seo/RELEASE-AUDIT-STAGE-28.md. New read-only tool: tools/seo-audit.mjs.
+- Indexing status: hub and the three guides stay noindex, follow, pending your explicit approval. Blockers: Stage 27 not deployed, no recorded editorial approval, GUIDE-02 providers partly unverified, hub figure images without X-Robots-Tag, Search Console and Bing verification not visible in the repository.
+- Crawler policy: robots.txt allows all user agents including training crawlers. Unchanged. Decision needed from the owner.
+- Next steps: upload Stage 27, resolve the blockers, then approve indexing per page. Do not start GUIDE-03.
+
 ## Stage 27 (GUIDE-02 improvements)
 - Status: ready for upload, not deployed, no live URL. GUIDE-02 stays noindex, follow, outside the sitemap, same permanent URL. This ZIP is cumulative since origin/main e4416ce and supersedes the Stage 26 ZIP.
 - Titles: H1 "2026 Spiky Profile Tests and Assessments: Free and Paid Tools Compared", SEO title, navigation title, social title and meta description as briefed. Breadcrumb, hub entry, Article headline and social card updated.

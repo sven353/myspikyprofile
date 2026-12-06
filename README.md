@@ -741,3 +741,6 @@ Provider comparison data lives in src/content/hub/assessment-providers.json (sin
 
 ## Stage 27: GUIDE-02 improvements
 GUIDE-02 titles, overview counts, table layout, finder, provider verification and the two figures changed. Provider facts, status, date and basis live in src/content/hub/assessment-providers.json (verification, verifiedOn, source, basis, group) and feed the table, the overview counts and the provider sources list. Figure specs are in tools/figure-specs.mjs (hub-methods, hub-outcomecost). Draft image headers are in netlify.toml and must be removed when indexing is approved. See CHANGELOG.md.
+
+## Stage 28: release audit
+Read docs/seo/RELEASE-AUDIT-STAGE-28.md before enabling indexing. To switch a guide to index: set its indexing value in src/content/hub/guides.json (and guides.indexing in site.config.json for the hub), remove its X-Robots-Tag blocks from netlify.toml, add the guide to src/root/llms.txt, rebuild, run the tests and the post-deployment checklist in the report. Run `node tools/seo-audit.mjs` after a build for the URL inventory. Crawler policy: robots.txt is open to all user agents; changing training-crawler rules needs owner approval.
