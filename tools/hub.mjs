@@ -46,17 +46,22 @@ export function createHub(ctx) {
       ["02", "Which test should I use?", "Compare the approaches. Guide in preparation.", "#guide-02", "soon"],
       ["03", "What might mine look like?", "Three fictional examples, linear and radar.", "#examples", null],
     ];
+    if (!preview) { const g1 = byId["GUIDE-01"], g2 = byId["GUIDE-02"]; if (published(g1)) { rows[0][3] = g1.route; rows[0][2] = "The complete guide, from definition to your own profile."; } if (published(g2)) { rows[1][3] = g2.route; rows[1][2] = "Compare the approaches."; } else rows.splice(1, 1); }
     return `<ol class="hub-qs">${rows.map(([n, t, d, h, s]) => `<li><a href="${h}"><span class="hub-q-n" aria-hidden="true">${n}</span><span class="hub-q-b"><span class="hub-q-t">${t}</span><span class="hub-q-d">${d}</span></span><span class="hub-q-a" aria-hidden="true">→</span></a></li>`).join("")}</ol>`;
   };
 
   // ---------- featured foundational guide ----------
   const featured = () => {
-    const g = byId["GUIDE-01"], ex = internal(g);
+    const g = byId["GUIDE-01"], ex = internal(g), toc = `<div class="hub-feat-toc"><p class="hub-feat-toc-h" id="feat-toc-h">${published(g) ? "What it covers" : "What it will cover"}</p><ol aria-labelledby="feat-toc-h">${g.outline.map((o) => `<li>${esc(o)}</li>`).join("")}</ol></div>`;
+    const lead = `<p class="hub-feat-lead">One structured route from the first definition to your own profile, with a link onward to every other guide.</p>`;
+    const act = published(g)
+      ? `<p class="hub-feat-now"><a class="btn btn-primary" href="${g.route}">Read the complete guide</a></p>`
+      : `<p class="hub-feat-state">${chip(g)} <span>Guide ${num(g)} of ${GUIDES.length}. Not yet published.</span></p>
+<p class="hub-feat-now">Available now: <a href="${ex.route}">${esc(EXISTING[ex.route])}</a>, the short explainer.${preview ? ` <a href="/guides/preview-article/">See the article template</a> (preview only).` : ""}</p>`;
     return `<div class="hub-feat-grid"><div class="hub-feat-copy"><p class="ed-label">Start here</p><h2 id="feat-h">${esc(g.title)}</h2>
-<p class="hub-feat-lead">One structured route from the first definition to your own profile, with a link onward to every other guide.</p>
-<p class="hub-feat-state">${chip(g)} <span>Guide ${num(g)} of ${GUIDES.length}. Not yet published.</span></p>
-<p class="hub-feat-now">Available now: <a href="${ex.route}">${esc(EXISTING[ex.route])}</a>, the short explainer.${preview ? ` <a href="/guides/preview-article/">See the article template</a> (preview only).` : ""}</p></div>
-<div class="hub-feat-toc"><p class="hub-feat-toc-h" id="feat-toc-h">What it will cover</p><ol aria-labelledby="feat-toc-h">${g.outline.map((o) => `<li>${esc(o)}</li>`).join("")}</ol></div></div>`;
+${lead}
+${act}</div>
+${toc}</div>`;
   };
 
   // ---------- interactive examples ----------
@@ -70,7 +75,7 @@ export function createHub(ctx) {
 <div class="wv-ctls"><div class="wv-seg wv-view" role="group" aria-label="Choose a view of the same values for ${esc(e.name)}" data-view-seg hidden><button type="button" aria-pressed="true" data-view="linear">Linear</button><button type="button" aria-pressed="false" data-view="radar">Radar</button></div></div>
 <div class="wv-pane" data-view-pane="linear">${W.waveSvgs({ plot: true, id, title: `${e.name}: an invented profile`, desc: dsc, sets: { natural: e.values }, labels: acts })}</div>
 <div class="wv-pane wv-radar" data-view-pane="radar" hidden><div class="wv-radar-gfx">${rad}</div><p class="wv-dir"><span>Feels more demanding</span> <span aria-hidden="true">→</span> <span>Feels easier</span><span class="wv-dir-n"> (centre to outer ring)</span></p></div>
-<p class="wv-qual">Invented values. Not measured ability, a diagnosis or a typical profile of any group. The radar shape depends partly on the order of the activities.</p>
+<p class="wv-qual">Not measured ability, a diagnosis or a typical profile of any group. The radar shape depends partly on the order of the activities.</p>
 <details class="data wv-table"><summary>Show ${esc(e.name)} as a table</summary>${table(["Activity", "Ease (1 to 7)"], rows, `Invented values for ${e.name}`)}</details></figure>`;
   };
   const examples = () => `<div class="hub-ex" data-hub-tabs><div class="hub-tabs" role="tablist" aria-label="Choose an example profile" hidden>${EXAMPLES.map((e, i) => `<button type="button" role="tab" id="hex-${e.key}-tab" aria-controls="hex-${e.key}-panel" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}"><span class="hub-tab-n">${esc(e.name)}</span><span class="hub-tab-t">${esc(e.tag)}</span></button>`).join("")}</div>
@@ -88,7 +93,7 @@ ${EXAMPLES.map((e, i) => `<div class="hub-ex-panel" role="tabpanel" id="hex-${e.
   };
 
   // ---------- guide lists by theme ----------
-  const list = (cat) => `<ol class="hub-gl">${GUIDES.filter((g) => g.category === cat).map((g) => {
+  const list = (cat) => `<ol class="hub-gl">${GUIDES.filter((g) => g.category === cat && (preview || published(g))).map((g) => {
     const ex = internal(g);
     return `<li id="guide-${num(g)}"><span class="hub-g-n" aria-hidden="true">${num(g)}</span><div class="hub-g-b"><h3 class="hub-g-t">${published(g) ? `<a href="${g.route}">${esc(g.title)}</a>` : esc(g.title)}</h3><p class="hub-g-i">${esc(g.primaryIntent)}</p><p class="hub-g-s">${chip(g)}${ex && !published(g) ? ` <span class="hub-g-now">Meanwhile: <a href="${ex.route}">${esc(EXISTING[ex.route])}</a></span>` : ""}</p></div></li>`;
   }).join("")}</ol>`;
@@ -111,7 +116,10 @@ ${EXAMPLES.map((e, i) => `<div class="hub-ex-panel" role="tabpanel" id="hex-${e.
     const text = body.replace(/<[^>]+>/g, " "), words = text.split(/\s+/).filter(Boolean).length, mins = Math.max(1, Math.round(words / 220));
     const toc = []; body = body.replace(/<h2>([\s\S]*?)<\/h2>/g, (_, t) => { const id = slugify(t.replace(/<[^>]+>/g, "")); toc.push([id, t]); return `<h2 id="${id}">${t}</h2>`; });
     const url = SITE + meta.path, cite = `Mulfinger, S. (${(meta.published || "2026").slice(0, 4)}). ${meta.headline || meta.title}. My Spiky Profile. ${url}`;
-    const rel = (meta.related || []).map((id) => byId[id]).filter(Boolean), rs = (meta.resources || []).map((id) => resById[id]).filter(Boolean);
+    // Stage 23.1: progressive publication. In a production build a link to a guide that is not published becomes plain text and the guide
+    // is left out of related guides. The preview keeps the complete editorial linking plan. Links appear on their own once the target is published.
+    if (!preview) body = body.replace(/<a href="(\/guides\/[a-z0-9-]+\/)(?:#[^"]*)?"[^>]*>([\s\S]*?)<\/a>/g, (m, h, t) => { const tg = GUIDES.find((x) => x.route === h); return tg && !published(tg) ? t : m; });
+    const rel = (meta.related || []).map((id) => byId[id]).filter(Boolean).filter((r) => preview || published(r)), rs = (meta.resources || []).map((id) => resById[id]).filter(Boolean);
     const pub = meta.published ? `Published <time datetime="${meta.published}">${meta.published}</time>` : "Not published", rev = meta.reviewed ? `Reviewed <time datetime="${meta.reviewed}">${meta.reviewed}</time>` : "Not yet reviewed";
     return `<article class="g-article" aria-labelledby="g-h">
 <header class="g-head"><div class="wrap g-head-in"><p class="ed-label">${cat.label}</p><h1 id="g-h">${esc(meta.headline || meta.title)}</h1><p class="g-sub">${esc(meta.subtitle || "")}</p>
@@ -128,5 +136,15 @@ ${shareBlock({ url, title: meta.headline || meta.title, text: `${meta.headline |
 </div></article>`;
   }
 
-  return { GUIDES, RES, STATUSES, byId, hubOn, published, shell, macro: { graph, questions, featured, examples, facets, list, catHead, resources } };
+  // Stage 23.1: the public landing page shows only what exists. Sections with no published guide and the resource shelf (no files exist yet) are removed. Previews keep everything.
+  const landing = (html) => {
+    if (preview) return html;
+    const anyIn = (c) => GUIDES.some((g) => g.category === c && published(g));
+    const drop = (h, id) => h.replace(new RegExp(`<section[^>]*id="${id}"[\\s\\S]*?</section>\\s*`), "");
+    for (const [c, id] of [["foundations", "foundations"], ["neurodivergence", "neurodivergence"], ["everyday", "everyday-life"]]) if (!anyIn(c)) html = drop(html, id);
+    if (!RES.some((r) => r.file && fs.existsSync(`${SRC}/downloads/${r.file}`))) html = drop(html, "resources");
+    return html;
+  };
+  const navOk = (k) => preview || (k === "resources" ? RES.some((r) => r.file && fs.existsSync(`${SRC}/downloads/${r.file}`)) : ({ foundations: "foundations", neurodivergence: "neurodivergence", everyday: "everyday" }[k] ? GUIDES.some((g) => g.category === k && published(g)) : true));
+  return { GUIDES, RES, STATUSES, byId, hubOn, published, shell, landing, navOk, macro: { graph, questions, featured, examples, facets, list, catHead, resources } };
 }

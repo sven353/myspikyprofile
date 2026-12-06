@@ -53,7 +53,7 @@ function header(active) {
     if (!n.sub) return `<li><a href="${n.href}"${n.k === active ? ' aria-current="page"' : ""}>${n.label}</a></li>`;
     const here = n.sub.some(([k]) => k === active);
     return `<li class="has-sub${here ? " here" : ""}"><button class="nav-trigger" type="button" aria-expanded="false" aria-controls="sub-${n.k}"><span>${n.label}</span>${chev}</button>
-<ul class="sub" id="sub-${n.k}" aria-label="${n.label}">${n.sub.map(([k, h, t, d]) => `<li><a href="${h}"${k === active ? ' aria-current="page"' : ""}><span class="sub-t">${t}</span><span class="sub-d">${d}</span></a></li>`).join("")}</ul></li>`;
+<ul class="sub" id="sub-${n.k}" aria-label="${n.label}">${n.sub.filter(([k]) => !n.guides || HUB.navOk(k)).map(([k, h, t, d]) => `<li><a href="${h}"${k === active ? ' aria-current="page"' : ""}><span class="sub-t">${t}</span><span class="sub-d">${d}</span></a></li>`).join("")}</ul></li>`;
   }).join("");
   return `<a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap header-inner">
@@ -677,6 +677,7 @@ for (const [dir, f] of pageFiles) {
   let body = expand(raw.slice(m[0].length)); if (meta.chapters) body = chapters(body);
   if (dir === "guides" && meta.template === "guide") { const hm = body.match(/<!--hero-->([\s\S]*?)<!--\/hero-->/); if (hm) { meta.heroFigure = hm[1]; body = body.replace(hm[0], ""); } }
   if (dir === "guides" && meta.template === "guide") body = HUB.shell(meta, body, meta.refs ? refs(meta.refs) : "<p class=\"small\">No references for this preview.</p>");
+  if (dir === "guides" && meta.path === "/guides/") body = HUB.landing(body);
   if (dir === "guides" && PREVIEW) body = `<p class="hub-preview-bar" role="note">Preview build. Not published and not indexed.</p>\n` + body;
   // Stage 8: every primary call to action goes straight to the Neurodisruptors application while discovery is public.
   // /discover/ stays as the educational landing page, linked from the footer and from text links.

@@ -1,4 +1,13 @@
-# Research gaps and open decisions (Stage 22)
+# Research gaps and open decisions
+
+## Stage 23.1 update (current)
+- The master list of sources is now src/content/hub/source-register.json, with a readable copy in SOURCE-REGISTER.md. Only entries marked verified may be cited. It holds 18 verified sources. Two were added in Stage 23.1 (SHENHAV-2017, DANG-2020) and DELPHI-2025 was re-checked.
+- The twenty candidate sources lost in the session reset are recorded as unverified and are not cited anywhere. Two more were checked in Stage 23.1 and are now verified (SHENHAV-2017 and DANG-2020). The other keys remain unverified until their details are recovered from primary pages.
+- GUIDE-01 was rewritten and is documented in docs/knowledge-hub/guide-01/ (assessment, claim map, author input, review copy).
+- The other fourteen drafts were not touched. All fourteen other guide files still contain the phrase "the author's professional observation" or similar for statements that have no supplied basis (between one and three times each). The Guides landing page text has one occurrence to check as well. Those statements must be rewritten as sourced claims, as labelled conceptual perspective, or removed before any of those guides goes to review. Until then they are not review-ready.
+- Statements about the author's practice are allowed only where the author supplies them or approved site text already says them.
+
+## Stage 22 notes (kept for the record)
 
 Status of the drafts: GUIDE-01, 02, 03, 04 and 11 are in review. The other ten are first drafts. None is approved or published, and none is built into production.
 

@@ -27,10 +27,10 @@
     "used": "Autism page: definition and guidance"
   },
   "DELPHI-2025": {
-    "cite": "Carroll, J. M., Holden, C., Kirby, P., Thompson, P. A., Snowling, M. J. and the Dyslexia Delphi Panel (2025). Toward a consensus on dyslexia: findings from a Delphi study. Journal of Child Psychology and Psychiatry. doi:10.1111/jcpp.14123.",
+    "cite": "Carroll, J. M., Holden, C., Kirby, P., Thompson, P. A., Snowling, M. J. and the Dyslexia Delphi Panel (2025). Toward a consensus on dyslexia: findings from a Delphi study. Journal of Child Psychology and Psychiatry, 66(7), 1065 to 1076. doi:10.1111/jcpp.14123.",
     "url": "https://publications.aston.ac.uk/id/eprint/47407/",
     "linkText": "Open-access copy, Aston University",
-    "checked": "2026-12-03",
+    "checked": "2026-12-06",
     "used": "Dyslexia page: current consensus definition"
   },
   "IDA-2025": {
@@ -109,5 +109,19 @@
     "linkText": "doi.org/10.1093/arclin/acad073",
     "checked": "2026-12-04",
     "used": "Group-level evidence of uneven profiles in autism and ADHD (PMID 37779387)"
+  },
+  "SHENHAV-2017": {
+    "cite": "Shenhav, A., Musslick, S., Lieder, F., Kool, W., Griffiths, T. L., Cohen, J. D. and Botvinick, M. M. (2017). Toward a rational and mechanistic account of mental effort. Annual Review of Neuroscience, 40, 99 to 124.",
+    "url": "https://doi.org/10.1146/annurev-neuro-072116-031526",
+    "linkText": "doi.org/10.1146/annurev-neuro-072116-031526",
+    "checked": "2026-12-06",
+    "used": "Review: mental effort is a familiar experience whose mechanisms are still debated; effort is generally described as aversive and linked to limits on cognitive control (abstract level only)"
+  },
+  "DANG-2020": {
+    "cite": "Dang, J., King, K. M. and Inzlicht, M. (2020). Why are self-report and behavioral measures weakly correlated? Trends in Cognitive Sciences, 24(4), 267 to 269.",
+    "url": "https://doi.org/10.1016/j.tics.2020.01.007",
+    "linkText": "doi.org/10.1016/j.tics.2020.01.007",
+    "checked": "2026-12-06",
+    "used": "Short review: self-report and behavioural measures of the same construct are often only weakly correlated, so they are not interchangeable (abstract level only)"
   }
 }

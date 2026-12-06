@@ -57,4 +57,23 @@ t("netlify.toml defines no preview contexts (previews are unprotected)", () => {
   assert.doesNotMatch(toml, /^\s*command\s*=.*GUIDES_PREVIEW/m);
   assert.match(toml, /\[build\]\s+command = "node tools\/build\.mjs"\s+publish = "public"/);
 });
+t("progressive publication: only GUIDE-01 published, in a throw-away copy", () => {
+  const tmp = fs.mkdtempSync("/tmp/hub-prog-"), skip = new Set(["node_modules", "public", "public-preview", ".git"]);
+  fs.cpSync(ROOT, tmp, { recursive: true, filter: (s) => !skip.has(path.basename(s)) });
+  const gp = tmp + "/src/content/hub/guides.json", j = JSON.parse(rd(gp));
+  for (const g of j.guides) g.status = g.id === "GUIDE-01" ? "published" : g.status === "published" ? "drafting" : g.status;
+  fs.writeFileSync(gp, JSON.stringify(j));
+  fs.writeFileSync(tmp + "/site.config.json", rd(tmp + "/site.config.json").replace(/("guides":\s*\{\s*"status":\s*)"closed"/, '$1"public"'));
+  execFileSync("node", [tmp + "/tools/build.mjs"], { cwd: tmp, stdio: "pipe" });
+  const P = tmp + "/public", g1 = rd(P + "/guides/complete-guide-to-spiky-profiles/index.html"), land = rd(P + "/guides/index.html");
+  assert.ok(!fs.existsSync(P + "/guides/spiky-profile-examples/index.html"), "unpublished guide has no page");
+  assert.ok(!/href="\/guides\/(adhd|autism|dyslexia|giftedness|spiky-profile-examples|how-to)/.test(g1), "links to unpublished guides are plain text");
+  assert.ok(/ADHD and the Spiky Profile/.test(g1), "link text is kept");
+  assert.ok(!/In preparation|In review/.test(land), "landing page lists only what exists");
+  assert.ok(land.includes('href="/guides/complete-guide-to-spiky-profiles/"'));
+  assert.match(g1, /<link rel="canonical" href="https:\/\/myspikyprofile.com\/guides\/complete-guide-to-spiky-profiles\/">/);
+  assert.match(g1, /"@type":"Article"/); assert.match(g1, /"@type":"BreadcrumbList"/);
+  const sm = rd(P + "/sitemap.xml"); assert.ok(sm.includes("/guides/complete-guide-to-spiky-profiles/") && !sm.includes("adhd-and-the"));
+  fs.rmSync(tmp, { recursive: true, force: true });
+});
 console.log(n + " hub tests passed");

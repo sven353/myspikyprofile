@@ -14,4 +14,12 @@ for (const g of inv.guides) {
 }
 e += "## Resource library\n\n| ID | Title | Format | Status | File |\n|---|---|---|---|---|\n"; for (const x of R) e += `| ${x.id} | ${cell(x.title)} | ${cell(x.format || "PDF")} | ${x.status} | ${x.file || "none"} |\n`;
 fs.writeFileSync(D + "/EDITORIAL-INVENTORY.md", e);
+
+// Stage 23.1: the persistent source register, written from the JSON master. Only "verified" entries may be cited in a guide.
+const SR = JSON.parse(fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), "../src/content/hub/source-register.json"), "utf8"));
+let sm = "# Source register\n\nGenerated from src/content/hub/source-register.json by node tools/hub-docs.mjs. Do not edit by hand. Only entries under Verified may be cited in a guide.\n\n## Verified\n\n";
+for (const x of SR.sources) sm += `### ${x.key}\n\n${x.fullCitation}\n\nAuthors: ${x.authors}. Year: ${x.year}. Venue: ${x.venue}.\n\nLink: ${x.doiOrUrl}\n\nFindings: ${x.findings}\n\nClaims supported: ${x.claimsSupported}\n\nVerified: ${x.verified}. Status: ${x.status}.\n\n`;
+sm += "## Not verified, not to be cited\n\n";
+for (const x of SR.unverified) sm += `- ${x.key}: ${x.status}.${x.fullCitation ? " " + x.fullCitation + "." : ""}${x.note ? " " + x.note : ""}\n`;
+fs.writeFileSync(D + "/SOURCE-REGISTER.md", sm);
 console.log("wrote docs/knowledge-hub");

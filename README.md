@@ -722,3 +722,10 @@ Tests: `npm test` runs tools/test-hub.mjs, which checks the inventory, that prod
 - A guide cannot be published while it links to an unpublished guide (release check). Publish in linked batches or edit the links.
 - To publish a guide, the author sets status published, adds published and reviewed dates to its meta and sets guides.status to public in site.config.json once the first batch is ready.
 - Open research points and author decisions are in docs/knowledge-hub/RESEARCH-GAPS.md.
+
+
+## Stage 23.1: progressive publication and GUIDE-01
+- Each guide publishes on its own. In a production build links from a published guide to an unpublished one are removed and the words kept, and related guides, the Guides landing page and the Guides menu list only published pages. When a target is published the links return on the next build.
+- Publishing one guide: set its status to published in src/content/hub/guides.json, add published and reviewed dates to its meta block, and set guides.status to public in site.config.json when the first guide is ready. Run node tools/build.mjs and npm test. Do not publish a guide whose status is review without the author's approval.
+- Sources: add a source to src/content/hub/source-register.json only after checking it against its primary page, then add it to references.json. Never cite an unverified entry. Run node tools/hub-docs.mjs to refresh the readable register.
+- GUIDE-01 review pack: docs/knowledge-hub/guide-01/.

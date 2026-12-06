@@ -1,5 +1,15 @@
 # Changelog
 
+## Stage 23.1
+- Status: ready for review, not published. GUIDE-01 is in review. Production output is unchanged until the owner publishes.
+- Baseline: origin/main c2d2b7c, whose tree is identical to the Stage 22 commit cba9a14.
+- Progressive publication: a production build now turns a link to an unpublished guide into plain text, leaves unpublished guides out of related guides, hides unpublished guides, empty categories, the resource shelf and the matching menu items on the public Guides page, and links the featured guide and question list to published pages. The preview keeps the full linking plan. Links appear on their own when a target is published. The earlier release check against broken links is unchanged. New test builds a throw-away copy with only GUIDE-01 published.
+- Source register: src/content/hub/source-register.json (master) and docs/knowledge-hub/SOURCE-REGISTER.md. Two new verified references (SHENHAV-2017, DANG-2020). DELPHI-2025 volume and pages added. Twenty lost sources are recorded as unverified and are not cited.
+- GUIDE-01 rewritten with a definition before the hero graph, a verified account of where the term comes from, measured versus self-reported information, the neurodivergent groups, the five-part conceptual perspective (labelled as not validated), limits, how to explore, when to seek assessment and an author disclosure. No professional observations are attributed to the author. Documents in docs/knowledge-hub/guide-01/.
+- Radar dimness at 320 px: no rendering defect. The graph, legend and controls fade in on entry (about 0.3 s for the view switch, longer for the scroll reveal) and the screenshot was taken during that fade. Settled opacity is 1 at 320, 390, 768 and 1280 px, with reduced motion on or off, and axe reports no contrast violations after the reveal. Nothing was changed in the graph. The duplicate scale sentence in the example profile caption was removed.
+- Preview protection: the effective build is the single [build] block, which produces the production site (no guides unless published) in any Netlify context. Netlify still reports no password or SSO protection, so a preview would be public if it carried draft content, and it does not. Owner actions: confirm repository visibility is private, and after uploading confirm that the draft guide URLs return 404.
+- Not changed: the other fourteen guides, robots.txt, crawler and model-training permissions, assessment, scoring and research environments.
+
 ## Stage 22
 - Status: ready for review, not published. The fifteen guides exist as first drafts in src/guides/. GUIDE-01, 02, 03, 04 and 11 are in review and the other ten are drafting. None is approved. Production output is unchanged: none of them is built into public/.
 - No visual redesign. Existing header, landing page, article template, graph components and publishing architecture are reused. One shared figure rule added in editorial.css so the effort scale does not overflow by 1 px at 320 px inside guides.
