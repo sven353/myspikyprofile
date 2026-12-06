@@ -72,6 +72,27 @@
     X-Robots-Tag = "noindex"
     Cache-Control = "public, max-age=3600"
 
+# Draft figure images of the noindex GUIDE-02 stay out of image search until the owner approves indexing. Remove these blocks on approval.
+[[headers]]
+  for = "/downloads/spiky-profile-six-assessment-methods.png"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+
+[[headers]]
+  for = "/downloads/spiky-profile-six-assessment-methods.svg"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+
+[[headers]]
+  for = "/downloads/spiky-profile-performance-effort-energy-comparison.png"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+
+[[headers]]
+  for = "/downloads/spiky-profile-performance-effort-energy-comparison.svg"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+
 [[headers]]
   for = "/assets/fonts/*"
   [headers.values]

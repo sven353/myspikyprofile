@@ -590,7 +590,7 @@ function jsonld(meta) {
       founder: PERSON_REF,
       parentOrganization: { "@type": "Organization", name: "Neurodisruptors", url: CFG.links.ndHome.url } });
   }
-  graph.push({ "@type": meta.schemaType || "WebPage", "@id": url + "#webpage", url, name: meta.title, description: meta.description, inLanguage: "en-GB", isPartOf: { "@id": SITE + "/#website" }, ...(meta.schemaType === "Article" ? { headline: meta.ogTitle || meta.title.split(" | ")[0], author: PERSON_REF, publisher: { "@id": SITE + "/#organization" }, dateModified: meta.updated, datePublished: meta.published || meta.updated, mainEntityOfPage: url } : {}) });
+  graph.push({ "@type": meta.schemaType || "WebPage", "@id": url + "#webpage", url, name: meta.title, description: meta.description, inLanguage: "en-GB", isPartOf: { "@id": SITE + "/#website" }, ...(meta.schemaType === "Article" ? { headline: meta.headline || meta.ogTitle || meta.title.split(" | ")[0], author: PERSON_REF, publisher: { "@id": SITE + "/#organization" }, dateModified: meta.updated, datePublished: meta.published || meta.updated, mainEntityOfPage: url } : {}) });
   if (meta.path === "/faq/") { // Stage 17: FAQPage mirrors the visible questions and answers exactly (parity is verified in the release checks)
     const wp = graph.find((n) => n["@id"] === url + "#webpage"); wp["@type"] = "FAQPage"; wp.dateModified = "2026-12-05";
     wp.mainEntity = FAQLIB.flatMap((c) => c.items).map((it) => ({ "@type": "Question", "@id": `${url}#${it.id}`, name: it.q, acceptedAnswer: { "@type": "Answer", text: plain(faqAnswer(it)) } }));

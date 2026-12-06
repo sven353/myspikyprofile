@@ -64,3 +64,6 @@ Open verification gaps:
 - Not verified: Squirrel Coach and Exceptional Individuals data-handling statements, Do-IT age and device advice, Lexxic use of Do-IT profiling.
 - Neutrality: the author owns My Spiky Profile, which is listed first in the article's order. The disclosure appears before the comparison and in the evidence note.
 - Hero image (still life of profile sheets and a magnifying glass, 3:2, WebP, spiky-profile-assessments-comparison-2026.webp) not created.
+
+## GUIDE-02 provider verification (Stage 27)
+Not verified (pages not found): NeurodiversAtSea, Squirrel Coach, Spiky Minds. Partly verified from search extracts on 2026-12-06: Exceptional Individuals, My Genius Finder, Do-IT Neurodiversity Profiler + (price from third-party pages), Cognassist, Genius Within Positive Assessment, Lexxic. Open: confirm free access for Exceptional Individuals, the Do-IT price at source, and the three missing pages by opening them in a browser.

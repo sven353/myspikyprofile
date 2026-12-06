@@ -135,5 +135,21 @@ t("GUIDE-02: all providers in one data-driven table, no inline script or style (
       for (const img of h.match(/<img [^>]*gf-?[^>]*>|<img [^>]*\/downloads\/[^>]*>/g) || []) assert.ok(/ alt="[^"]{20,}"/.test(img) && / width="\d+"/.test(img) && / height="\d+"/.test(img), "img alt and size " + img.slice(0, 80)); }
     const sm = rd(ROOT + "/public/sitemap.xml"); assert.ok(!/spiky-profile-same-mean-different-dispersion/.test(sm), "no image sitemap entry for noindex guides");
   });
+  t("Stage 27 GUIDE-02: titles, counts from data, honest verification, figures, draft image header", () => {
+    const h = rd(ROOT + "/public/guides/spiky-profile-tests-compared/index.html"), PV = JSON.parse(rd(ROOT + "/src/content/hub/assessment-providers.json"));
+    assert.equal((h.match(/<h1[ >]/g) || []).length, 1); assert.ok(h.includes("<h1 id=\"g-h\">2026 Spiky Profile Tests and Assessments: Free and Paid Tools Compared</h1>"));
+    assert.ok(h.includes("<title>2026 Spiky Profile Tests: Free &amp; Paid Assessments Compared | My Spiky Profile</title>")); assert.ok(h.includes("Compare free and paid Spiky Profile tests, online tools and professional cognitive assessments in our 2026 guide. Explore their costs, methods and limitations."));
+    assert.ok(h.includes('<link rel="canonical" href="https://myspikyprofile.com/guides/spiky-profile-tests-compared/">') && /noindex/.test(h));
+    assert.ok(h.includes(`<strong>${PV.providers.length}</strong><span>entries compared</span>`) && h.includes(`<strong>${PV.providers.filter((p) => p.free && p.group === "free").length}</strong><span>free online tools</span>`));
+    assert.ok(h.indexOf("Ownership disclosure") < h.indexOf('id="prov-table"'), "disclosure comes before the comparison");
+    assert.ok(!/best |leading|most accurate|independently tested/i.test(h.replace(/<script[\s\S]*?<\/script>/g, "").replace(/<head>[\s\S]*?<\/head>/, "").replace(/not necessarily more accurate/g, "")), "no superlative claims");
+    assert.ok(!/reviewed during the preparation|approximately one hour|£99 including|information-security certifications|26,000/.test(h), "unverified claims removed");
+    for (const p of PV.providers) assert.ok(p.verification && p.basis, p.name + " has a verification state"); for (const p of PV.providers.filter((p) => /partly|in part/.test(p.verification))) assert.ok(/^\d{4}-\d{2}-\d{2}$/.test(p.verifiedOn), p.name + " verification date");
+    const m = SPECS["hub-methods"], o = SPECS["hub-outcomecost"]; assert.equal(m.slug, "spiky-profile-six-assessment-methods"); assert.equal(o.slug, "spiky-profile-performance-effort-energy-comparison"); assert.equal(m.takeaway, "Complementary approaches, not a ranking."); assert.equal(o.takeaway, "Being good at something does not mean it comes easily.");
+    for (const sl of [m.slug, o.slug]) { const svg = rd(ROOT + `/public/downloads/${sl}.svg`); assert.ok(svg.includes("Source: myspikyprofile.com")); assert.ok(!/ style="|<script/.test(svg)); assert.ok(fs.existsSync(ROOT + `/public/downloads/${sl}.png`)); }
+    assert.ok(!/<text[^>]*>0[1-6]<\/text>/.test(rd(ROOT + `/public/downloads/${m.slug}.svg`)), "no numerals in Figure 01");
+    const nt = rd(ROOT + "/netlify.toml"); for (const sl of [m.slug, o.slug]) for (const e of ["png", "svg"]) assert.ok(nt.includes(`for = "/downloads/${sl}.${e}"`), "noindex header " + sl + "." + e);
+    assert.ok(!rd(ROOT + "/public/sitemap.xml").includes(m.slug) && !rd(ROOT + "/public/sitemap.xml").includes("tests-compared"), "GUIDE-02 and its images stay out of the sitemap");
+  });
 }
 console.log(n + " hub tests passed");

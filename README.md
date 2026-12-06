@@ -738,3 +738,6 @@ Hub figures are defined once in `tools/figure-specs.mjs` (data, statistics, word
 
 ## Stage 25: GUIDE-02
 Provider comparison data lives in src/content/hub/assessment-providers.json (single source for the table and the finder). Publishing and indexing follow docs/knowledge-hub/WORKFLOW.md.
+
+## Stage 27: GUIDE-02 improvements
+GUIDE-02 titles, overview counts, table layout, finder, provider verification and the two figures changed. Provider facts, status, date and basis live in src/content/hub/assessment-providers.json (verification, verifiedOn, source, basis, group) and feed the table, the overview counts and the provider sources list. Figure specs are in tools/figure-specs.mjs (hub-methods, hub-outcomecost). Draft image headers are in netlify.toml and must be removed when indexing is approved. See CHANGELOG.md.

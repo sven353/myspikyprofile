@@ -35,7 +35,7 @@ Author input needed:
 - Confirm which parts are his own framework and which are published research
 - Decision on new guide versus promoting the explainer
 
-## GUIDE-02 Spiky Profile Tests and Assessments: The 2026 Guide
+## GUIDE-02 2026 Spiky Profile Tests and Assessments: Free and Paid Tools Compared
 
 Route /guides/spiky-profile-tests-compared/. Category foundations. Status published.
 

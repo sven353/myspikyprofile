@@ -118,10 +118,12 @@
   window.addEventListener("hashchange", function () { var t = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t && t.closest && (t.closest(".faq-q[hidden]") || t.closest("[data-faq-chapter][hidden]"))) { input.value = ""; run(); } });
 })();
 // Stage 24: on narrow screens the guide contents start collapsed so the first explanation comes first. Without JavaScript they stay open.
-(function () { var t = document.querySelector(".g-toc-d"); if (t && window.matchMedia && window.matchMedia("(max-width: 63.99rem)").matches) t.removeAttribute("open"); })();
-// Stage 24: GUIDE-02 finder. The table is complete without this script; the controls stay hidden unless it runs. No storage, no requests.
+(function () { var t = document.querySelector(".g-toc-d"); if (t && window.matchMedia && window.matchMedia("(max-width: 74.99rem)").matches) t.removeAttribute("open"); })();
+// Stage 27: GUIDE-02 finder. The table is complete without this script; the controls stay hidden unless it runs. No storage, no requests.
 (function () { var f = document.getElementById("prov-find"), t = document.getElementById("prov-table"); if (!f || !t) return; f.hidden = false;
-  var o = document.getElementById("prov-obj"), c = document.getElementById("prov-free"), n = document.getElementById("prov-count"), e = document.getElementById("prov-empty"), r = [].slice.call(t.tBodies[0].rows);
-  function u() { var k = 0; r.forEach(function (x) { var ok = (!o.value || x.getAttribute("data-methods").split(" ").indexOf(o.value) > -1) && (!c.checked || x.getAttribute("data-free") === "1"); x.hidden = !ok; if (ok) k++; });
-    n.textContent = "Showing " + k + " of " + r.length + " providers. The order is the order of the article."; e.hidden = k > 0; t.parentNode.hidden = k === 0; }
+  var o = document.getElementById("prov-obj"), c = document.getElementById("prov-free"), n = document.getElementById("prov-count"), e = document.getElementById("prov-empty"), rs = document.getElementById("prov-reset"), r = [].slice.call(t.tBodies[0].rows), q = [].slice.call(f.querySelectorAll(".gt-q")), g = "";
+  function u() { var k = 0; r.forEach(function (x) { var ok = (!o.value || x.getAttribute("data-methods").split(" ").indexOf(o.value) > -1) && (!c.checked || x.getAttribute("data-free") === "1") && (!g || x.getAttribute("data-group") === g); x.hidden = !ok; if (ok) k++; });
+    n.textContent = "Showing " + k + " of " + r.length + " entries. The order is the order of the article."; e.hidden = k > 0; t.parentNode.hidden = k === 0; rs.hidden = !(o.value || c.checked || g); }
+  q.forEach(function (b) { b.addEventListener("click", function () { g = b.getAttribute("data-group"); q.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); }); u(); }); });
+  rs.addEventListener("click", function () { o.value = ""; c.checked = false; g = ""; q.forEach(function (x) { x.setAttribute("aria-pressed", x.getAttribute("data-group") === "" ? "true" : "false"); }); u(); o.focus(); });
   o.addEventListener("change", u); c.addEventListener("change", u); u(); })();

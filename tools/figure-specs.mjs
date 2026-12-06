@@ -2,7 +2,7 @@
 // the PNG), the CSV and the registry, so the page and the downloads can never disagree. Everything here is fictional or conceptual and says so.
 // Plain HTML and inline SVG with class based styling (the site CSP forbids inline styles and scripts). Chart text sits in HTML or at 1:1 scale.
 import fs from "node:fs"; import path from "node:path"; import { fileURLToPath } from "node:url";
-import { logoGroup, SAME_A, SAME_B } from "./graphics.mjs";
+import { logoGroup, SAME_A, SAME_B, ICONS } from "./graphics.mjs";
 const PROV = JSON.parse(fs.readFileSync(path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../src/content/hub/assessment-providers.json"), "utf8"));
 const FONT = "Inter, 'Helvetica Neue', Arial, sans-serif", INK = "#222625", OR = "#D45B2C", ORT = "#B04A21", PAPER = "#F7F5F0", MUTED = "#62645F";
 export const x = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -80,18 +80,19 @@ export const SPECS = {
     scale: "Publication years of the cited papers", method: "Years are those of the papers in the reference list. Nothing here is dated from memory.",
     items: [["Before 2020", "Origin of the term", "Not established. Doyle (2020) refers to earlier chapters by Grant (2009) and Doyle (2017), which have not been examined here."], ["2000", "Miyake and colleagues", "Executive functions are related yet separable."], ["2003", "Schretlen and colleagues", "Marked within-person differences occur in adults without significant health problems."], ["2007", "Dawson and colleagues", "Two different tests gave different impressions of the same autistic children."], ["2018", "McGill, Dombrowski and Canivez", "A review of continued concerns about cognitive profile analysis."], ["2020", "Doyle", "Uses the term Spiky Profile in a biopsychosocial account of neurodiversity."], ["2024", "Wilson", "A meta-analysis of Wechsler profiles in autism and ADHD."]],
     alt: "A timeline of selected research from 2000 to 2024 with an open entry before 2020 stating that the origin of the term Spiky Profile is not established.", limits: "A selection. It does not show who first used the term and is not a complete history.", refs: ["MIYAKE-2000", "SCHRETLEN-2003", "DAWSON-2007", "MCGILL-2018", "DOYLE-2020", "WILSON-2024"] },
-  "hub-methods": { ...BASE, id: "fig-six-complementary-methods", slug: "six-methods-for-exploring-cognitive-profiles", kind: "methods", classification: "conceptual overview",
-    title: "Six methods, six different questions", question: "Which question does each way of exploring a cognitive profile answer?",
-    takeaway: "Each method answers a different question. None is universally preferable.", source: "/guides/spiky-profile-tests-compared/", pages: [],
-    scale: "No scale. The numbers identify the methods and are not ranks", method: "A conceptual overview written for this guide.",
-    alt: "Six equal tiles: self-reflection, strengths profiling, trait screening, digital cognitive tasks, cognitive assessment and diagnostic assessment, each with the question it answers.", limits: "A simplification. Real services can combine methods.", refs: [] },
-  "hub-outcomecost": { ...BASE, id: "fig-same-outcome-different-cost", slug: "same-outcome-different-cost-two-colleagues", kind: "ordinal", classification: "fictional example with qualitative levels",
-    title: "Same outcome, different cost", question: "Does an excellent result tell us what it cost the person?",
-    takeaway: "Both colleagues deliver an excellent presentation. The outcome alone does not describe the internal experience.", source: "/guides/spiky-profile-tests-compared/", pages: [],
-    scale: "Fictional qualitative levels: Low, Medium, High. Not measurements", method: "Levels illustrate the example. No scale was administered.",
+  "hub-methods": { ...BASE, id: "fig-six-complementary-methods", slug: "spiky-profile-six-assessment-methods", kind: "methods", classification: "conceptual overview",
+    title: "Six methods. Six different questions.", question: "Which question does each way of exploring a cognitive profile answer?",
+    takeaway: "Complementary approaches, not a ranking.", source: "/guides/spiky-profile-tests-compared/", pages: [],
+    scale: "No scale and no order of merit. The six methods carry equal weight", method: "A conceptual overview written for this guide. The icons are decorative.",
+    icons: ["wave", "peaks", "focus", "sliders", "rings", "clinical"],
+    alt: "Six equal tiles, each with a simple icon: self-reflection, strengths profiling, trait screening, digital cognitive tasks, cognitive assessment and diagnostic assessment, each with the question it answers. The caption says these are complementary approaches, not a ranking.", limits: "A simplification. Real services can combine methods.", refs: [] },
+  "hub-outcomecost": { ...BASE, id: "fig-same-outcome-different-cost", slug: "spiky-profile-performance-effort-energy-comparison", kind: "ordinal", classification: "fictional example with qualitative levels",
+    title: "Same outcome. Different cost.", question: "Does an excellent result tell us what it cost the person?",
+    takeaway: "Being good at something does not mean it comes easily.", source: "/guides/spiky-profile-tests-compared/", pages: [],
+    scale: "Fictional qualitative levels: Low, Medium, High. Not measurements. Higher effort is neither better nor worse, it describes the cost", method: "Levels illustrate the example. No scale was administered. Observed performance is shown in grey because it is the same for both colleagues. The other three rows describe subjective experience.",
     cols: [["Colleague A", "Finds the activity easy"], ["Colleague B", "Needs preparation and recovery"]],
-    rows: [["Observed performance", 3, 3, "High", "High"], ["Subjective ease", 3, 1, "High", "Low"], ["Effort required", 1, 3, "Low", "High"], ["Energy afterwards", 3, 1, "High", "Low"]],
-    alt: "Two fictional colleagues both deliver an excellent presentation, rated high. Colleague A finds it easy, needs little effort and has high energy afterwards. Colleague B finds it harder, needs high effort and has low energy afterwards.", limits: "Fictional example. Levels are illustrative, not measured data or assessment scores.", refs: [] },
+    rows: [["Observed performance", 3, 3, "High", "High", "What was observed"], ["Subjective ease", 3, 1, "High", "Low", "How it was experienced"], ["Effort required", 1, 3, "Low", "High", "How it was experienced"], ["Energy afterwards", 3, 1, "High", "Low", "How it was experienced"]],
+    alt: "Fictional example in segmented levels. Two colleagues both deliver an excellent presentation, observed performance high for both. Subjective experience differs. Colleague A finds it easy, needs little effort and has high energy afterwards. Colleague B finds it harder, needs high effort and has low energy afterwards.", limits: "Fictional, qualitative example. Levels are illustrative, not measured data or assessment scores.", refs: [] },
 };
 export const REFTXT = { "SCHRETLEN-2003": "Schretlen et al. (2003)", "MIYAKE-2000": "Miyake et al. (2000)", "DAWSON-2007": "Dawson et al. (2007)", "MCGILL-2018": "McGill et al. (2018)", "DOYLE-2020": "Doyle (2020)", "WILSON-2024": "Wilson (2024)" };
 export const citeText = (k) => { const s = SPECS[k]; return `Mulfinger, S. (2026). ${s.title}. [Figure, fictional or conceptual illustration, version ${s.version}, revised ${s.revised}]. My Spiky Profile. https://myspikyprofile.com${s.source}#${s.id}`; };
@@ -101,13 +102,14 @@ export const hubCsv = (k) => { const s = SPECS[k], q = (v) => /[",\n]/.test(Stri
   if (s.series) return ["series,position,rating", ...s.series.flatMap((r) => r.vals.map((v, i) => [q(r.name), i + 1, v].join(",")))].join("\n") + "\n" + ["", "series,mean,minimum,maximum,range,population_sd", ...s.series.map((r) => { const t = stats(r.vals); return [q(r.name), f2(t.mean), t.min, t.max, t.range, f2(t.sd)].join(","); })].join("\n") + "\n";
   if (s.rows) return ["indicator,column,qualitative_level,description", ...s.rows.flatMap((r) => [[r[0], s.cols[0][0], r[1] ? LV[r[1]] : "not graded", r[3]], [r[0], s.cols[1][0], r[2] ? LV[r[2]] : "not graded", r[4]]].map((a) => a.map(q).join(",")))].join("\n") + "\n";
   if (s.items) return ["year,source,statement", ...s.items.map((r) => r.map(q).join(","))].join("\n") + "\n";
-  if (k === "hub-methods") return ["id,method,question", ...PROV.methods.map((m, i) => [i + 1, q(m[0]), q(m[1])].join(","))].join("\n") + "\n";
+  if (k === "hub-methods") return ["method,question", ...PROV.methods.map((m) => [q(m[0]), q(m[1])].join(","))].join("\n") + "\n";
   return null; };
 export const hasCsv = (k) => hubCsv(k) !== null;
 
 // ---------- standalone SVG: complete outside the site (title, question, scale, legend, takeaway, disclaimer, attribution) ----------
-const SSTYLE = `text{font-family:${FONT};fill:${INK}}.t{font-size:36px;font-weight:700}.q{font-size:20px;fill:${MUTED}}.b{font-weight:700}.m{fill:${MUTED}}.gf-grid{stroke:#D9D5CB;stroke-width:1}.gf-mid{stroke:#A9A498;stroke-width:1.5}.gf-tk{font-size:14px;fill:${MUTED}}.gf-tk--t{font-size:14px;font-weight:600;fill:${INK}}.gf-line{fill:none;stroke-width:3}.gf-avg{stroke-width:2;stroke-dasharray:2 6;stroke-linecap:round}.gf-ml{font-size:14px;font-weight:700;stroke:none}.gf-k0{stroke:${INK};fill:${INK}}.gf-k1{stroke:${ORT};fill:${ORT}}.gf-line.gf-k1{stroke-dasharray:9 5}.gf-line.gf-k0{fill:none}.gf-avg.gf-k0,.gf-avg.gf-k1{fill:none}.gf-ml.gf-k0{fill:${INK};stroke:none}.gf-ml.gf-k1{fill:${ORT};stroke:none}.box{fill:#fff;stroke:#CFCABD;stroke-width:1.5}.on{fill:${INK}}.off{fill:none;stroke:${INK};stroke-width:1.5}.on1{fill:${ORT}}.off1{fill:none;stroke:${ORT};stroke-width:1.5}.or{fill:${ORT};font-weight:700}.rule{stroke:#D9D5CB;stroke-width:1}.frame{fill:#FBF9F4;stroke:${ORT};stroke-width:2;stroke-dasharray:8 6}`;
+const SSTYLE = `text{font-family:${FONT};fill:${INK}}.t{font-size:36px;font-weight:700}.q{font-size:20px;fill:${MUTED}}.b{font-weight:700}.m{fill:${MUTED}}.gf-grid{stroke:#D9D5CB;stroke-width:1}.gf-mid{stroke:#A9A498;stroke-width:1.5}.gf-tk{font-size:14px;fill:${MUTED}}.gf-tk--t{font-size:14px;font-weight:600;fill:${INK}}.gf-line{fill:none;stroke-width:3}.gf-avg{stroke-width:2;stroke-dasharray:2 6;stroke-linecap:round}.gf-ml{font-size:14px;font-weight:700;stroke:none}.gf-k0{stroke:${INK};fill:${INK}}.gf-k1{stroke:${ORT};fill:${ORT}}.gf-line.gf-k1{stroke-dasharray:9 5}.gf-line.gf-k0{fill:none}.gf-avg.gf-k0,.gf-avg.gf-k1{fill:none}.gf-ml.gf-k0{fill:${INK};stroke:none}.gf-ml.gf-k1{fill:${ORT};stroke:none}.box{fill:#fff;stroke:#CFCABD;stroke-width:1.5}.on{fill:${INK}}.off{fill:none;stroke:${INK};stroke-width:1.5}.on1{fill:${ORT}}.onn{fill:#8A8C86}.offn{fill:none;stroke:#8A8C86;stroke-width:1.5}.off1{fill:none;stroke:${ORT};stroke-width:1.5}.or{fill:${ORT};font-weight:700}.rule{stroke:#D9D5CB;stroke-width:1}.frame{fill:#FBF9F4;stroke:${ORT};stroke-width:2;stroke-dasharray:8 6}`;
 const T = (X, Y, txt, o = {}) => `<text x="${X}" y="${Y}"${o.c ? ` class="${o.c}"` : ""}${o.s ? ` font-size="${o.s}"` : ""}${o.a ? ` text-anchor="${o.a}"` : ""}>${o.n ? tsp(txt, o.n, X, o.lh || 22) : x(txt)}</text>`;
+const iconInner = (n) => ICONS[n].replace(/^<svg[^>]*>/, "").replace(/<\/svg>$/, "").replace(/currentColor/g, INK).replace(/var\(--paper\)/g, PAPER);
 const nl = (t, n) => wr(t, n).length;
 function sContent(k, s, P, Y0) {
   const o = []; let h = 0;
@@ -122,9 +124,11 @@ function sContent(k, s, P, Y0) {
   } else if (s.kind === "ordinal") {
     const cx = [P + 300, P + 720]; s.cols.forEach((c, i) => o.push(T(cx[i], Y0 + 22, c[0], { c: "b", s: 21 }), T(cx[i], Y0 + 46, c[1], { s: 16, n: 40, lh: 20, c: "m" })));
     let yy = Y0 + 84; o.push(`<line class="rule" x1="${P}" x2="${1200 - P}" y1="${yy - 18}" y2="${yy - 18}"/>`);
-    for (const r of s.rows) { o.push(T(P, yy + 12, r[0], { c: "b", s: 18, n: 22, lh: 22 }));
+    let lastG = null;
+    for (const r of s.rows) { if (r[5] && r[5] !== lastG) { lastG = r[5]; o.push(T(P, yy - 2, r[5].toUpperCase(), { c: "or", s: 14 })); yy += 26; }
+      o.push(T(P, yy + 12, r[0], { c: "b", s: 18, n: 22, lh: 22 }));
       [1, 2].forEach((ci, i) => { const lv = r[ci], d = r[ci + 2]; let yy2 = yy;
-        if (lv) { for (let j = 1; j <= 3; j++) o.push(`<rect class="${j <= lv ? (i ? "on1" : "on") : (i ? "off1" : "off")}" x="${cx[i] + (j - 1) * 42}" y="${yy}" width="36" height="16" rx="3"/>`); o.push(T(cx[i] + 138, yy + 14, LV[lv], { c: "b", s: 17 })); yy2 = yy + 38; } else yy2 = yy + 12;
+        if (lv) { for (let j = 1; j <= 3; j++) o.push(`<rect class="${j <= lv ? (r[5] === "What was observed" ? "onn" : i ? "on1" : "on") : (r[5] === "What was observed" ? "offn" : i ? "off1" : "off")}" x="${cx[i] + (j - 1) * 42}" y="${yy}" width="36" height="16" rx="3"/>`); o.push(T(cx[i] + 138, yy + 14, LV[lv], { c: "b", s: 17 })); yy2 = yy + 38; } else yy2 = yy + 12;
         if (d !== LV[lv]) o.push(T(cx[i], yy2 + 4, d, { s: 17, n: 36, lh: 22 })); });
       yy += 104; o.push(`<line class="rule" x1="${P}" x2="${1200 - P}" y1="${yy - 22}" y2="${yy - 22}"/>`); }
     h = yy - Y0;
@@ -138,7 +142,8 @@ function sContent(k, s, P, Y0) {
   } else if (s.kind === "timeline") {
     let yy = Y0 + 10; for (const [yr, who, what] of s.items) { const n = nl(what, 78); o.push(T(P, yy + 18, yr, { c: "or", s: 19 }), T(P + 170, yy + 18, who, { c: "b", s: 19 }), T(P + 170, yy + 44, what, { s: 17, n: 78, lh: 22 })); yy += 44 + n * 22 + 14; o.push(`<line class="rule" x1="${P}" x2="${1200 - P}" y1="${yy - 18}" y2="${yy - 18}"/>`); } h = yy - Y0;
   } else if (k === "hub-methods") {
-    PROV.methods.forEach(([t, q], i) => { const c = i % 3, r = Math.floor(i / 3), gx = P + c * 365, gy = Y0 + r * 150; o.push(`<rect class="box" x="${gx}" y="${gy}" width="350" height="136" rx="10"/>`, T(gx + 18, gy + 34, String(i + 1).padStart(2, "0"), { c: "or", s: 20 }), T(gx + 60, gy + 34, t, { c: "b", s: 19 }), T(gx + 18, gy + 66, q, { s: 17, n: 36, lh: 22, c: "m" })); }); h = 300;
+    PROV.methods.forEach(([t, q], i) => { const c = i % 3, r = Math.floor(i / 3), gx = P + c * 365, gy = Y0 + r * 190;
+      o.push(`<rect class="box" x="${gx}" y="${gy}" width="350" height="172" rx="12"/>`, `<g transform="translate(${gx + 20} ${gy + 20}) scale(1.05)" fill="none" stroke="${INK}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${iconInner(s.icons[i])}</g>`, T(gx + 20, gy + 94, t, { c: "b", s: 21 }), T(gx + 20, gy + 124, q, { s: 17, n: 34, lh: 22, c: "m" })); }); h = 372;
   }
   return { svg: o.join(""), h };
 }
@@ -148,7 +153,7 @@ export function exportHub(k) {
   let y = fy + 28; const foot = [`<text x="${P}" y="${y}" class="b" font-size="21">${tsp("Takeaway: " + s.takeaway, 92, P, 28)}</text>`]; y += tl * 28 + 14;
   foot.push(`<text x="${P}" y="${y}" class="m" font-size="16">${tsp("Scale: " + s.scale + ".", 120, P, 22)}</text>`); y += nl(s.scale, 120) * 22 + 6;
   foot.push(`<text x="${P}" y="${y}" class="m" font-size="16">${tsp(s.limits + " " + (s.classification.includes("fictional") || s.classification.includes("mathematical") ? "Fictional data, for illustration only." : "Conceptual illustration."), 120, P, 22)}</text>`);
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img"><title>${x(s.title)}</title><desc>${x(s.alt)}</desc><style>${SSTYLE}</style><rect width="${W}" height="${H}" fill="${PAPER}"/>${T(P, 70, s.title, { c: "t" })}<text x="${P}" y="112" class="q">${tsp(s.question, 88, P, 26)}</text>${c.svg}${foot.join("")}<line class="rule" x1="${P}" x2="${W - P}" y1="${H - 62}" y2="${H - 62}"/>${logo}<text x="${W - P}" y="${H - 30}" font-size="14" class="m" text-anchor="end">myspikyprofile.com · ${x(s.author)} · Version ${s.version}</text></svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img"><title>${x(s.title)}</title><desc>${x(s.alt)}</desc><style>${SSTYLE}</style><rect width="${W}" height="${H}" fill="${PAPER}"/>${T(P, 70, s.title, { c: "t" })}<text x="${P}" y="112" class="q">${tsp(s.question, 88, P, 26)}</text>${c.svg}${foot.join("")}<line class="rule" x1="${P}" x2="${W - P}" y1="${H - 62}" y2="${H - 62}"/>${logo}<text x="${W - P}" y="${H - 30}" font-size="14" class="m" text-anchor="end">Source: myspikyprofile.com · ${x(s.author)} · Version ${s.version}</text></svg>`;
 }
 export const registry = () => Object.entries(SPECS).map(([key, s]) => ({ key, id: s.id, title: s.title, description: s.question, alt: s.alt, caption: s.takeaway, takeaway: s.takeaway, author: s.author, datePublished: s.published, dateRevised: s.revised, version: s.version, sourceArticle: s.source, alsoUsedIn: s.pages, classification: s.classification, data: s.series ? s.series.map((r) => ({ name: r.name, values: r.vals, ...Object.fromEntries(Object.entries(stats(r.vals)).filter(([a]) => ["mean", "min", "max", "range", "sd"].includes(a))) })) : s.rows ? { columns: s.cols.map((c) => c[0]), rows: s.rows.map((r) => ({ indicator: r[0], levels: [r[1] ? LV[r[1]] : null, r[2] ? LV[r[2]] : null], description: [r[3], r[4]] })) } : s.items ? s.items.map(([y, w, t]) => ({ year: y, source: w, statement: t })) : null, scale: s.scale, calculation: s.method, references: s.refs.map((r) => REFTXT[r] || r), referenceIds: s.refs, interpretation: s.takeaway, limitations: s.limits, licence: s.licence, citation: citeText(key), permanentUrl: `https://myspikyprofile.com${s.source}#${s.id}`, plannedResourceUrl: `/visuals/${s.slug}/`, resourceStatus: s.resourceStatus, assets: { svg: `/downloads/${s.slug}.svg`, png: `/downloads/${s.slug}.png`, csv: hasCsv(key) ? `/downloads/${s.slug}.csv` : null, json: `/downloads/${s.slug}.json` } }));
 export const hubJson = (k) => JSON.stringify(registry().find((r) => r.key === k), null, 2) + "\n";

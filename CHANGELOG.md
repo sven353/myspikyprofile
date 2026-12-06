@@ -1,5 +1,19 @@
 # Changelog
 
+## Stage 27 (GUIDE-02 improvements)
+- Status: ready for upload, not deployed, no live URL. GUIDE-02 stays noindex, follow, outside the sitemap, same permanent URL. This ZIP is cumulative since origin/main e4416ce and supersedes the Stage 26 ZIP.
+- Titles: H1 "2026 Spiky Profile Tests and Assessments: Free and Paid Tools Compared", SEO title, navigation title, social title and meta description as briefed. Breadcrumb, hub entry, Article headline and social card updated.
+- First screen: shorter intro, short answer, overview counts generated from assessment-providers.json (entries, free online tools, approaches), ownership disclosure before the comparison.
+- Table: stays inside its grid column (min-width 0, local horizontal scroll, sticky first column). The chapter sidebar only appears from 75rem and collapses to the "In this guide" disclosure below. Verified by bounding boxes at 320, 390, 768, 1024, 1280 and 1440 (before: overlap at 1280 and 1440; after: none). Charcoal header, alternating white and ivory rows, orange provider links, price labels, same treatment for every provider.
+- Finder: question selector, free-only filter, quick filters (free tools, paid profilers, professional assessments), visible count, Reset, accessible empty state, keyboard and focus tested. No-JS table is complete.
+- Provider facts re-checked against search extracts of provider pages (not opened in full, nothing purchased). Removed or qualified: Do-IT one hour and £99, Genius Finder £45 note, five-point scale and certifications, Cognassist 30 to 40 minutes, 26,000 learners and PATOSS, Exceptional Individuals clinical review. Three providers could not be found and are marked not verified. The claim "reviewed during preparation" and the 2026-12-06 review claim were rewritten to say exactly what was done.
+- Provider sources are listed separately from the scientific literature with status, date and basis. Bibliography aligned to the article column, larger type, hanging indents.
+- Figure 01 "Six methods. Six different questions." rebuilt as six equal icon tiles with no numerals and "Complementary approaches, not a ranking." Figure 02 "Same outcome. Different cost." rebuilt with grouped qualitative segments (observed performance in neutral grey, subjective experience separate). New file names spiky-profile-six-assessment-methods and spiky-profile-performance-effort-energy-comparison (SVG, PNG, CSV, JSON). All hub exports now carry "Source: myspikyprofile.com".
+- Draft image protection: X-Robots-Tag noindex headers in netlify.toml for the two GUIDE-02 figure files. Remove on approval. No image sitemap entry before approval (tested). With indexing switched on in a temporary copy, Article, BreadcrumbList and two ImageObject nodes appear and no Product or rating markup.
+- Social card guide-assessments redrawn with icons instead of numerals.
+- Tests: 17 hub tests. Browser checks in Chromium only (Firefox and WebKit not available here).
+- Known issue, unchanged: spiky-charts.js style attributes blocked by the production CSP.
+
 ## Stage 26 (Visual intelligence, graph accessibility, image SEO)
 - Status: ready for upload, not deployed. No indexing change: the guides stay noindex, so no hub figure enters the image sitemap or JSON-LD yet. This is tested with indexing switched on in a temporary copy.
 - Six figures corrected. Figure 1 uses the existing plot layout on desktop (labels apart from the plot, numbered 1 to 7 scale, gridlines) and a numeric-scale rows layout on mobile. Figure 2 gains a static side-by-side version with mean, range and population standard deviation. Figure 3 gets a vertical numeric scale and distinct markers. Figures 4 and 6 become qualitative three-segment indicators, because inline-style bar widths were blocked by the production CSP and every bar rendered at full width. Figure 5 is a diagram with operating conditions as the frame, labelled as an unvalidated author-developed framework.

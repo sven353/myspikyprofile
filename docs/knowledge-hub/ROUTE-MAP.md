@@ -24,7 +24,7 @@ Generated from src/content/hub/guides.json. Do not edit by hand.
 
 GUIDE-01 What Is a Spiky Profile?: Keep /what-is-a-spiky-profile/ as the canonical page for the definition. The guide is the long, structured overview that routes readers to every other guide and must not repeat the explainer. Author decision: build as a new guide, or promote the explainer into the hub and add the missing sections to it.
 
-GUIDE-02 Spiky Profile Tests and Assessments: The 2026 Guide: No overlap with existing educational pages. Must stay neutral and must not read as a sales page for My Spiky Profile.
+GUIDE-02 2026 Spiky Profile Tests and Assessments: Free and Paid Tools Compared: No overlap with existing educational pages. Must stay neutral and must not read as a sales page for My Spiky Profile.
 
 GUIDE-03 Spiky Profile Examples: Existing fictional profiles stay where they are. The guide curates new, labelled fictional examples and links to the existing ones. Examples must not be tied to a diagnosis.
 
