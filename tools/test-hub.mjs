@@ -303,5 +303,12 @@ build({ GUIDES_PREVIEW: "" });
     const h = rd(P + "guides/index.html"); assert.ok(h.includes('href="/guides/spiky-profile-examples/"') && h.includes('href="/guides/how-to-create-your-own-spiky-profile/"'));
     for (const id of ["GUIDE-03", "GUIDE-04"]) { const g = inv.guides.find((x) => x.id === id); assert.equal(g.status, "published"); assert.equal(g.indexing, "noindex"); assert.equal(g.approval.owner, false); }
   });
+  t("Stage 35: worksheet button near the top of Guide 04, radar ring numbers clear of the axis, fillable limit stated, indexing script is a dry run by default", () => {
+    const g4 = rd(P + "guides/how-to-create-your-own-spiky-profile/index.html"), pos = g4.indexOf("Download the free worksheet (PDF)");
+    assert.ok(pos > 0 && pos < g4.indexOf(">Download the free worksheet</h2>"), "button before the worksheet section"); assert.ok(g4.includes("the connecting line is not drawn for you"));
+    const rad = fs.readFileSync(P + "downloads/create-spiky-profile-radar-view.svg", "utf8"); assert.ok(/paint-order="stroke"[^>]*aria-hidden="true">7</.test(rad), "ring numbers drawn clear of axes");
+    const out = execFileSync("node", ["tools/release-indexing.mjs", "--pages", "hub,examples"], { encoding: "utf8" }); assert.ok(/Dry run, nothing written/.test(out));
+    assert.equal(JSON.parse(fs.readFileSync("src/content/hub/guides.json", "utf8")).guides.find((x) => x.id === "GUIDE-03").indexing, "noindex");
+  });
 }
 console.log(n + " hub tests passed");

@@ -283,3 +283,10 @@ Verified: 2026-12-06. Status: verified 2026-12-06 (PubMed Central author manuscr
 - GOVUK-RA: unverified: bibliographic details lost in a session reset; do not cite until recovered and checked. Key only.
 - BPS-TESTING: unverified: bibliographic details lost in a session reset; do not cite until recovered and checked. Key only.
 - CIPD-2024: unverified: bibliographic details lost in a session reset; do not cite until recovered and checked. Key only.
+
+## Stage 35 status notes (2026-12-07)
+
+- KIRBY-2025 and KIRBY-2026: still "not independently verified". Search does not index either article and Claude does not operate LinkedIn, so the paraphrases in GUIDE-03 and GUIDE-04 could not be checked against the originals. The author asked for them to be retained with accurate attribution. They stay, attributed as expert commentary, until the author pastes the relevant passages or confirms them.
+- KIRBY-2021: partly verified. A university blog quotes the same sentence about neurodiversity and spiky profiles (Loughborough EDI blog, indexed by search), which supports the two sentences used in the essential guide and the scientific review.
+- The medical-school anecdote is not used. It stays out unless it is verified and useful.
+- Author decision of 2026-12-07: the six illustrative activities need not match the online tool word for word. The guides state that the paper exercise is flexible and that results are not interchangeable.

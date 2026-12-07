@@ -230,8 +230,8 @@
     "scientific": "drafted-stage-34",
     "owner": false,
     "blockers": [
-     "Owner approval pending: docs/STAGE-34-EDITORIAL-REPORT.md",
-     "Author to confirm the paraphrases of the two Kirby articles (K2, K3)"
+     "Owner approval pending: docs/STAGE-35-ACCEPTANCE.md",
+     "Kirby 2025 and 2026 paraphrases (K2, K3) still to be checked against the original articles, which could not be read"
     ]
    }
   },
@@ -296,9 +296,9 @@
     "scientific": "drafted-stage-34",
     "owner": false,
     "blockers": [
-     "Owner approval pending: docs/STAGE-34-EDITORIAL-REPORT.md",
+     "Owner approval pending: docs/STAGE-35-ACCEPTANCE.md",
      "Worksheets need the owner's visual check in a desktop PDF reader",
-     "Activity count of the online tool not confirmed, so the guide gives no number"
+     "Kirby 2025 paraphrase (K2) still to be checked against the original article"
     ]
    }
   },

@@ -88,9 +88,12 @@ const short = (s) => (s.length > 34 ? s.replace(/^Hypothetical context: /, "Hypo
 const THEME = { ink: C.ink, muted: C.muted, rule: C.rule, profile: C.orange, comparison: C.grey, comparisonSoft: C.greyLight, bg: C.paper };
 // Radar for GUIDE-04. Axes carry numbers that follow the linear figure; the numbered list under the figure names them. Missing values (null) break the outline.
 export function radarFig(vals = RADAR.main.vals, { compact = false } = {}) {
+  // Ring numbers are drawn here, midway between axes 1 and 2, so they never touch an axis number or a marker (Stage 35).
+  const g = compact ? { cx: 260, cy: 360, R: 118, fs: 14 } : { cx: 380, cy: 336, R: 170, fs: 13 }, a = -Math.PI / 3;
+  const ringText = [1, 4, 7].map((v) => `<text x="${(g.cx + (g.R * v / 7) * Math.cos(a) + 5).toFixed(1)}" y="${(g.cy + (g.R * v / 7) * Math.sin(a) + 4).toFixed(1)}" font-size="${g.fs}" fill="${THEME.muted}" stroke="${THEME.bg}" stroke-width="3" paint-order="stroke" aria-hidden="true">${v}</text>`).join("");
   return radarSvg({ dimensions: ACTS.map((_, i) => String(i + 1)), scale: { min: 1, max: 7, rings: [1, 4, 7], low: "very demanding", high: "very easy" },
-    series: [{ key: "a", label: "Alex", values: vals, kind: "profile" }], compare: false, compact, theme: THEME, className: `gfx gfx-graph ${compact ? "gh-mob" : "gh-desk"}`,
-    text: { title: "Alex: radar view of perceived ease", desc: altFor("g4-radar"), profileLegend: "Alex, invented ratings", comparisonLegend: "", note: ["Invented values from 1 (very demanding)", "to 7 (very easy). Not a measurement."] } });
+    series: [{ key: "a", label: "Alex", values: vals, kind: "profile" }], compare: false, compact, ringLabels: false, theme: THEME, className: `gfx gfx-graph ${compact ? "gh-mob" : "gh-desk"}`,
+    text: { title: "Alex: radar view of perceived ease", desc: altFor("g4-radar"), profileLegend: "Alex, invented ratings", comparisonLegend: "", note: ["Invented values from 1 (very demanding)", "to 7 (very easy). Not a measurement."] } }).replace("</svg>", ringText + "</svg>");
 }
 
 export const dataRows = (key) => { const f = spec(key); return ACTS.map((a, i) => [`${i + 1}. ${a}`, ...[f.main, f.cmp].filter(Boolean).map((s) => (has(s.vals[i]) ? String(s.vals[i]) : "Not rated"))]); };

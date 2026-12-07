@@ -81,7 +81,8 @@ def build(path, fillable):
                 c.acroForm.radio(name=f"plot_{i+1}", tooltip=f"Activity {i+1} rating {v}", value=str(v), selected=False, x=x - 7, y=cy - 7, size=14, buttonStyle="circle", shape="circle", borderColor=INK, fillColor=None, textColor=ORANGE, forceBorder=False, relative=False)
     y = y - 6 * rowh + 8
     c.setFillColor(MUT); c.setFont("Helvetica", 9.5)
-    for t in ["Copy the activity order from page 1. Mark each rating and join neighbouring points only when both are available.", "Leave a gap where a rating is missing. The darker vertical line marks the midpoint 4, which is not an average."]:
+    first = "Copy the activity order from page 1. Select one point per row. The line is not drawn for you: print the page to join points by hand." if fillable else "Copy the activity order from page 1. Mark each rating and join neighbouring points only when both are available."
+    for t in [first, "Leave a gap where a rating is missing. The darker vertical line marks the midpoint 4, which is not an average."]:
         c.drawString(M, y, t); y -= 13
     y -= 14
     y = block(y, "Which contrast matters most?", "Write the contrast in your own words.", "contrast", 2)

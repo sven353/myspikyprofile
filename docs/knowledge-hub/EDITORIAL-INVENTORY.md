@@ -67,7 +67,7 @@ Author input needed:
 
 ## GUIDE-03 Spiky Profile Examples
 
-Route /guides/spiky-profile-examples/. Category foundations. Status published for review (Stage 34, noindex, owner approval pending).
+Route /guides/spiky-profile-examples/. Category foundations. Status published for review (Stage 34, accepted values Stage 35, noindex, owner approval pending).
 
 Primary intent: What might my Spiky Profile look like? (visual examples)
 
@@ -95,7 +95,7 @@ Author input needed:
 
 ## GUIDE-04 How to Create Your Own Spiky Profile
 
-Route /guides/how-to-create-your-own-spiky-profile/. Category foundations. Status published for review (Stage 34, noindex, owner approval pending).
+Route /guides/how-to-create-your-own-spiky-profile/. Category foundations. Status published for review (Stage 34, accepted values Stage 35, noindex, owner approval pending).
 
 Primary intent: How do I make a spiky profile? (method)
 
@@ -438,3 +438,8 @@ Author input needed:
 | RES-05 | Design Your Environment | PDF | planned | none |
 | RES-06 | Good Days and Bad Days | PDF | planned | none |
 | RES-07 | How to Work With Me | PDF | planned | none |
+
+
+## Stage 35 status
+
+All six pages (hub, essential guide, scientific review, comparison, GUIDE-03, GUIDE-04) are noindex, follow and awaiting owner approval. See docs/STAGE-35-ACCEPTANCE.md. No further articles are to be written until the release is verified.

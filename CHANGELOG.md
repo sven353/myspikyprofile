@@ -1,5 +1,12 @@
 # Changelog
 
+## Stage 35 (production verification, usability and acceptance)
+- Status: ready for upload, not deployed. Baseline: main at 63ce6db. Production check found Stage 34 absent (GitHub main and the latest Netlify deploy are still 63ce6db and the new URLs return 404), so this ZIP carries Stage 34 and Stage 35 together and supersedes the Stage 34 ZIP. Report: docs/STAGE-35-ACCEPTANCE.md.
+- Done: prominent worksheet download buttons near the top of Guide 04; radar ring numbers moved clear of the axis numbers; fillable worksheet entry, save and reopen tested; the digital plotting limit stated on the page and in the fillable PDF; figure Download, Cite and Share tested on both guides; acceptance table for the Hub and five articles; indexing release script prepared and not applied (tools/release-indexing.mjs); all-approved copy checked for canonicals, JSON-LD, sitemap and unchanged robots.txt and llms.txt.
+- Indexation status: unchanged. All six guide pages noindex, follow. No crawler or training permission touched.
+- Outstanding: Kirby 2025 and 2026 paraphrases not verifiable by me; Gemini reviews not available; owner visual check of the PDFs; owner approvals; Rich Results Test, Search Console and Bing.
+- Next steps: upload, verify production, your approvals, then one consolidated indexing release. No new articles yet.
+
 ## Stage 34 (GUIDE-03 and GUIDE-04, worksheets and Kirby integration)
 - Status: ready for upload, not deployed. Baseline: main at 63ce6db. Both guides are published for editorial review as noindex, follow, self-canonical, without JSON-LD and outside the sitemap. Indexing waits for owner approval. Report: docs/STAGE-34-EDITORIAL-REPORT.md.
 - Done: GUIDE-03 Spiky Profile examples (six fictional profiles, ten figures, values table, qualitative comparison, Taylor settings comparison) and GUIDE-04 How to create your own Spiky Profile (starter bank, five lenses, Alex worked example, linear and radar views, two hypothetical contexts). Thirteen figures with SVG, PNG, CSV and on-page data tables, with compact versions for phones. Printable four-page A4 worksheet and a fillable PDF (46 fields) with a plain-text alternative on the page. Five new references (SHIFFMAN-2008, ZELL-KRIZAN-2014, KIRBY-2021, KIRBY-2025, KIRBY-2026). Kirby (2021) added as labelled expert commentary to the essential guide and the scientific evidence review. Hub, landing page and navigation updated.
