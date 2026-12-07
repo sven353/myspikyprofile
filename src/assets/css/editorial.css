@@ -1067,3 +1067,24 @@ body.ed .faq-topic { text-decoration: none; }
 .g-lens-l strong { display: block; color: #222625; }
 .g-lens-l span { display: block; margin-top: .25rem; font-size: .9375rem; color: #4a4c48; }
 @media (max-width: 40rem) { .g-ice-grid { grid-template-columns: 1fr; } .g-ice-under { min-height: 0; } .g-lens-l { grid-template-columns: repeat(2, minmax(0, 1fr)); } .g-map-c { min-height: 0; padding: var(--s2) var(--s3); } .g-map-c strong { font-size: .9375rem; } .g-map-c span { font-size: .875rem; } }
+
+/* Stage 39: Guide 09 V2 diagrams and friction grid */
+.g-cx-wrap { max-width: 40rem; }
+.g-cx-y { margin: 0 0 var(--s2); font-size: var(--fs-xs); letter-spacing: .1em; text-transform: uppercase; font-weight: 700; color: var(--orange-strong); }
+.g-cx-plot { position: relative; height: 12rem; border-left: 3px solid var(--orange-text); border-bottom: 3px solid var(--orange-text); background: var(--paper-2); border-radius: 0 8px 0 0; }
+.g-cx-pt { position: absolute; max-width: 44%; padding: .5rem .75rem; background: #fff; border: 1px solid #d9d5ca; border-radius: 8px; font-weight: 700; color: #222625; }
+.g-cx-pt::before { content: ""; display: inline-block; width: .6rem; height: .6rem; margin-right: .5rem; background: var(--orange-text); border-radius: 50%; }
+.g-cx-pt-a { left: 6%; top: 10%; }
+.g-cx-pt-b { right: 6%; bottom: 12%; }
+.g-cx-x { display: flex; justify-content: space-between; gap: var(--s3); margin: var(--s2) 0 0; font-size: var(--fs-xs); letter-spacing: .1em; text-transform: uppercase; font-weight: 700; color: var(--orange-strong); }
+.g-ice-one { max-width: 40rem; }
+.g-ice-one .g-ice-under { min-height: 0; }
+.g-ice-under li strong { display: inline-block; min-width: 6.5rem; margin-right: .4rem; }
+.g-lens-q { font-size: .9375rem; margin-top: .2rem !important; color: #f4efe6; }
+.g-lens-sub { margin: var(--s3) 0 0; font-size: var(--fs-xs); letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: var(--orange-strong); }
+.g-lens-sub + .g-lens-l { margin-top: var(--s2); }
+.g-fr-l { list-style: none; margin: var(--s4) 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s2); }
+.g-fr-l li { background: var(--paper-2); border: 1px solid #d9d5ca; border-top: 4px solid var(--orange-text); border-radius: 8px; padding: var(--s3); margin: 0; }
+.g-fr-l strong { display: block; color: #222625; }
+.g-fr-l span { display: block; margin-top: .25rem; font-size: .9375rem; color: #4a4c48; }
+@media (max-width: 40rem) { .g-fr-l { grid-template-columns: repeat(2, minmax(0, 1fr)); } .g-cx-pt { max-width: 62%; } .g-cx-plot { height: 15rem; } .g-ice-under li strong { display: block; } }

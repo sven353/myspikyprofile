@@ -382,6 +382,118 @@ Claims supported: Putting a task aside can bring immediate relief. Used only for
 
 Verified: 2026-12-07. Status: verified 2026-12-07 (abstract and accepted manuscript record (White Rose)).
 
+### WILLCUTT-2005
+
+Willcutt, E. G., Doyle, A. E., Nigg, J. T., Faraone, S. V. and Pennington, B. F. (2005). Validity of the executive function theory of attention-deficit/hyperactivity disorder: a meta-analytic review. Biological Psychiatry, 57(11), 1336 to 1346.
+
+Authors: Willcutt, E. G. et al.. Year: 2005. Venue: Biological Psychiatry 57(11).
+
+Link: https://doi.org/10.1016/j.biopsych.2005.02.006
+
+Findings: Meta-analysis of 83 studies comparing groups with and without ADHD; groups with ADHD showed impairment across executive function tasks, with the strongest effects for response inhibition, vigilance, working memory and planning. Authors conclude executive function difficulties are one important component of a complex picture. Effect sizes not reproduced in the guide.
+
+Claims supported: Average group differences in executive functions in ADHD; one component of a complex picture.
+
+Verified: 2026-12-07. Status: verified 2026-12-07 (abstract (PubMed)).
+
+### FARAONE-2021
+
+Faraone, S. V., Banaschewski, T., Coghill, D. et al. (2021). The World Federation of ADHD International Consensus Statement: 208 evidence-based conclusions about the disorder. Neuroscience and Biobehavioral Reviews, 128, 789 to 818.
+
+Authors: Faraone, S. V. et al.. Year: 2021. Venue: Neuroscience and Biobehavioral Reviews 128.
+
+Link: https://doi.org/10.1016/j.neubiorev.2021.01.022
+
+Findings: Consensus statement of 208 evidence-based conclusions drawn from meta-analyses and very large studies. Items 65 and 66: meta-analyses find a moderate average preference for small immediate rewards over larger delayed ones. Tests cannot be used to diagnose ADHD.
+
+Claims supported: Psychological tests cannot diagnose ADHD; average preference for immediate rewards in ADHD groups.
+
+Verified: 2026-12-07. Status: verified 2026-12-07 (abstract and open full text (PMC author manuscript), partial read).
+
+### HUPFELD-2019
+
+Hupfeld, K. E., Abagis, T. R. and Shah, P. (2019). Living in the zone: hyperfocus in adult ADHD. ADHD Attention Deficit and Hyperactivity Disorders, 11(2), 191 to 208.
+
+Authors: Hupfeld, K. E. et al.. Year: 2019. Venue: ADHD Attention Deficit and Hyperactivity Disorders 11(2).
+
+Link: https://doi.org/10.1007/s12402-018-0272-y
+
+Findings: Developed and tested an adult hyperfocus questionnaire; adults with higher ADHD symptoms reported hyperfocus more frequently. Hyperfocus-like states are also reported by adults without ADHD.
+
+Claims supported: Adults with higher ADHD symptoms reported more frequent hyperfocus; not exclusive to ADHD.
+
+Verified: 2026-12-07. Status: verified 2026-12-07 (PubMed record and secondary summary).
+
+### BUCKLE-2021
+
+Buckle, K. L., Leadbitter, K., Poliakoff, E. and Gowen, E. (2021). No way out except from external intervention: first-hand accounts of autistic inertia. Frontiers in Psychology, 12, 631596.
+
+Authors: Buckle, K. L. et al.. Year: 2021. Venue: Frontiers in Psychology 12.
+
+Link: https://doi.org/10.3389/fpsyg.2021.631596
+
+Findings: Four face-to-face and two online focus groups with 32 autistic adults who could express experiences in words; themes: descriptions of inertia, scaffolding to support action, influence of wellbeing, impact on daily life. Prompting and compatible activity promoted action; mental health difficulties and stress made it worse.
+
+Claims supported: Autistic adults describe difficulty starting and stopping activities; prompts help, stress worsens it.
+
+Verified: 2026-12-07. Status: verified 2026-12-07 (abstract (PMC)).
+
+### CARROLL-2025
+
+Carroll, J. M., Holden, C., Kirby, P., Thompson, P. A., Snowling, M. J. and the Dyslexia Delphi Panel (2025). Toward a consensus on dyslexia: findings from a Delphi study. Journal of Child Psychology and Psychiatry, 66(7), 1065 to 1076.
+
+Authors: Carroll, J. M. et al.. Year: 2025. Venue: Journal of Child Psychology and Psychiatry 66(7).
+
+Link: https://doi.org/10.1111/jcpp.14123
+
+Findings: Delphi study with a panel of dyslexia experts; consensus that dyslexia is a difficulty in reading and spelling, associated with multiple factors, frequently co-occurring with other developmental disorders; fluency and spelling are key markers across ages and languages.
+
+Claims supported: Dyslexia centres on reading fluency and spelling difficulty.
+
+Verified: 2026-12-07. Status: verified 2026-12-07 (open access abstract).
+
+### LONERGAN-2019
+
+Lonergan, A., Doyle, C., Cassidy, C., MacSweeney Mahon, S., Roche, R. A. P., Boran, L. and Bramham, J. (2019). A meta-analysis of executive functioning in dyslexia with consideration of the impact of comorbid ADHD. Journal of Cognitive Psychology, 31(7), 725 to 749.
+
+Authors: Lonergan, A. et al.. Year: 2019. Venue: Journal of Cognitive Psychology 31(7).
+
+Link: https://doi.org/10.1080/20445911.2019.1669609
+
+Findings: Meta-analysis of executive functioning in dyslexia that considers comorbid ADHD; reports group-level differences in executive functioning.
+
+Claims supported: Group-level executive functioning differences in dyslexia, with co-occurring ADHD considered.
+
+Verified: 2026-12-07. Status: verified 2026-12-07 (title and publisher record).
+
+### FOLEY-NICPON-2011
+
+Foley Nicpon, M., Allmon, A., Sieck, B. and Stinson, R. D. (2011). Empirical investigation of twice-exceptionality: where have we been and where are we going? Gifted Child Quarterly, 55(1), 3 to 17.
+
+Authors: Foley Nicpon, M. et al.. Year: 2011. Venue: Gifted Child Quarterly 55(1).
+
+Link: https://doi.org/10.1177/0016986210382575
+
+Findings: Summary of 20 years of empirical research on gifted students with specific learning disabilities, ADHD or autism spectrum disorder.
+
+Claims supported: High ability can coexist with a disability or neurodevelopmental condition (twice-exceptionality).
+
+Verified: 2026-12-07. Status: verified 2026-12-07 (abstract (University of Iowa record)).
+
+### LIM-DINGES-2010
+
+Lim, J. and Dinges, D. F. (2010). A meta-analysis of the impact of short-term sleep deprivation on cognitive variables. Psychological Bulletin, 136(3), 375 to 389.
+
+Authors: Lim, J. and Dinges, D. F.. Year: 2010. Venue: Psychological Bulletin 136(3).
+
+Link: https://doi.org/10.1037/a0018883
+
+Findings: Meta-analysis of 70 articles on short-term (under 48 hours) total sleep deprivation across six cognitive categories including simple attention, working memory and reasoning. Effect sizes not reproduced.
+
+Claims supported: Short-term sleep deprivation can impair cognitive functions such as attention and working memory.
+
+Verified: 2026-12-07. Status: verified 2026-12-07 (abstract (PMC author manuscript)).
+
 ## Not verified, not to be cited
 
 - GRANT-2009: cited in Doyle (2020) reference list, not read, not independently verified. Grant, D. (2009). The psychological assessment of neurodiversity. In D. Pollak (ed.), Neurodiversity in Higher Education. Chichester: Wiley-Blackwell, pp. 33 to 62.. Doyle (2020) lists it as reference 8. May contain the earliest within-individual definition. Unconfirmed.

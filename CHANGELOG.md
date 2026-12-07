@@ -1,5 +1,12 @@
 # Changelog
 
+## Stage 39 (Guide 09 V2)
+- Guide 09 revised from the consolidated brief: new H1, SEO title "Why Do Simple Tasks Feel So Hard? | MySpikyProfile" and the supplied meta description; short answer and a new Figure 1 (complexity is not experienced difficulty) before the first section; Figure 2 now a single iceberg of five hidden demands; Figure 3 a four-quadrant start and sustain map; Figure 4 separates capability from the four experience lenses; Taylor chart is Figure 5 (same data and two series, export checked inside the viewBox).
+- New section 4, what neurodivergence research tells us (ADHD, autism, dyslexia, giftedness and twice-exceptionality, plus sleep and other contributors), each claim worded to what the source supports. Friction point section now ends in a light cream grid of four suggestions. Kirby handwriting example added as expert commentary.
+- Eight sources added to references and the source register with full citation, findings, limits, access status and verification date: Willcutt 2005, Faraone 2021, Hupfeld 2019, Buckle 2021, Carroll 2025, Lonergan 2019, Foley-Nicpon 2011, Lim and Dinges 2010. Brief claims not supported at the access level reached were softened or omitted (see docs/STAGE-39-GUIDE-09-V2.md).
+- Indexing unchanged: Guide 09 stays noindex, outside the sitemap, no JSON-LD, until the owner approves the final text. No crawler or training permission touched.
+- Tests: Guide 09 test extended. About navigation and the for-coaches professional development section were already on main.
+
 ## Stage 38 (Stage 36 closure and Guide 09)
 - Stage 36 closed: M1 confirmed applied; Kirby 2026 paraphrase reduced to the supported sentence (the brief's second sentence is not supported by the original and is omitted); approval wording is "editorially accepted; references checked", never peer-reviewed or scientifically approved.
 - Indexing released with tools/release-indexing.mjs for the hub, essential, scientific evidence, comparison and examples guides (owner's conditional approval, checks passed). Guide 04 not released: its V2 text postdates that approval and has open author items.
