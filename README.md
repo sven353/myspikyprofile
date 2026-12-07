@@ -5,6 +5,18 @@ A static website with no database, no accounts, no forms, no analytics and no tr
 The discovery experience itself runs on neurodisruptors.com; this site links to it from `/discover/`.
 Current stage: 9 (research authority, SEO and GEO; baseline 799fcdc). Stage 9 section is at the end. Read the Permanent ecosystem architecture section first, then the Stage 8 section at the end for the latest handover.
 
+## Release packaging (mandatory for every production update)
+
+GitHub's browser upload accepts about 100 files, so releases are delivered as numbered ZIP packages.
+
+- At most 80 files per ZIP, numbered `name-upload-1-of-N.zip`. `node tools/package-release.mjs <baseline-ref> <output-dir> <name>` builds them.
+- Full repository-relative paths, no wrapper folder. Extract and upload the contents at the repository root. No Terminal, GitHub Desktop or folder merging.
+- No `.DS_Store`, build output (`public/`), `node_modules` or manifests inside a ZIP.
+- Each release states the file count per package, the target repository and branch, the baseline commit and the upload order.
+- Deletions are listed separately and removed by hand in GitHub.
+- Before delivery, the baseline tree plus all packages minus the deletions is compared with the release commit and must match exactly.
+- For a release of more than one package, pause automatic publishing in Netlify before the first upload and resume it after the last package is uploaded and checked. Otherwise the site can deploy a half-applied release.
+
 ## Permanent ecosystem architecture
 
 Decision of 4 December 2026. It applies to every future stage.
