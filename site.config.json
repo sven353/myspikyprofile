@@ -14,7 +14,7 @@
     "approval": {
       "owner": false,
       "blockers": [
-        "Owner approval pending for the hub landing page and for at least one indexable guide"
+        "Owner decision pending on docs/STAGE-33-EDITORIAL-APPROVAL.md section 2.1"
       ]
     }
   },

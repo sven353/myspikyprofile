@@ -22,6 +22,10 @@ const errors = [], warn = (m) => errors.push(m);
 // so a link appears on its own when the guide is published and never before. "hub: true" needs the Knowledge Hub landing page to be built.
 const pubRoute = (key) => { const e = HUB.byKey[key]; return e && HUB.published(e) ? e.route : null; };
 const catLive = (cat) => HUB.ENTRIES.some((e) => e.category === cat && HUB.published(e));
+// Stage 33: the four condition entries are honest about their destination. Until the dedicated guide is published they are labelled as fictional
+// examples and link to the example page. When the guide is published (status "published" in guides.json) the entry switches to the guide by itself.
+const COND = { adhd: ["GUIDE-05", "ADHD", "/understand-your-mind/adhd/"], autism: ["GUIDE-06", "Autism", "/understand-your-mind/autism/"], dyslexia: ["GUIDE-07", "Dyslexia", "/understand-your-mind/dyslexia/"], giftedness: ["GUIDE-08", "Giftedness", "/understand-your-mind/giftedness/"] };
+const condLink = (k) => { const [g, name, ex] = COND[k], r = pubRoute(g); return r ? { href: r, t: name, d: "Research and what a profile can show" } : { href: ex, t: name + " example", d: "A fictional example profile" }; };
 const NAV = [
   { k: "profiles", label: "Spiky Profiles", sub: [
     { k: "spiky", href: "/what-is-a-spiky-profile/", t: "What is a Spiky Profile?", d: "The idea, in plain language" },
@@ -33,10 +37,11 @@ const NAV = [
   ] },
   { k: "hub", label: "Knowledge Hub", hub: true, prefixes: ["/guides/", "/understand-your-mind/"], sub: [
     { k: "evidence", href: () => pubRoute("GUIDE-01:scientific"), t: "Scientific evidence", d: "The research and its limits" },
-    { k: "adhd", href: "/understand-your-mind/adhd/", t: "ADHD", d: "A fictional example profile" },
-    { k: "autism", href: "/understand-your-mind/autism/", t: "Autism", d: "A fictional example profile" },
-    { k: "dyslexia", href: "/understand-your-mind/dyslexia/", t: "Dyslexia", d: "A fictional example profile" },
-    { k: "giftedness", href: "/understand-your-mind/giftedness/", t: "Giftedness", d: "A fictional example profile" },
+    { k: "adhd", cond: "adhd", href: () => true },
+    { k: "autism", cond: "autism", href: () => true },
+    { k: "dyslexia", cond: "dyslexia", href: () => true },
+    { k: "giftedness", cond: "giftedness", href: () => true },
+    { k: "examples-by-condition", href: () => Object.values(COND).some(([g]) => pubRoute(g)) ? "/understand-your-mind/" : null, t: "Examples by condition", d: "Fictional example profiles" },
     { k: "everyday", href: () => catLive("everyday") ? "/guides/#everyday-life" : null, t: "Everyday life and work", d: "Energy, effort and environment" },
     { k: "all", href: "/guides/", hub: true, t: "Explore all guides", d: "Every published guide in one place" },
   ] },
@@ -60,7 +65,7 @@ function ext(key, text, cls = "") {
 function header(active, path = "") {
   const chev = `<svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>`;
   // Resolve every item once. Items without a destination, or that need a hub that is closed, are dropped.
-  const groups = NAV.filter((n) => !n.hub || GUIDES_ON).map((n) => !n.sub ? n : { ...n, sub: n.sub.filter((i) => !i.hub || GUIDES_ON).map((i) => ({ ...i, href: typeof i.href === "function" ? i.href() : i.href })).filter((i) => i.href) }).filter((n) => !n.sub || n.sub.length);
+  const groups = NAV.filter((n) => !n.hub || GUIDES_ON).map((n) => !n.sub ? n : { ...n, sub: n.sub.filter((i) => !i.hub || GUIDES_ON).map((i) => i.cond ? { ...i, ...condLink(i.cond) } : { ...i, href: typeof i.href === "function" ? i.href() : i.href }).filter((i) => i.href) }).filter((n) => !n.sub || n.sub.length);
   // The item for this page is marked current only when its link has no fragment. The group for this page is the one that lists it, else the one whose route prefix contains it.
   const isCur = (i) => !i.href.includes("#") && i.href === path;
   const here = groups.find((n) => n.sub && n.sub.some(isCur)) || groups.find((n) => (n.prefixes || []).some((x) => path.startsWith(x)) && n.sub);
@@ -84,7 +89,7 @@ function footer() {
 <div class="f-top"><div class="f-brand">${wordmark("on-dark")}<p class="f-tag">Understand your mind. Discover how to work with it.</p><p class="f-small">Powered by the Non-Linear Operating System.</p></div>
 <nav class="f-nav" aria-label="Footer">
 ${col("Spiky Profiles", ['<a href="/what-is-a-spiky-profile/">What is a Spiky Profile?</a>', '<a href="/how-it-works/">How our tool works</a>', `<a href="${esc(CFG.discovery.status === "public" ? CFG.discovery.url : "/discover/")}"${CFG.discovery.status === "public" ? ' rel="noopener"' : ""}>Discover my profile</a>`, ...(CFG.discovery.status === "public" ? ['<a href="/discover/">Before you begin</a>'] : []), '<a href="/spiky-profile-template/">Spiky Profile template</a>'])}
-${col("Knowledge Hub", [...(GUIDES_ON ? ['<a href="/guides/">Explore all guides</a>', ...[["GUIDE-01", "The essential guide"], ["GUIDE-01:scientific", "Scientific evidence"], ["GUIDE-02", "Tests and assessments"]].filter(([k]) => pubRoute(k)).map(([k, t]) => `<a href="${pubRoute(k)}">${t}</a>`)] : []), '<a href="/understand-your-mind/">Understand your mind</a>', '<a href="/understand-your-mind/adhd/">ADHD</a>', '<a href="/understand-your-mind/autism/">Autism</a>', '<a href="/understand-your-mind/dyslexia/">Dyslexia</a>', '<a href="/understand-your-mind/giftedness/">Giftedness</a>'])}
+${col("Knowledge Hub", [...(GUIDES_ON ? ['<a href="/guides/">Explore all guides</a>', ...[["GUIDE-01", "The essential guide"], ["GUIDE-01:scientific", "Scientific evidence"], ["GUIDE-02", "Tests and assessments"]].filter(([k]) => pubRoute(k)).map(([k, t]) => `<a href="${pubRoute(k)}">${t}</a>`)] : []), '<a href="/understand-your-mind/">Examples by condition</a>', ...Object.keys(COND).map((k) => { const l = condLink(k); return `<a href="${l.href}">${l.t}</a>`; })])}
 ${col("Professionals", ['<a href="/for-coaches/">For coaches and professionals</a>', '<a href="/about/">About</a>', ext("ndHome", "Neurodisruptors"), ext("mulfinger", "Dr. Sven Mulfinger"), ext("kuma", "Kuma Partners")])}
 ${col("Information", ['<a href="/research/">Our perspective</a>', '<a href="/faq/">FAQ</a>', '<a href="/privacy/">Privacy</a>', '<a href="/terms/">Terms</a>', '<a href="/accessibility/">Accessibility</a>'])}
 </nav></div>

@@ -129,6 +129,20 @@ t("Stage 32: indexing needs owner approval; approved pages get schema, sitemap a
   const hub = rd(P + "/guides/index.html"); assert.match(hub, /"@type":"CollectionPage"/); assert.match(hub, /"@type":"ItemList"/); assert.ok(!/adhd-and/.test(hub.match(/application\/ld\+json[^<]*/)[0]), "no unpublished guide in the ItemList");
   fs.rmSync(tmp, { recursive: true, force: true });
 });
+t("Stage 33: condition navigation entries are labelled as examples until a dedicated guide is published, then switch by themselves", () => {
+  const h = rd(ROOT + "/public/index.html");
+  for (const n of ["ADHD", "Autism", "Dyslexia", "Giftedness"]) assert.ok(h.includes(`<span class="sub-t">${n} example</span><span class="sub-d">A fictional example profile</span>`), n + " labelled as an example");
+  assert.ok(!h.includes('<span class="sub-t">ADHD</span>'), "no unlabelled ADHD entry");
+  assert.ok(h.includes(">Examples by condition</a>"), "footer label");
+  const tmp = fs.mkdtempSync("/tmp/hub-s33-"), skip = new Set(["node_modules", "public", "public-preview", ".git"]);
+  fs.cpSync(ROOT, tmp, { recursive: true, filter: (x) => !skip.has(path.basename(x)) });
+  const gp = tmp + "/src/content/hub/guides.json", j = JSON.parse(rd(gp)); j.guides.find((x) => x.id === "GUIDE-05").status = "published"; fs.writeFileSync(gp, JSON.stringify(j));
+  execFileSync("node", [tmp + "/tools/build.mjs"], { cwd: tmp, stdio: "pipe" });
+  const h2 = rd(tmp + "/public/index.html");
+  assert.ok(h2.includes('href="/guides/adhd-and-the-spiky-profile/"><span class="sub-t">ADHD</span><span class="sub-d">Research and what a profile can show</span>'), "ADHD entry points to the published guide");
+  assert.ok(h2.includes('<span class="sub-t">Autism example</span>') && h2.includes('<span class="sub-t">Examples by condition</span>'), "other entries stay examples and the examples page stays reachable");
+  fs.rmSync(tmp, { recursive: true, force: true });
+});
 t("GUIDE-02: all providers in one data-driven table, no inline script or style (CSP), no ranking", () => {
   const h = rd(ROOT + "/public/guides/spiky-profile-tests-compared/index.html"), pv = JSON.parse(rd(ROOT + "/src/content/hub/assessment-providers.json")).providers;
   assert.equal((h.match(/<tr data-free=/g) || []).length, pv.length);
@@ -218,7 +232,7 @@ t("GUIDE-02: all providers in one data-driven table, no inline script or style (
     assert.ok(/<li><a href="\/for-coaches\/">For professionals<\/a><\/li>/.test(nav) && /btn-nav-bar" href="[^"]+"[^>]*>Discover my profile/.test(home), "For professionals and the primary CTA");
     assert.ok(!/>Understand<|>Guides<|Coming soon/.test(nav), "old menus are gone");
     const labels = [...nav.matchAll(/<span class="sub-t">([^<]*)<\/span>/g)].map((m) => m[1]);
-    assert.deepEqual(labels, ["What is a Spiky Profile?", "Spiky Profile examples", "Tests and assessments", "How our tool works", "Frequently asked questions", "Scientific evidence", "ADHD", "Autism", "Dyslexia", "Giftedness", "Explore all guides"]);
+    assert.deepEqual(labels, ["What is a Spiky Profile?", "Spiky Profile examples", "Tests and assessments", "How our tool works", "Frequently asked questions", "Scientific evidence", "ADHD example", "Autism example", "Dyslexia example", "Giftedness example", "Explore all guides"]);
     const unpub = new Set(inv.guides.filter((g) => g.status !== "published").map((g) => g.route));
     for (const m of nav.matchAll(/href="(\/[^"#]*)(#([^"]*))?"/g)) {
       assert.ok(routes.has(m[1]), "nav target is built: " + m[1]); assert.ok(!unpub.has(m[1]), "nav never links an unpublished guide: " + m[1]);

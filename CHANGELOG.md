@@ -1,5 +1,14 @@
 # Changelog
 
+## Stage 33 (Editorial approval and search publication, part 1)
+- Status: ready for upload, not deployed. Baseline: main at 2c8bc69. Stage 32 was verified live first. Indexing is NOT activated: it waits for your decision on docs/STAGE-33-EDITORIAL-APPROVAL.md and then goes out in one release.
+- Done: provider verification (Squirrel Coach and Spiky Minds both exist and were kept, NeurodiversAtSea and Exceptional Individuals re-read, Exceptional Individuals no longer described as free, free tool count now four). Section 13 of the comparison rewritten as "About My Spiky Profile: ownership, purpose and limits", neutral and without the promotional ending. Navigation: condition entries now read ADHD example, Autism example, Dyslexia example and Giftedness example, the footer reads Examples by condition, and each entry switches to the dedicated guide by itself once GUIDE-05 to GUIDE-08 are published. Editorial approval document and the GUIDE-03 brief written (docs/knowledge-hub/GUIDE-03-BRIEF.md).
+- Editorial approval status: all four pages reviewed, none approved. Recommendations: hub approve, essential guide approve, scientific review approve with change M1, comparison approve.
+- Indexation status: unchanged from Stage 32. 17 pages indexed, the four guide pages noindex, follow.
+- Tests: new test for the condition navigation (labels, and the switch to a published guide). One Stage 31 label assertion updated. 22 and 24 tests pass.
+- Outstanding: your approval decisions, M1 correction (applied on approval), optional O1 and O5, unverified library references (APA, IDA, Cleveland, Harvard, Grant 2009, Doyle 2017, five key-only records), validators and Search Console and Bing steps that need your access.
+- Next steps: you reply with approvals, then one consolidated release enables indexing, structured data, sitemap entries, image release and IndexNow, with verification of canonicals, headers and links. GUIDE-03 is not started.
+
 ## Stage 32 (SEO, GEO and publication readiness)
 - Status: ready for upload, not deployed. Baseline: main at 4ffbd5b. Full audit: docs/STAGE-32-SEO-GEO-AUDIT.md.
 - Done: indexing now rests on three states (public status, approval, indexing). `indexing: index` is ignored and the build fails unless `approval.owner` is true. All four priority pages ship unapproved, so all stay noindex, follow, self-canonical and out of the sitemap. Page titles changed to the Stage 29 wording without the brand suffix (44 to 48 characters). Structured data for approved pages: Organization defined where referenced, Article image, ImageObject dimensions, hub as CollectionPage with ItemList. Figure noindex headers are generated into public/_headers from the approval state and the four netlify.toml blocks were removed. NICE NG87, NICE CG142, NAGC 2019 and NAGC 2E re-checked on 2026-12-07 and the NAGC 2E citation now carries August 2026.

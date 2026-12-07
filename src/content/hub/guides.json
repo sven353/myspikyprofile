@@ -72,12 +72,11 @@
      "indexing": "noindex",
      "summary": "Everyday understanding: what a Spiky Profile is, what it can show and what it cannot.",
      "approval": {
-      "editorial": "ready-for-review",
-      "scientific": "review-pending",
+      "editorial": "reviewed-stage-33",
+      "scientific": "reviewed-stage-33",
       "owner": false,
       "blockers": [
-       "Owner approval pending",
-       "Scientific review of the Stage 32 findings pending (see docs/STAGE-32-SEO-GEO-AUDIT.md section 5)"
+       "Owner decision pending on docs/STAGE-33-EDITORIAL-APPROVAL.md"
       ]
      }
     },
@@ -90,12 +89,12 @@
      "indexing": "noindex",
      "summary": "A critical narrative review of the research, the psychometric debates and the limits of assessment.",
      "approval": {
-      "editorial": "ready-for-review",
-      "scientific": "review-pending",
+      "editorial": "reviewed-stage-33",
+      "scientific": "reviewed-stage-33",
       "owner": false,
       "blockers": [
-       "Owner approval pending",
-       "Scientific review of the Stage 32 findings pending: verification status of the references and the wording of the review's limits (see docs/STAGE-32-SEO-GEO-AUDIT.md section 5)"
+       "Owner decision pending on docs/STAGE-33-EDITORIAL-APPROVAL.md",
+       "Correction M1 (version and review information) to apply on approval"
       ]
      }
     }
@@ -159,12 +158,11 @@
     "Review of the referral wording for formal diagnosis"
    ],
    "approval": {
-    "editorial": "ready-for-review",
-    "scientific": "review-pending",
+    "editorial": "reviewed-stage-33",
+    "scientific": "reviewed-stage-33",
     "owner": false,
     "blockers": [
-     "Owner approval pending",
-     "Provider sources: two providers could not be located by search and five were read as search extracts only; owner decision on the ownership disclosure wording and on listing My Spiky Profile (see docs/STAGE-32-SEO-GEO-AUDIT.md section 5)"
+     "Owner decision pending on docs/STAGE-33-EDITORIAL-APPROVAL.md"
     ]
    }
   },

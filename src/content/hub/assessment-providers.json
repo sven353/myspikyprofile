@@ -1,254 +1,254 @@
 {
-  "_help": "Single data source for the GUIDE-02 comparison table and the finder. Order is the order of the article and is never changed by a filter. methods: 1 self-reflection, 2 strengths profiling, 3 trait screening, 4 digital cognitive tasks, 5 cognitive assessment, 6 diagnostic assessment. All facts are provider-advertised and were not independently verified (see docs/knowledge-hub/RESEARCH-GAPS.md).",
-  "methods": [
-    [
-      "Self-reflection",
-      "How do I experience things?"
-    ],
-    [
-      "Strengths profiling",
-      "What are my working preferences?"
-    ],
-    [
-      "Trait screening",
-      "What warrants investigation?"
-    ],
-    [
-      "Digital cognitive tasks",
-      "How do I perform on these tasks?"
-    ],
-    [
-      "Cognitive assessment",
-      "What are my measured abilities?"
-    ],
-    [
-      "Diagnostic assessment",
-      "Do I meet diagnostic criteria?"
-    ]
+ "_help": "Single data source for the GUIDE-02 comparison table and the finder. Order is the order of the article and is never changed by a filter. methods: 1 self-reflection, 2 strengths profiling, 3 trait screening, 4 digital cognitive tasks, 5 cognitive assessment, 6 diagnostic assessment. All facts are provider-advertised and were not independently verified (see docs/knowledge-hub/RESEARCH-GAPS.md).",
+ "methods": [
+  [
+   "Self-reflection",
+   "How do I experience things?"
   ],
-  "providers": [
-    {
-      "name": "My Spiky Profile",
-      "type": "Self-reflection",
-      "format": "Online, with optional deeper exploration",
-      "price": "Free",
-      "free": true,
-      "purpose": "Ease, effort, energy and operating conditions",
-      "output": "Visual profile, optional Operating Profile and communication card",
-      "methods": [
-        1
-      ],
-      "url": "https://myspikyprofile.com/discover/",
-      "verification": "own",
-      "verifiedOn": null,
-      "source": "https://myspikyprofile.com/discover/",
-      "basis": "Own product. Described from the product itself.",
-      "group": "free"
-    },
-    {
-      "name": "NeurodiversAtSea",
-      "type": "Self-reflection",
-      "format": "16 self-ratings, immediate visual feedback",
-      "price": "Free",
-      "free": true,
-      "purpose": "Everyday strengths and difficulties",
-      "output": "Interactive chart, PDF and separate Working Passport tool",
-      "methods": [
-        1
-      ],
-      "url": "https://neurodiversatsea.org/tools/spiky-profile/",
-      "verification": "not verified",
-      "verifiedOn": null,
-      "source": "https://neurodiversatsea.org/tools/spiky-profile/",
-      "basis": "The organisation is confirmed as a seafarers' neurodiversity charity. The spiky profile tool page itself could not be retrieved in this review, so the format, price and output are as previously supplied and not verified.",
-      "group": "free"
-    },
-    {
-      "name": "Squirrel Coach",
-      "type": "Leadership profiling",
-      "format": "64 items, approximately 8 minutes",
-      "price": "Free",
-      "free": true,
-      "purpose": "Leadership behaviour and archetypes",
-      "output": "Archetype profile and optional emailed PDF",
-      "methods": [
-        2
-      ],
-      "url": "https://squirrelcoach.com/spiky-profile",
-      "verification": "not verified",
-      "verifiedOn": null,
-      "source": "https://squirrelcoach.com/spiky-profile",
-      "basis": "Provider page could not be found by search in this review. Facts are as previously supplied.",
-      "group": "free"
-    },
-    {
-      "name": "Exceptional Individuals",
-      "type": "Career profiling",
-      "format": "20 questions across six categories, registration form",
-      "price": "Free",
-      "free": true,
-      "purpose": "Career strengths and workplace support",
-      "output": "Visual profile, one of six profile matches and career-related insights",
-      "methods": [
-        2
-      ],
-      "url": "https://exceptionalindividuals.com/candidates/neurodiversity-resources/spiky-profile/",
-      "verification": "partly verified",
-      "verifiedOn": "2026-12-06",
-      "source": "https://exceptionalindividuals.com/candidates/neurodiversity-resources/spiky-profile/",
-      "basis": "Search extracts of the provider's own pages, read on 2026-12-06; the full page was not opened. Confirmed: 20 questions across six categories (Analytical, Relationships, Situational, Numerical, Verbal, Visual), a maximum of 16 per category, results aggregated to a profile match, and a clinical review credit to a named counselling psychologist. Free access was not confirmed in the extracts.",
-      "group": "free"
-    },
-    {
-      "name": "Spiky Minds",
-      "type": "Workplace self-reflection",
-      "format": "Short online questionnaire",
-      "price": "Free",
-      "free": true,
-      "purpose": "Energising and draining work activities",
-      "output": "Personal work-style profile",
-      "methods": [
-        1,
-        2
-      ],
-      "url": "https://allmindsthrive.com/en/discover-your-spiky-profile/",
-      "verification": "not verified",
-      "verifiedOn": null,
-      "source": "https://allmindsthrive.com/en/discover-your-spiky-profile/",
-      "basis": "Provider page could not be found by search in this review. Facts are as previously supplied.",
-      "group": "free"
-    },
-    {
-      "name": "My Genius Finder",
-      "type": "Workplace development",
-      "format": "66 questions in 13 categories, about 10 minutes",
-      "price": "£42 for 12 months",
-      "priceNote": "Genius Within lists the individual membership at £42 (£35 plus VAT) for 12 months. Confirm the current price before purchasing.",
-      "free": false,
-      "purpose": "Workplace skills and development",
-      "output": "Personalised report, strategies and action plan",
-      "methods": [
-        2
-      ],
-      "url": "https://geniuswithin.org/xv3c",
-      "verification": "verified in part",
-      "verifiedOn": "2026-12-06",
-      "source": "https://geniuswithin.org/xv3c",
-      "basis": "Search extracts of the provider's own pages and its shop listing, read on 2026-12-06; the full pages were not opened. Confirmed: £42 (£35 plus VAT) for 12 months, 66 questions, 13 categories, about 10 minutes. A provider blog states that the platform holds BPS accreditation; that claim is the provider's own and was not checked with the BPS. The earlier note about a £45 package was not found and was removed.",
-      "group": "paid"
-    },
-    {
-      "name": "Do-IT Neurodiversity Profiler +",
-      "type": "Trait and wellbeing screening",
-      "format": "Modular questionnaire for adults aged 16 and over",
-      "price": "Not publicly disclosed on the provider page; third-party listings differ",
-      "free": false,
-      "purpose": "Neurodivergent traits and support needs",
-      "output": "Individualised report and recommendations",
-      "methods": [
-        3
-      ],
-      "url": "https://doitprofiler.com/personal-profilers/neurodiversity-profiler/",
-      "priceNote": "Not confirmed on the provider's own page. Third-party pages list £60 plus VAT, £70 and from £82.50 plus VAT per licence, so the figures differ. The £99 figure in the earlier draft could not be confirmed and was removed. Ask the provider for the current price.",
-      "verification": "partly verified",
-      "verifiedOn": "2026-12-06",
-      "source": "https://doitprofiler.com/personal-profilers/neurodiversity-profiler/",
-      "basis": "Provider description of the product as an adult profiler for people aged 16 and over was read in a search extract. Prices come from third-party pages and disagree. The duration of about 60 minutes was not confirmed and was removed. One third-party database reports that Lexxic acquired Do-IT Solutions in November 2024; this was not confirmed on a provider page.",
-      "group": "paid"
-    },
-    {
-      "name": "Cognassist",
-      "type": "Digital cognitive screening",
-      "format": "Browser-based, under 30 minutes",
-      "price": "Packages for education providers",
-      "free": false,
-      "purpose": "Cognitive performance across nine domains and support needs",
-      "output": "Learner profile and support signal, not a diagnosis",
-      "methods": [
-        4
-      ],
-      "url": "https://cognassist.com/platform/assess/",
-      "priceNote": "Cognassist sells to education providers. Its published packages start from about £388 per month for an organisation. No individual price was found.",
-      "verification": "partly verified",
-      "verifiedOn": "2026-12-06",
-      "source": "https://cognassist.com/digital-cognitive-assessment/",
-      "basis": "Search extract of the provider's own page, read on 2026-12-06; the full page was not opened. Confirmed: nine cognitive domains, under 30 minutes, performance-based, not a diagnosis, institutional packages. The 30 to 40 minute figure was replaced.",
-      "group": "paid"
-    },
-    {
-      "name": "Genius Within Positive Assessment",
-      "type": "Professional cognitive assessment",
-      "format": "Psychologist-led assessment",
-      "price": "Contact provider for a quotation",
-      "free": false,
-      "purpose": "Cognitive strengths and difficulties",
-      "output": "Professional cognitive profile",
-      "methods": [
-        5
-      ],
-      "url": "https://geniuswithin.org/our-services/assessments/",
-      "verification": "partly verified",
-      "verifiedOn": "2026-12-06",
-      "source": "https://geniuswithin.org/our-services/assessments/",
-      "basis": "Search extract of the provider's own page, read on 2026-12-06; the full page was not opened. Confirmed: assessment services are led by HCPC registered occupational psychologists and include a short cognitive Positive Assessment. No price was listed in the extract.",
-      "group": "pro"
-    },
-    {
-      "name": "Lexxic",
-      "type": "Professional assessment services",
-      "format": "Screening, workplace needs or diagnostic assessment",
-      "price": "Contact provider",
-      "free": false,
-      "purpose": "Individual and organisational support",
-      "output": "Report appropriate to the selected service",
-      "methods": [
-        3,
-        5,
-        6
-      ],
-      "url": "https://lexxic.com/assessments",
-      "verification": "partly verified",
-      "verifiedOn": "2026-12-06",
-      "source": "https://lexxic.com/assessments",
-      "basis": "Search extract of the provider's own page, read on 2026-12-06; the full page was not opened. Confirmed: diagnostic, screening and workplace needs assessments for dyslexia, dyspraxia, dyscalculia, ADHD and autism. No price was listed in the extract.",
-      "group": "pro"
-    },
-    {
-      "name": "Standardised cognitive testing",
-      "type": "Psychometric assessment",
-      "format": "Professionally administered cognitive tasks",
-      "price": "Varies",
-      "free": false,
-      "purpose": "Measured cognitive abilities",
-      "output": "Standardised scores and interpretation",
-      "methods": [
-        5
-      ],
-      "url": null,
-      "verification": "general description",
-      "verifiedOn": null,
-      "source": null,
-      "basis": "General description of an approach, not a single provider.",
-      "group": "pro"
-    },
-    {
-      "name": "Clinical diagnostic assessment",
-      "type": "Diagnostic evaluation",
-      "format": "Interviews, history and relevant assessment",
-      "price": "Varies",
-      "free": false,
-      "purpose": "Investigation of a specific condition",
-      "output": "Clinical findings and diagnosis where appropriate",
-      "methods": [
-        6
-      ],
-      "url": null,
-      "verification": "general description",
-      "verifiedOn": null,
-      "source": null,
-      "basis": "General description of an approach, not a single provider.",
-      "group": "pro"
-    }
+  [
+   "Strengths profiling",
+   "What are my working preferences?"
   ],
-  "verificationNote": "Verification means a search extract of the provider's own page was read on the stated date. Pages were not opened in full, nothing was purchased and no tool was completed independently. Entries marked not verified are as supplied by the author."
+  [
+   "Trait screening",
+   "What warrants investigation?"
+  ],
+  [
+   "Digital cognitive tasks",
+   "How do I perform on these tasks?"
+  ],
+  [
+   "Cognitive assessment",
+   "What are my measured abilities?"
+  ],
+  [
+   "Diagnostic assessment",
+   "Do I meet diagnostic criteria?"
+  ]
+ ],
+ "providers": [
+  {
+   "name": "My Spiky Profile",
+   "type": "Self-reflection",
+   "format": "Online, with optional deeper exploration",
+   "price": "Free",
+   "free": true,
+   "purpose": "Ease, effort, energy and operating conditions",
+   "output": "Visual profile, optional Operating Profile and communication card",
+   "methods": [
+    1
+   ],
+   "url": "https://myspikyprofile.com/discover/",
+   "verification": "own",
+   "verifiedOn": null,
+   "source": "https://myspikyprofile.com/discover/",
+   "basis": "Own product. Described from the product itself.",
+   "group": "free"
+  },
+  {
+   "name": "NeurodiversAtSea",
+   "type": "Self-reflection",
+   "format": "16 self-ratings, immediate visual feedback",
+   "price": "Free",
+   "free": true,
+   "purpose": "Everyday strengths and difficulties",
+   "output": "Interactive chart, print or save as PDF, copy text, download, and a separate working passport tool",
+   "methods": [
+    1
+   ],
+   "url": "https://neurodiversatsea.org/tools/spiky-profile/",
+   "verification": "verified",
+   "verifiedOn": "2026-12-07",
+   "source": "https://neurodiversatsea.org/tools/spiky-profile/",
+   "basis": "Provider's own tool page opened and read on 2026-12-07. The page offers 16 areas rated from 1 to 5, states that entries stay on the user's device and shows no charge, so it is listed as free. It says the profile is not a diagnosis. No validation information was found.",
+   "group": "free"
+  },
+  {
+   "name": "Squirrel Coach",
+   "type": "Leadership self-assessment",
+   "format": "64 questions, approximately 8 minutes",
+   "price": "Free",
+   "free": true,
+   "purpose": "Leadership strengths and dips, for neurodivergent leaders and others",
+   "output": "One of eight named profiles on screen; full result and PDF after giving name and email",
+   "methods": [
+    2
+   ],
+   "url": "https://www.danieleforni.com/spiky-profile",
+   "verification": "verified",
+   "verifiedOn": "2026-12-07",
+   "source": "https://www.danieleforni.com/spiky-profile",
+   "basis": "Provider's own page read on 2026-12-07 (publisher Daniele Forni; runs on the Squirrel Coach platform, squirrelcoach.com, which also lists a Spiky Profile tool). Questions, duration, price, result and the diagnosis disclaimers are as stated there. No validation information was found.",
+   "group": "free"
+  },
+  {
+   "name": "Exceptional Individuals",
+   "type": "Career profiling",
+   "format": "20 questions across six categories, registration form",
+   "price": "Not stated on the page",
+   "free": false,
+   "purpose": "Career strengths and workplace support",
+   "output": "Visual profile, one of six profile matches and career-related insights",
+   "methods": [
+    2
+   ],
+   "url": "https://exceptionalindividuals.com/candidates/neurodiversity-resources/spiky-profile/",
+   "verification": "verified",
+   "verifiedOn": "2026-12-07",
+   "source": "https://exceptionalindividuals.com/candidates/neurodiversity-resources/spiky-profile/",
+   "basis": "Provider's own page read on 2026-12-07. Confirmed: 20 questions in six categories, six profile matches, a registration form, and a statement that the profile was clinically reviewed by a named counselling psychologist. The page does not state a price. It says the profile is not psychometric testing. No validation data were found.",
+   "group": "free"
+  },
+  {
+   "name": "Spiky Minds",
+   "type": "Workplace self-reflection",
+   "format": "Short online questionnaire (length not confirmed)",
+   "price": "Free",
+   "free": true,
+   "purpose": "Strengths and energy at work",
+   "output": "Visual profile shown immediately",
+   "methods": [
+    1,
+    2
+   ],
+   "url": "https://allmindsthrive.com/en/discover-your-spiky-profile/",
+   "verification": "partly verified",
+   "verifiedOn": "2026-12-07",
+   "source": "https://allmindsthrive.com/en/discover-your-spiky-profile/",
+   "basis": "Search extracts of the provider's own English page and Dutch page (allmindsthrive.com), read on 2026-12-07; the full page was not opened. Free access and an immediate visual profile are stated there. The number of questions and the scoring method were not confirmed.",
+   "group": "free"
+  },
+  {
+   "name": "My Genius Finder",
+   "type": "Workplace development",
+   "format": "66 questions in 13 categories, about 10 minutes",
+   "price": "£42 for 12 months",
+   "priceNote": "Genius Within lists the individual membership at £42 (£35 plus VAT) for 12 months. Confirm the current price before purchasing.",
+   "free": false,
+   "purpose": "Workplace skills and development",
+   "output": "Personalised report, strategies and action plan",
+   "methods": [
+    2
+   ],
+   "url": "https://geniuswithin.org/xv3c",
+   "verification": "verified in part",
+   "verifiedOn": "2026-12-06",
+   "source": "https://geniuswithin.org/xv3c",
+   "basis": "Search extracts of the provider's own pages and its shop listing, read on 2026-12-06; the full pages were not opened. Confirmed: £42 (£35 plus VAT) for 12 months, 66 questions, 13 categories, about 10 minutes. A provider blog states that the platform holds BPS accreditation; that claim is the provider's own and was not checked with the BPS. The earlier note about a £45 package was not found and was removed.",
+   "group": "paid"
+  },
+  {
+   "name": "Do-IT Neurodiversity Profiler +",
+   "type": "Trait and wellbeing screening",
+   "format": "Modular questionnaire for adults aged 16 and over",
+   "price": "Not publicly disclosed on the provider page; third-party listings differ",
+   "free": false,
+   "purpose": "Neurodivergent traits and support needs",
+   "output": "Individualised report and recommendations",
+   "methods": [
+    3
+   ],
+   "url": "https://doitprofiler.com/personal-profilers/neurodiversity-profiler/",
+   "priceNote": "Not confirmed on the provider's own page. Third-party pages list £60 plus VAT, £70 and from £82.50 plus VAT per licence, so the figures differ. The £99 figure in the earlier draft could not be confirmed and was removed. Ask the provider for the current price.",
+   "verification": "partly verified",
+   "verifiedOn": "2026-12-06",
+   "source": "https://doitprofiler.com/personal-profilers/neurodiversity-profiler/",
+   "basis": "Provider description of the product as an adult profiler for people aged 16 and over was read in a search extract. Prices come from third-party pages and disagree. The duration of about 60 minutes was not confirmed and was removed. One third-party database reports that Lexxic acquired Do-IT Solutions in November 2024; this was not confirmed on a provider page.",
+   "group": "paid"
+  },
+  {
+   "name": "Cognassist",
+   "type": "Digital cognitive screening",
+   "format": "Browser-based, under 30 minutes",
+   "price": "Packages for education providers",
+   "free": false,
+   "purpose": "Cognitive performance across nine domains and support needs",
+   "output": "Learner profile and support signal, not a diagnosis",
+   "methods": [
+    4
+   ],
+   "url": "https://cognassist.com/platform/assess/",
+   "priceNote": "Cognassist sells to education providers. Its published packages start from about £388 per month for an organisation. No individual price was found.",
+   "verification": "partly verified",
+   "verifiedOn": "2026-12-06",
+   "source": "https://cognassist.com/digital-cognitive-assessment/",
+   "basis": "Search extract of the provider's own page, read on 2026-12-06; the full page was not opened. Confirmed: nine cognitive domains, under 30 minutes, performance-based, not a diagnosis, institutional packages. The 30 to 40 minute figure was replaced.",
+   "group": "paid"
+  },
+  {
+   "name": "Genius Within Positive Assessment",
+   "type": "Professional cognitive assessment",
+   "format": "Psychologist-led assessment",
+   "price": "Contact provider for a quotation",
+   "free": false,
+   "purpose": "Cognitive strengths and difficulties",
+   "output": "Professional cognitive profile",
+   "methods": [
+    5
+   ],
+   "url": "https://geniuswithin.org/our-services/assessments/",
+   "verification": "partly verified",
+   "verifiedOn": "2026-12-06",
+   "source": "https://geniuswithin.org/our-services/assessments/",
+   "basis": "Search extract of the provider's own page, read on 2026-12-06; the full page was not opened. Confirmed: assessment services are led by HCPC registered occupational psychologists and include a short cognitive Positive Assessment. No price was listed in the extract.",
+   "group": "pro"
+  },
+  {
+   "name": "Lexxic",
+   "type": "Professional assessment services",
+   "format": "Screening, workplace needs or diagnostic assessment",
+   "price": "Contact provider",
+   "free": false,
+   "purpose": "Individual and organisational support",
+   "output": "Report appropriate to the selected service",
+   "methods": [
+    3,
+    5,
+    6
+   ],
+   "url": "https://lexxic.com/assessments",
+   "verification": "partly verified",
+   "verifiedOn": "2026-12-06",
+   "source": "https://lexxic.com/assessments",
+   "basis": "Search extract of the provider's own page, read on 2026-12-06; the full page was not opened. Confirmed: diagnostic, screening and workplace needs assessments for dyslexia, dyspraxia, dyscalculia, ADHD and autism. No price was listed in the extract.",
+   "group": "pro"
+  },
+  {
+   "name": "Standardised cognitive testing",
+   "type": "Psychometric assessment",
+   "format": "Professionally administered cognitive tasks",
+   "price": "Varies",
+   "free": false,
+   "purpose": "Measured cognitive abilities",
+   "output": "Standardised scores and interpretation",
+   "methods": [
+    5
+   ],
+   "url": null,
+   "verification": "general description",
+   "verifiedOn": null,
+   "source": null,
+   "basis": "General description of an approach, not a single provider.",
+   "group": "pro"
+  },
+  {
+   "name": "Clinical diagnostic assessment",
+   "type": "Diagnostic evaluation",
+   "format": "Interviews, history and relevant assessment",
+   "price": "Varies",
+   "free": false,
+   "purpose": "Investigation of a specific condition",
+   "output": "Clinical findings and diagnosis where appropriate",
+   "methods": [
+    6
+   ],
+   "url": null,
+   "verification": "general description",
+   "verifiedOn": null,
+   "source": null,
+   "basis": "General description of an approach, not a single provider.",
+   "group": "pro"
+  }
+ ],
+ "verificationNote": "Verification means a search extract of the provider's own page was read on the stated date. Pages were not opened in full, nothing was purchased and no tool was completed independently. Entries marked not verified are as supplied by the author. Stage 33: Squirrel Coach and Spiky Minds were re-checked on 2026-12-07 and both were confirmed to exist. The NeurodiversAtSea tool page was opened and read on the same date."
 }
