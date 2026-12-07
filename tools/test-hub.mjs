@@ -264,4 +264,44 @@ t("GUIDE-02: all providers in one data-driven table, no inline script or style (
     assert.ok(/\.nav-trigger:focus-visible[^{]*\.sub a:focus-visible/.test(css) || /\.sub a:focus-visible/.test(css), "focus-visible styles");
   });
 }
+
+// ---------- Stage 34: GUIDE-03 and GUIDE-04 ----------
+build({ GUIDES_PREVIEW: "" });
+{
+  const GF = await import("./guide-figures.mjs"), P = ROOT + "/public/", G3 = P + "guides/spiky-profile-examples/index.html", G4 = P + "guides/how-to-create-your-own-spiky-profile/index.html";
+  t("Stage 34 figure data: six fixed activities, ratings from 1 to 7, values as in the editorial master", () => {
+    assert.equal(GF.ACTS.length, 6);
+    const EXP = { Alex: [7, 2, 6, 3, 6, 4], Sam: [6, 6, 7, 2, 6, 6], Maya: [6, 5, 5, 4, 7, 2], Robin: [5, 7, 6, 5, 5, 2], Jordan: [5, 4, 5, 4, 5, 5], Morgan: [4, 1, 3, 1, 4, 2] };
+    for (const [k, v] of Object.entries(EXP)) assert.deepEqual(GF.PEOPLE[k], v, k);
+    for (const v of Object.values(GF.PEOPLE)) { assert.equal(v.length, 6); for (const x of v) assert.ok(Number.isInteger(x) && x >= 1 && x <= 7); }
+    assert.deepEqual(GF.GF["g4-contexts"].cmp.vals, GF.PEOPLE.Alex, "Guide 04 original week is Alex from Guide 03");
+  });
+  t("Stage 34 charts: every value appears in the SVG, a missing value is never drawn as zero or joined", () => {
+    const svg = GF.hbarSvg("g3-alex-robin"); assert.equal((svg.match(/<circle/g) || []).length, 7, "six markers plus one legend swatch"); assert.equal((svg.match(/<rect x="[\d.]+" y="[\d.]+" width="16"/g) || []).length, 6);
+    const rad = GF.radarFig([7, 2, null, 3, 6, 4]); assert.ok(!/<polygon[^>]*rad-profile/.test(rad), "an incomplete radar is not closed or filled"); assert.ok(/<polyline/.test(rad), "open line pieces");
+    assert.ok(GF.dataRows("g3-alex").every((r) => r.length === 2));
+  });
+  t("Stage 34 pages: noindex, canonical, outside the sitemap, no JSON-LD, tables and downloads present", () => {
+    for (const f of [G3, G4]) { const h = rd(f); assert.match(h, /<meta name="robots" content="noindex, follow">/); assert.match(h, /<link rel="canonical" href="https:\/\/myspikyprofile\.com\/guides\//); assert.ok(!/application\/ld\+json/.test(h)); assert.ok(!/\u2014/.test(h), "no em dash"); assert.ok(!/\{\{|\[K[123]\]|\[\d\]/.test(h.replace(/<script[\s\S]*?<\/script>/g, "")), "no unresolved markers"); }
+    const sm = rd(P + "sitemap.xml"); assert.ok(!sm.includes("spiky-profile-examples") && !sm.includes("how-to-create-your-own"), "not in sitemap");
+    assert.equal((rd(G3).match(/<table/g) || []).length >= 9, true, "tables for figures, values, lenses and conversation");
+    for (const k of GF.ALL_KEYS) { const f = GF.spec(k); for (const e of ["svg", "png", "csv"]) assert.ok(fs.existsSync(`${P}downloads/${f.slug}.${e}`), f.slug + "." + e); assert.ok(rd(P + "_headers").includes(`/downloads/${f.slug}.png`), "figure blocked while unapproved: " + f.slug); }
+  });
+  t("Stage 34 editorial guardrails: no diagnostic archetypes, averages, ipsative, endorsement or overclaims", () => {
+    const txt = (f) => rd(f).replace(/<[^>]+>/g, " ");
+    for (const f of [G3, G4]) { const x = txt(f); assert.ok(!/ipsative|low-elevation|composite score/i.test(x), "banned terms"); for (const m of x.matchAll(/endorse/gi)) assert.ok(/(nothing here implies|does not suggest|not .{0,20})[^.]{0,40}$/i.test(x.slice(Math.max(0, m.index - 70), m.index)), "endorsement only in negated form"); assert.ok(!/originated the term|invented the term/i.test(x), "no origin claim"); assert.ok(/not research evidence/i.test(x), "Kirby labelled as commentary"); }
+    const x3 = txt(G3); for (const n of ["Alex", "Sam", "Maya", "Robin", "Jordan", "Morgan", "Taylor"]) assert.ok(x3.includes(n), n);
+    assert.ok(/does not establish a neurotypical profile/.test(x3));
+    const x4 = txt(G4); assert.ok(/Not rated/.test(x4) && /Varies/.test(x4) && /Do not calculate decimal ratings, totals or averages/.test(x4), "rating rules");
+    assert.ok(!/email address (is|to) (required|needed)|sign up to download/i.test(x4), "no email gate");
+  });
+  t("Stage 34 worksheets: four A4 pages, free, fillable file has labelled fields, language set", () => {
+    for (const k of ["printable", "fillable"]) { const b = fs.readFileSync(`${P}downloads/spiky-profile-reflection-worksheet-${k}.pdf`); assert.equal((b.toString("latin1").match(/\/Type\s*\/Page[^s]/g) || []).length, 4, k + " pages"); assert.ok(b.toString("latin1").includes("/Lang")); }
+    const f = fs.readFileSync(`${P}downloads/spiky-profile-reflection-worksheet-fillable.pdf`).toString("latin1"); assert.ok((f.match(/\/FT\s*\/Tx/g) || []).length >= 30, "text fields"); assert.ok(f.includes("/TU"), "field tooltips");
+  });
+  t("Stage 34 navigation and hub: the examples entry points at the guide, both guides listed, approval gate kept", () => {
+    const h = rd(P + "guides/index.html"); assert.ok(h.includes('href="/guides/spiky-profile-examples/"') && h.includes('href="/guides/how-to-create-your-own-spiky-profile/"'));
+    for (const id of ["GUIDE-03", "GUIDE-04"]) { const g = inv.guides.find((x) => x.id === id); assert.equal(g.status, "published"); assert.equal(g.indexing, "noindex"); assert.equal(g.approval.owner, false); }
+  });
+}
 console.log(n + " hub tests passed");

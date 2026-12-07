@@ -29,7 +29,7 @@ const condLink = (k) => { const [g, name, ex] = COND[k], r = pubRoute(g); return
 const NAV = [
   { k: "profiles", label: "Spiky Profiles", sub: [
     { k: "spiky", href: "/what-is-a-spiky-profile/", t: "What is a Spiky Profile?", d: "The idea, in plain language" },
-    { k: "examples", href: () => pubRoute("GUIDE-03") || "/guides/#examples", hub: true, t: "Spiky Profile examples", d: "Three fictional profiles to compare" },
+    { k: "examples", href: () => pubRoute("GUIDE-03") || "/guides/#examples", hub: true, t: "Spiky Profile examples", d: "Six fictional profiles to compare" },
     { k: "read", href: () => pubRoute("GUIDE-13"), t: "How to read your profile", d: "What the shape does and does not show" },
     { k: "tests", href: () => pubRoute("GUIDE-02"), t: "Tests and assessments", d: "Free and paid tools compared" },
     { k: "how", href: "/how-it-works/", t: "How our tool works", d: "What the reflection asks and what you get" },
@@ -50,6 +50,7 @@ const NAV = [
 const GUIDES_ON = CFG.guides?.status === "public" || PREVIEW;
 import { LOGO } from "./logo-data.mjs";
 import { FIGURES, bySlug, GALLERY, LIBRARY, ALT } from "./figures.mjs";
+import { createGuideFigures, exportFig as gfExport, csv as gfCsv, ALL_KEYS as GF_KEYS } from "./guide-figures.mjs";
 import * as P from "./profile.mjs";
 import { createHub } from "./hub.mjs";
 import { SPECS as HSPECS, exportHub, hubCsv, hubJson } from "./figure-specs.mjs";
@@ -125,6 +126,7 @@ const DL = {
   "template-example": ["Reflection worksheet, fictional example", () => G.exportWorksheet(true)],
   journey: ["A professional discovery journey", () => G.exportSimple(G.journeyGraph, "From recognition to application.", "A professional discovery journey: recognition, understanding, reflection, application.", "An educational framework.", 1000)],
 };
+for (const k of GF_KEYS) DL[k] = [bySlug[k].title, () => gfExport(k)];
 for (const p of Object.values(P.PROFILES)) {
   DL["profile-" + p.key] = [p.heading, () => W.exportProfileLinear(p, P.QUAL)];
   DL["profile-" + p.key + "-radar"] = [p.heading + " (radar view)", () => P.exportRadar(p)];
@@ -570,6 +572,7 @@ function finalArt() {
 function expand(s) {
   return s
     .replace(/\{\{mini:([a-z]+)\}\}/g, (_, k) => miniature(k))
+    .replace(/\{\{gfig:([a-z0-9-]+)(?:\|([^}]*))?\}\}/g, (_, k, cap) => (GF_KEYS.includes(k) ? GFIG(k, cap) : (warn("unknown gfig " + k), "")))
     .replace(/\{\{hubfig:([a-z]+)(?:#(\d+))?\|([^}]*)\}\}/g, (_, n, num, cap) => (HUBFIG[n] ? HUBFIG[n](cap, num) : (warn("unknown hubfig " + n), "")))
     .replace(/\{\{hub:([a-zA-Z]+)(?::([a-z-]+))?\}\}/g, (_, n, a) => (HUB.macro[n] ? HUB.macro[n](a) : (warn("unknown hub macro " + n), "")))
     .replace(/\{\{publication(?::([a-z]+))?\}\}/g, (_, k) => publication(k || ""))
@@ -690,10 +693,12 @@ fs.mkdirSync(OUT + "/downloads", { recursive: true });
 const LEGACY = new Set(["spiky", "conditions", "conditions-natural", "conditions-supported", "conditions-overloaded", "effort", "matrix", "venn", "dimensions", "relationships", "journey"]); // keys whose my-spiky-profile-<key> URLs already exist
 for (const k of Object.keys(HSPECS)) DL[k] = [HSPECS[k].title, () => exportHub(k)];
 for (const k of Object.keys(HSPECS)) { const f = bySlug[k]; if (hubCsv(k)) fs.writeFileSync(`${OUT}/downloads/${f.slug}.csv`, hubCsv(k)); fs.writeFileSync(`${OUT}/downloads/${f.slug}.json`, hubJson(k)); }
+for (const k of GF_KEYS) fs.writeFileSync(`${OUT}/downloads/${bySlug[k].slug}.csv`, gfCsv(k));
 for (const [n, [, fn]] of Object.entries(DL)) { const svg = fn(); if (LEGACY.has(n)) fs.writeFileSync(`${OUT}/downloads/my-spiky-profile-${n}.svg`, svg); fs.writeFileSync(`${OUT}/downloads/${bySlug[n].slug}.svg`, svg); }
 for (const f of fs.readdirSync(SRC + "/downloads")) { fs.copyFileSync(SRC + "/downloads/" + f, OUT + "/downloads/" + f); const m = f.match(/^my-spiky-profile-(.+)\.png$/); if (m && bySlug[m[1]]) fs.copyFileSync(SRC + "/downloads/" + f, OUT + `/downloads/${bySlug[m[1]].slug}.png`); }
 
 const HUBFIG = createHubFigures({ esc, downloads });
+const GFIG = createGuideFigures({ downloads, table });
 const HUB = createHub({ esc, W, P, table, shareBlock, SITE, CFG, SRC, extIcon, spikyFig, warn, preview: PREVIEW });
 const pages = [];
 const pageFiles = fs.readdirSync(SRC + "/pages").filter((x) => x.endsWith(".html")).sort().map((f) => ["pages", f]);

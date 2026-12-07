@@ -1,5 +1,12 @@
 # Changelog
 
+## Stage 34 (GUIDE-03 and GUIDE-04, worksheets and Kirby integration)
+- Status: ready for upload, not deployed. Baseline: main at 63ce6db. Both guides are published for editorial review as noindex, follow, self-canonical, without JSON-LD and outside the sitemap. Indexing waits for owner approval. Report: docs/STAGE-34-EDITORIAL-REPORT.md.
+- Done: GUIDE-03 Spiky Profile examples (six fictional profiles, ten figures, values table, qualitative comparison, Taylor settings comparison) and GUIDE-04 How to create your own Spiky Profile (starter bank, five lenses, Alex worked example, linear and radar views, two hypothetical contexts). Thirteen figures with SVG, PNG, CSV and on-page data tables, with compact versions for phones. Printable four-page A4 worksheet and a fillable PDF (46 fields) with a plain-text alternative on the page. Five new references (SHIFFMAN-2008, ZELL-KRIZAN-2014, KIRBY-2021, KIRBY-2025, KIRBY-2026). Kirby (2021) added as labelled expert commentary to the essential guide and the scientific evidence review. Hub, landing page and navigation updated.
+- Source status: Kirby 2025 and 2026 not independently verified, Kirby 2008 and Kirby and Judge 2018 not verified and not cited.
+- Tests: Stage 34 block added to tools/test-hub.mjs. 30 hub tests plus the IndexNow tests pass.
+- Outstanding: author answers (activity count, Taylor and Alex-hypothetical values, Kirby paraphrases), PDF reader checks, owner approval, then one consolidated indexing release.
+
 ## Stage 33 (Editorial approval and search publication, part 1)
 - Status: ready for upload, not deployed. Baseline: main at 2c8bc69. Stage 32 was verified live first. Indexing is NOT activated: it waits for your decision on docs/STAGE-33-EDITORIAL-APPROVAL.md and then goes out in one release.
 - Done: provider verification (Squirrel Coach and Spiky Minds both exist and were kept, NeurodiversAtSea and Exceptional Individuals re-read, Exceptional Individuals no longer described as free, free tool count now four). Section 13 of the comparison rewritten as "About My Spiky Profile: ownership, purpose and limits", neutral and without the promotional ending. Navigation: condition entries now read ADHD example, Autism example, Dyslexia example and Giftedness example, the footer reads Examples by condition, and each entry switches to the dedicated guide by itself once GUIDE-05 to GUIDE-08 are published. Editorial approval document and the GUIDE-03 brief written (docs/knowledge-hub/GUIDE-03-BRIEF.md).

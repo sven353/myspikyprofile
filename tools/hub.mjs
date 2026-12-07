@@ -49,12 +49,13 @@ export function createHub(ctx) {
 
   // ---------- question navigation ----------
   const questions = () => {
-    const [ess, sci, cmp] = [byKey["GUIDE-01"], byKey["GUIDE-01:scientific"], byKey["GUIDE-02"]];
+    const [ess, sci, cmp, exg, mkg] = [byKey["GUIDE-01"], byKey["GUIDE-01:scientific"], byKey["GUIDE-02"], byKey["GUIDE-03"], byKey["GUIDE-04"]];
     const rows = [
       ["What is a Spiky Profile?", "The essential guide, in everyday language.", published(ess) ? ess.route : null],
       ["What does the research say?", "The scientific evidence review, with its limits.", published(sci) ? sci.route : null],
       ["Which test or assessment fits my question?", "Free tools, paid profilers and professional assessments compared.", published(cmp) ? cmp.route : null],
-      ["What might mine look like?", "Three fictional examples, linear and radar.", "#examples"],
+      ["What might mine look like?", published(exg) ? "Six fictional people, the same six activities, one scale." : "Three fictional examples, linear and radar.", published(exg) ? exg.route : "#examples"],
+      ["How do I create my own?", "A step-by-step method and a free reflection worksheet.", published(mkg) ? mkg.route : null],
     ].filter((r) => r[2]);
     return `<ul class="hub-qs">${rows.map(([t, d, h]) => `<li><a href="${h}"><span class="hub-q-b"><span class="hub-q-t">${t}</span><span class="hub-q-d">${d}</span></span><span class="hub-q-a" aria-hidden="true">→</span></a></li>`).join("")}</ul>`;
   };

@@ -41,3 +41,10 @@ GUIDE-01 has two editions in guides.json (editions array). Each has its own stat
 
 ## Stage 26: figures
 Figures live in tools/figure-specs.mjs. Never draw bar widths with style attributes (CSP). Qualitative levels are labelled fictional. Every new figure needs a spec, alt text, a takeaway, limits, verified source keys only, and a regenerated registry.
+
+## Stage 34 additions
+
+- Guide figures with a shared row layout live in tools/guide-figures.mjs and are placed with `{{gfig:key|caption}}`. Add new keys there, never hand-draw SVG in a guide.
+- Worksheets are produced by tools/make-worksheet.py (reportlab and pypdf). Re-run it and commit both PDFs when the worksheet changes.
+- Do not run tools/export-png.cjs to render new figures: it regenerates every existing PNG. Render only the new SVGs.
+- Expert commentary (Kirby) is labelled as such and is never presented as research evidence or endorsement.

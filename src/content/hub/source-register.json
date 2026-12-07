@@ -1,5 +1,5 @@
 {
- "_help": "Persistent source register. status 'verified' entries may be cited. Everything else must not be cited. Update the verified date whenever a source is re-checked.",
+ "_help": "Persistent source register. status 'verified' entries may be cited. Everything else must not be cited. Update the verified date whenever a source is re-checked. Stage 34 exception: expert commentary (the three Amanda Kirby articles) may be cited only as labelled expert commentary, never as research evidence, and only with the paraphrase approved by the author. Their status says exactly what was and was not read.",
  "sources": [
   {
    "key": "DOYLE-2020",
@@ -216,6 +216,66 @@
    "claimsSupported": "Self-reported experience and measured performance are different kinds of information and are not interchangeable.",
    "verified": "2026-12-06",
    "status": "verified 2026-12-06 (PubMed Central author manuscript and abstract)"
+  },
+  {
+   "key": "SHIFFMAN-2008",
+   "fullCitation": "Shiffman, S., Stone, A. A. and Hufford, M. R. (2008). Ecological momentary assessment. Annual Review of Clinical Psychology, 4, 1 to 32. doi:10.1146/annurev.clinpsy.3.022806.091415.",
+   "authors": "Shiffman, S., Stone, A. A. and Hufford, M. R.",
+   "year": 2008,
+   "venue": "Annual Review of Clinical Psychology 4",
+   "doiOrUrl": "https://doi.org/10.1146/annurev.clinpsy.3.022806.091415",
+   "findings": "Review of the rationale, designs and methodological issues of repeated sampling of current behaviour and experience in natural environments, and comparisons with recall data.",
+   "claimsSupported": "Observing experiences close to when they occur is an established research rationale. Does not validate the worksheet, which is not an EMA protocol.",
+   "verified": "2026-12-07",
+   "status": "verified (abstract or official page)"
+  },
+  {
+   "key": "ZELL-KRIZAN-2014",
+   "fullCitation": "Zell, E. and Krizan, Z. (2014). Do people have insight into their abilities? A metasynthesis. Perspectives on Psychological Science, 9(2), 111 to 125. doi:10.1177/1745691613518075.",
+   "authors": "Zell, E. and Krizan, Z.",
+   "year": 2014,
+   "venue": "Perspectives on Psychological Science 9(2)",
+   "doiOrUrl": "https://doi.org/10.1177/1745691613518075",
+   "findings": "Metasynthesis of 22 meta-analyses: mean correlation between ability self-evaluations and performance about .29; stronger for specific domains and for objective, familiar or low-complexity tasks.",
+   "claimsSupported": "Self-evaluations of ability and objective performance correspond only moderately. Concerns ability self-evaluation, not perceived ease.",
+   "verified": "2026-12-07",
+   "status": "verified (abstract or official page)"
+  },
+  {
+   "key": "KIRBY-2021",
+   "fullCitation": "Kirby, A. (2021, 11 February). Neurodiversity: let's embrace our spiky profiles. LinkedIn article. Expert commentary and personal account, not research evidence.",
+   "authors": "Kirby, A.",
+   "year": 2021,
+   "venue": "LinkedIn article, 11 February 2021",
+   "doiOrUrl": "https://www.linkedin.com/pulse/neurodiversity-lets-embrace-our-spiky-profiles-prof-amanda-kirby/",
+   "findings": "Expert commentary. A search-index excerpt of a mirror copy shows the title and the gist: neurodiversity is about people rather than labels, and spikier profiles can combine great strengths with challenges where support can help.",
+   "claimsSupported": "Expert commentary on individual differences. Not population evidence. Does not establish who first used the term.",
+   "verified": "2026-12-07",
+   "status": "partly verified (title and excerpt only, full text not read)"
+  },
+  {
+   "key": "KIRBY-2025",
+   "fullCitation": "Kirby, A. (2025, 5 November). Neurodiversity 101: the strengths behind spiky profiles and why mismatches matter. LinkedIn article. Expert commentary, not research evidence.",
+   "authors": "Kirby, A.",
+   "year": 2025,
+   "venue": "LinkedIn article, 5 November 2025",
+   "doiOrUrl": "https://www.linkedin.com/pulse/neurodiversity-101the-strengths-behind-spiky-profiles-prof-amanda-kfite/",
+   "findings": "Content summarised in the Stage 33 editorial master from author-supplied copies: environmental mismatches can conceal capability (storyteller who must write by hand, speech-to-text as another route).",
+   "claimsSupported": "Expert commentary on environmental barriers. The page was not opened by Claude, so the paraphrase rests on the editorial master and needs the author's confirmation.",
+   "verified": "2026-12-07",
+   "status": "not independently verified (metadata and summary as supplied by the author)"
+  },
+  {
+   "key": "KIRBY-2026",
+   "fullCitation": "Kirby, A. (2026, 13 May). Neurodiversity 101: what is your spiky profile? LinkedIn article. Expert commentary, not research evidence.",
+   "authors": "Kirby, A.",
+   "year": 2026,
+   "venue": "LinkedIn article, 13 May 2026",
+   "doiOrUrl": "https://www.linkedin.com/pulse/neurodiversity-101-what-your-spiky-profile-kirby-mbbs-mrcgp-phd-fcgi-ihbhe/",
+   "findings": "Content summarised in the Stage 33 editorial master from author-supplied copies: contrasting profiles used to question one-size-fits-all job requirements.",
+   "claimsSupported": "Expert commentary on role alignment. The page was not opened by Claude, so the paraphrase rests on the editorial master and needs the author's confirmation.",
+   "verified": "2026-12-07",
+   "status": "not independently verified (metadata and summary as supplied by the author)"
   }
  ],
  "unverified": [
@@ -368,6 +428,24 @@
    "fullCitation": null,
    "status": "unverified: bibliographic details lost in a session reset; do not cite until recovered and checked",
    "note": "Key only."
+  },
+  {
+   "key": "KIRBY-2008",
+   "fullCitation": "Kirby et al. (2008), DOI 10.1002/dys.367, suggested in the Stage 33 editorial master as a candidate on diagnostic labels and support.",
+   "status": "not verified, not cited",
+   "note": "A search for the DOI returned a different Dyslexia paper (Leavett, Nash and Snowling, DOI 10.1002/dys.1481). Authors, title and claim fit could not be confirmed. Do not cite until checked."
+  },
+  {
+   "key": "KIRBY-JUDGE-2018",
+   "fullCitation": "Kirby and Judge (2018), DOI 10.1007/s40474-018-0127-4, suggested in the Stage 33 editorial master as a candidate on co-occurrence and support.",
+   "status": "not verified, not cited",
+   "note": "A search for the DOI did not return the paper. Other 2018 Current Developmental Disorders Reports papers on co-occurrence exist under different DOIs. Do not cite until checked."
+  },
+  {
+   "key": "CARROLL-DELPHI-AUTHOR-NOTE",
+   "fullCitation": "Carroll et al. (2025) lists P. Kirby among the authors.",
+   "status": "note",
+   "note": "This is Philip Kirby, not Professor Amanda Kirby. Do not attribute the paper to her."
   }
  ]
 }

@@ -168,10 +168,10 @@
   },
   {
    "id": "GUIDE-03",
-   "title": "Spiky Profile Examples",
+   "title": "Spiky Profile Examples: Six Different Profiles",
    "route": "/guides/spiky-profile-examples/",
    "category": "foundations",
-   "status": "review",
+   "status": "published",
    "existingOverlap": [
     {
      "route": "/what-is-a-spiky-profile/",
@@ -194,12 +194,13 @@
     "spiky profile graph example"
    ],
    "outline": [
-    "How to read an example",
-    "Three to five fictional profiles with different shapes",
-    "The same profile as linear and radar",
-    "What each example does and does not show",
-    "Make your own",
-    "Examples in context: the same person in different conditions"
+    "Reading the graphs",
+    "Six fictional people with different shapes",
+    "What the differences do and do not mean",
+    "A comparison is not a ranking",
+    "Being good at something does not mean it comes easily",
+    "When the difficulty is partly in the conditions",
+    "What you can learn from your own profile"
    ],
    "researchRequirements": [
     "No research needed for the fictional values, but every example must be labelled as invented",
@@ -210,9 +211,9 @@
     "Same person, different conditions"
    ],
    "relatedGuides": [
-    "GUIDE-13",
     "GUIDE-04",
-    "GUIDE-11"
+    "GUIDE-01",
+    "GUIDE-02"
    ],
    "resources": [
     "RES-03"
@@ -220,14 +221,26 @@
    "authorInput": [
     "Approve the example personas and values",
     "Confirm names are fictional and non-identifying"
-   ]
+   ],
+   "indexing": "noindex",
+   "navTitle": "Spiky Profile examples",
+   "summary": "Six fictional people, the same six activities and one scale. What the shapes show, what they cannot show and why ease is only part of the story.",
+   "approval": {
+    "editorial": "drafted-stage-34",
+    "scientific": "drafted-stage-34",
+    "owner": false,
+    "blockers": [
+     "Owner approval pending: docs/STAGE-34-EDITORIAL-REPORT.md",
+     "Author to confirm the paraphrases of the two Kirby articles (K2, K3)"
+    ]
+   }
   },
   {
    "id": "GUIDE-04",
    "title": "How to Create Your Own Spiky Profile",
    "route": "/guides/how-to-create-your-own-spiky-profile/",
    "category": "foundations",
-   "status": "review",
+   "status": "published",
    "existingOverlap": [
     {
      "route": "/spiky-profile-template/",
@@ -246,13 +259,13 @@
     "self-reflection worksheet"
    ],
    "outline": [
-    "Choose activities that matter to you",
-    "Rate perceived ease, not performance",
-    "Add effort and energy",
-    "Choose conditions: environment, time, support",
-    "Draw the line and read it",
-    "What to do with the result",
-    "Common mistakes"
+    "Start with your real life",
+    "Rate perceived ease, not ability",
+    "Look beyond the rating: five lenses",
+    "Worked example",
+    "Draw the pattern",
+    "Ask what it might mean",
+    "Try one small change"
    ],
    "researchRequirements": [
     "Review of reflective practice and self-report limits (sources to identify)",
@@ -263,9 +276,9 @@
     "Worked fictional example with the worksheet"
    ],
    "relatedGuides": [
-    "GUIDE-13",
-    "GUIDE-11",
-    "GUIDE-03"
+    "GUIDE-03",
+    "GUIDE-01",
+    "GUIDE-02"
    ],
    "resources": [
     "RES-02",
@@ -274,7 +287,20 @@
    "authorInput": [
     "Confirm the method steps match the tool's actual flow",
     "Confirm the activity list"
-   ]
+   ],
+   "indexing": "noindex",
+   "navTitle": "How to create your own Spiky Profile",
+   "summary": "A step-by-step method and a free reflection worksheet: choose activities, rate perceived ease, look beyond the rating and try one small change.",
+   "approval": {
+    "editorial": "drafted-stage-34",
+    "scientific": "drafted-stage-34",
+    "owner": false,
+    "blockers": [
+     "Owner approval pending: docs/STAGE-34-EDITORIAL-REPORT.md",
+     "Worksheets need the owner's visual check in a desktop PDF reader",
+     "Activity count of the online tool not confirmed, so the guide gives no number"
+    ]
+   }
   },
   {
    "id": "GUIDE-05",

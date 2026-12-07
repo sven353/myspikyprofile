@@ -1,4 +1,5 @@
 import { SPECS, hasCsv, citeText } from "./figure-specs.mjs";
+import { GF, RADAR, ALL_KEYS, spec as gspec, altFor } from "./guide-figures.mjs";
 // Figure registry (Stage 2 foundation for the Stage 4 image sitemap, ImageObject metadata and citation block).
 // key: internal name used by {{figure:key}} and the download files my-spiky-profile-<key>.svg/png (kept for existing links).
 // slug: descriptive filename, published as a second copy at /downloads/<slug>.svg|png and used by the page links.
@@ -63,4 +64,6 @@ export const ALT = {
 };
 // Stage 26: Knowledge Hub figures. Defined once in tools/figure-specs.mjs (data, wording, alt text), registered here so the downloads, ImageObject and image sitemap machinery picks them up.
 for (const [key, h] of Object.entries(SPECS)) { FIGURES.push({ key, id: h.id, slug: h.slug, title: h.title, page: h.source, pages: h.pages, hub: true, csv: hasCsv(key), cite: citeText(key) }); ALT[key] = h.alt; }
+// Stage 34: GUIDE-03 and GUIDE-04 figures. Data, captions and alt text live in tools/guide-figures.mjs.
+for (const key of ALL_KEYS) { const g = gspec(key); FIGURES.push({ key, id: g.id, slug: g.slug, title: g.title, page: g.page, csv: true, guideFig: true }); ALT[key] = altFor(key); }
 export const bySlug = Object.fromEntries(FIGURES.map((f) => [f.key, f]));

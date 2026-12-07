@@ -67,7 +67,7 @@ Author input needed:
 
 ## GUIDE-03 Spiky Profile Examples
 
-Route /guides/spiky-profile-examples/. Category foundations. Status review.
+Route /guides/spiky-profile-examples/. Category foundations. Status published for review (Stage 34, noindex, owner approval pending).
 
 Primary intent: What might my Spiky Profile look like? (visual examples)
 
@@ -95,7 +95,7 @@ Author input needed:
 
 ## GUIDE-04 How to Create Your Own Spiky Profile
 
-Route /guides/how-to-create-your-own-spiky-profile/. Category foundations. Status review.
+Route /guides/how-to-create-your-own-spiky-profile/. Category foundations. Status published for review (Stage 34, noindex, owner approval pending).
 
 Primary intent: How do I make a spiky profile? (method)
 

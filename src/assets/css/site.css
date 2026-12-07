@@ -822,3 +822,18 @@ main a:not(.btn):hover { text-decoration-thickness: 1px; }
 @keyframes wvIn { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .wv-pane.wv-in { animation: none; } }
 .no-js .wv-view { display: none; }
+
+/* Stage 34: GUIDE-03 and GUIDE-04 figures (horizontal rows chart, radar, legend). Desktop and narrow variants are separate SVGs. */
+.gh-fig { margin: var(--s5) 0; }
+.gh-fig .gh-chart, .gh-fig .gh-radar { max-width: 46rem; }
+.gh-fig svg { display: block; width: 100%; height: auto; }
+.gh-fig .gh-mob { display: none; }
+@media (max-width: 699px) { .gh-fig .gh-desk { display: none; } .gh-fig .gh-mob { display: block; } .gh-fig .gh-radar { max-width: 28rem; } }
+.gh-key { list-style: none; display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); margin: var(--s3) 0 0; padding: 0; font-size: var(--fs-s); }
+.gh-key li { display: flex; align-items: center; gap: var(--s2); }
+.gh-sw { display: inline-block; width: 2rem; height: 0; border-top: 3px solid var(--orange, #D45B2C); flex: none; }
+.gh-sw-cmp { border-top: 3px dashed #858884; }
+.gh-axes { margin: var(--s3) 0 0; padding-left: 1.4rem; font-size: var(--fs-s); color: var(--muted); }
+.gh-fig .table-wrap { margin-top: var(--s3); }
+.gh-fig table { font-size: var(--fs-s); }
+@media print { .gh-fig .gh-mob { display: none; } .gh-fig .gh-desk { display: block; } }

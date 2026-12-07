@@ -1,127 +1,162 @@
 {
-  "DOYLE-2020": {
-    "cite": "Doyle, N. (2020). Neurodiversity at work: a biopsychosocial model and the impact on working adults. British Medical Bulletin, 135(1), 108 to 125.",
-    "url": "https://doi.org/10.1093/bmb/ldaa021",
-    "linkText": "doi.org/10.1093/bmb/ldaa021",
-    "checked": "2026-12-06",
-    "used": "Framework: the term spiky profile in neurodiversity at work"
-  },
-  "NICE-NG87": {
-    "cite": "National Institute for Health and Care Excellence (2018, updated 2019). Attention deficit hyperactivity disorder: diagnosis and management. NICE guideline NG87.",
-    "url": "https://www.nice.org.uk/guidance/ng87",
-    "linkText": "nice.org.uk/guidance/ng87",
-    "checked": "2026-12-07",
-    "used": "ADHD page: definition and guidance"
-  },
-  "APA-DSM5TR": {
-    "cite": "American Psychiatric Association (2022). Diagnostic and Statistical Manual of Mental Disorders, fifth edition, text revision (DSM-5-TR). Washington, DC: American Psychiatric Association Publishing.",
-    "url": null,
-    "checked": "2026-12-03",
-    "used": "ADHD and autism pages: diagnostic description"
-  },
-  "NICE-CG142": {
-    "cite": "National Institute for Health and Care Excellence (2012, updated 2021). Autism spectrum disorder in adults: diagnosis and management. NICE clinical guideline CG142.",
-    "url": "https://www.nice.org.uk/guidance/cg142",
-    "linkText": "nice.org.uk/guidance/cg142",
-    "checked": "2026-12-07",
-    "used": "Autism page: definition and guidance"
-  },
-  "DELPHI-2025": {
-    "cite": "Carroll, J. M., Holden, C., Kirby, P., Thompson, P. A., Snowling, M. J. and the Dyslexia Delphi Panel (2025). Toward a consensus on dyslexia: findings from a Delphi study. Journal of Child Psychology and Psychiatry, 66(7), 1065 to 1076. doi:10.1111/jcpp.14123.",
-    "url": "https://publications.aston.ac.uk/id/eprint/47407/",
-    "linkText": "Open-access copy, Aston University",
-    "checked": "2026-12-06",
-    "used": "Dyslexia page: current consensus definition"
-  },
-  "IDA-2025": {
-    "cite": "International Dyslexia Association (2025). IDA releases 2025 revised definition of dyslexia. The revision updates the 2002 working definition.",
-    "url": "https://dyslexiaida.org/idas-revised-2025-dyslexia-definition-now-open-for-public-comment/",
-    "linkText": "dyslexiaida.org",
-    "checked": "2026-12-03",
-    "used": "Dyslexia page: revised definition"
-  },
-  "NAGC-2019": {
-    "cite": "National Association for Gifted Children (2019). A definition of giftedness that guides best practice. Position statement.",
-    "url": "https://www.nagc.org/news/a-definition-of-giftedness-that-guides-best-practice",
-    "linkText": "nagc.org",
-    "checked": "2026-12-07",
-    "used": "Giftedness page: definition"
-  },
-  "NAGC-2E": {
-    "cite": "National Association for Gifted Children (2026, August). Identifying and serving gifted children who are twice exceptional. Position statement.",
-    "url": "https://assets.noviams.com/novi-file-uploads/nagc/Position_Statements/NAGC_PositionPaper_2E.pdf",
-    "linkText": "Position statement (PDF)",
-    "checked": "2026-12-07",
-    "used": "Giftedness page: twice-exceptionality"
-  },
-  "CLEVELAND-ND": {
-    "cite": "Cleveland Clinic (reviewed 2022). Neurodivergent. Health library.",
-    "url": "https://my.clevelandclinic.org/health/symptoms/23154-neurodivergent",
-    "linkText": "my.clevelandclinic.org",
-    "checked": "2026-12-04",
-    "used": "Understand your mind: neurodivergent is not a medical term or diagnosis"
-  },
-  "HARVARD-ND": {
-    "cite": "Harvard Health Publishing (2021). What is neurodiversity?",
-    "url": "https://www.health.harvard.edu/blog/what-is-neurodiversity-202111232645",
-    "linkText": "health.harvard.edu",
-    "checked": "2026-12-04",
-    "used": "Understand your mind: neurodiversity describes variation between people; diagnosis can enable access to support"
-  },
-  "SCHRETLEN-2003": {
-    "cite": "Schretlen, D. J., Munro, C. A., Anthony, J. C. and Pearlson, G. D. (2003). Examining the range of normal intraindividual variability in neuropsychological test performance. Journal of the International Neuropsychological Society, 9(6), 864 to 870. doi:10.1017/S1355617703960061.",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/14632245/",
-    "linkText": "pubmed.ncbi.nlm.nih.gov/14632245",
-    "checked": "2026-12-06",
-    "used": "Research page and explainer: within-person variability in adults without significant health problems (197 adults after exclusions)"
-  },
-  "MCGILL-2018": {
-    "cite": "McGill, R. J., Dombrowski, S. C. and Canivez, G. L. (2018). Cognitive profile analysis in school psychology: History, issues, and continued concerns. Journal of School Psychology, 71, 108 to 121.",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/30463666/",
-    "linkText": "pubmed.ncbi.nlm.nih.gov/30463666",
-    "checked": "2026-12-06",
-    "used": "Research page: continuing debate about interpreting profiles of test scores (abstract level only)"
-  },
-  "MIYAKE-2000": {
-    "cite": "Miyake, A., Friedman, N. P., Emerson, M. J., Witzki, A. H., Howerter, A. and Wager, T. D. (2000). The unity and diversity of executive functions and their contributions to complex frontal lobe tasks: a latent variable analysis. Cognitive Psychology, 41(1), 49 to 100.",
-    "url": "https://doi.org/10.1006/cogp.1999.0734",
-    "linkText": "doi.org/10.1006/cogp.1999.0734",
-    "checked": "2026-12-06",
-    "used": "Research page and ADHD page: executive functions are related yet separable (137 college students)"
-  },
-  "DAWSON-2007": {
-    "cite": "Dawson, M., Soulieres, I., Gernsbacher, M. A. and Mottron, L. (2007). The level and nature of autistic intelligence. Psychological Science, 18(8), 657 to 662.",
-    "url": "https://doi.org/10.1111/j.1467-9280.2007.01954.x",
-    "linkText": "doi.org/10.1111/j.1467-9280.2007.01954.x",
-    "checked": "2026-12-06",
-    "used": "Research page: scores on two intelligence tests differed within the same autistic people"
-  },
-  "TAYLOR-2022": {
-    "cite": "Taylor, H. and Vestergaard, M. D. (2022). Developmental dyslexia: disorder or specialization in exploration? Frontiers in Psychology, 13, 889245.",
-    "url": "https://doi.org/10.3389/fpsyg.2022.889245",
-    "linkText": "doi.org/10.3389/fpsyg.2022.889245",
-    "checked": "2026-12-06",
-    "used": "Research page: a hypothesis and theory article, listed as a perspective and not as settled evidence"
-  },
-  "WILSON-2024": {
-    "cite": "Wilson, A. C. (2024). Cognitive profile in autism and ADHD: a meta-analysis of performance on the WAIS-IV and WISC-V. Archives of Clinical Neuropsychology, 39(4), 498 to 515.",
-    "url": "https://doi.org/10.1093/arclin/acad073",
-    "linkText": "doi.org/10.1093/arclin/acad073",
-    "checked": "2026-12-06",
-    "used": "Group-level evidence of uneven profiles in autism and ADHD (PMID 37779387)"
-  },
-  "SHENHAV-2017": {
-    "cite": "Shenhav, A., Musslick, S., Lieder, F., Kool, W., Griffiths, T. L., Cohen, J. D. and Botvinick, M. M. (2017). Toward a rational and mechanistic account of mental effort. Annual Review of Neuroscience, 40, 99 to 124.",
-    "url": "https://doi.org/10.1146/annurev-neuro-072116-031526",
-    "linkText": "doi.org/10.1146/annurev-neuro-072116-031526",
-    "checked": "2026-12-06",
-    "used": "Review: mental effort is a familiar experience whose mechanisms are still debated; effort is generally described as aversive and linked to limits on cognitive control (abstract level only)"
-  },
-  "DANG-2020": {
-    "cite": "Dang, J., King, K. M. and Inzlicht, M. (2020). Why are self-report and behavioral measures weakly correlated? Trends in Cognitive Sciences, 24(4), 267 to 269.",
-    "url": "https://doi.org/10.1016/j.tics.2020.01.007",
-    "linkText": "doi.org/10.1016/j.tics.2020.01.007",
-    "checked": "2026-12-06",
-    "used": "Short review: self-report and behavioural measures of the same construct are often only weakly correlated, so they are not interchangeable (abstract level only)"
-  }
+ "DOYLE-2020": {
+  "cite": "Doyle, N. (2020). Neurodiversity at work: a biopsychosocial model and the impact on working adults. British Medical Bulletin, 135(1), 108 to 125.",
+  "url": "https://doi.org/10.1093/bmb/ldaa021",
+  "linkText": "doi.org/10.1093/bmb/ldaa021",
+  "checked": "2026-12-06",
+  "used": "Framework: the term spiky profile in neurodiversity at work"
+ },
+ "NICE-NG87": {
+  "cite": "National Institute for Health and Care Excellence (2018, updated 2019). Attention deficit hyperactivity disorder: diagnosis and management. NICE guideline NG87.",
+  "url": "https://www.nice.org.uk/guidance/ng87",
+  "linkText": "nice.org.uk/guidance/ng87",
+  "checked": "2026-12-07",
+  "used": "ADHD page: definition and guidance"
+ },
+ "APA-DSM5TR": {
+  "cite": "American Psychiatric Association (2022). Diagnostic and Statistical Manual of Mental Disorders, fifth edition, text revision (DSM-5-TR). Washington, DC: American Psychiatric Association Publishing.",
+  "url": null,
+  "checked": "2026-12-03",
+  "used": "ADHD and autism pages: diagnostic description"
+ },
+ "NICE-CG142": {
+  "cite": "National Institute for Health and Care Excellence (2012, updated 2021). Autism spectrum disorder in adults: diagnosis and management. NICE clinical guideline CG142.",
+  "url": "https://www.nice.org.uk/guidance/cg142",
+  "linkText": "nice.org.uk/guidance/cg142",
+  "checked": "2026-12-07",
+  "used": "Autism page: definition and guidance"
+ },
+ "DELPHI-2025": {
+  "cite": "Carroll, J. M., Holden, C., Kirby, P., Thompson, P. A., Snowling, M. J. and the Dyslexia Delphi Panel (2025). Toward a consensus on dyslexia: findings from a Delphi study. Journal of Child Psychology and Psychiatry, 66(7), 1065 to 1076. doi:10.1111/jcpp.14123.",
+  "url": "https://publications.aston.ac.uk/id/eprint/47407/",
+  "linkText": "Open-access copy, Aston University",
+  "checked": "2026-12-06",
+  "used": "Dyslexia page: current consensus definition"
+ },
+ "IDA-2025": {
+  "cite": "International Dyslexia Association (2025). IDA releases 2025 revised definition of dyslexia. The revision updates the 2002 working definition.",
+  "url": "https://dyslexiaida.org/idas-revised-2025-dyslexia-definition-now-open-for-public-comment/",
+  "linkText": "dyslexiaida.org",
+  "checked": "2026-12-03",
+  "used": "Dyslexia page: revised definition"
+ },
+ "NAGC-2019": {
+  "cite": "National Association for Gifted Children (2019). A definition of giftedness that guides best practice. Position statement.",
+  "url": "https://www.nagc.org/news/a-definition-of-giftedness-that-guides-best-practice",
+  "linkText": "nagc.org",
+  "checked": "2026-12-07",
+  "used": "Giftedness page: definition"
+ },
+ "NAGC-2E": {
+  "cite": "National Association for Gifted Children (2026, August). Identifying and serving gifted children who are twice exceptional. Position statement.",
+  "url": "https://assets.noviams.com/novi-file-uploads/nagc/Position_Statements/NAGC_PositionPaper_2E.pdf",
+  "linkText": "Position statement (PDF)",
+  "checked": "2026-12-07",
+  "used": "Giftedness page: twice-exceptionality"
+ },
+ "CLEVELAND-ND": {
+  "cite": "Cleveland Clinic (reviewed 2022). Neurodivergent. Health library.",
+  "url": "https://my.clevelandclinic.org/health/symptoms/23154-neurodivergent",
+  "linkText": "my.clevelandclinic.org",
+  "checked": "2026-12-04",
+  "used": "Understand your mind: neurodivergent is not a medical term or diagnosis"
+ },
+ "HARVARD-ND": {
+  "cite": "Harvard Health Publishing (2021). What is neurodiversity?",
+  "url": "https://www.health.harvard.edu/blog/what-is-neurodiversity-202111232645",
+  "linkText": "health.harvard.edu",
+  "checked": "2026-12-04",
+  "used": "Understand your mind: neurodiversity describes variation between people; diagnosis can enable access to support"
+ },
+ "SCHRETLEN-2003": {
+  "cite": "Schretlen, D. J., Munro, C. A., Anthony, J. C. and Pearlson, G. D. (2003). Examining the range of normal intraindividual variability in neuropsychological test performance. Journal of the International Neuropsychological Society, 9(6), 864 to 870. doi:10.1017/S1355617703960061.",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/14632245/",
+  "linkText": "pubmed.ncbi.nlm.nih.gov/14632245",
+  "checked": "2026-12-06",
+  "used": "Research page and explainer: within-person variability in adults without significant health problems (197 adults after exclusions)"
+ },
+ "MCGILL-2018": {
+  "cite": "McGill, R. J., Dombrowski, S. C. and Canivez, G. L. (2018). Cognitive profile analysis in school psychology: History, issues, and continued concerns. Journal of School Psychology, 71, 108 to 121.",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/30463666/",
+  "linkText": "pubmed.ncbi.nlm.nih.gov/30463666",
+  "checked": "2026-12-06",
+  "used": "Research page: continuing debate about interpreting profiles of test scores (abstract level only)"
+ },
+ "MIYAKE-2000": {
+  "cite": "Miyake, A., Friedman, N. P., Emerson, M. J., Witzki, A. H., Howerter, A. and Wager, T. D. (2000). The unity and diversity of executive functions and their contributions to complex frontal lobe tasks: a latent variable analysis. Cognitive Psychology, 41(1), 49 to 100.",
+  "url": "https://doi.org/10.1006/cogp.1999.0734",
+  "linkText": "doi.org/10.1006/cogp.1999.0734",
+  "checked": "2026-12-06",
+  "used": "Research page and ADHD page: executive functions are related yet separable (137 college students)"
+ },
+ "DAWSON-2007": {
+  "cite": "Dawson, M., Soulieres, I., Gernsbacher, M. A. and Mottron, L. (2007). The level and nature of autistic intelligence. Psychological Science, 18(8), 657 to 662.",
+  "url": "https://doi.org/10.1111/j.1467-9280.2007.01954.x",
+  "linkText": "doi.org/10.1111/j.1467-9280.2007.01954.x",
+  "checked": "2026-12-06",
+  "used": "Research page: scores on two intelligence tests differed within the same autistic people"
+ },
+ "TAYLOR-2022": {
+  "cite": "Taylor, H. and Vestergaard, M. D. (2022). Developmental dyslexia: disorder or specialization in exploration? Frontiers in Psychology, 13, 889245.",
+  "url": "https://doi.org/10.3389/fpsyg.2022.889245",
+  "linkText": "doi.org/10.3389/fpsyg.2022.889245",
+  "checked": "2026-12-06",
+  "used": "Research page: a hypothesis and theory article, listed as a perspective and not as settled evidence"
+ },
+ "WILSON-2024": {
+  "cite": "Wilson, A. C. (2024). Cognitive profile in autism and ADHD: a meta-analysis of performance on the WAIS-IV and WISC-V. Archives of Clinical Neuropsychology, 39(4), 498 to 515.",
+  "url": "https://doi.org/10.1093/arclin/acad073",
+  "linkText": "doi.org/10.1093/arclin/acad073",
+  "checked": "2026-12-06",
+  "used": "Group-level evidence of uneven profiles in autism and ADHD (PMID 37779387)"
+ },
+ "SHENHAV-2017": {
+  "cite": "Shenhav, A., Musslick, S., Lieder, F., Kool, W., Griffiths, T. L., Cohen, J. D. and Botvinick, M. M. (2017). Toward a rational and mechanistic account of mental effort. Annual Review of Neuroscience, 40, 99 to 124.",
+  "url": "https://doi.org/10.1146/annurev-neuro-072116-031526",
+  "linkText": "doi.org/10.1146/annurev-neuro-072116-031526",
+  "checked": "2026-12-06",
+  "used": "Review: mental effort is a familiar experience whose mechanisms are still debated; effort is generally described as aversive and linked to limits on cognitive control (abstract level only)"
+ },
+ "DANG-2020": {
+  "cite": "Dang, J., King, K. M. and Inzlicht, M. (2020). Why are self-report and behavioral measures weakly correlated? Trends in Cognitive Sciences, 24(4), 267 to 269.",
+  "url": "https://doi.org/10.1016/j.tics.2020.01.007",
+  "linkText": "doi.org/10.1016/j.tics.2020.01.007",
+  "checked": "2026-12-06",
+  "used": "Short review: self-report and behavioural measures of the same construct are often only weakly correlated, so they are not interchangeable (abstract level only)"
+ },
+ "SHIFFMAN-2008": {
+  "cite": "Shiffman, S., Stone, A. A. and Hufford, M. R. (2008). Ecological momentary assessment. Annual Review of Clinical Psychology, 4, 1 to 32. doi:10.1146/annurev.clinpsy.3.022806.091415.",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/18509902/",
+  "linkText": "pubmed.ncbi.nlm.nih.gov/18509902",
+  "checked": "2026-12-07",
+  "used": "How-to guide: rationale for recording experiences close to when they occur (abstract level only)"
+ },
+ "ZELL-KRIZAN-2014": {
+  "cite": "Zell, E. and Krizan, Z. (2014). Do people have insight into their abilities? A metasynthesis. Perspectives on Psychological Science, 9(2), 111 to 125. doi:10.1177/1745691613518075.",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/26173249/",
+  "linkText": "pubmed.ncbi.nlm.nih.gov/26173249",
+  "checked": "2026-12-07",
+  "used": "How-to guide: self-evaluations of ability correlate only moderately with objective performance, more strongly for specific domains (abstract level only)"
+ },
+ "KIRBY-2025": {
+  "cite": "Kirby, A. (2025, 5 November). Neurodiversity 101: the strengths behind spiky profiles and why mismatches matter. LinkedIn article. Expert commentary, not research evidence.",
+  "url": "https://www.linkedin.com/pulse/neurodiversity-101the-strengths-behind-spiky-profiles-prof-amanda-kfite/",
+  "linkText": "linkedin.com/pulse (Kirby, 2025)",
+  "checked": "2026-12-07",
+  "used": "Guides 03 and 04: environmental mismatch example. Title, date and URL as supplied in the editorial master; page not opened by Claude"
+ },
+ "KIRBY-2026": {
+  "cite": "Kirby, A. (2026, 13 May). Neurodiversity 101: what is your spiky profile? LinkedIn article. Expert commentary, not research evidence.",
+  "url": "https://www.linkedin.com/pulse/neurodiversity-101-what-your-spiky-profile-kirby-mbbs-mrcgp-phd-fcgi-ihbhe/",
+  "linkText": "linkedin.com/pulse (Kirby, 2026)",
+  "checked": "2026-12-07",
+  "used": "Guide 03: contrasting profiles and role requirements. Title, date and URL as supplied in the editorial master; page not opened by Claude"
+ },
+ "KIRBY-2021": {
+  "cite": "Kirby, A. (2021, 11 February). Neurodiversity: let's embrace our spiky profiles. LinkedIn article. Expert commentary and personal account, not research evidence.",
+  "url": "https://www.linkedin.com/pulse/neurodiversity-lets-embrace-our-spiky-profiles-prof-amanda-kirby/",
+  "linkText": "linkedin.com/pulse (Kirby, 2021)",
+  "checked": "2026-12-07",
+  "used": "Essential guide and scientific review: contextual note. Title and gist confirmed from a search-index excerpt of a mirror copy; full text not read"
+ }
 }
