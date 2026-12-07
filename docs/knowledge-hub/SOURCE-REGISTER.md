@@ -290,3 +290,7 @@ Verified: 2026-12-06. Status: verified 2026-12-06 (PubMed Central author manuscr
 - KIRBY-2021: partly verified. A university blog quotes the same sentence about neurodiversity and spiky profiles (Loughborough EDI blog, indexed by search), which supports the two sentences used in the essential guide and the scientific review.
 - The medical-school anecdote is not used. It stays out unless it is verified and useful.
 - Author decision of 2026-12-07: the six illustrative activities need not match the online tool word for word. The guides state that the paper exercise is flexible and that results are not interchangeable.
+
+## Stage 36 status notes (2026-12-07)
+- KIRBY-2021, KIRBY-2025 and KIRBY-2026: verified against the full text (browser printouts supplied by the author). Expert commentary, not research evidence. This supersedes the Stage 35 notes above.
+- Do-IT Neurodiversity Profiler +: £99 per licence on the provider page, VAT not stated.

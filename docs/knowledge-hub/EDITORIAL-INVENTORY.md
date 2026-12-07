@@ -443,3 +443,6 @@ Author input needed:
 ## Stage 35 status
 
 All six pages (hub, essential guide, scientific review, comparison, GUIDE-03, GUIDE-04) are noindex, follow and awaiting owner approval. See docs/STAGE-35-ACCEPTANCE.md. No further articles are to be written until the release is verified.
+
+## Stage 36 status (2026-12-07)
+All six pages are editorially and scientifically accepted subject to owner final approval (docs/STAGE-36-ACCEPTANCE.md). Kirby K2 and K3 verified against author-supplied printouts. M1 applied. Indexing not applied, noindex remains until approval.

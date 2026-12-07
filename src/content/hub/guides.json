@@ -93,8 +93,8 @@
       "scientific": "reviewed-stage-33",
       "owner": false,
       "blockers": [
-       "Owner decision pending on docs/STAGE-33-EDITORIAL-APPROVAL.md",
-       "Correction M1 (version and review information) to apply on approval"
+       "Owner final approval pending: docs/STAGE-36-ACCEPTANCE.md",
+       "Correction M1 applied in Stage 36"
       ]
      }
     }
@@ -230,8 +230,8 @@
     "scientific": "drafted-stage-34",
     "owner": false,
     "blockers": [
-     "Owner approval pending: docs/STAGE-35-ACCEPTANCE.md",
-     "Kirby 2025 and 2026 paraphrases (K2, K3) still to be checked against the original articles, which could not be read"
+     "Owner final approval pending: docs/STAGE-36-ACCEPTANCE.md",
+     "Kirby 2025 and 2026 paraphrases (K2, K3) checked against the author-supplied printouts in Stage 36"
     ]
    }
   },
@@ -296,9 +296,9 @@
     "scientific": "drafted-stage-34",
     "owner": false,
     "blockers": [
-     "Owner approval pending: docs/STAGE-35-ACCEPTANCE.md",
+     "Owner final approval pending: docs/STAGE-36-ACCEPTANCE.md",
      "Worksheets need the owner's visual check in a desktop PDF reader",
-     "Kirby 2025 paraphrase (K2) still to be checked against the original article"
+     "Kirby 2025 paraphrase (K2) checked against the author-supplied printout in Stage 36"
     ]
    }
   },

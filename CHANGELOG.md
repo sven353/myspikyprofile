@@ -1,5 +1,12 @@
 # Changelog
 
+## Stage 36 (editorial approval and indexation readiness)
+- Scientific review: correction M1 applied (narrative review statement; accurate verification statement; updated 2026-12-07).
+- Kirby 2021, 2025 and 2026 checked against author-supplied printouts; examples guide adds a labelled personal account.
+- Comparison: Do-IT price corrected (£99 per licence, VAT not stated); two serial commas removed; providers re-checked.
+- Source register, references, guides.json blockers updated; docs/STAGE-36-ACCEPTANCE.md and docs/SEO-GEO-MONITORING.md added.
+- Indexing NOT applied: awaiting owner final approval.
+
 ## Stage 35 (production verification, usability and acceptance)
 - Status: ready for upload, not deployed. Baseline: main at 63ce6db. Production check found Stage 34 absent (GitHub main and the latest Netlify deploy are still 63ce6db and the new URLs return 404), so this ZIP carries Stage 34 and Stage 35 together and supersedes the Stage 34 ZIP. Report: docs/STAGE-35-ACCEPTANCE.md.
 - Done: prominent worksheet download buttons near the top of Guide 04; radar ring numbers moved clear of the axis numbers; fillable worksheet entry, save and reopen tested; the digital plotting limit stated on the page and in the fillable PDF; figure Download, Cite and Share tested on both guides; acceptance table for the Hub and five articles; indexing release script prepared and not applied (tools/release-indexing.mjs); all-approved copy checked for canonicals, JSON-LD, sitemap and unchanged robots.txt and llms.txt.

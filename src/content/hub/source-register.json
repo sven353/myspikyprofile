@@ -248,10 +248,10 @@
    "year": 2021,
    "venue": "LinkedIn article, 11 February 2021",
    "doiOrUrl": "https://www.linkedin.com/pulse/neurodiversity-lets-embrace-our-spiky-profiles-prof-amanda-kirby/",
-   "findings": "Expert commentary. A search-index excerpt of a mirror copy shows the title and the gist: neurodiversity is about people rather than labels, and spikier profiles can combine great strengths with challenges where support can help.",
+   "findings": "Expert commentary and personal account. Full text read. It says neurodiversity is about people rather than labels, that spikier profiles combine great strengths with challenges where support can help, and describes the author's own profile, including working very hard to retain facts in medical school while finding patient contact easier.",
    "claimsSupported": "Expert commentary on individual differences. Not population evidence. Does not establish who first used the term.",
    "verified": "2026-12-07",
-   "status": "partly verified (title and excerpt only, full text not read)"
+   "status": "verified against the full text (browser printout supplied by the author, 2026-12-07). Expert commentary, not research evidence"
   },
   {
    "key": "KIRBY-2025",
@@ -260,10 +260,10 @@
    "year": 2025,
    "venue": "LinkedIn article, 5 November 2025",
    "doiOrUrl": "https://www.linkedin.com/pulse/neurodiversity-101the-strengths-behind-spiky-profiles-prof-amanda-kfite/",
-   "findings": "Content summarised in the Stage 33 editorial master from author-supplied copies: environmental mismatches can conceal capability (storyteller who must write by hand, speech-to-text as another route).",
-   "claimsSupported": "Expert commentary on environmental barriers. The page was not opened by Claude, so the paraphrase rests on the editorial master and needs the author's confirmation.",
+   "findings": "Full text read. The article describes someone who creates strong stories but may only share them by handwriting that others find hard to read, and who is then recognised once the stories are recorded with speech to text. It argues that dips can be mismatches in how skills may be shown.",
+   "claimsSupported": "Expert commentary on environmental barriers. The paraphrases in GUIDE-03 and GUIDE-04 match the text.",
    "verified": "2026-12-07",
-   "status": "not independently verified (metadata and summary as supplied by the author)"
+   "status": "verified against the full text (browser printout supplied by the author, 2026-12-07). Expert commentary, not research evidence"
   },
   {
    "key": "KIRBY-2026",
@@ -272,10 +272,10 @@
    "year": 2026,
    "venue": "LinkedIn article, 13 May 2026",
    "doiOrUrl": "https://www.linkedin.com/pulse/neurodiversity-101-what-your-spiky-profile-kirby-mbbs-mrcgp-phd-fcgi-ihbhe/",
-   "findings": "Content summarised in the Stage 33 editorial master from author-supplied copies: contrasting profiles used to question one-size-fits-all job requirements.",
-   "claimsSupported": "Expert commentary on role alignment. The page was not opened by Claude, so the paraphrase rests on the editorial master and needs the author's confirmation.",
+   "findings": "Full text read. The article contrasts profiles of different people and argues that jobs designed around rigid criteria and narrow definitions of competence can exclude capable people; two people in the same role may succeed under different conditions.",
+   "claimsSupported": "Expert commentary on role alignment. The paraphrase in GUIDE-03 matches the text.",
    "verified": "2026-12-07",
-   "status": "not independently verified (metadata and summary as supplied by the author)"
+   "status": "verified against the full text (browser printout supplied by the author, 2026-12-07). Expert commentary, not research evidence"
   }
  ],
  "unverified": [

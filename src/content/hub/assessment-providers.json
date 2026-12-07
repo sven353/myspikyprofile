@@ -52,7 +52,7 @@
    "price": "Free",
    "free": true,
    "purpose": "Everyday strengths and difficulties",
-   "output": "Interactive chart, print or save as PDF, copy text, download, and a separate working passport tool",
+   "output": "Interactive chart, print or save as PDF, copy text, download and a separate working passport tool",
    "methods": [
     1
    ],
@@ -96,7 +96,7 @@
    "verification": "verified",
    "verifiedOn": "2026-12-07",
    "source": "https://exceptionalindividuals.com/candidates/neurodiversity-resources/spiky-profile/",
-   "basis": "Provider's own page read on 2026-12-07. Confirmed: 20 questions in six categories, six profile matches, a registration form, and a statement that the profile was clinically reviewed by a named counselling psychologist. The page does not state a price. It says the profile is not psychometric testing. No validation data were found.",
+   "basis": "Provider's own page read on 2026-12-07. Confirmed: 20 questions in six categories, six profile matches, a registration form and a statement that the profile was clinically reviewed by a named counselling psychologist. The page does not state a price. It says the profile is not psychometric testing. No validation data were found.",
    "group": "free"
   },
   {
@@ -141,7 +141,7 @@
    "name": "Do-IT Neurodiversity Profiler +",
    "type": "Trait and wellbeing screening",
    "format": "Modular questionnaire for adults aged 16 and over",
-   "price": "Not publicly disclosed on the provider page; third-party listings differ",
+   "price": "£99 per licence (VAT not stated)",
    "free": false,
    "purpose": "Neurodivergent traits and support needs",
    "output": "Individualised report and recommendations",
@@ -149,11 +149,11 @@
     3
    ],
    "url": "https://doitprofiler.com/personal-profilers/neurodiversity-profiler/",
-   "priceNote": "Not confirmed on the provider's own page. Third-party pages list £60 plus VAT, £70 and from £82.50 plus VAT per licence, so the figures differ. The £99 figure in the earlier draft could not be confirmed and was removed. Ask the provider for the current price.",
+   "priceNote": "The provider's own page lists £99 per licence and does not say whether VAT is included. Third-party pages list other figures (£60 plus VAT, £70, from £82.50 plus VAT), and the provider's separate Workplace Profiler is listed at £82.50 plus VAT, so check which product a price refers to and confirm the current price with the provider.",
    "verification": "partly verified",
-   "verifiedOn": "2026-12-06",
+   "verifiedOn": "2026-12-07",
    "source": "https://doitprofiler.com/personal-profilers/neurodiversity-profiler/",
-   "basis": "Provider description of the product as an adult profiler for people aged 16 and over was read in a search extract. Prices come from third-party pages and disagree. The duration of about 60 minutes was not confirmed and was removed. One third-party database reports that Lexxic acquired Do-IT Solutions in November 2024; this was not confirmed on a provider page.",
+   "basis": "The provider page was read on 2026-12-07 through a page-reading tool, not in a full browser. It states £99 per licence without saying whether VAT is included, describes the profiler as suitable for adults aged 16 and over, and gives about an hour for all modules. It also states that the software is not a medical or psychological test or a diagnostic tool. The number of questions is not stated. One third-party database reports that Lexxic acquired Do-IT Solutions in November 2024; this was not confirmed on a provider page.",
    "group": "paid"
   },
   {
