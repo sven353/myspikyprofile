@@ -594,20 +594,30 @@ const PERSON_REF = { "@id": PERSON_ID };
 function personNode() {
   return { "@type": "Person", "@id": PERSON_ID, name: "Sven Mulfinger", honorificPrefix: "Dr.", url: "https://mulfinger.com", sameAs: ["https://www.linkedin.com/in/svenmulfinger", "https://mulfinger.com"] };
 }
+function orgNode() { // Stage 32: one definition, emitted wherever the graph references the organisation by @id
+  return { "@type": "Organization", "@id": SITE + "/#organization", name: "My Spiky Profile", url: SITE + "/", logo: SITE + "/assets/img/logo-mark-512.png",
+    founder: PERSON_REF,
+    parentOrganization: { "@type": "Organization", name: "Neurodisruptors", url: CFG.links.ndHome.url } };
+}
+const pngSize = (slug) => { // width and height from the PNG header of a published figure, when the file is present
+  try { const b = fs.readFileSync(`${SRC}/downloads/${slug}.png`); return b.toString("ascii", 1, 4) === "PNG" ? { width: b.readUInt32BE(16), height: b.readUInt32BE(20) } : {}; } catch { return {}; }
+};
 function jsonld(meta) {
   const url = SITE + meta.path, graph = [];
   if (meta.path === "/") {
     graph.push({ "@type": "WebSite", "@id": SITE + "/#website", url: SITE + "/", name: "My Spiky Profile", inLanguage: "en-GB", publisher: { "@id": SITE + "/#organization" } });
-    graph.push({ "@type": "Organization", "@id": SITE + "/#organization", name: "My Spiky Profile", url: SITE + "/", logo: SITE + "/assets/img/logo-mark-512.png",
-      founder: PERSON_REF,
-      parentOrganization: { "@type": "Organization", name: "Neurodisruptors", url: CFG.links.ndHome.url } });
+    graph.push(orgNode());
   }
-  graph.push({ "@type": meta.schemaType || "WebPage", "@id": url + "#webpage", url, name: meta.title, description: meta.description, inLanguage: "en-GB", isPartOf: { "@id": SITE + "/#website" }, ...(meta.schemaType === "Article" ? { headline: meta.headline || meta.ogTitle || meta.title.split(" | ")[0], author: PERSON_REF, publisher: { "@id": SITE + "/#organization" }, dateModified: meta.updated, datePublished: meta.published || meta.updated, mainEntityOfPage: url } : {}) });
+  graph.push({ "@type": meta.schemaType || "WebPage", "@id": url + "#webpage", url, name: meta.title, description: meta.description, inLanguage: "en-GB", isPartOf: { "@id": SITE + "/#website" }, ...(meta.schemaType === "Article" ? { headline: meta.headline || meta.ogTitle || meta.title.split(" | ")[0], author: PERSON_REF, publisher: { "@id": SITE + "/#organization" }, dateModified: meta.updated, datePublished: meta.published || meta.updated, mainEntityOfPage: url, image: SITE + (CARDS.find((c) => c.path === meta.path) ? `/assets/img/social/${CARDS.find((c) => c.path === meta.path).slug}.png` : "/assets/img/og-image.png") } : {}) });
+  if (meta.path === "/guides/") { // Stage 32: the hub is a collection of the published guides only
+    const wp = graph.find((n) => n["@id"] === url + "#webpage"); wp["@type"] = "CollectionPage";
+    wp.mainEntity = { "@type": "ItemList", itemListElement: HUB.ENTRIES.filter(HUB.published).map((e, i) => ({ "@type": "ListItem", position: i + 1, name: e.title, url: SITE + e.route })) };
+  }
   if (meta.path === "/faq/") { // Stage 17: FAQPage mirrors the visible questions and answers exactly (parity is verified in the release checks)
     const wp = graph.find((n) => n["@id"] === url + "#webpage"); wp["@type"] = "FAQPage"; wp.dateModified = "2026-12-05";
     wp.mainEntity = FAQLIB.flatMap((c) => c.items).map((it) => ({ "@type": "Question", "@id": `${url}#${it.id}`, name: it.q, acceptedAnswer: { "@type": "Answer", text: plain(faqAnswer(it)) } }));
   }
-  for (const f of pageFigs(meta)) graph.push({ "@type": "ImageObject", "@id": `${url}#${f.id}-image`, name: f.title, caption: f.title, contentUrl: `${SITE}/downloads/${f.slug}.png`, url: `${SITE}${f.page}#${f.id}`, encodingFormat: "image/png", inLanguage: "en-GB", creator: PERSON_REF, representativeOfPage: false });
+  for (const f of pageFigs(meta)) graph.push({ "@type": "ImageObject", "@id": `${url}#${f.id}-image`, name: f.title, caption: f.title, contentUrl: `${SITE}/downloads/${f.slug}.png`, url: `${SITE}${f.page}#${f.id}`, encodingFormat: "image/png", ...pngSize(f.slug), inLanguage: "en-GB", creator: PERSON_REF, representativeOfPage: false });
   if (["/about/", "/what-is-a-spiky-profile/", "/research/"].includes(meta.path)) { // Stage 18: the external Medium article, linked to the existing author entity
     const wp = graph.find((n) => n["@id"] === url + "#webpage"), aid = `${PUB.url}#article`;
     graph.push({ "@type": "Article", "@id": aid, url: PUB.url, headline: PUB.headline, author: PERSON_REF, datePublished: PUB.published, inLanguage: "en", publisher: { "@type": "Organization", name: "Medium" } });
@@ -615,6 +625,7 @@ function jsonld(meta) {
   }
   if (meta.breadcrumb) graph.push({ "@type": "BreadcrumbList", itemListElement: meta.breadcrumb.map(([n, p], i) => ({ "@type": "ListItem", position: i + 1, name: n, item: SITE + p })) });
   if (meta.path === "/about/") graph.find((n) => n["@id"] === url + "#webpage").about = PERSON_REF;
+  if (meta.path !== "/" && JSON.stringify(graph).includes(`"@id":"${SITE}/#organization"`)) graph.unshift(orgNode());
   // Define the Person once per page graph wherever it is referenced (founder, author, creator, about).
   if (JSON.stringify(graph).includes(`"@id":"${PERSON_ID}"`)) graph.unshift(personNode());
   return `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": graph })}</script>`;
@@ -694,7 +705,7 @@ for (const [dir, f] of pageFiles) {
     const live = !PREVIEW && (landing ? CFG.guides?.status === "public" : !!me && HUB.published(me));
     if (!live && !PREVIEW) continue;
     if (PREVIEW) meta.noindex = true;
-    else { meta.live = true; if (!(landing ? CFG.guides?.indexing === "index" : HUB.indexable(me))) meta.noindex = true; }
+    else { meta.live = true; if (!(landing ? CFG.guides?.indexing === "index" && CFG.guides?.approval?.owner === true : HUB.indexable(me))) meta.noindex = true; }
     meta.ui = "editorial"; meta.bodyClass = "hub"; meta.nav = meta.nav || "all";
   }
   CURRENT = meta;
@@ -713,9 +724,20 @@ for (const [dir, f] of pageFiles) {
   if (uid0 !== null) G.uidSwap(uid0);
   pages.push({ meta, html, file: dest });
 }
+if (CFG.guides?.indexing === "index" && CFG.guides?.approval?.owner !== true) throw new Error("Stage 32 guard: guides.indexing is index without owner approval for the hub landing page");
 const today = new Date().toISOString().slice(0, 10);
 fs.writeFileSync(OUT + "/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${pages.filter((p) => !p.meta.noindex).map((p) => `  <url><loc>${SITE + p.meta.path}</loc><lastmod>${p.meta.updated || today}</lastmod>${pageFigs(p.meta, true).map((f) => `<image:image><image:loc>${SITE}/downloads/${f.slug}.png</image:loc></image:image>`).join("")}</url>`).join("\n")}\n</urlset>\n`);
 fs.writeFileSync(OUT + "/robots.txt", PREVIEW ? `User-agent: *\nDisallow: /\n` : `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`); // the preview site is never indexable
+
+// Stage 32: figure files are kept out of image search while every page that uses them is not approved for indexing. Generated, so approval changes
+// need no edit to netlify.toml. A figure shared with an indexable page is never blocked. Netlify merges public/_headers with netlify.toml.
+{
+  const used = {};
+  for (const p of pages) for (const f of pageFigs(p.meta, true)) (used[f.slug] ||= []).push(!p.meta.noindex);
+  const blocked = Object.entries(used).filter(([, v]) => v.every((x) => !x)).map(([s]) => s).sort();
+  const lines = PREVIEW ? [] : blocked.flatMap((s) => [".png", ".svg"].map((e) => `/downloads/${s}${e}\n  X-Robots-Tag: noindex\n`));
+  if (lines.length) fs.writeFileSync(OUT + "/_headers", `# Generated by tools/build.mjs (Stage 32). Figures used only by pages that are not approved for indexing.\n${lines.join("\n")}`);
+}
 
 // ---------- release checks ----------
 const FORBIDDEN = [/rc2|rc3|nlos-research|invitation[- ]code|access code|\/admin|lab-ops|lab-export|SPIKY_SECRET|LAB_ADMIN/i, /—/, /\.netlify\.app/];

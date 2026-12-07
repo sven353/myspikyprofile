@@ -10,7 +10,7 @@
     "cite": "National Institute for Health and Care Excellence (2018, updated 2019). Attention deficit hyperactivity disorder: diagnosis and management. NICE guideline NG87.",
     "url": "https://www.nice.org.uk/guidance/ng87",
     "linkText": "nice.org.uk/guidance/ng87",
-    "checked": "2026-12-03",
+    "checked": "2026-12-07",
     "used": "ADHD page: definition and guidance"
   },
   "APA-DSM5TR": {
@@ -23,7 +23,7 @@
     "cite": "National Institute for Health and Care Excellence (2012, updated 2021). Autism spectrum disorder in adults: diagnosis and management. NICE clinical guideline CG142.",
     "url": "https://www.nice.org.uk/guidance/cg142",
     "linkText": "nice.org.uk/guidance/cg142",
-    "checked": "2026-12-03",
+    "checked": "2026-12-07",
     "used": "Autism page: definition and guidance"
   },
   "DELPHI-2025": {
@@ -44,14 +44,14 @@
     "cite": "National Association for Gifted Children (2019). A definition of giftedness that guides best practice. Position statement.",
     "url": "https://www.nagc.org/news/a-definition-of-giftedness-that-guides-best-practice",
     "linkText": "nagc.org",
-    "checked": "2026-12-03",
+    "checked": "2026-12-07",
     "used": "Giftedness page: definition"
   },
   "NAGC-2E": {
-    "cite": "National Association for Gifted Children. Identifying and serving gifted children who are twice exceptional. Position statement.",
+    "cite": "National Association for Gifted Children (2026, August). Identifying and serving gifted children who are twice exceptional. Position statement.",
     "url": "https://assets.noviams.com/novi-file-uploads/nagc/Position_Statements/NAGC_PositionPaper_2E.pdf",
     "linkText": "Position statement (PDF)",
-    "checked": "2026-12-03",
+    "checked": "2026-12-07",
     "used": "Giftedness page: twice-exceptionality"
   },
   "CLEVELAND-ND": {

@@ -36,7 +36,9 @@ export function createHub(ctx) {
   const byKey = Object.fromEntries(ENTRIES.map((e) => [e.key, e]));
   const published = (g) => g.status === "published";
   const entryFor = (meta) => ENTRIES.find((e) => e.id === meta.guideId && (e.edKey || null) === (meta.edition || (e.guide.editions ? "essential" : null)));
-  const indexable = (e) => e && e.indexing === "index";
+  const indexable = (e) => !!e && e.indexing === "index" && e.approval?.owner === true; // Stage 32: indexing needs explicit owner approval
+  const unapproved = ENTRIES.filter((e) => e.indexing === "index" && e.approval?.owner !== true).map((e) => e.key);
+  if (unapproved.length) throw new Error(`Stage 32 guard: indexing is "index" without owner approval for ${unapproved.join(", ")}`);
   const STATE_LABEL = { planned: "In preparation", drafting: "In preparation", review: "In review", approved: "Approved", published: "Published" };
   const chip = (g) => published(g) ? `<span class="hub-chip hub-chip--live">${g.label || "Published"}</span>` : `<span class="hub-chip hub-chip--soon">${preview ? STATE_LABEL[g.status] : "Coming soon"}</span>`;
   const internal = (g) => (g.existingOverlap || []).filter((o) => EXISTING[o.route] && (o.degree === "high" || o.degree === "medium"))[0];

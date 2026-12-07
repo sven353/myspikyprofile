@@ -10,7 +10,13 @@
   "guides": {
     "status": "public",
     "indexing": "noindex",
-    "_help": "closed: the Guides menu is not shown and no guide is built. public: show the menu and build the hub and every guide whose status is published. indexing: noindex keeps the hub landing page out of search results and the sitemap until approved; set to index to enable it. Each guide has its own indexing value in src/content/hub/guides.json."
+    "_help": "closed: the Guides menu is not shown and no guide is built. public: show the menu and build the hub and every guide whose status is published. indexing: noindex keeps the hub landing page out of search results and the sitemap until approved; set to index to enable it. Each guide has its own indexing value in src/content/hub/guides.json.",
+    "approval": {
+      "owner": false,
+      "blockers": [
+        "Owner approval pending for the hub landing page and for at least one indexable guide"
+      ]
+    }
   },
   "discovery": {
     "status": "public",

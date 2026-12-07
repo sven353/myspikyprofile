@@ -1,5 +1,5 @@
 {
- "_help": "Editorial inventory. status moves planned > drafting > review > approved > published. Only published guides are built into production. See docs/knowledge-hub/WORKFLOW.md. A guide may have editions (GUIDE-01 has two). Each edition has its own status and its own indexing value. indexing 'noindex' (default) keeps a published page out of search results and out of the sitemap; set it to 'index' to enable both. See docs/knowledge-hub/WORKFLOW.md.",
+ "_help": "Editorial inventory. status moves planned > drafting > review > approved > published. Only published guides are built into production. See docs/knowledge-hub/WORKFLOW.md. A guide may have editions (GUIDE-01 has two). Each edition has its own status and its own indexing value. indexing 'noindex' (default) keeps a published page out of search results and out of the sitemap; set it to 'index' to enable both. See docs/knowledge-hub/WORKFLOW.md. Stage 32: three independent states. status (published) makes a page publicly reachable. approval records editorial and scientific review and owner sign-off. indexing (index) is honoured only when approval.owner is true; the build fails otherwise.",
  "statuses": [
   "planned",
   "drafting",
@@ -70,7 +70,16 @@
      "route": "/guides/complete-guide-to-spiky-profiles/",
      "status": "published",
      "indexing": "noindex",
-     "summary": "Everyday understanding: what a Spiky Profile is, what it can show and what it cannot."
+     "summary": "Everyday understanding: what a Spiky Profile is, what it can show and what it cannot.",
+     "approval": {
+      "editorial": "ready-for-review",
+      "scientific": "review-pending",
+      "owner": false,
+      "blockers": [
+       "Owner approval pending",
+       "Scientific review of the Stage 32 findings pending (see docs/STAGE-32-SEO-GEO-AUDIT.md section 5)"
+      ]
+     }
     },
     {
      "key": "scientific",
@@ -79,7 +88,16 @@
      "route": "/guides/spiky-profile-scientific-evidence/",
      "status": "published",
      "indexing": "noindex",
-     "summary": "A critical narrative review of the research, the psychometric debates and the limits of assessment."
+     "summary": "A critical narrative review of the research, the psychometric debates and the limits of assessment.",
+     "approval": {
+      "editorial": "ready-for-review",
+      "scientific": "review-pending",
+      "owner": false,
+      "blockers": [
+       "Owner approval pending",
+       "Scientific review of the Stage 32 findings pending: verification status of the references and the wording of the review's limits (see docs/STAGE-32-SEO-GEO-AUDIT.md section 5)"
+      ]
+     }
     }
    ]
   },
@@ -139,7 +157,16 @@
     "Which tools, if any, may be named",
     "Confirm the neutral positioning",
     "Review of the referral wording for formal diagnosis"
-   ]
+   ],
+   "approval": {
+    "editorial": "ready-for-review",
+    "scientific": "review-pending",
+    "owner": false,
+    "blockers": [
+     "Owner approval pending",
+     "Provider sources: two providers could not be located by search and five were read as search extracts only; owner decision on the ownership disclosure wording and on listing My Spiky Profile (see docs/STAGE-32-SEO-GEO-AUDIT.md section 5)"
+    ]
+   }
   },
   {
    "id": "GUIDE-03",

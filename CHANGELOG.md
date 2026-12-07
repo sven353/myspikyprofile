@@ -1,5 +1,15 @@
 # Changelog
 
+## Stage 32 (SEO, GEO and publication readiness)
+- Status: ready for upload, not deployed. Baseline: main at 4ffbd5b. Full audit: docs/STAGE-32-SEO-GEO-AUDIT.md.
+- Done: indexing now rests on three states (public status, approval, indexing). `indexing: index` is ignored and the build fails unless `approval.owner` is true. All four priority pages ship unapproved, so all stay noindex, follow, self-canonical and out of the sitemap. Page titles changed to the Stage 29 wording without the brand suffix (44 to 48 characters). Structured data for approved pages: Organization defined where referenced, Article image, ImageObject dimensions, hub as CollectionPage with ItemList. Figure noindex headers are generated into public/_headers from the approval state and the four netlify.toml blocks were removed. NICE NG87, NICE CG142, NAGC 2019 and NAGC 2E re-checked on 2026-12-07 and the NAGC 2E citation now carries August 2026.
+- Unchanged: robots.txt, llms.txt, AI crawler and training permissions, all other pages, URLs, redirects.
+- Tests: one new hub test (guard, per-page approval, figure headers, hub schema), two old assertions updated (new comparison title, generated headers). 22 and 23 tests pass.
+- Editorial approval status: none of the four pages is approved. Blockers are listed per page in guides.json and in section 5 of the audit.
+- Indexation status: 17 pages indexed and in the sitemap, 4 guide pages noindex, 13 guides not built.
+- Outstanding: your approval per page, structured data validation on a live approved page, Core Web Vitals and Search Console baselines, unverified library references (APA, IDA, Cleveland, Harvard), Bing, Gemini and Perplexity guidance not re-verified.
+- Next steps: approve pages in the recommended order, one release per page. Do not start GUIDE-03.
+
 ## Stage 31 (Navigation and Knowledge Hub refinement)
 - Status: ready for upload, not deployed. Baseline: main at 6204d1a. No URL, canonical, robots, sitemap, llms.txt or structured data change (all 22 pages compared against a baseline build). The three articles keep indexation as set in Stage 29.
 - Done: header rebuilt as Spiky Profiles, Knowledge Hub, For professionals and the Discover my profile button, driven by publication state so no link can reach an unpublished page. Footer regrouped (Spiky Profiles, Knowledge Hub, Professionals, Information; Our perspective moved to Information). Hub page: no article numbers, no Published badge, no Coming soon entries, the pair presented as two complementary ways in with reciprocal links, the assessment comparison in its own band, a topics block for ADHD, autism, dyslexia and giftedness, and an Explore all guides list that grows as guides are published. The internal 15-guide inventory is unchanged. Related guides inside an article show published guides only.
