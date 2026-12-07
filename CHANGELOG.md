@@ -1,5 +1,14 @@
 # Changelog
 
+## Stage 38 (Stage 36 closure and Guide 09)
+- Stage 36 closed: M1 confirmed applied; Kirby 2026 paraphrase reduced to the supported sentence (the brief's second sentence is not supported by the original and is omitted); approval wording is "editorially accepted; references checked", never peer-reviewed or scientifically approved.
+- Indexing released with tools/release-indexing.mjs for the hub, essential, scientific evidence, comparison and examples guides (owner's conditional approval, checks passed). Guide 04 not released: its V2 text postdates that approval and has open author items.
+- Guide 09 /guides/why-difficult-things-feel-easy/ added: hypothetical opening, short answer before the first figure, three conceptual diagrams (HTML and CSS), repaired Taylor chart reusing the examples data with both series, FAQs, editorial method. No link to or promise of Guide 11. Noindex, owner approval false.
+- Sources: Diamond 2013, Ryan and Deci 2000, Steel 2007 and Sirois and Pychyl 2013 added to the references and source register with method, limitations, supported claim, access status and verification date; Shenhav, Doyle, NICE NG87 and Kirby 2025 checked against the stated claims.
+- Four example figure PNGs re-rendered (Stage 37 legend fix).
+- Tests: indexing assertions updated for the released pages; Guide 09 test added.
+- Outstanding: owner approval of Guide 09 text and Guide 04; external validators and submissions after deployment; see docs/STAGE-38-RELEASE.md.
+
 ## Stage 37 (Guide 04 V2)
 - Guide 04 restructured as understand yourself, protect your energy, see other perspectives, adapt and consolidate (sections 1 to 7), keeping the same URL, metadata, noindex state and approval controls.
 - Short answer and worksheet buttons now sit above the graph and contents. New HTML and CSS framework diagram (four dimensions, labelled as the author's own framework, not a validated assessment).

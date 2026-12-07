@@ -1,851 +1,858 @@
 {
- "_help": "Editorial inventory. status moves planned > drafting > review > approved > published. Only published guides are built into production. See docs/knowledge-hub/WORKFLOW.md. A guide may have editions (GUIDE-01 has two). Each edition has its own status and its own indexing value. indexing 'noindex' (default) keeps a published page out of search results and out of the sitemap; set it to 'index' to enable both. See docs/knowledge-hub/WORKFLOW.md. Stage 32: three independent states. status (published) makes a page publicly reachable. approval records editorial and scientific review and owner sign-off. indexing (index) is honoured only when approval.owner is true; the build fails otherwise.",
- "statuses": [
-  "planned",
-  "drafting",
-  "review",
-  "approved",
-  "published"
- ],
- "guides": [
-  {
-   "id": "GUIDE-01",
-   "title": "What Is a Spiky Profile?",
-   "route": "/guides/complete-guide-to-spiky-profiles/",
-   "category": "foundations",
-   "status": "published",
-   "existingOverlap": [
+  "_help": "Editorial inventory. status moves planned > drafting > review > approved > published. Only published guides are built into production. See docs/knowledge-hub/WORKFLOW.md. A guide may have editions (GUIDE-01 has two). Each edition has its own status and its own indexing value. indexing 'noindex' (default) keeps a published page out of search results and out of the sitemap; set it to 'index' to enable both. See docs/knowledge-hub/WORKFLOW.md. Stage 32: three independent states. status (published) makes a page publicly reachable. approval records editorial and scientific review and owner sign-off. indexing (index) is honoured only when approval.owner is true; the build fails otherwise.",
+  "statuses": [
+    "planned",
+    "drafting",
+    "review",
+    "approved",
+    "published"
+  ],
+  "guides": [
     {
-     "route": "/what-is-a-spiky-profile/",
-     "degree": "high"
-    }
-   ],
-   "overlapRecommendation": "Keep /what-is-a-spiky-profile/ as the canonical page for the definition. The guide is the long, structured overview that routes readers to every other guide and must not repeat the explainer. Author decision: build as a new guide, or promote the explainer into the hub and add the missing sections to it.",
-   "primaryIntent": "What is a spiky profile? (broad, complete overview)",
-   "secondaryIntents": [
-    "spiky profile meaning",
-    "uneven cognitive profile",
-    "spiky cognitive profile explained",
-    "strengths and difficulties in the same person"
-   ],
-   "outline": [
-    "Definition in plain language",
-    "Where the term comes from and how it is used today",
-    "What a Spiky Profile looks like",
-    "Perceived ease, effort and energy",
-    "What it can and cannot tell you",
-    "Spiky Profiles and neurodivergence, without diagnosis",
-    "How to explore your own",
-    "Where to go next (links to every other guide)"
-   ],
-   "researchRequirements": [
-    "Origin and current use of the term in published literature (a first source is Doyle, 2020, already in references.json)",
-    "Distinguish published research from the author's framework",
-    "Terminology check against clinical and educational usage"
-   ],
-   "proposedVisuals": [
-    "Hero: illustrative linear and radar profile",
-    "Diagram: capability, effort, energy and environment",
-    "Contents map of the hub"
-   ],
-   "relatedGuides": [
-    "GUIDE-13",
-    "GUIDE-03",
-    "GUIDE-04",
-    "GUIDE-14"
-   ],
-   "resources": [
-    "RES-01"
-   ],
-   "authorInput": [
-    "Confirm the preferred definition wording",
-    "Confirm which parts are his own framework and which are published research",
-    "Decision on new guide versus promoting the explainer"
-   ],
-   "editions": [
-    {
-     "key": "essential",
-     "label": "Essential guide",
-     "title": "What Is a Spiky Profile?",
-     "route": "/guides/complete-guide-to-spiky-profiles/",
-     "status": "published",
-     "indexing": "noindex",
-     "summary": "Everyday understanding: what a Spiky Profile is, what it can show and what it cannot.",
-     "approval": {
-      "editorial": "reviewed-stage-33",
-      "scientific": "reviewed-stage-33",
-      "owner": false,
-      "blockers": [
-       "Owner decision pending on docs/STAGE-33-EDITORIAL-APPROVAL.md"
+      "id": "GUIDE-01",
+      "title": "What Is a Spiky Profile?",
+      "route": "/guides/complete-guide-to-spiky-profiles/",
+      "category": "foundations",
+      "status": "published",
+      "existingOverlap": [
+        {
+          "route": "/what-is-a-spiky-profile/",
+          "degree": "high"
+        }
+      ],
+      "overlapRecommendation": "Keep /what-is-a-spiky-profile/ as the canonical page for the definition. The guide is the long, structured overview that routes readers to every other guide and must not repeat the explainer. Author decision: build as a new guide, or promote the explainer into the hub and add the missing sections to it.",
+      "primaryIntent": "What is a spiky profile? (broad, complete overview)",
+      "secondaryIntents": [
+        "spiky profile meaning",
+        "uneven cognitive profile",
+        "spiky cognitive profile explained",
+        "strengths and difficulties in the same person"
+      ],
+      "outline": [
+        "Definition in plain language",
+        "Where the term comes from and how it is used today",
+        "What a Spiky Profile looks like",
+        "Perceived ease, effort and energy",
+        "What it can and cannot tell you",
+        "Spiky Profiles and neurodivergence, without diagnosis",
+        "How to explore your own",
+        "Where to go next (links to every other guide)"
+      ],
+      "researchRequirements": [
+        "Origin and current use of the term in published literature (a first source is Doyle, 2020, already in references.json)",
+        "Distinguish published research from the author's framework",
+        "Terminology check against clinical and educational usage"
+      ],
+      "proposedVisuals": [
+        "Hero: illustrative linear and radar profile",
+        "Diagram: capability, effort, energy and environment",
+        "Contents map of the hub"
+      ],
+      "relatedGuides": [
+        "GUIDE-13",
+        "GUIDE-03",
+        "GUIDE-04",
+        "GUIDE-14"
+      ],
+      "resources": [
+        "RES-01"
+      ],
+      "authorInput": [
+        "Confirm the preferred definition wording",
+        "Confirm which parts are his own framework and which are published research",
+        "Decision on new guide versus promoting the explainer"
+      ],
+      "editions": [
+        {
+          "key": "essential",
+          "label": "Essential guide",
+          "title": "What Is a Spiky Profile?",
+          "route": "/guides/complete-guide-to-spiky-profiles/",
+          "status": "published",
+          "indexing": "index",
+          "summary": "Everyday understanding: what a Spiky Profile is, what it can show and what it cannot.",
+          "approval": {
+            "editorial": "editorially accepted",
+            "scientific": "references checked 2026-12-07",
+            "owner": true,
+            "blockers": []
+          }
+        },
+        {
+          "key": "scientific",
+          "label": "Scientific evidence review",
+          "title": "The Spiky Profile: Scientific Evidence, Cognitive Variability and the Limits of Assessment",
+          "route": "/guides/spiky-profile-scientific-evidence/",
+          "status": "published",
+          "indexing": "index",
+          "summary": "A critical narrative review of the research, the psychometric debates and the limits of assessment.",
+          "approval": {
+            "editorial": "editorially accepted",
+            "scientific": "references checked 2026-12-07",
+            "owner": true,
+            "blockers": []
+          }
+        }
       ]
-     }
     },
     {
-     "key": "scientific",
-     "label": "Scientific evidence review",
-     "title": "The Spiky Profile: Scientific Evidence, Cognitive Variability and the Limits of Assessment",
-     "route": "/guides/spiky-profile-scientific-evidence/",
-     "status": "published",
-     "indexing": "noindex",
-     "summary": "A critical narrative review of the research, the psychometric debates and the limits of assessment.",
-     "approval": {
-      "editorial": "reviewed-stage-33",
-      "scientific": "reviewed-stage-33",
-      "owner": false,
-      "blockers": [
-       "Owner final approval pending: docs/STAGE-36-ACCEPTANCE.md",
-       "Correction M1 applied in Stage 36"
+      "id": "GUIDE-02",
+      "title": "2026 Spiky Profile Tests and Assessments: Free and Paid Tools Compared",
+      "navTitle": "2026 Test & Assessment Guide",
+      "route": "/guides/spiky-profile-tests-compared/",
+      "category": "foundations",
+      "status": "published",
+      "indexing": "index",
+      "summary": "Free tools, paid profilers and professional assessments compared by purpose, method, cost and limits. No rankings.",
+      "existingOverlap": [
+        {
+          "route": "/how-it-works/",
+          "degree": "low"
+        },
+        {
+          "route": "/discover/",
+          "degree": "low"
+        }
+      ],
+      "overlapRecommendation": "No overlap with existing educational pages. Must stay neutral and must not read as a sales page for My Spiky Profile.",
+      "primaryIntent": "Which test should I use? (comparison of approaches)",
+      "secondaryIntents": [
+        "spiky profile test",
+        "cognitive profile test",
+        "self-reflection versus formal assessment",
+        "online profile tests"
+      ],
+      "outline": [
+        "What people mean by a test",
+        "Formal cognitive assessment: what it is, who delivers it, what it shows",
+        "Clinical diagnostic assessment and why it is separate",
+        "Self-reflection tools: what they can and cannot show",
+        "Questions to ask before using any tool",
+        "Where My Spiky Profile fits and where it does not"
+      ],
+      "researchRequirements": [
+        "Verified description of formal cognitive assessment (published test manuals and professional guidance, to be sourced)",
+        "Clinical assessment pathways (NICE guidance is already referenced for ADHD and autism)",
+        "No claims about named commercial tests without checking the publisher"
+      ],
+      "proposedVisuals": [
+        "Comparison table of approaches",
+        "Decision diagram: what question am I asking?"
+      ],
+      "relatedGuides": [
+        "GUIDE-14",
+        "GUIDE-13",
+        "GUIDE-04"
+      ],
+      "resources": [
+        "RES-01"
+      ],
+      "authorInput": [
+        "Which tools, if any, may be named",
+        "Confirm the neutral positioning",
+        "Review of the referral wording for formal diagnosis"
+      ],
+      "approval": {
+        "editorial": "editorially accepted",
+        "scientific": "references checked 2026-12-07",
+        "owner": true,
+        "blockers": []
+      }
+    },
+    {
+      "id": "GUIDE-03",
+      "title": "Spiky Profile Examples: Six Different Profiles",
+      "route": "/guides/spiky-profile-examples/",
+      "category": "foundations",
+      "status": "published",
+      "existingOverlap": [
+        {
+          "route": "/what-is-a-spiky-profile/",
+          "degree": "medium"
+        },
+        {
+          "route": "/spiky-profile-template/",
+          "degree": "medium"
+        },
+        {
+          "route": "/understand-your-mind/adhd/",
+          "degree": "low"
+        }
+      ],
+      "overlapRecommendation": "Existing fictional profiles stay where they are. The guide curates new, labelled fictional examples and links to the existing ones. Examples must not be tied to a diagnosis.",
+      "primaryIntent": "What might my Spiky Profile look like? (visual examples)",
+      "secondaryIntents": [
+        "spiky profile example",
+        "example of an uneven cognitive profile",
+        "spiky profile graph example"
+      ],
+      "outline": [
+        "Reading the graphs",
+        "Six fictional people with different shapes",
+        "What the differences do and do not mean",
+        "A comparison is not a ranking",
+        "Being good at something does not mean it comes easily",
+        "When the difficulty is partly in the conditions",
+        "What you can learn from your own profile"
+      ],
+      "researchRequirements": [
+        "No research needed for the fictional values, but every example must be labelled as invented",
+        "Check how published sources depict profile graphs without copying them"
+      ],
+      "proposedVisuals": [
+        "Linear and radar pairs for each example",
+        "Same person, different conditions"
+      ],
+      "relatedGuides": [
+        "GUIDE-04",
+        "GUIDE-01",
+        "GUIDE-02"
+      ],
+      "resources": [
+        "RES-03"
+      ],
+      "authorInput": [
+        "Approve the example personas and values",
+        "Confirm names are fictional and non-identifying"
+      ],
+      "indexing": "index",
+      "navTitle": "Spiky Profile examples",
+      "summary": "Six fictional people, the same six activities and one scale. What the shapes show, what they cannot show and why ease is only part of the story.",
+      "approval": {
+        "editorial": "editorially accepted",
+        "scientific": "references checked 2026-12-07",
+        "owner": true,
+        "blockers": []
+      }
+    },
+    {
+      "id": "GUIDE-04",
+      "title": "How to Create Your Own Spiky Profile",
+      "route": "/guides/how-to-create-your-own-spiky-profile/",
+      "category": "foundations",
+      "status": "published",
+      "existingOverlap": [
+        {
+          "route": "/spiky-profile-template/",
+          "degree": "high"
+        },
+        {
+          "route": "/discover/",
+          "degree": "medium"
+        }
+      ],
+      "overlapRecommendation": "The template page remains the canonical home of the printable worksheet. The guide is the step-by-step method and links to the template and the discovery journey. Avoid duplicating the worksheet page.",
+      "primaryIntent": "How do I make a spiky profile? (method)",
+      "secondaryIntents": [
+        "spiky profile template",
+        "how to map my strengths and difficulties",
+        "self-reflection worksheet"
+      ],
+      "outline": [
+        "Start with your real life",
+        "Rate perceived ease, not ability",
+        "Look beyond the rating: five lenses",
+        "Worked example",
+        "Draw the pattern",
+        "Ask what it might mean",
+        "Try one small change"
+      ],
+      "researchRequirements": [
+        "Review of reflective practice and self-report limits (sources to identify)",
+        "Wording check so the method is not presented as measurement"
+      ],
+      "proposedVisuals": [
+        "Step-by-step diagram",
+        "Worked fictional example with the worksheet"
+      ],
+      "relatedGuides": [
+        "GUIDE-03",
+        "GUIDE-01",
+        "GUIDE-02"
+      ],
+      "resources": [
+        "RES-02",
+        "RES-06",
+        "RES-08",
+        "RES-09",
+        "RES-10",
+        "RES-11",
+        "RES-07"
+      ],
+      "authorInput": [
+        "Confirm the method steps match the tool's actual flow",
+        "Confirm the activity list"
+      ],
+      "indexing": "noindex",
+      "navTitle": "How to create your own Spiky Profile",
+      "summary": "A step-by-step method and a free reflection worksheet: choose activities, rate perceived ease, look beyond the rating and try one small change.",
+      "approval": {
+        "editorial": "drafted-stage-34",
+        "scientific": "drafted-stage-34",
+        "owner": false,
+        "blockers": [
+          "Owner final approval pending: docs/STAGE-36-ACCEPTANCE.md",
+          "Worksheets (main and six modules) need the owner's visual check in a desktop PDF reader",
+          "Four-dimension terminology not checked against the book, which was not supplied: author to confirm wording and attribution",
+          "Kirby 2025 paraphrase (K2) checked against the author-supplied printout in Stage 36"
+        ]
+      }
+    },
+    {
+      "id": "GUIDE-05",
+      "title": "ADHD and the Spiky Profile",
+      "route": "/guides/adhd-and-the-spiky-profile/",
+      "category": "neurodivergence",
+      "status": "drafting",
+      "existingOverlap": [
+        {
+          "route": "/understand-your-mind/adhd/",
+          "degree": "high"
+        }
+      ],
+      "overlapRecommendation": "Existing /understand-your-mind/adhd/ keeps its URL and search visibility. Decide whether this guide is a deeper article with a distinct intent (for example, how a Spiky Profile can help describe variable attention and effort) or an upgrade of the existing page. Do not publish two pages for the same query.",
+      "primaryIntent": "ADHD and uneven cognitive strengths",
+      "secondaryIntents": [
+        "adhd spiky profile",
+        "adhd strengths and difficulties",
+        "interest-based variability"
+      ],
+      "outline": [
+        "What a Spiky Profile can and cannot say about ADHD",
+        "Variable attention and context",
+        "Starting, sustaining and finishing",
+        "Energy and effort in practice",
+        "When to seek a formal assessment",
+        "Practical next steps"
+      ],
+      "researchRequirements": [
+        "Clinical definition and prevalence from NICE NG87 and DSM-5-TR (already referenced)",
+        "Peer-reviewed literature on variability of attention and executive function (to identify and verify)",
+        "Separate published evidence from the author's observations"
+      ],
+      "proposedVisuals": [
+        "Fictional profile with two contexts (not diagnostic)",
+        "Effort versus outcome diagram"
+      ],
+      "relatedGuides": [
+        "GUIDE-09",
+        "GUIDE-11",
+        "GUIDE-14"
+      ],
+      "resources": [
+        "RES-04"
+      ],
+      "authorInput": [
+        "Decide: new guide or upgrade of the existing page",
+        "Clinical review by Dr Andreina Mendez before publication",
+        "Confirm medical boundaries wording"
       ]
-     }
-    }
-   ]
-  },
-  {
-   "id": "GUIDE-02",
-   "title": "2026 Spiky Profile Tests and Assessments: Free and Paid Tools Compared",
-   "navTitle": "2026 Test & Assessment Guide",
-   "route": "/guides/spiky-profile-tests-compared/",
-   "category": "foundations",
-   "status": "published",
-   "indexing": "noindex",
-   "summary": "Free tools, paid profilers and professional assessments compared by purpose, method, cost and limits. No rankings.",
-   "existingOverlap": [
-    {
-     "route": "/how-it-works/",
-     "degree": "low"
     },
     {
-     "route": "/discover/",
-     "degree": "low"
-    }
-   ],
-   "overlapRecommendation": "No overlap with existing educational pages. Must stay neutral and must not read as a sales page for My Spiky Profile.",
-   "primaryIntent": "Which test should I use? (comparison of approaches)",
-   "secondaryIntents": [
-    "spiky profile test",
-    "cognitive profile test",
-    "self-reflection versus formal assessment",
-    "online profile tests"
-   ],
-   "outline": [
-    "What people mean by a test",
-    "Formal cognitive assessment: what it is, who delivers it, what it shows",
-    "Clinical diagnostic assessment and why it is separate",
-    "Self-reflection tools: what they can and cannot show",
-    "Questions to ask before using any tool",
-    "Where My Spiky Profile fits and where it does not"
-   ],
-   "researchRequirements": [
-    "Verified description of formal cognitive assessment (published test manuals and professional guidance, to be sourced)",
-    "Clinical assessment pathways (NICE guidance is already referenced for ADHD and autism)",
-    "No claims about named commercial tests without checking the publisher"
-   ],
-   "proposedVisuals": [
-    "Comparison table of approaches",
-    "Decision diagram: what question am I asking?"
-   ],
-   "relatedGuides": [
-    "GUIDE-14",
-    "GUIDE-13",
-    "GUIDE-04"
-   ],
-   "resources": [
-    "RES-01"
-   ],
-   "authorInput": [
-    "Which tools, if any, may be named",
-    "Confirm the neutral positioning",
-    "Review of the referral wording for formal diagnosis"
-   ],
-   "approval": {
-    "editorial": "reviewed-stage-33",
-    "scientific": "reviewed-stage-33",
-    "owner": false,
-    "blockers": [
-     "Owner decision pending on docs/STAGE-33-EDITORIAL-APPROVAL.md"
-    ]
-   }
-  },
-  {
-   "id": "GUIDE-03",
-   "title": "Spiky Profile Examples: Six Different Profiles",
-   "route": "/guides/spiky-profile-examples/",
-   "category": "foundations",
-   "status": "published",
-   "existingOverlap": [
-    {
-     "route": "/what-is-a-spiky-profile/",
-     "degree": "medium"
+      "id": "GUIDE-06",
+      "title": "Autism and the Spiky Profile",
+      "route": "/guides/autism-and-the-spiky-profile/",
+      "category": "neurodivergence",
+      "status": "drafting",
+      "existingOverlap": [
+        {
+          "route": "/understand-your-mind/autism/",
+          "degree": "high"
+        }
+      ],
+      "overlapRecommendation": "Same approach as GUIDE-05: one canonical page per intent. Preserve /understand-your-mind/autism/.",
+      "primaryIntent": "Autism and uneven cognitive strengths",
+      "secondaryIntents": [
+        "autism spiky profile",
+        "autism sensory environment and effort",
+        "autistic strengths and difficulties"
+      ],
+      "outline": [
+        "What a Spiky Profile can and cannot say",
+        "Environment, predictability and communication",
+        "Sensory load and perceived effort",
+        "Masking and hidden effort (published evidence only)",
+        "When to seek assessment",
+        "Practical next steps"
+      ],
+      "researchRequirements": [
+        "NICE CG142 and DSM-5-TR (already referenced)",
+        "Peer-reviewed work on sensory processing, masking and effort (to identify and verify)",
+        "Language guidance: identity-first and person-first usage and the author's choice"
+      ],
+      "proposedVisuals": [
+        "Fictional profile across two environments (not diagnostic)"
+      ],
+      "relatedGuides": [
+        "GUIDE-09",
+        "GUIDE-11",
+        "GUIDE-14"
+      ],
+      "resources": [
+        "RES-05"
+      ],
+      "authorInput": [
+        "Decide: new guide or upgrade",
+        "Clinical review before publication",
+        "Approve language choices"
+      ]
     },
     {
-     "route": "/spiky-profile-template/",
-     "degree": "medium"
+      "id": "GUIDE-07",
+      "title": "Dyslexia and Uneven Cognitive Strengths",
+      "route": "/guides/dyslexia-and-uneven-cognitive-strengths/",
+      "category": "neurodivergence",
+      "status": "drafting",
+      "existingOverlap": [
+        {
+          "route": "/understand-your-mind/dyslexia/",
+          "degree": "high"
+        }
+      ],
+      "overlapRecommendation": "Preserve /understand-your-mind/dyslexia/. The guide must add a distinct angle or replace the page content in place.",
+      "primaryIntent": "Dyslexia and uneven cognitive strengths",
+      "secondaryIntents": [
+        "dyslexia strengths",
+        "dyslexia and information format",
+        "dyslexia at work"
+      ],
+      "outline": [
+        "What dyslexia is and what it is not",
+        "Reading, writing and information format",
+        "Strengths: what the evidence does and does not support",
+        "Format and environment adjustments",
+        "When to seek assessment",
+        "Practical next steps"
+      ],
+      "researchRequirements": [
+        "Definition from a recognised source (for example the British Dyslexia Association or a clinical review, to verify)",
+        "Careful treatment of claims about strengths: published evidence only"
+      ],
+      "proposedVisuals": [
+        "Same content, two formats diagram"
+      ],
+      "relatedGuides": [
+        "GUIDE-11",
+        "GUIDE-14",
+        "GUIDE-10"
+      ],
+      "resources": [
+        "RES-05"
+      ],
+      "authorInput": [
+        "Decide: new guide or upgrade",
+        "Review of strengths claims"
+      ]
     },
     {
-     "route": "/understand-your-mind/adhd/",
-     "degree": "low"
-    }
-   ],
-   "overlapRecommendation": "Existing fictional profiles stay where they are. The guide curates new, labelled fictional examples and links to the existing ones. Examples must not be tied to a diagnosis.",
-   "primaryIntent": "What might my Spiky Profile look like? (visual examples)",
-   "secondaryIntents": [
-    "spiky profile example",
-    "example of an uneven cognitive profile",
-    "spiky profile graph example"
-   ],
-   "outline": [
-    "Reading the graphs",
-    "Six fictional people with different shapes",
-    "What the differences do and do not mean",
-    "A comparison is not a ranking",
-    "Being good at something does not mean it comes easily",
-    "When the difficulty is partly in the conditions",
-    "What you can learn from your own profile"
-   ],
-   "researchRequirements": [
-    "No research needed for the fictional values, but every example must be labelled as invented",
-    "Check how published sources depict profile graphs without copying them"
-   ],
-   "proposedVisuals": [
-    "Linear and radar pairs for each example",
-    "Same person, different conditions"
-   ],
-   "relatedGuides": [
-    "GUIDE-04",
-    "GUIDE-01",
-    "GUIDE-02"
-   ],
-   "resources": [
-    "RES-03"
-   ],
-   "authorInput": [
-    "Approve the example personas and values",
-    "Confirm names are fictional and non-identifying"
-   ],
-   "indexing": "noindex",
-   "navTitle": "Spiky Profile examples",
-   "summary": "Six fictional people, the same six activities and one scale. What the shapes show, what they cannot show and why ease is only part of the story.",
-   "approval": {
-    "editorial": "drafted-stage-34",
-    "scientific": "drafted-stage-34",
-    "owner": false,
-    "blockers": [
-     "Owner final approval pending: docs/STAGE-36-ACCEPTANCE.md",
-     "Kirby 2025 and 2026 paraphrases (K2, K3) checked against the author-supplied printouts in Stage 36"
-    ]
-   }
-  },
-  {
-   "id": "GUIDE-04",
-   "title": "How to Create Your Own Spiky Profile",
-   "route": "/guides/how-to-create-your-own-spiky-profile/",
-   "category": "foundations",
-   "status": "published",
-   "existingOverlap": [
-    {
-     "route": "/spiky-profile-template/",
-     "degree": "high"
+      "id": "GUIDE-08",
+      "title": "Giftedness and Twice-Exceptionality",
+      "route": "/guides/giftedness-and-twice-exceptionality/",
+      "category": "neurodivergence",
+      "status": "drafting",
+      "existingOverlap": [
+        {
+          "route": "/understand-your-mind/giftedness/",
+          "degree": "medium"
+        }
+      ],
+      "overlapRecommendation": "Twice-exceptionality is a distinct search intent not covered by the existing page. Preserve /understand-your-mind/giftedness/ and link between them.",
+      "primaryIntent": "What is twice-exceptionality?",
+      "secondaryIntents": [
+        "gifted and adhd",
+        "gifted and autistic",
+        "uneven development in gifted people"
+      ],
+      "outline": [
+        "Giftedness: definitions in use",
+        "Twice-exceptionality: what it means",
+        "Masking effects between strengths and difficulties",
+        "Why advanced ability is not uniform ease",
+        "Support and assessment",
+        "Practical next steps"
+      ],
+      "researchRequirements": [
+        "Definitions of giftedness and twice-exceptionality from published sources (to identify and verify)",
+        "Avoid prevalence claims unless sourced"
+      ],
+      "proposedVisuals": [
+        "Fictional profile: advanced ability with uneven everyday ease"
+      ],
+      "relatedGuides": [
+        "GUIDE-05",
+        "GUIDE-06",
+        "GUIDE-09"
+      ],
+      "resources": [
+        "RES-04"
+      ],
+      "authorInput": [
+        "Decide on scope",
+        "Clinical or educational psychology review"
+      ]
     },
     {
-     "route": "/discover/",
-     "degree": "medium"
-    }
-   ],
-   "overlapRecommendation": "The template page remains the canonical home of the printable worksheet. The guide is the step-by-step method and links to the template and the discovery journey. Avoid duplicating the worksheet page.",
-   "primaryIntent": "How do I make a spiky profile? (method)",
-   "secondaryIntents": [
-    "spiky profile template",
-    "how to map my strengths and difficulties",
-    "self-reflection worksheet"
-   ],
-   "outline": [
-    "Start with your real life",
-    "Rate perceived ease, not ability",
-    "Look beyond the rating: five lenses",
-    "Worked example",
-    "Draw the pattern",
-    "Ask what it might mean",
-    "Try one small change"
-   ],
-   "researchRequirements": [
-    "Review of reflective practice and self-report limits (sources to identify)",
-    "Wording check so the method is not presented as measurement"
-   ],
-   "proposedVisuals": [
-    "Step-by-step diagram",
-    "Worked fictional example with the worksheet"
-   ],
-   "relatedGuides": [
-    "GUIDE-03",
-    "GUIDE-01",
-    "GUIDE-02"
-   ],
-   "resources": [
-    "RES-02",
-    "RES-06",
-    "RES-08",
-    "RES-09",
-    "RES-10",
-    "RES-11",
-    "RES-07"
-   ],
-   "authorInput": [
-    "Confirm the method steps match the tool's actual flow",
-    "Confirm the activity list"
-   ],
-   "indexing": "noindex",
-   "navTitle": "How to create your own Spiky Profile",
-   "summary": "A step-by-step method and a free reflection worksheet: choose activities, rate perceived ease, look beyond the rating and try one small change.",
-   "approval": {
-    "editorial": "drafted-stage-34",
-    "scientific": "drafted-stage-34",
-    "owner": false,
-    "blockers": [
-     "Owner final approval pending: docs/STAGE-36-ACCEPTANCE.md",
-     "Worksheets (main and six modules) need the owner's visual check in a desktop PDF reader",
-     "Four-dimension terminology not checked against the book, which was not supplied: author to confirm wording and attribution",
-     "Kirby 2025 paraphrase (K2) checked against the author-supplied printout in Stage 36"
-    ]
-   }
-  },
-  {
-   "id": "GUIDE-05",
-   "title": "ADHD and the Spiky Profile",
-   "route": "/guides/adhd-and-the-spiky-profile/",
-   "category": "neurodivergence",
-   "status": "drafting",
-   "existingOverlap": [
-    {
-     "route": "/understand-your-mind/adhd/",
-     "degree": "high"
-    }
-   ],
-   "overlapRecommendation": "Existing /understand-your-mind/adhd/ keeps its URL and search visibility. Decide whether this guide is a deeper article with a distinct intent (for example, how a Spiky Profile can help describe variable attention and effort) or an upgrade of the existing page. Do not publish two pages for the same query.",
-   "primaryIntent": "ADHD and uneven cognitive strengths",
-   "secondaryIntents": [
-    "adhd spiky profile",
-    "adhd strengths and difficulties",
-    "interest-based variability"
-   ],
-   "outline": [
-    "What a Spiky Profile can and cannot say about ADHD",
-    "Variable attention and context",
-    "Starting, sustaining and finishing",
-    "Energy and effort in practice",
-    "When to seek a formal assessment",
-    "Practical next steps"
-   ],
-   "researchRequirements": [
-    "Clinical definition and prevalence from NICE NG87 and DSM-5-TR (already referenced)",
-    "Peer-reviewed literature on variability of attention and executive function (to identify and verify)",
-    "Separate published evidence from the author's observations"
-   ],
-   "proposedVisuals": [
-    "Fictional profile with two contexts (not diagnostic)",
-    "Effort versus outcome diagram"
-   ],
-   "relatedGuides": [
-    "GUIDE-09",
-    "GUIDE-11",
-    "GUIDE-14"
-   ],
-   "resources": [
-    "RES-04"
-   ],
-   "authorInput": [
-    "Decide: new guide or upgrade of the existing page",
-    "Clinical review by Dr Andreina Mendez before publication",
-    "Confirm medical boundaries wording"
-   ]
-  },
-  {
-   "id": "GUIDE-06",
-   "title": "Autism and the Spiky Profile",
-   "route": "/guides/autism-and-the-spiky-profile/",
-   "category": "neurodivergence",
-   "status": "drafting",
-   "existingOverlap": [
-    {
-     "route": "/understand-your-mind/autism/",
-     "degree": "high"
-    }
-   ],
-   "overlapRecommendation": "Same approach as GUIDE-05: one canonical page per intent. Preserve /understand-your-mind/autism/.",
-   "primaryIntent": "Autism and uneven cognitive strengths",
-   "secondaryIntents": [
-    "autism spiky profile",
-    "autism sensory environment and effort",
-    "autistic strengths and difficulties"
-   ],
-   "outline": [
-    "What a Spiky Profile can and cannot say",
-    "Environment, predictability and communication",
-    "Sensory load and perceived effort",
-    "Masking and hidden effort (published evidence only)",
-    "When to seek assessment",
-    "Practical next steps"
-   ],
-   "researchRequirements": [
-    "NICE CG142 and DSM-5-TR (already referenced)",
-    "Peer-reviewed work on sensory processing, masking and effort (to identify and verify)",
-    "Language guidance: identity-first and person-first usage and the author's choice"
-   ],
-   "proposedVisuals": [
-    "Fictional profile across two environments (not diagnostic)"
-   ],
-   "relatedGuides": [
-    "GUIDE-09",
-    "GUIDE-11",
-    "GUIDE-14"
-   ],
-   "resources": [
-    "RES-05"
-   ],
-   "authorInput": [
-    "Decide: new guide or upgrade",
-    "Clinical review before publication",
-    "Approve language choices"
-   ]
-  },
-  {
-   "id": "GUIDE-07",
-   "title": "Dyslexia and Uneven Cognitive Strengths",
-   "route": "/guides/dyslexia-and-uneven-cognitive-strengths/",
-   "category": "neurodivergence",
-   "status": "drafting",
-   "existingOverlap": [
-    {
-     "route": "/understand-your-mind/dyslexia/",
-     "degree": "high"
-    }
-   ],
-   "overlapRecommendation": "Preserve /understand-your-mind/dyslexia/. The guide must add a distinct angle or replace the page content in place.",
-   "primaryIntent": "Dyslexia and uneven cognitive strengths",
-   "secondaryIntents": [
-    "dyslexia strengths",
-    "dyslexia and information format",
-    "dyslexia at work"
-   ],
-   "outline": [
-    "What dyslexia is and what it is not",
-    "Reading, writing and information format",
-    "Strengths: what the evidence does and does not support",
-    "Format and environment adjustments",
-    "When to seek assessment",
-    "Practical next steps"
-   ],
-   "researchRequirements": [
-    "Definition from a recognised source (for example the British Dyslexia Association or a clinical review, to verify)",
-    "Careful treatment of claims about strengths: published evidence only"
-   ],
-   "proposedVisuals": [
-    "Same content, two formats diagram"
-   ],
-   "relatedGuides": [
-    "GUIDE-11",
-    "GUIDE-14",
-    "GUIDE-10"
-   ],
-   "resources": [
-    "RES-05"
-   ],
-   "authorInput": [
-    "Decide: new guide or upgrade",
-    "Review of strengths claims"
-   ]
-  },
-  {
-   "id": "GUIDE-08",
-   "title": "Giftedness and Twice-Exceptionality",
-   "route": "/guides/giftedness-and-twice-exceptionality/",
-   "category": "neurodivergence",
-   "status": "drafting",
-   "existingOverlap": [
-    {
-     "route": "/understand-your-mind/giftedness/",
-     "degree": "medium"
-    }
-   ],
-   "overlapRecommendation": "Twice-exceptionality is a distinct search intent not covered by the existing page. Preserve /understand-your-mind/giftedness/ and link between them.",
-   "primaryIntent": "What is twice-exceptionality?",
-   "secondaryIntents": [
-    "gifted and adhd",
-    "gifted and autistic",
-    "uneven development in gifted people"
-   ],
-   "outline": [
-    "Giftedness: definitions in use",
-    "Twice-exceptionality: what it means",
-    "Masking effects between strengths and difficulties",
-    "Why advanced ability is not uniform ease",
-    "Support and assessment",
-    "Practical next steps"
-   ],
-   "researchRequirements": [
-    "Definitions of giftedness and twice-exceptionality from published sources (to identify and verify)",
-    "Avoid prevalence claims unless sourced"
-   ],
-   "proposedVisuals": [
-    "Fictional profile: advanced ability with uneven everyday ease"
-   ],
-   "relatedGuides": [
-    "GUIDE-05",
-    "GUIDE-06",
-    "GUIDE-09"
-   ],
-   "resources": [
-    "RES-04"
-   ],
-   "authorInput": [
-    "Decide on scope",
-    "Clinical or educational psychology review"
-   ]
-  },
-  {
-   "id": "GUIDE-09",
-   "title": "Why Difficult Things Can Feel Easy and Easy Things Feel Impossible",
-   "route": "/guides/why-difficult-things-feel-easy/",
-   "category": "everyday",
-   "status": "drafting",
-   "existingOverlap": [
-    {
-     "route": "/what-is-a-spiky-profile/",
-     "degree": "medium"
+      "id": "GUIDE-09",
+      "title": "Why Difficult Things Can Feel Easy, and Simple Tasks Feel Hard",
+      "route": "/guides/why-difficult-things-feel-easy/",
+      "category": "everyday",
+      "status": "published",
+      "existingOverlap": [
+        {
+          "route": "/what-is-a-spiky-profile/",
+          "degree": "medium"
+        },
+        {
+          "route": "https://medium.com/@Sven_23843/why-can-the-difficult-feel-easy-and-the-easy-feel-impossible-b6065de24047",
+          "degree": "related, external"
+        }
+      ],
+      "overlapRecommendation": "The Medium article is an editorial piece by the author. The guide must be a distinct, sourced article and may reference the Medium piece as further reading, not as evidence.",
+      "primaryIntent": "Why is something easy for me hard for others, and the reverse?",
+      "secondaryIntents": [
+        "hidden effort",
+        "why simple tasks feel hard",
+        "why complex tasks feel easy"
+      ],
+      "outline": [
+        "It is rarely just an email",
+        "Starting and staying engaged are different problems",
+        "The task is only part of the story",
+        "ADHD is relevant, but not the whole story",
+        "Look beyond the result",
+        "Same person, different conditions",
+        "Find your friction point",
+        "When to seek further support"
+      ],
+      "researchRequirements": [
+        "Diamond (2013), Ryan and Deci (2000), Steel (2007), Sirois and Pychyl (2013), Shenhav et al. (2017) and Doyle (2020) checked at abstract level on 2026-12-07",
+        "Guide 11 owns hidden cost, masking and depletion; Guide 09 owns initiation, complexity and friction"
+      ],
+      "proposedVisuals": [
+        "Hidden demands of two tasks",
+        "Initiation and engagement map",
+        "Visible outcome and five lenses",
+        "Taylor in two settings"
+      ],
+      "relatedGuides": [
+        "GUIDE-01",
+        "GUIDE-03",
+        "GUIDE-04"
+      ],
+      "resources": [
+        "RES-02"
+      ],
+      "authorInput": [
+        "Approve the final text for indexing",
+        "Confirm the hypothetical opening, or supply a genuine example you are happy to publish",
+        "Confirm how the Medium article relates to this guide"
+      ],
+      "indexing": "noindex",
+      "navTitle": "Why difficult things can feel easy",
+      "summary": "Why starting a routine task can demand more effort than solving a complex problem, and what you can do about it.",
+      "approval": {
+        "editorial": "drafted-stage-38",
+        "scientific": "references checked 2026-12-07",
+        "owner": false,
+        "blockers": [
+          "Owner approval of the final text pending: docs/STAGE-38-RELEASE.md",
+          "Clinical review by Dr Andreina Mendez before publication, if the owner wants it for the ADHD section"
+        ]
+      }
     },
     {
-     "route": "https://medium.com/@Sven_23843/why-can-the-difficult-feel-easy-and-the-easy-feel-impossible-b6065de24047",
-     "degree": "related, external"
-    }
-   ],
-   "overlapRecommendation": "The Medium article is an editorial piece by the author. The guide must be a distinct, sourced article and may reference the Medium piece as further reading, not as evidence.",
-   "primaryIntent": "Why is something easy for me hard for others, and the reverse?",
-   "secondaryIntents": [
-    "hidden effort",
-    "why simple tasks feel hard",
-    "why complex tasks feel easy"
-   ],
-   "outline": [
-    "The puzzle in everyday terms",
-    "Capability, effort, energy and environment",
-    "Why the same result can cost different amounts",
-    "Interest, novelty, urgency and context (published evidence only)",
-    "What this does not explain",
-    "Practical next steps"
-   ],
-   "researchRequirements": [
-    "Published research on effort, motivation and executive function (to identify and verify)",
-    "Separate the author's conceptual framework from findings"
-   ],
-   "proposedVisuals": [
-    "Same result, different cost diagram",
-    "Existing hidden-effort graphic"
-   ],
-   "relatedGuides": [
-    "GUIDE-11",
-    "GUIDE-05",
-    "GUIDE-13"
-   ],
-   "resources": [
-    "RES-04"
-   ],
-   "authorInput": [
-    "Which parts are professional observation",
-    "Confirm the relationship to the Medium article"
-   ]
-  },
-  {
-   "id": "GUIDE-10",
-   "title": "Understanding Your Spiky Profile at Work",
-   "route": "/guides/spiky-profile-at-work/",
-   "category": "everyday",
-   "status": "drafting",
-   "existingOverlap": [
-    {
-     "route": "/for-coaches/",
-     "degree": "low"
+      "id": "GUIDE-10",
+      "title": "Understanding Your Spiky Profile at Work",
+      "route": "/guides/spiky-profile-at-work/",
+      "category": "everyday",
+      "status": "drafting",
+      "existingOverlap": [
+        {
+          "route": "/for-coaches/",
+          "degree": "low"
+        },
+        {
+          "route": "https://neurodisruptors.com/spiky-profile/",
+          "degree": "related, sister site"
+        }
+      ],
+      "overlapRecommendation": "Professional and organisational depth belongs on Neurodisruptors. This guide stays personal and practical and links across. Do not duplicate the Neurodisruptors page.",
+      "primaryIntent": "How do I use my strengths and difficulties at work?",
+      "secondaryIntents": [
+        "spiky profile at work",
+        "neurodiversity at work",
+        "working with uneven strengths"
+      ],
+      "outline": [
+        "Your profile is not your job description",
+        "Matching tasks to energy",
+        "Conditions that help or hinder",
+        "Asking for adjustments",
+        "Working with a manager or team",
+        "Where organisational thinking continues on Neurodisruptors"
+      ],
+      "researchRequirements": [
+        "Neurodiversity-at-work literature (Doyle, 2020 is already referenced; further sources to identify)",
+        "UK legal context for reasonable adjustments: check against official guidance before any statement"
+      ],
+      "proposedVisuals": [
+        "Task and conditions matrix"
+      ],
+      "relatedGuides": [
+        "GUIDE-15",
+        "GUIDE-11",
+        "GUIDE-14"
+      ],
+      "resources": [
+        "RES-05",
+        "RES-07"
+      ],
+      "authorInput": [
+        "Confirm the boundary with Neurodisruptors",
+        "Approve any legal wording"
+      ]
     },
     {
-     "route": "https://neurodisruptors.com/spiky-profile/",
-     "degree": "related, sister site"
-    }
-   ],
-   "overlapRecommendation": "Professional and organisational depth belongs on Neurodisruptors. This guide stays personal and practical and links across. Do not duplicate the Neurodisruptors page.",
-   "primaryIntent": "How do I use my strengths and difficulties at work?",
-   "secondaryIntents": [
-    "spiky profile at work",
-    "neurodiversity at work",
-    "working with uneven strengths"
-   ],
-   "outline": [
-    "Your profile is not your job description",
-    "Matching tasks to energy",
-    "Conditions that help or hinder",
-    "Asking for adjustments",
-    "Working with a manager or team",
-    "Where organisational thinking continues on Neurodisruptors"
-   ],
-   "researchRequirements": [
-    "Neurodiversity-at-work literature (Doyle, 2020 is already referenced; further sources to identify)",
-    "UK legal context for reasonable adjustments: check against official guidance before any statement"
-   ],
-   "proposedVisuals": [
-    "Task and conditions matrix"
-   ],
-   "relatedGuides": [
-    "GUIDE-15",
-    "GUIDE-11",
-    "GUIDE-14"
-   ],
-   "resources": [
-    "RES-05",
-    "RES-07"
-   ],
-   "authorInput": [
-    "Confirm the boundary with Neurodisruptors",
-    "Approve any legal wording"
-   ]
-  },
-  {
-   "id": "GUIDE-11",
-   "title": "Cognitive Ease, Effort and Energy",
-   "route": "/guides/cognitive-ease-effort-and-energy/",
-   "category": "everyday",
-   "status": "review",
-   "existingOverlap": [
-    {
-     "route": "/what-is-a-spiky-profile/",
-     "degree": "medium"
+      "id": "GUIDE-11",
+      "title": "Cognitive Ease, Effort and Energy",
+      "route": "/guides/cognitive-ease-effort-and-energy/",
+      "category": "everyday",
+      "status": "review",
+      "existingOverlap": [
+        {
+          "route": "/what-is-a-spiky-profile/",
+          "degree": "medium"
+        },
+        {
+          "route": "/spiky-profile-template/",
+          "degree": "low"
+        }
+      ],
+      "overlapRecommendation": "The explainer introduces ease, effort and energy. The guide develops the three dimensions in depth and links back.",
+      "primaryIntent": "What is the difference between ease, effort and energy?",
+      "secondaryIntents": [
+        "perceived cognitive ease",
+        "effort versus energy",
+        "energy drain and cognitive load"
+      ],
+      "outline": [
+        "Three questions: how easy, how much effort, how do I feel afterwards",
+        "Why they can differ",
+        "Recovery and energy",
+        "Reading your own pattern",
+        "Practical next steps"
+      ],
+      "researchRequirements": [
+        "Published work on cognitive effort, fatigue and recovery (to identify and verify)",
+        "Label the three-part framing as the author's own framework unless a source supports it"
+      ],
+      "proposedVisuals": [
+        "Three-dimension diagram",
+        "Ease, effort and energy worksheet preview"
+      ],
+      "relatedGuides": [
+        "GUIDE-09",
+        "GUIDE-12",
+        "GUIDE-04"
+      ],
+      "resources": [
+        "RES-04",
+        "RES-06"
+      ],
+      "authorInput": [
+        "Confirm the framework wording",
+        "Confirm which parts are original"
+      ]
     },
     {
-     "route": "/spiky-profile-template/",
-     "degree": "low"
-    }
-   ],
-   "overlapRecommendation": "The explainer introduces ease, effort and energy. The guide develops the three dimensions in depth and links back.",
-   "primaryIntent": "What is the difference between ease, effort and energy?",
-   "secondaryIntents": [
-    "perceived cognitive ease",
-    "effort versus energy",
-    "energy drain and cognitive load"
-   ],
-   "outline": [
-    "Three questions: how easy, how much effort, how do I feel afterwards",
-    "Why they can differ",
-    "Recovery and energy",
-    "Reading your own pattern",
-    "Practical next steps"
-   ],
-   "researchRequirements": [
-    "Published work on cognitive effort, fatigue and recovery (to identify and verify)",
-    "Label the three-part framing as the author's own framework unless a source supports it"
-   ],
-   "proposedVisuals": [
-    "Three-dimension diagram",
-    "Ease, effort and energy worksheet preview"
-   ],
-   "relatedGuides": [
-    "GUIDE-09",
-    "GUIDE-12",
-    "GUIDE-04"
-   ],
-   "resources": [
-    "RES-04",
-    "RES-06"
-   ],
-   "authorInput": [
-    "Confirm the framework wording",
-    "Confirm which parts are original"
-   ]
-  },
-  {
-   "id": "GUIDE-12",
-   "title": "Can Your Spiky Profile Change Over Time?",
-   "route": "/guides/can-your-spiky-profile-change/",
-   "category": "everyday",
-   "status": "drafting",
-   "existingOverlap": [],
-   "overlapRecommendation": "No existing page covers this question.",
-   "primaryIntent": "Does my cognitive profile change over time?",
-   "secondaryIntents": [
-    "do strengths change",
-    "cognitive change across life",
-    "profile changes with context"
-   ],
-   "outline": [
-    "Perceived ease versus underlying ability",
-    "What changes with context, sleep, stress and support",
-    "What the research says about stability (published evidence only)",
-    "Tracking your own pattern",
-    "Good days and bad days",
-    "When to seek advice"
-   ],
-   "researchRequirements": [
-    "Published research on stability and change of cognitive abilities and of executive function (to identify and verify)",
-    "Avoid any claim that a profile can be improved or treated"
-   ],
-   "proposedVisuals": [
-    "Good days and bad days comparison",
-    "Profile over time sketch (fictional)"
-   ],
-   "relatedGuides": [
-    "GUIDE-11",
-    "GUIDE-04",
-    "GUIDE-14"
-   ],
-   "resources": [
-    "RES-06"
-   ],
-   "authorInput": [
-    "Medical boundaries wording",
-    "Confirm tone on change and improvement"
-   ]
-  },
-  {
-   "id": "GUIDE-13",
-   "title": "How to Read a Spiky Profile Graph",
-   "route": "/guides/how-to-read-a-spiky-profile-graph/",
-   "category": "foundations",
-   "status": "drafting",
-   "existingOverlap": [
-    {
-     "route": "/what-is-a-spiky-profile/",
-     "degree": "medium"
-    }
-   ],
-   "overlapRecommendation": "The explainer shows the graph. The guide teaches reading it, including the radar order effect, the midpoint and common misreadings.",
-   "primaryIntent": "How do I read a spiky profile graph?",
-   "secondaryIntents": [
-    "how to read a radar chart",
-    "spiky profile chart meaning",
-    "what is the midpoint"
-   ],
-   "outline": [
-    "Axes and scale",
-    "Linear and radar views of the same values",
-    "Why radar shape depends on dimension order",
-    "The midpoint is not an average",
-    "Common misreadings",
-    "From graph to conversation"
-   ],
-   "researchRequirements": [
-    "Published guidance on radar chart limitations and ordering effects (to identify and verify)"
-   ],
-   "proposedVisuals": [
-    "Annotated linear graph",
-    "Annotated radar graph",
-    "Same values, two orders"
-   ],
-   "relatedGuides": [
-    "GUIDE-03",
-    "GUIDE-01",
-    "GUIDE-04"
-   ],
-   "resources": [
-    "RES-01",
-    "RES-03"
-   ],
-   "authorInput": [
-    "Approve wording on the midpoint and scale"
-   ]
-  },
-  {
-   "id": "GUIDE-14",
-   "title": "Spiky Profiles Without a Diagnosis",
-   "route": "/guides/spiky-profiles-without-a-diagnosis/",
-   "category": "neurodivergence",
-   "status": "drafting",
-   "existingOverlap": [
-    {
-     "route": "/faq/",
-     "degree": "medium"
+      "id": "GUIDE-12",
+      "title": "Can Your Spiky Profile Change Over Time?",
+      "route": "/guides/can-your-spiky-profile-change/",
+      "category": "everyday",
+      "status": "drafting",
+      "existingOverlap": [],
+      "overlapRecommendation": "No existing page covers this question.",
+      "primaryIntent": "Does my cognitive profile change over time?",
+      "secondaryIntents": [
+        "do strengths change",
+        "cognitive change across life",
+        "profile changes with context"
+      ],
+      "outline": [
+        "Perceived ease versus underlying ability",
+        "What changes with context, sleep, stress and support",
+        "What the research says about stability (published evidence only)",
+        "Tracking your own pattern",
+        "Good days and bad days",
+        "When to seek advice"
+      ],
+      "researchRequirements": [
+        "Published research on stability and change of cognitive abilities and of executive function (to identify and verify)",
+        "Avoid any claim that a profile can be improved or treated"
+      ],
+      "proposedVisuals": [
+        "Good days and bad days comparison",
+        "Profile over time sketch (fictional)"
+      ],
+      "relatedGuides": [
+        "GUIDE-11",
+        "GUIDE-04",
+        "GUIDE-14"
+      ],
+      "resources": [
+        "RES-06"
+      ],
+      "authorInput": [
+        "Medical boundaries wording",
+        "Confirm tone on change and improvement"
+      ]
     },
     {
-     "route": "/understand-your-mind/",
-     "degree": "low"
-    }
-   ],
-   "overlapRecommendation": "FAQ answers are short. The guide takes the long-form intent. Medical signposting stays consistent with the FAQ and Dr Andreina Mendez referral content.",
-   "primaryIntent": "Can I have a spiky profile without a diagnosis?",
-   "secondaryIntents": [
-    "do I need a diagnosis",
-    "self-reflection without diagnosis",
-    "uneven strengths in everyone"
-   ],
-   "outline": [
-    "Yes: everyone has uneven ease",
-    "What a Spiky Profile is not",
-    "Why self-reflection is not diagnosis",
-    "When assessment may help",
-    "How to find appropriate help",
-    "What to do meanwhile"
-   ],
-   "researchRequirements": [
-    "Clinical pathways (NICE NG87, CG142 already referenced)",
-    "Published evidence on cognitive variability in the general population (to identify and verify)"
-   ],
-   "proposedVisuals": [
-    "Diagram: reflection, assessment, diagnosis"
-   ],
-   "relatedGuides": [
-    "GUIDE-02",
-    "GUIDE-01",
-    "GUIDE-05"
-   ],
-   "resources": [
-    "RES-01"
-   ],
-   "authorInput": [
-    "Clinical review by Dr Andreina Mendez",
-    "Approve medical wording"
-   ]
-  },
-  {
-   "id": "GUIDE-15",
-   "title": "Explaining Your Spiky Profile to Others",
-   "route": "/guides/explaining-your-spiky-profile-to-others/",
-   "category": "everyday",
-   "status": "drafting",
-   "existingOverlap": [
+      "id": "GUIDE-13",
+      "title": "How to Read a Spiky Profile Graph",
+      "route": "/guides/how-to-read-a-spiky-profile-graph/",
+      "category": "foundations",
+      "status": "drafting",
+      "existingOverlap": [
+        {
+          "route": "/what-is-a-spiky-profile/",
+          "degree": "medium"
+        }
+      ],
+      "overlapRecommendation": "The explainer shows the graph. The guide teaches reading it, including the radar order effect, the midpoint and common misreadings.",
+      "primaryIntent": "How do I read a spiky profile graph?",
+      "secondaryIntents": [
+        "how to read a radar chart",
+        "spiky profile chart meaning",
+        "what is the midpoint"
+      ],
+      "outline": [
+        "Axes and scale",
+        "Linear and radar views of the same values",
+        "Why radar shape depends on dimension order",
+        "The midpoint is not an average",
+        "Common misreadings",
+        "From graph to conversation"
+      ],
+      "researchRequirements": [
+        "Published guidance on radar chart limitations and ordering effects (to identify and verify)"
+      ],
+      "proposedVisuals": [
+        "Annotated linear graph",
+        "Annotated radar graph",
+        "Same values, two orders"
+      ],
+      "relatedGuides": [
+        "GUIDE-03",
+        "GUIDE-01",
+        "GUIDE-04"
+      ],
+      "resources": [
+        "RES-01",
+        "RES-03"
+      ],
+      "authorInput": [
+        "Approve wording on the midpoint and scale"
+      ]
+    },
     {
-     "route": "/for-coaches/",
-     "degree": "low"
+      "id": "GUIDE-14",
+      "title": "Spiky Profiles Without a Diagnosis",
+      "route": "/guides/spiky-profiles-without-a-diagnosis/",
+      "category": "neurodivergence",
+      "status": "drafting",
+      "existingOverlap": [
+        {
+          "route": "/faq/",
+          "degree": "medium"
+        },
+        {
+          "route": "/understand-your-mind/",
+          "degree": "low"
+        }
+      ],
+      "overlapRecommendation": "FAQ answers are short. The guide takes the long-form intent. Medical signposting stays consistent with the FAQ and Dr Andreina Mendez referral content.",
+      "primaryIntent": "Can I have a spiky profile without a diagnosis?",
+      "secondaryIntents": [
+        "do I need a diagnosis",
+        "self-reflection without diagnosis",
+        "uneven strengths in everyone"
+      ],
+      "outline": [
+        "Yes: everyone has uneven ease",
+        "What a Spiky Profile is not",
+        "Why self-reflection is not diagnosis",
+        "When assessment may help",
+        "How to find appropriate help",
+        "What to do meanwhile"
+      ],
+      "researchRequirements": [
+        "Clinical pathways (NICE NG87, CG142 already referenced)",
+        "Published evidence on cognitive variability in the general population (to identify and verify)"
+      ],
+      "proposedVisuals": [
+        "Diagram: reflection, assessment, diagnosis"
+      ],
+      "relatedGuides": [
+        "GUIDE-02",
+        "GUIDE-01",
+        "GUIDE-05"
+      ],
+      "resources": [
+        "RES-01"
+      ],
+      "authorInput": [
+        "Clinical review by Dr Andreina Mendez",
+        "Approve medical wording"
+      ]
+    },
+    {
+      "id": "GUIDE-15",
+      "title": "Explaining Your Spiky Profile to Others",
+      "route": "/guides/explaining-your-spiky-profile-to-others/",
+      "category": "everyday",
+      "status": "drafting",
+      "existingOverlap": [
+        {
+          "route": "/for-coaches/",
+          "degree": "low"
+        }
+      ],
+      "overlapRecommendation": "No direct overlap. Links to the professional page for facilitators.",
+      "primaryIntent": "How do I explain my strengths and difficulties to others?",
+      "secondaryIntents": [
+        "how to explain neurodivergence to others",
+        "how to work with me",
+        "telling a manager or partner"
+      ],
+      "outline": [
+        "Decide what to share and with whom",
+        "Use the graph as a starting point",
+        "Say what helps, not only what is hard",
+        "Examples of wording",
+        "If the conversation goes badly",
+        "Practical next steps"
+      ],
+      "researchRequirements": [
+        "Published guidance on disclosure at work (to identify and verify)",
+        "Check wording with a clinician or occupational specialist where advice is implied"
+      ],
+      "proposedVisuals": [
+        "Conversation starter layout",
+        "Before and after wording example"
+      ],
+      "relatedGuides": [
+        "GUIDE-10",
+        "GUIDE-12",
+        "GUIDE-14"
+      ],
+      "resources": [
+        "RES-07"
+      ],
+      "authorInput": [
+        "Approve example wording",
+        "Confirm privacy and consent notes"
+      ]
     }
-   ],
-   "overlapRecommendation": "No direct overlap. Links to the professional page for facilitators.",
-   "primaryIntent": "How do I explain my strengths and difficulties to others?",
-   "secondaryIntents": [
-    "how to explain neurodivergence to others",
-    "how to work with me",
-    "telling a manager or partner"
-   ],
-   "outline": [
-    "Decide what to share and with whom",
-    "Use the graph as a starting point",
-    "Say what helps, not only what is hard",
-    "Examples of wording",
-    "If the conversation goes badly",
-    "Practical next steps"
-   ],
-   "researchRequirements": [
-    "Published guidance on disclosure at work (to identify and verify)",
-    "Check wording with a clinician or occupational specialist where advice is implied"
-   ],
-   "proposedVisuals": [
-    "Conversation starter layout",
-    "Before and after wording example"
-   ],
-   "relatedGuides": [
-    "GUIDE-10",
-    "GUIDE-12",
-    "GUIDE-14"
-   ],
-   "resources": [
-    "RES-07"
-   ],
-   "authorInput": [
-    "Approve example wording",
-    "Confirm privacy and consent notes"
-   ]
-  }
- ]
+  ]
 }

@@ -33,3 +33,6 @@ Gemini reviews are unavailable: no reconciliation is claimed. External links not
 
 ## After approval (not yet done)
 Apply release, verify index/follow, self canonicals, XML and image sitemap, removal of figure noindex headers, JSON-LD (Article, Person, Organization, BreadcrumbList, hub CollectionPage and ItemList), links, Open Graph and status codes. Then submission: Search Console sitemap and URL Inspection, Bing Webmaster, IndexNow, Rich Results Test, Schema.org validator, PageSpeed. Submission, discovery and indexing are separate. robots.txt and AI permissions are not changed.
+
+## Closure note (Stage 38)
+Approval label used from Stage 38: "editorially accepted; references checked". It does not mean peer-reviewed or scientifically approved.

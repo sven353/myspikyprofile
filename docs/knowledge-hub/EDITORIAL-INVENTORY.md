@@ -65,19 +65,20 @@ Author input needed:
 - Confirm the neutral positioning
 - Review of the referral wording for formal diagnosis
 
-## GUIDE-03 Spiky Profile Examples
+## GUIDE-03 Spiky Profile Examples: Six Different Profiles
 
-Route /guides/spiky-profile-examples/. Category foundations. Status published for review (Stage 34, accepted values Stage 35, noindex, owner approval pending).
+Route /guides/spiky-profile-examples/. Category foundations. Status published.
 
 Primary intent: What might my Spiky Profile look like? (visual examples)
 
 Outline:
-- How to read an example
-- Three to five fictional profiles with different shapes
-- The same profile as linear and radar
-- What each example does and does not show
-- Make your own
-- Examples in context: the same person in different conditions
+- Reading the graphs
+- Six fictional people with different shapes
+- What the differences do and do not mean
+- A comparison is not a ranking
+- Being good at something does not mean it comes easily
+- When the difficulty is partly in the conditions
+- What you can learn from your own profile
 
 Research requirements:
 - No research needed for the fictional values, but every example must be labelled as invented
@@ -87,7 +88,7 @@ Proposed visuals:
 - Linear and radar pairs for each example
 - Same person, different conditions
 
-Related guides: GUIDE-13, GUIDE-04, GUIDE-11. Resources: RES-03.
+Related guides: GUIDE-04, GUIDE-01, GUIDE-02. Resources: RES-03.
 
 Author input needed:
 - Approve the example personas and values
@@ -95,18 +96,18 @@ Author input needed:
 
 ## GUIDE-04 How to Create Your Own Spiky Profile
 
-Route /guides/how-to-create-your-own-spiky-profile/. Category foundations. Status published for review (Stage 34, accepted values Stage 35, noindex, owner approval pending).
+Route /guides/how-to-create-your-own-spiky-profile/. Category foundations. Status published.
 
 Primary intent: How do I make a spiky profile? (method)
 
 Outline:
-- Choose activities that matter to you
-- Rate perceived ease, not performance
-- Add effort and energy
-- Choose conditions: environment, time, support
-- Draw the line and read it
-- What to do with the result
-- Common mistakes
+- Start with your real life
+- Rate perceived ease, not ability
+- Look beyond the rating: five lenses
+- Worked example
+- Draw the pattern
+- Ask what it might mean
+- Try one small change
 
 Research requirements:
 - Review of reflective practice and self-report limits (sources to identify)
@@ -116,7 +117,7 @@ Proposed visuals:
 - Step-by-step diagram
 - Worked fictional example with the worksheet
 
-Related guides: GUIDE-13, GUIDE-11, GUIDE-03. Resources: RES-02, RES-04.
+Related guides: GUIDE-03, GUIDE-01, GUIDE-02. Resources: RES-02, RES-06, RES-08, RES-09, RES-10, RES-11, RES-07.
 
 Author input needed:
 - Confirm the method steps match the tool's actual flow
@@ -235,33 +236,38 @@ Author input needed:
 - Decide on scope
 - Clinical or educational psychology review
 
-## GUIDE-09 Why Difficult Things Can Feel Easy and Easy Things Feel Impossible
+## GUIDE-09 Why Difficult Things Can Feel Easy, and Simple Tasks Feel Hard
 
-Route /guides/why-difficult-things-feel-easy/. Category everyday. Status drafting.
+Route /guides/why-difficult-things-feel-easy/. Category everyday. Status published.
 
 Primary intent: Why is something easy for me hard for others, and the reverse?
 
 Outline:
-- The puzzle in everyday terms
-- Capability, effort, energy and environment
-- Why the same result can cost different amounts
-- Interest, novelty, urgency and context (published evidence only)
-- What this does not explain
-- Practical next steps
+- It is rarely just an email
+- Starting and staying engaged are different problems
+- The task is only part of the story
+- ADHD is relevant, but not the whole story
+- Look beyond the result
+- Same person, different conditions
+- Find your friction point
+- When to seek further support
 
 Research requirements:
-- Published research on effort, motivation and executive function (to identify and verify)
-- Separate the author's conceptual framework from findings
+- Diamond (2013), Ryan and Deci (2000), Steel (2007), Sirois and Pychyl (2013), Shenhav et al. (2017) and Doyle (2020) checked at abstract level on 2026-12-07
+- Guide 11 owns hidden cost, masking and depletion; Guide 09 owns initiation, complexity and friction
 
 Proposed visuals:
-- Same result, different cost diagram
-- Existing hidden-effort graphic
+- Hidden demands of two tasks
+- Initiation and engagement map
+- Visible outcome and five lenses
+- Taylor in two settings
 
-Related guides: GUIDE-11, GUIDE-05, GUIDE-13. Resources: RES-04.
+Related guides: GUIDE-01, GUIDE-03, GUIDE-04. Resources: RES-02.
 
 Author input needed:
-- Which parts are professional observation
-- Confirm the relationship to the Medium article
+- Approve the final text for indexing
+- Confirm the hypothetical opening, or supply a genuine example you are happy to publish
+- Confirm how the Medium article relates to this guide
 
 ## GUIDE-10 Understanding Your Spiky Profile at Work
 
@@ -432,17 +438,13 @@ Author input needed:
 | ID | Title | Format | Status | File |
 |---|---|---|---|---|
 | RES-01 | Understanding Your Spiky Profile | PDF | planned | none |
-| RES-02 | Create Your Own Spiky Profile | PDF | planned | none |
+| RES-02 | Create Your Own Spiky Profile | PDF | review | spiky-profile-reflection-worksheet-printable.pdf |
 | RES-03 | Spiky Profile Examples | PDF | planned | none |
 | RES-04 | Ease, Effort and Energy | PDF | planned | none |
 | RES-05 | Design Your Environment | PDF | planned | none |
-| RES-06 | Good Days and Bad Days | PDF | planned | none |
-| RES-07 | How to Work With Me | PDF | planned | none |
-
-
-## Stage 35 status
-
-All six pages (hub, essential guide, scientific review, comparison, GUIDE-03, GUIDE-04) are noindex, follow and awaiting owner approval. See docs/STAGE-35-ACCEPTANCE.md. No further articles are to be written until the release is verified.
-
-## Stage 36 status (2026-12-07)
-All six pages are editorially and scientifically accepted subject to owner final approval (docs/STAGE-36-ACCEPTANCE.md). Kirby K2 and K3 verified against author-supplied printouts. M1 applied. Indexing not applied, noindex remains until approval.
+| RES-06 | Good Days and Demanding Days | PDF | review | spiky-profile-good-days-demanding-days-printable.pdf |
+| RES-07 | How to Work With Me | PDF | review | spiky-profile-how-to-work-with-me-printable.pdf |
+| RES-08 | Energy Reflection | PDF | review | spiky-profile-energy-reflection-printable.pdf |
+| RES-09 | My Non-Negotiables | PDF | review | spiky-profile-my-non-negotiables-printable.pdf |
+| RES-10 | Through Your Eyes | PDF | review | spiky-profile-through-your-eyes-printable.pdf |
+| RES-11 | Understanding How Others Operate | PDF | review | spiky-profile-understanding-how-others-operate-printable.pdf |

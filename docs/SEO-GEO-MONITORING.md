@@ -16,3 +16,9 @@ The site has no analytics and no cookies (privacy notice). Nothing here adds tra
 Weekly routine (10 minutes): check coverage and errors, note new queries and impressions, check sitemap fetch date, test five named queries in two AI assistants, log observations with dates. Do not record unavailable metrics as zero.
 
 First meaningful review: 30 days after the release goes live. Before then, indexation is expected to be partial and impression counts are not informative.
+
+## Stage 38 additions
+- Baseline (2026-12-07, before submission): search impressions and indexed pages are not yet recorded; capture the Search Console and Bing Webmaster figures on the day the Stage 38 release goes live, using existing privacy-compliant sources only.
+- Submission is not indexing: record the sitemap submission date, the URL Inspection requests and the IndexNow ping separately from the date a page is first confirmed indexed.
+- Guide 09 and Guide 04 are noindex and outside the sitemap until the owner approves them; request indexing only after that.
+- 30-day review: 30 days after go-live, compare indexed pages, impressions and named-query checks against the baseline.

@@ -3,7 +3,7 @@
 The public website for My Spiky Profile, part of the Neurodisruptors initiative by Dr. Sven Mulfinger.
 A static website with no database, no accounts, no forms, no analytics and no tracking cookies.
 The discovery experience itself runs on neurodisruptors.com; this site links to it from `/discover/`.
-Current stage: 37 (Guide 04 V2: restructured around four dimensions, framework diagram, short answer above the graph, six modular worksheets, context legend fix; still noindex, owner approval pending; see CHANGELOG.md and docs/STAGE-37-GUIDE-04-V2.md). Previous: 36 (editorial approval and indexation readiness; indexing not applied until owner approval; see docs/STAGE-36-ACCEPTANCE.md and docs/SEO-GEO-MONITORING.md). Previous: 35 (verification, usability and acceptance on top of Stage 34; GUIDE-03 and GUIDE-04 published for editorial review, noindex; baseline 63ce6db; see docs/STAGE-35-ACCEPTANCE.md, docs/STAGE-34-EDITORIAL-REPORT.md and CHANGELOG.md). To release indexing for approved pages together, use tools/release-indexing.mjs. Earlier note: stage 9 (research authority, SEO and GEO; baseline 799fcdc). Stage 9 section is at the end. Read the Permanent ecosystem architecture section first, then the Stage 8 section at the end for the latest handover.
+Current stage: 38 (Stage 36 closure and Guide 09). Hub, essential guide, scientific evidence, comparison and examples guides released for indexing (status: editorially accepted; references checked, 2026-12-07). Guide 04 stays noindex (open author items). Guide 09 "Why Do Simple Tasks Feel So Difficult?" is complete and noindex until the owner approves its final text. See CHANGELOG.md and docs/STAGE-38-RELEASE.md.
 
 ## Release packaging (mandatory for every production update)
 

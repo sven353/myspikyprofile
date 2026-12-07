@@ -238,7 +238,7 @@ Link: https://doi.org/10.1146/annurev-neuro-072116-031526
 
 Findings: Abstract: the mechanistic basis of mental effort is still poorly understood; effort is generally seen as aversive and tied to limits on cognitive control.
 
-Claims supported: Effort is a recognised psychological construct distinct from performance. Does not support the ease, effort and energy framework itself.
+Claims supported: Mental effort is generally seen as aversive or costly and tied to limits on cognitive control, and the review asks how effort should be allocated. Abstract only. Does not support the ease, effort and energy framework itself.
 
 Verified: 2026-12-06. Status: verified 2026-12-06 (PubMed abstract and publisher metadata).
 
@@ -255,6 +255,132 @@ Findings: Self-report and behavioural measures of the same construct are often w
 Claims supported: Self-reported experience and measured performance are different kinds of information and are not interchangeable.
 
 Verified: 2026-12-06. Status: verified 2026-12-06 (PubMed Central author manuscript and abstract).
+
+### SHIFFMAN-2008
+
+Shiffman, S., Stone, A. A. and Hufford, M. R. (2008). Ecological momentary assessment. Annual Review of Clinical Psychology, 4, 1 to 32. doi:10.1146/annurev.clinpsy.3.022806.091415.
+
+Authors: Shiffman, S., Stone, A. A. and Hufford, M. R.. Year: 2008. Venue: Annual Review of Clinical Psychology 4.
+
+Link: https://doi.org/10.1146/annurev.clinpsy.3.022806.091415
+
+Findings: Review of the rationale, designs and methodological issues of repeated sampling of current behaviour and experience in natural environments, and comparisons with recall data.
+
+Claims supported: Observing experiences close to when they occur is an established research rationale. Does not validate the worksheet, which is not an EMA protocol.
+
+Verified: 2026-12-07. Status: verified (abstract or official page).
+
+### ZELL-KRIZAN-2014
+
+Zell, E. and Krizan, Z. (2014). Do people have insight into their abilities? A metasynthesis. Perspectives on Psychological Science, 9(2), 111 to 125. doi:10.1177/1745691613518075.
+
+Authors: Zell, E. and Krizan, Z.. Year: 2014. Venue: Perspectives on Psychological Science 9(2).
+
+Link: https://doi.org/10.1177/1745691613518075
+
+Findings: Metasynthesis of 22 meta-analyses: mean correlation between ability self-evaluations and performance about .29; stronger for specific domains and for objective, familiar or low-complexity tasks.
+
+Claims supported: Self-evaluations of ability and objective performance correspond only moderately. Concerns ability self-evaluation, not perceived ease.
+
+Verified: 2026-12-07. Status: verified (abstract or official page).
+
+### KIRBY-2021
+
+Kirby, A. (2021, 11 February). Neurodiversity: let's embrace our spiky profiles. LinkedIn article. Expert commentary and personal account, not research evidence.
+
+Authors: Kirby, A.. Year: 2021. Venue: LinkedIn article, 11 February 2021.
+
+Link: https://www.linkedin.com/pulse/neurodiversity-lets-embrace-our-spiky-profiles-prof-amanda-kirby/
+
+Findings: Expert commentary and personal account. Full text read. It says neurodiversity is about people rather than labels, that spikier profiles combine great strengths with challenges where support can help, and describes the author's own profile, including working very hard to retain facts in medical school while finding patient contact easier.
+
+Claims supported: Expert commentary on individual differences. Not population evidence. Does not establish who first used the term.
+
+Verified: 2026-12-07. Status: verified against the full text (browser printout supplied by the author, 2026-12-07). Expert commentary, not research evidence.
+
+### KIRBY-2025
+
+Kirby, A. (2025, 5 November). Neurodiversity 101: the strengths behind spiky profiles and why mismatches matter. LinkedIn article. Expert commentary, not research evidence.
+
+Authors: Kirby, A.. Year: 2025. Venue: LinkedIn article, 5 November 2025.
+
+Link: https://www.linkedin.com/pulse/neurodiversity-101the-strengths-behind-spiky-profiles-prof-amanda-kfite/
+
+Findings: Full text read. The article describes someone who creates strong stories but may only share them by handwriting that others find hard to read, and who is then recognised once the stories are recorded with speech to text. It argues that dips can be mismatches in how skills may be shown.
+
+Claims supported: Expert commentary on environmental barriers. The paraphrases in GUIDE-03 and GUIDE-04 match the text. Guide 09 also uses: a dip may be about not being able to present a skill in the way that works for the person.
+
+Verified: 2026-12-07. Status: verified against the full text (browser printout supplied by the author, 2026-12-07). Expert commentary, not research evidence.
+
+### KIRBY-2026
+
+Kirby, A. (2026, 13 May). Neurodiversity 101: what is your spiky profile? LinkedIn article. Expert commentary, not research evidence.
+
+Authors: Kirby, A.. Year: 2026. Venue: LinkedIn article, 13 May 2026.
+
+Link: https://www.linkedin.com/pulse/neurodiversity-101-what-your-spiky-profile-kirby-mbbs-mrcgp-phd-fcgi-ihbhe/
+
+Findings: Full text read. The article contrasts profiles of different people and argues that jobs designed around rigid criteria and narrow definitions of competence can exclude capable people; two people in the same role may succeed under different conditions.
+
+Claims supported: Expert commentary. Two people in the same role can succeed in different ways: one with structure, clear instructions and deep focus, the other with interaction, variation and rapid problem-solving. The Stage 36 proposed sentence that a shared role does not require an identical cognitive profile is an inference and is not used; the article does say there is no ideal profile, only profiles that fit or do not fit the environment.
+
+Verified: 2026-12-07. Status: verified against the full text (browser printout supplied by the author, 2026-12-07). Expert commentary, not research evidence.
+
+### DIAMOND-2013
+
+Diamond, A. (2013). Executive functions. Annual Review of Psychology, 64, 135 to 168.
+
+Authors: Diamond, A.. Year: 2013. Venue: Annual Review of Psychology 64.
+
+Link: https://doi.org/10.1146/annurev-psych-113011-143750
+
+Findings: Review. Core executive functions are inhibition (response inhibition and interference control), working memory and cognitive flexibility.
+
+Claims supported: Names the processes in the guide's one-sentence definition. Does not show that any task feels hard because of them.
+
+Verified: 2026-12-07. Status: verified 2026-12-07 (abstract and publisher page; author manuscript in PMC).
+
+### RYAN-DECI-2000
+
+Ryan, R. M. and Deci, E. L. (2000). Self-determination theory and the facilitation of intrinsic motivation, social development, and well-being. American Psychologist, 55(1), 68 to 78.
+
+Authors: Ryan, R. M. and Deci, E. L.. Year: 2000. Venue: American Psychologist 55(1).
+
+Link: https://doi.org/10.1037/0003-066X.55.1.68
+
+Findings: Overview of self-determination theory: social-contextual conditions can enhance or undermine intrinsic motivation, self-regulation and well-being.
+
+Claims supported: Motivation research distinguishes kinds of motivation and the conditions around them. Used only for that general point.
+
+Verified: 2026-12-07. Status: verified 2026-12-07 (abstract (PubMed)).
+
+### STEEL-2007
+
+Steel, P. (2007). The nature of procrastination: a meta-analytic and theoretical review of quintessential self-regulatory failure. Psychological Bulletin, 133(1), 65 to 94.
+
+Authors: Steel, P.. Year: 2007. Venue: Psychological Bulletin 133(1).
+
+Link: https://doi.org/10.1037/0033-2909.133.1.65
+
+Findings: Meta-analysis based on 691 correlations. Abstract: strong and consistent predictors of procrastination include task aversiveness, task delay, self-efficacy and impulsiveness.
+
+Claims supported: Procrastination research examines task characteristics and self-regulation. Used only for that general point.
+
+Verified: 2026-12-07. Status: verified 2026-12-07 (abstract (University of Calgary repository)).
+
+### SIROIS-PYCHYL-2013
+
+Sirois, F. and Pychyl, T. (2013). Procrastination and the priority of short-term mood regulation: consequences for future self. Social and Personality Psychology Compass, 7(2), 115 to 127.
+
+Authors: Sirois, F. and Pychyl, T.. Year: 2013. Venue: Social and Personality Psychology Compass 7(2).
+
+Link: https://doi.org/10.1111/spc3.12011
+
+Findings: Argues that procrastination has much to do with short-term mood repair and emotion regulation.
+
+Claims supported: Putting a task aside can bring immediate relief. Used only for that general point.
+
+Verified: 2026-12-07. Status: verified 2026-12-07 (abstract and accepted manuscript record (White Rose)).
 
 ## Not verified, not to be cited
 
@@ -283,14 +409,6 @@ Verified: 2026-12-06. Status: verified 2026-12-06 (PubMed Central author manuscr
 - GOVUK-RA: unverified: bibliographic details lost in a session reset; do not cite until recovered and checked. Key only.
 - BPS-TESTING: unverified: bibliographic details lost in a session reset; do not cite until recovered and checked. Key only.
 - CIPD-2024: unverified: bibliographic details lost in a session reset; do not cite until recovered and checked. Key only.
-
-## Stage 35 status notes (2026-12-07)
-
-- KIRBY-2025 and KIRBY-2026: still "not independently verified". Search does not index either article and Claude does not operate LinkedIn, so the paraphrases in GUIDE-03 and GUIDE-04 could not be checked against the originals. The author asked for them to be retained with accurate attribution. They stay, attributed as expert commentary, until the author pastes the relevant passages or confirms them.
-- KIRBY-2021: partly verified. A university blog quotes the same sentence about neurodiversity and spiky profiles (Loughborough EDI blog, indexed by search), which supports the two sentences used in the essential guide and the scientific review.
-- The medical-school anecdote is not used. It stays out unless it is verified and useful.
-- Author decision of 2026-12-07: the six illustrative activities need not match the online tool word for word. The guides state that the paper exercise is flexible and that results are not interchangeable.
-
-## Stage 36 status notes (2026-12-07)
-- KIRBY-2021, KIRBY-2025 and KIRBY-2026: verified against the full text (browser printouts supplied by the author). Expert commentary, not research evidence. This supersedes the Stage 35 notes above.
-- Do-IT Neurodiversity Profiler +: £99 per licence on the provider page, VAT not stated.
+- KIRBY-2008: not verified, not cited. Kirby et al. (2008), DOI 10.1002/dys.367, suggested in the Stage 33 editorial master as a candidate on diagnostic labels and support.. A search for the DOI returned a different Dyslexia paper (Leavett, Nash and Snowling, DOI 10.1002/dys.1481). Authors, title and claim fit could not be confirmed. Do not cite until checked.
+- KIRBY-JUDGE-2018: not verified, not cited. Kirby and Judge (2018), DOI 10.1007/s40474-018-0127-4, suggested in the Stage 33 editorial master as a candidate on co-occurrence and support.. A search for the DOI did not return the paper. Other 2018 Current Developmental Disorders Reports papers on co-occurrence exist under different DOIs. Do not cite until checked.
+- CARROLL-DELPHI-AUTHOR-NOTE: note. Carroll et al. (2025) lists P. Kirby among the authors.. This is Philip Kirby, not Professor Amanda Kirby. Do not attribute the paper to her.

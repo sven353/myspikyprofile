@@ -1038,3 +1038,32 @@ body.ed .faq-topic { text-decoration: none; }
 .g-frame-loop { margin: var(--s3) 0 0; padding: var(--s3) var(--s4); background: #222625; color: #fff; border-radius: 8px; font-weight: 600; text-align: center; }
 .g-frame figcaption { margin-top: var(--s3); font-size: .9375rem; color: #4a4c48; }
 @media (max-width: 40rem) { .g-frame-l { grid-template-columns: 1fr; } }
+
+/* Stage 38: Guide 09 conceptual diagrams (HTML and CSS, no script). Illustrative only. */
+.g-dg { margin: var(--s6) 0; padding: 0; }
+.g-dg figcaption { margin-top: var(--s3); font-size: .9375rem; color: #4a4c48; }
+.g-ice-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3); }
+.g-ice-col { background: var(--paper-2); border: 1px solid #d9d5ca; border-radius: 8px; overflow: hidden; }
+.g-ice-t { margin: 0; padding: var(--s3) var(--s4) 0; font-weight: 700; color: #222625; }
+.g-ice-top { margin: 0; padding: var(--s2) var(--s4) var(--s3); border-bottom: 2px dashed var(--orange-text); color: #222625; }
+.g-ice-top span { font-size: var(--fs-xs); letter-spacing: .12em; text-transform: uppercase; font-weight: 700; color: var(--orange-strong); margin-right: .4rem; }
+.g-ice-under { list-style: none; margin: 0; padding: var(--s3) var(--s4); background: #e8e4da; min-height: 11rem; }
+.g-ice-under li { margin: 0 0 .4rem; padding-left: 1rem; position: relative; color: #222625; }
+.g-ice-under li::before { content: ""; position: absolute; left: 0; top: .6em; width: .45rem; height: .45rem; background: var(--orange-text); border-radius: 50%; }
+.g-map-wrap { max-width: 40rem; }
+.g-map-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s2); }
+.g-map-c { background: var(--paper-2); border: 1px solid #d9d5ca; border-radius: 8px; padding: var(--s3); min-height: 7.5rem; }
+.g-map-c strong { display: block; color: #222625; }
+.g-map-c span { display: block; margin-top: .3rem; font-size: .9375rem; color: #4a4c48; }
+.g-map-y { margin: 0 0 var(--s2); font-size: var(--fs-xs); letter-spacing: .1em; text-transform: uppercase; font-weight: 700; color: var(--orange-strong); }
+.g-map-y-bot { margin: var(--s2) 0 0; }
+.g-map-x { display: flex; justify-content: space-between; gap: var(--s3); margin: var(--s2) 0 0; font-size: var(--fs-xs); letter-spacing: .1em; text-transform: uppercase; font-weight: 700; color: #4a4c48; }
+.g-lens-top { background: #222625; color: #fff; border-radius: 8px; padding: var(--s4); text-align: center; }
+.g-lens-top p { margin: 0; }
+.g-lens-k { font-size: var(--fs-xs); letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: #f2b79c; }
+.g-lens-r { font-size: 1.15rem; font-weight: 700; margin-top: .2rem !important; }
+.g-lens-l { list-style: none; margin: var(--s3) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s2); }
+.g-lens-l li { background: var(--paper-2); border: 1px solid #d9d5ca; border-top: 4px solid var(--orange-text); border-radius: 8px; padding: var(--s3); }
+.g-lens-l strong { display: block; color: #222625; }
+.g-lens-l span { display: block; margin-top: .25rem; font-size: .9375rem; color: #4a4c48; }
+@media (max-width: 40rem) { .g-ice-grid { grid-template-columns: 1fr; } .g-ice-under { min-height: 0; } .g-lens-l { grid-template-columns: repeat(2, minmax(0, 1fr)); } .g-map-c { min-height: 0; padding: var(--s2) var(--s3); } .g-map-c strong { font-size: .9375rem; } .g-map-c span { font-size: .875rem; } }

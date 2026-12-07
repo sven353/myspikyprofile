@@ -115,7 +115,7 @@
   "url": "https://doi.org/10.1146/annurev-neuro-072116-031526",
   "linkText": "doi.org/10.1146/annurev-neuro-072116-031526",
   "checked": "2026-12-06",
-  "used": "Review: mental effort is a familiar experience whose mechanisms are still debated; effort is generally described as aversive and linked to limits on cognitive control (abstract level only)"
+  "used": "Review: mental effort is a familiar experience whose mechanisms are still debated; effort is generally described as aversive and linked to limits on cognitive control (abstract level only). Guide 09: mental effort is generally seen as aversive or costly and tied to limits on cognitive control, with questions about how effort is allocated (abstract only)"
  },
  "DANG-2020": {
   "cite": "Dang, J., King, K. M. and Inzlicht, M. (2020). Why are self-report and behavioral measures weakly correlated? Trends in Cognitive Sciences, 24(4), 267 to 269.",
@@ -143,7 +143,7 @@
   "url": "https://www.linkedin.com/pulse/neurodiversity-101the-strengths-behind-spiky-profiles-prof-amanda-kfite/",
   "linkText": "linkedin.com/pulse (Kirby, 2025)",
   "checked": "2026-12-07",
-  "used": "Guides 03 and 04: environmental mismatch example. Title, date, URL and the storyteller and speech-to-text passage checked against the full text (author-supplied printout, 2026-12-07)"
+  "used": "Guides 03 and 04: environmental mismatch example. Title, date, URL and the storyteller and speech-to-text passage checked against the full text (author-supplied printout, 2026-12-07). Guide 09: a dip may be about being unable to present a skill in the way that works, not an internal challenge"
  },
  "KIRBY-2026": {
   "cite": "Kirby, A. (2026, 13 May). Neurodiversity 101: what is your spiky profile? LinkedIn article. Expert commentary, not research evidence.",
@@ -158,5 +158,33 @@
   "linkText": "linkedin.com/pulse (Kirby, 2021)",
   "checked": "2026-12-07",
   "used": "Essential guide and scientific review: contextual note. Checked against the full text (author-supplied printout, 2026-12-07)"
+ },
+ "DIAMOND-2013": {
+  "cite": "Diamond, A. (2013). Executive functions. Annual Review of Psychology, 64, 135 to 168.",
+  "url": "https://doi.org/10.1146/annurev-psych-113011-143750",
+  "linkText": "doi.org/10.1146/annurev-psych-113011-143750",
+  "checked": "2026-12-07",
+  "used": "Guide 09: executive functions include working memory, inhibitory control and cognitive flexibility (abstract and publisher page)"
+ },
+ "RYAN-DECI-2000": {
+  "cite": "Ryan, R. M. and Deci, E. L. (2000). Self-determination theory and the facilitation of intrinsic motivation, social development, and well-being. American Psychologist, 55(1), 68 to 78.",
+  "url": "https://doi.org/10.1037/0003-066X.55.1.68",
+  "linkText": "doi.org/10.1037/0003-066X.55.1.68",
+  "checked": "2026-12-07",
+  "used": "Guide 09: motivation research distinguishes kinds of motivation and the conditions that support or undermine them (PubMed abstract only)"
+ },
+ "STEEL-2007": {
+  "cite": "Steel, P. (2007). The nature of procrastination: a meta-analytic and theoretical review of quintessential self-regulatory failure. Psychological Bulletin, 133(1), 65 to 94.",
+  "url": "https://doi.org/10.1037/0033-2909.133.1.65",
+  "linkText": "doi.org/10.1037/0033-2909.133.1.65",
+  "checked": "2026-12-07",
+  "used": "Guide 09: procrastination research links delay to task aversiveness, task delay, self-efficacy and impulsiveness (abstract via the University of Calgary repository)"
+ },
+ "SIROIS-PYCHYL-2013": {
+  "cite": "Sirois, F. and Pychyl, T. (2013). Procrastination and the priority of short-term mood regulation: consequences for future self. Social and Personality Psychology Compass, 7(2), 115 to 127.",
+  "url": "https://doi.org/10.1111/spc3.12011",
+  "linkText": "doi.org/10.1111/spc3.12011",
+  "checked": "2026-12-07",
+  "used": "Guide 09: procrastination is linked to short-term mood repair and emotion regulation (abstract and accepted manuscript record)"
  }
 }
