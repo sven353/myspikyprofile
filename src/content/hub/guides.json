@@ -282,7 +282,12 @@
    ],
    "resources": [
     "RES-02",
-    "RES-04"
+    "RES-06",
+    "RES-08",
+    "RES-09",
+    "RES-10",
+    "RES-11",
+    "RES-07"
    ],
    "authorInput": [
     "Confirm the method steps match the tool's actual flow",
@@ -297,7 +302,8 @@
     "owner": false,
     "blockers": [
      "Owner final approval pending: docs/STAGE-36-ACCEPTANCE.md",
-     "Worksheets need the owner's visual check in a desktop PDF reader",
+     "Worksheets (main and six modules) need the owner's visual check in a desktop PDF reader",
+     "Four-dimension terminology not checked against the book, which was not supplied: author to confirm wording and attribution",
      "Kirby 2025 paraphrase (K2) checked against the author-supplied printout in Stage 36"
     ]
    }

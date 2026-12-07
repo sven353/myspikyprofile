@@ -721,7 +721,7 @@ for (const [dir, f] of pageFiles) {
   CURRENT = meta;
   const uid0 = meta.path === "/faq/" ? G.uidSwap(5000) : null;
   let body = expand(raw.slice(m[0].length)); if (meta.chapters) body = chapters(body);
-  if (dir === "guides" && meta.template === "guide") { const hm = body.match(/<!--hero-->([\s\S]*?)<!--\/hero-->/); if (hm) { meta.heroFigure = hm[1]; body = body.replace(hm[0], ""); } }
+  if (dir === "guides" && meta.template === "guide") { const hm = body.match(/<!--hero-->([\s\S]*?)<!--\/hero-->/); if (hm) { meta.heroFigure = hm[1]; body = body.replace(hm[0], ""); } } if (dir === "guides" && meta.template === "guide") { const sm = body.match(/<!--short-->([\s\S]*?)<!--\/short-->/); if (sm) { meta.shortAnswer = sm[1]; body = body.replace(sm[0], ""); } }
   if (dir === "guides" && meta.template === "guide") body = HUB.shell(meta, body, meta.refs ? refs(meta.refs) : "<p class=\"small\">No references for this preview.</p>");
   if (dir === "guides" && meta.path === "/guides/") body = HUB.landing(body);
   if (dir === "guides" && PREVIEW) body = `<p class="hub-preview-bar" role="note">Preview build. Not published and not indexed.</p>\n` + body;

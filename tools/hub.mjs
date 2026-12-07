@@ -159,9 +159,11 @@ ${groups.map(([c, l]) => `<div class="hub-all-g" id="${c === "neurodivergence" ?
     if (r.file && !fileOk) warn(`resource ${r.id}: file ${r.file} does not exist`);
     const rel = (r.relatedGuides || []).map((id) => byId[id]).filter(Boolean);
     return `<li class="hub-res"><div class="hub-res-page" aria-hidden="true"><span class="hub-res-bar"></span><span class="hub-res-t">${esc(r.title)}</span><span class="hub-res-l"></span><span class="hub-res-l"></span><span class="hub-res-l s"></span><span class="hub-res-box"><i></i><i></i><i></i></span></div>
-<h3 class="hub-res-h">${esc(r.title)}</h3><p class="hub-res-d">${esc(r.description)}</p><p class="hub-res-m">${r.format}, about ${r.pages} pages. ${fileOk ? `<a href="/downloads/${r.file}" download>Download</a>` : "<span class=\"hub-chip hub-chip--soon\">In preparation</span>"}</p>${r.availableNow ? `<p class="hub-res-m">${esc(r.availableNow.label)}: <a href="${r.availableNow.route}">open it</a>.</p>` : ""}</li>`;
+<h3 class="hub-res-h">${esc(r.title)}</h3><p class="hub-res-d">${esc(r.description)}</p><p class="hub-res-m">${r.format}, about ${r.pages} pages. ${fileOk ? `<a href="/downloads/${r.file}" download>Download</a>${r.fillable && fs.existsSync(`${SRC}/downloads/${r.fillable}`) ? ` <a href="/downloads/${r.fillable}" download>Fillable version</a>` : ""}` : "<span class=\"hub-chip hub-chip--soon\">In preparation</span>"}</p>${r.availableNow ? `<p class="hub-res-m">${esc(r.availableNow.label)}: <a href="${r.availableNow.route}">open it</a>.</p>` : ""}</li>`;
   };
-  const resources = () => `<ul class="hub-shelf">${RES.map(resourceCard).join("")}</ul>`;
+  const hasFile = (r) => r.file && fs.existsSync(`${SRC}/downloads/${r.file}`);
+  // Stage 37: the public hub lists only resources that have a real file. Previews keep the planned ones.
+  const resources = () => `<ul class="hub-shelf">${RES.filter((r) => preview || hasFile(r)).map(resourceCard).join("")}</ul>`;
 
   // ---------- article shell ----------
   const slugify = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -182,7 +184,7 @@ ${groups.map(([c, l]) => `<div class="hub-all-g" id="${c === "neurodivergence" ?
     const choice = eds.length > 1 ? `<nav class="g-ed" aria-labelledby="g-ed-h"><p class="g-ed-h" id="g-ed-h">Two ways to understand Spiky Profiles</p><ul class="g-ed-l">${eds.map((e) => { const cur = e.key === me.key; return `<li${cur ? ' class="is-current"' : ""}>${published(e) ? `<a href="${e.route}"${cur ? ' aria-current="page"' : ""}>${esc(e.label)}${cur ? '<span class="g-ed-now"> (you are here)</span>' : ""}</a>` : `<span>${esc(e.label)} <span class="hub-soon">Coming soon</span></span>`}</li>`; }).join("")}</ul><p class="g-ed-d">The essential guide explains the idea in everyday language. The scientific evidence review examines the research and the limits of assessment. Each complements the other.</p></nav>` : "";
     return `<article class="g-article" aria-labelledby="g-h">
 <header class="g-head"><div class="wrap g-head-in"><p class="ed-label">${cat.label}</p><h1 id="g-h">${esc(meta.headline || meta.title)}</h1><p class="g-sub">${esc(meta.subtitle || "")}</p>
-<p class="g-by"><span>By <a href="/about/">Dr. Sven Mulfinger</a></span><span>${pub}</span><span>${rev}</span><span>${mins} min read</span></p>${choice}${meta.heroFigure ? `<div class="g-hero">${meta.heroFigure}</div>` : ""}</div></header>
+<p class="g-by"><span>By <a href="/about/">Dr. Sven Mulfinger</a></span><span>${pub}</span><span>${rev}</span><span>${mins} min read</span></p>${choice}${meta.shortAnswer ? `<div class="g-short">${meta.shortAnswer}</div>` : ""}${meta.heroFigure ? `<div class="g-hero">${meta.heroFigure}</div>` : ""}</div></header>
 <div class="wrap g-layout"><nav class="g-toc" aria-labelledby="g-toc-h"><details class="g-toc-d" open><summary id="g-toc-h" class="g-toc-h">In this guide</summary><ol>${toc.map(([id, t]) => `<li><a href="#${id}">${t}</a></li>`).join("")}<li><a href="#references">${esc(meta.refsHeading || "References")}</a></li></ol></details></nav>
 <div class="g-body prose">${body}</div></div>
 <div class="wrap g-after">

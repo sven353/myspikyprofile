@@ -1,5 +1,14 @@
 # Changelog
 
+## Stage 37 (Guide 04 V2)
+- Guide 04 restructured as understand yourself, protect your energy, see other perspectives, adapt and consolidate (sections 1 to 7), keeping the same URL, metadata, noindex state and approval controls.
+- Short answer and worksheet buttons now sit above the graph and contents. New HTML and CSS framework diagram (four dimensions, labelled as the author's own framework, not a validated assessment).
+- Duplicate linear graph removed from the body (Figure 1 serves the linear view; its downloads remain). Figures renumbered 1 to 3. Context comparison legend collision fixed in the figure code, so exported SVG and PNG files change too.
+- Six new A4 worksheets, each printable and fillable: good days and demanding days, energy reflection, my non-negotiables, Through Your Eyes, understanding how others operate, how to work with me. Built by tools/make-modules.py.
+- Resource library: RES-02 now carries its existing worksheet files (fixes the contradictory In preparation label); RES-06 and RES-07 reused; RES-08 to RES-11 added. The public hub lists only resources that have a file.
+- Tests: Stage 37 test added; resource count test updated.
+- Outstanding: owner approval for indexing; visual check of PDFs in a desktop reader; confirm four-dimension wording against the book; source gaps in docs/STAGE-37-GUIDE-04-V2.md.
+
 ## Stage 36 (editorial approval and indexation readiness)
 - Scientific review: correction M1 applied (narrative review statement; accurate verification statement; updated 2026-12-07).
 - Kirby 2021, 2025 and 2026 checked against author-supplied printouts; examples guide adds a labelled personal account.

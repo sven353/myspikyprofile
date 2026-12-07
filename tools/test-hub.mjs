@@ -13,9 +13,9 @@ t("inventory has 15 guides with unique ids and routes", () => {
   assert.equal(new Set(inv.guides.map((g) => g.route)).size, 15);
   for (const g of inv.guides) { assert.ok(inv.statuses.includes(g.status), g.id + " status"); assert.ok(g.primaryIntent && g.outline?.length, g.id + " fields"); }
 });
-t("resource library has 7 resources and no file is claimed before it exists", () => {
-  assert.equal((res.resources || res).length, 7);
-  for (const r of res.resources || res) assert.ok(r.file === null || fs.existsSync(ROOT + "/src" + r.file), r.id);
+t("resource library has 11 resources and no file is claimed before it exists", () => {
+  assert.equal((res.resources || res).length, 11);
+  for (const r of res.resources || res) assert.ok(r.file === null || fs.existsSync(ROOT + "/src/downloads/" + r.file), r.id);
 });
 build({ GUIDES_PREVIEW: "" });
 t("production: hub public, noindex, two live editions, outside the sitemap", () => {
@@ -69,7 +69,7 @@ t("preview: landing page has the required components", () => {
   const h = rd(ROOT + "/public-preview/guides/index.html");
   assert.equal((h.match(/<h1/g) || []).length, 1);
   for (const s of ["data-hub-tabs", "hub-shelf", "wv-home", "Foundations", "Neurodivergence"]) assert.ok(h.includes(s), s);
-  assert.ok(!/download[^>]*\.pdf/i.test(h), "no PDF download link before a PDF exists");
+  for (const m of h.matchAll(/href="(\/downloads\/[^"]+\.pdf)"/g)) assert.ok(fs.existsSync(ROOT + "/src" + m[1]), "PDF link points to an existing file: " + m[1]);
   assert.ok(!/—/.test(h), "no em dash");
 });
 t("preview: drafts exist only in the local preview, planned guides have no page", () => {
@@ -305,10 +305,27 @@ build({ GUIDES_PREVIEW: "" });
   });
   t("Stage 35: worksheet button near the top of Guide 04, radar ring numbers clear of the axis, fillable limit stated, indexing script is a dry run by default", () => {
     const g4 = rd(P + "guides/how-to-create-your-own-spiky-profile/index.html"), pos = g4.indexOf("Download the free worksheet (PDF)");
-    assert.ok(pos > 0 && pos < g4.indexOf(">Download the free worksheet</h2>"), "button before the worksheet section"); assert.ok(g4.includes("the connecting line is not drawn for you"));
+    assert.ok(pos > 0 && pos < g4.indexOf(">Worksheets and downloads</h2>"), "button before the worksheet section"); assert.ok(g4.includes("the connecting line is not drawn for you"));
     const rad = fs.readFileSync(P + "downloads/create-spiky-profile-radar-view.svg", "utf8"); assert.ok(/paint-order="stroke"[^>]*aria-hidden="true">7</.test(rad), "ring numbers drawn clear of axes");
     const out = execFileSync("node", ["tools/release-indexing.mjs", "--pages", "hub,examples"], { encoding: "utf8" }); assert.ok(/Dry run, nothing written/.test(out));
     assert.equal(JSON.parse(fs.readFileSync("src/content/hub/guides.json", "utf8")).guides.find((x) => x.id === "GUIDE-03").indexing, "noindex");
+  });
+  t("Stage 37: Guide 04 V2 structure, diagram, legend, worksheet modules and unchanged indexing", () => {
+    const g4 = rd(P + "guides/how-to-create-your-own-spiky-profile/index.html"), text = g4.replace(/<[^>]+>/g, " ");
+    const iShort = g4.indexOf("Short answer"), iHero = g4.indexOf('class="g-hero"'), iToc = g4.indexOf('class="g-toc"'), iFrame = g4.indexOf('class="g-frame"'), iS1 = g4.indexOf('<h2 id="1-self-awareness');
+    assert.ok(iShort > 0 && iShort < iHero && iShort < iToc, "short answer before graph and contents"); assert.ok(iFrame > iShort && iFrame < iS1, "framework diagram after short answer, before the dimensions");
+    for (const h of ["2. Self-regulation", "3. Other-awareness", "4. Other-regulation", "5. Bring it together", "6. When it helps to work with someone else", "7. Frequently asked questions and next steps", "2.2 Build your non-negotiables", "3.1 Through Your Eyes"]) assert.ok(g4.includes(h), h);
+    for (const q of ["Can others rate my profile?", "Do non-negotiables have to be rigid?", "Can I do this without a coach?"]) assert.ok(g4.includes(q), q);
+    assert.ok(/not a validated assessment/.test(g4) && /not four validated scales/.test(text), "framework labelled as the author's own"); assert.equal((g4.match(/id="fig-create-linear-view"/g) || []).length, 0, "linear graph is not shown twice");
+    const ctx = GF.hbarSvg("g4-contexts"), ys = [...ctx.matchAll(/<line x1="16" x2="46" y1="([\d.]+)"|<line x1="16" x2="46" y1="[\d.]+"[^>]*>/g)];
+    const dash = ctx.match(/<line x1="16" x2="46" y1="([\d.]+)" y2="[\d.]+" stroke="[^"]+" stroke-width="3" stroke-dasharray/); const solid = ctx.match(/<line x1="16" x2="46" y1="([\d.]+)" y2="[\d.]+" stroke="[^"]+" stroke-width="3.5"/);
+    assert.ok(dash && solid && Number(dash[1]) - Number(solid[1]) >= 20, "context legend entries are stacked, not side by side");
+    for (const m of g4.matchAll(/href="(\/downloads\/[^"]+\.pdf)"/g)) assert.ok(fs.existsSync(P.slice(0, -1) + m[1]), "download exists: " + m[1]);
+    for (const [slug, pages] of [["good-days-demanding-days", 2], ["energy-reflection", 2], ["my-non-negotiables", 2], ["through-your-eyes", 2], ["understanding-how-others-operate", 2], ["how-to-work-with-me", 1]])
+      for (const k of ["printable", "fillable"]) { const b = fs.readFileSync(`${P}downloads/spiky-profile-${slug}-${k}.pdf`).toString("latin1"); assert.equal((b.match(/\/Type\s*\/Page[^s]/g) || []).length, pages, slug + k); assert.ok(b.includes("/Lang")); if (k === "fillable") assert.ok(/\/FT\s*\/Tx/.test(b), slug + " fields"); else assert.ok(!/\/FT\s*\/Tx/.test(b)); }
+    assert.ok(/Do not calculate decimal ratings, totals or averages/.test(text) && /Not rated/.test(text)); assert.ok(!/In preparation/.test(rd(P + "guides/index.html")), "no placeholder resources on the public hub");
+    assert.ok(g4.includes('content="noindex, follow"'), "indexing unchanged"); assert.ok(!/\u2014/.test(g4));
+    assert.equal(inv.guides.find((x) => x.id === "GUIDE-04").indexing, "noindex");
   });
 }
 console.log(n + " hub tests passed");

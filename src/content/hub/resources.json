@@ -23,15 +23,13 @@
    "description": "A step-by-step worksheet for mapping your own activities.",
    "format": "PDF",
    "pages": 4,
-   "status": "planned",
-   "file": null,
+   "status": "review",
+   "file": "spiky-profile-reflection-worksheet-printable.pdf",
    "relatedGuides": [
     "GUIDE-04"
    ],
-   "availableNow": {
-    "label": "The printable worksheet is available now",
-    "route": "/spiky-profile-template/"
-   }
+   "availableNow": null,
+   "fillable": "spiky-profile-reflection-worksheet-fillable.pdf"
   },
   {
    "id": "RES-03",
@@ -79,31 +77,95 @@
   },
   {
    "id": "RES-06",
-   "title": "Good Days and Bad Days",
-   "slug": "good-days-and-bad-days",
-   "description": "A simple log for noticing what helps and what does not.",
+   "title": "Good Days and Demanding Days",
+   "slug": "good-days-and-demanding-days",
+   "description": "Compare the same activities in two contexts and note early warning signs.",
    "format": "PDF",
-   "pages": 3,
-   "status": "planned",
-   "file": null,
+   "pages": 2,
+   "status": "review",
+   "file": "spiky-profile-good-days-demanding-days-printable.pdf",
    "relatedGuides": [
     "GUIDE-12",
-    "GUIDE-11"
+    "GUIDE-11",
+    "GUIDE-04"
    ],
-   "availableNow": null
+   "availableNow": null,
+   "fillable": "spiky-profile-good-days-demanding-days-fillable.pdf"
   },
   {
    "id": "RES-07",
    "title": "How to Work With Me",
    "slug": "how-to-work-with-me",
-   "description": "A conversation starter for sharing what helps with a colleague or manager.",
+   "description": "A one-page private or shareable summary of strengths, friction, energy, boundaries, communication and your own adaptations.",
    "format": "PDF",
-   "pages": 2,
-   "status": "planned",
-   "file": null,
+   "pages": 1,
+   "status": "review",
+   "file": "spiky-profile-how-to-work-with-me-printable.pdf",
    "relatedGuides": [
     "GUIDE-15",
-    "GUIDE-10"
+    "GUIDE-10",
+    "GUIDE-04"
+   ],
+   "availableNow": null,
+   "fillable": "spiky-profile-how-to-work-with-me-fillable.pdf"
+  },
+  {
+   "id": "RES-08",
+   "title": "Energy Reflection",
+   "slug": "energy-reflection",
+   "description": "Four separate prompts: what helps you start, stay engaged, what drains you and what helps you recover.",
+   "format": "PDF",
+   "pages": 2,
+   "status": "review",
+   "file": "spiky-profile-energy-reflection-printable.pdf",
+   "fillable": "spiky-profile-energy-reflection-fillable.pdf",
+   "relatedGuides": [
+    "GUIDE-04"
+   ],
+   "availableNow": null
+  },
+  {
+   "id": "RES-09",
+   "title": "My Non-Negotiables",
+   "slug": "my-non-negotiables",
+   "description": "Turn recurring energy patterns into three realistic commitments with a fallback and a review date.",
+   "format": "PDF",
+   "pages": 2,
+   "status": "review",
+   "file": "spiky-profile-my-non-negotiables-printable.pdf",
+   "fillable": "spiky-profile-my-non-negotiables-fillable.pdf",
+   "relatedGuides": [
+    "GUIDE-04"
+   ],
+   "availableNow": null
+  },
+  {
+   "id": "RES-10",
+   "title": "Through Your Eyes",
+   "slug": "through-your-eyes",
+   "description": "Ten questions for a few trusted people, with a voluntary sharing note. Not a validated 360 instrument.",
+   "format": "PDF",
+   "pages": 2,
+   "status": "review",
+   "file": "spiky-profile-through-your-eyes-printable.pdf",
+   "fillable": "spiky-profile-through-your-eyes-fillable.pdf",
+   "relatedGuides": [
+    "GUIDE-04"
+   ],
+   "availableNow": null
+  },
+  {
+   "id": "RES-11",
+   "title": "Understanding How Others Operate",
+   "slug": "understanding-how-others-operate",
+   "description": "Situation, their stated preference, your response, an agreed experiment and a review.",
+   "format": "PDF",
+   "pages": 2,
+   "status": "review",
+   "file": "spiky-profile-understanding-how-others-operate-printable.pdf",
+   "fillable": "spiky-profile-understanding-how-others-operate-fillable.pdf",
+   "relatedGuides": [
+    "GUIDE-04"
    ],
    "availableNow": null
   }
