@@ -346,3 +346,11 @@ t("Stage 38: Guide 09 is complete, noindex until owner approval, and carries the
   const g = inv.guides.find((x) => x.id === "GUIDE-09"); assert.equal(g.status, "published"); assert.equal(g.indexing, "noindex"); assert.equal(g.approval.owner, false);
   assert.ok(!rd(P + "sitemap.xml").includes("why-difficult-things-feel-easy"), "not in sitemap");
 });
+t("Stage 38: About in the main navigation, About links to the three sites, professional development section on for-coaches", () => {
+  const home = rd(ROOT + "/public/index.html"), nav = home.match(/<nav class="site-nav"[\s\S]*?<\/nav>/)[0];
+  assert.ok(/<li><a href="\/for-coaches\/">For professionals<\/a><\/li>\s*<li><a href="\/about\/">About<\/a><\/li>/.test(nav), "About follows For professionals");
+  const ab = rd(ROOT + "/public/about/index.html"); for (const u of ["https://mulfinger.com/", "https://www.kuma.partners/", "https://neurodisruptors.com/"]) assert.ok(ab.includes(`href="${u}"`), u);
+  const fc = rd(ROOT + "/public/for-coaches/index.html"), i = fc.indexOf('id="pd-h"');
+  assert.ok(i > 0 && i < fc.indexOf('id="pro-next-h"') && fc.includes("PROFESSIONAL DEVELOPMENT") && fc.includes('href="https://www.linkedin.com/in/svenmulfinger"'));
+  assert.ok(fc.includes("Dr Sven Mulfinger · Executive Coach &amp; Founder") && !/accredited by|ICF-accredited/i.test(fc), "no accreditation claim");
+});

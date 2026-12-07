@@ -46,6 +46,7 @@ const NAV = [
     { k: "all", href: "/guides/", hub: true, t: "Explore all guides", d: "Every published guide in one place" },
   ] },
   { k: "pro", href: "/for-coaches/", label: "For professionals" },
+  { k: "about", href: "/about/", label: "About" },
 ];
 const GUIDES_ON = CFG.guides?.status === "public" || PREVIEW;
 import { LOGO } from "./logo-data.mjs";

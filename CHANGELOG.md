@@ -6,6 +6,8 @@
 - Guide 09 /guides/why-difficult-things-feel-easy/ added: hypothetical opening, short answer before the first figure, three conceptual diagrams (HTML and CSS), repaired Taylor chart reusing the examples data with both series, FAQs, editorial method. No link to or promise of Guide 11. Noindex, owner approval false.
 - Sources: Diamond 2013, Ryan and Deci 2000, Steel 2007 and Sirois and Pychyl 2013 added to the references and source register with method, limitations, supported claim, access status and verification date; Shenhav, Doyle, NICE NG87 and Kirby 2025 checked against the stated claims.
 - Four example figure PNGs re-rendered (Stage 37 legend fix).
+- Navigation: About restored in the main navigation (desktop and mobile), after For professionals; existing About page and URL reused. About already links to mulfinger.com, kuma.partners and neurodisruptors.com (canonical destinations checked: non-www for mulfinger and neurodisruptors, www for kuma.partners).
+- /for-coaches/: new dark PROFESSIONAL DEVELOPMENT section before the final call to action (training and future certification, no accreditation claimed, no landing page), with the verified LinkedIn profile link (new config link linkedinSven).
 - Tests: indexing assertions updated for the released pages; Guide 09 test added.
 - Outstanding: owner approval of Guide 09 text and Guide 04; external validators and submissions after deployment; see docs/STAGE-38-RELEASE.md.
 

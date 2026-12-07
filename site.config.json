@@ -93,6 +93,12 @@
       "purpose": "Personal website and executive advisory",
       "checked": "2026-12-04"
     },
+    "linkedinSven": {
+      "url": "https://www.linkedin.com/in/svenmulfinger",
+      "label": "Connect with Sven on LinkedIn",
+      "purpose": "Dr. Sven Mulfinger personal LinkedIn profile",
+      "checked": "2026-12-07"
+    },
     "kuma": {
       "url": "https://www.kuma.partners/",
       "label": "Kuma Partners",

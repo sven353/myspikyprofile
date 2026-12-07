@@ -3,7 +3,7 @@
 The public website for My Spiky Profile, part of the Neurodisruptors initiative by Dr. Sven Mulfinger.
 A static website with no database, no accounts, no forms, no analytics and no tracking cookies.
 The discovery experience itself runs on neurodisruptors.com; this site links to it from `/discover/`.
-Current stage: 38 (Stage 36 closure and Guide 09). Hub, essential guide, scientific evidence, comparison and examples guides released for indexing (status: editorially accepted; references checked, 2026-12-07). Guide 04 stays noindex (open author items). Guide 09 "Why Do Simple Tasks Feel So Difficult?" is complete and noindex until the owner approves its final text. See CHANGELOG.md and docs/STAGE-38-RELEASE.md.
+Current stage: 38 (Stage 36 closure and Guide 09). Hub, essential guide, scientific evidence, comparison and examples guides released for indexing (status: editorially accepted; references checked, 2026-12-07). Guide 04 stays noindex (open author items). Guide 09 "Why Do Simple Tasks Feel So Difficult?" is complete and noindex until the owner approves its final text. About is back in the main navigation and /for-coaches/ has a professional development section. See CHANGELOG.md and docs/STAGE-38-RELEASE.md.
 
 ## Release packaging (mandatory for every production update)
 
