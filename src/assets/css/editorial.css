@@ -1088,3 +1088,17 @@ body.ed .faq-topic { text-decoration: none; }
 .g-fr-l strong { display: block; color: #222625; }
 .g-fr-l span { display: block; margin-top: .25rem; font-size: .9375rem; color: #4a4c48; }
 @media (max-width: 40rem) { .g-fr-l { grid-template-columns: repeat(2, minmax(0, 1fr)); } .g-cx-pt { max-width: 62%; } .g-cx-plot { height: 15rem; } .g-ice-under li strong { display: block; } }
+
+/* Stage 40: Guide 04 optional section (recognition cards, skip link, vocabulary) */
+.g-toc li.g-toc-sub a { padding-left: var(--s4); font-size: var(--fs-xs); }
+.g-opt { border: 1px solid var(--ed-line); border-radius: 12px; padding: var(--s4); margin: var(--s5) 0; background: var(--paper, #F5F3EC); }
+.g-opt > h3 { margin-top: 0; }
+.g-opt .g-skip { display: inline-block; margin: 0 0 var(--s3); font-weight: 650; }
+.g-cards { margin: var(--s4) 0; }
+.g-card { border: 1px solid var(--ed-line); border-radius: 10px; margin: 0 0 var(--s3); background: #fff; }
+.g-card > summary { cursor: pointer; padding: .85rem 1rem; font-weight: 650; min-height: 44px; display: flex; align-items: center; }
+.g-card > summary:focus-visible { outline: 3px solid var(--orange-strong); outline-offset: 2px; }
+.g-card-in { padding: 0 1rem 1rem; }
+.g-card-in h4 { margin: var(--s3) 0 var(--s2); font-size: var(--fs-s); }
+.g-card-in ul { margin: 0 0 var(--s3); padding-left: 1.2rem; }
+.g-card-in .small { margin: 0 0 var(--s2); }

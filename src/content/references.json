@@ -206,21 +206,21 @@
     "url": "https://doi.org/10.1007/s12402-018-0272-y",
     "linkText": "doi.org/10.1007/s12402-018-0272-y",
     "checked": "2026-12-07",
-    "used": "Guide 09: adults with higher ADHD symptoms reported more frequent hyperfocus (self-report; PubMed record and secondary summary)"
+    "used": "Guide 09: adults with higher ADHD symptoms reported more frequent hyperfocus (self-report; PubMed record and secondary summary); Guide 04: adults with higher ADHD symptom levels report hyperfocus more often (self-report)"
   },
   "BUCKLE-2021": {
     "cite": "Buckle, K. L., Leadbitter, K., Poliakoff, E. and Gowen, E. (2021). No way out except from external intervention: first-hand accounts of autistic inertia. Frontiers in Psychology, 12, 631596.",
     "url": "https://doi.org/10.3389/fpsyg.2021.631596",
     "linkText": "doi.org/10.3389/fpsyg.2021.631596",
     "checked": "2026-12-07",
-    "used": "Guide 09: focus groups with 32 autistic adults describe difficulty starting and stopping activities; prompts and compatible activity helped, stress worsened it (abstract)"
+    "used": "Guide 09: focus groups with 32 autistic adults describe difficulty starting and stopping activities; prompts and compatible activity helped, stress worsened it (abstract); Guide 04: autistic adults describe difficulty starting and stopping activities"
   },
   "CARROLL-2025": {
     "cite": "Carroll, J. M., Holden, C., Kirby, P., Thompson, P. A., Snowling, M. J. and the Dyslexia Delphi Panel (2025). Toward a consensus on dyslexia: findings from a Delphi study. Journal of Child Psychology and Psychiatry, 66(7), 1065 to 1076.",
     "url": "https://doi.org/10.1111/jcpp.14123",
     "linkText": "doi.org/10.1111/jcpp.14123",
     "checked": "2026-12-07",
-    "used": "Guide 09: expert consensus that dyslexia is a difficulty in reading and spelling, with fluency and spelling as key markers (open access abstract)"
+    "used": "Guide 09: expert consensus that dyslexia is a difficulty in reading and spelling, with fluency and spelling as key markers (open access abstract); Guide 04: expert consensus treats reading and spelling as central to dyslexia"
   },
   "LONERGAN-2019": {
     "cite": "Lonergan, A., Doyle, C., Cassidy, C., MacSweeney Mahon, S., Roche, R. A. P., Boran, L. and Bramham, J. (2019). A meta-analysis of executive functioning in dyslexia with consideration of the impact of comorbid ADHD. Journal of Cognitive Psychology, 31(7), 725 to 749.",
@@ -234,7 +234,7 @@
     "url": "https://doi.org/10.1177/0016986210382575",
     "linkText": "doi.org/10.1177/0016986210382575",
     "checked": "2026-12-07",
-    "used": "Guide 09: twenty-year review of research on gifted students with learning disabilities, ADHD or autism (abstract)"
+    "used": "Guide 09: twenty-year review of research on gifted students with learning disabilities, ADHD or autism (abstract); Guide 04: twice-exceptionality as high ability together with ADHD, autism or a learning disability"
   },
   "LIM-DINGES-2010": {
     "cite": "Lim, J. and Dinges, D. F. (2010). A meta-analysis of the impact of short-term sleep deprivation on cognitive variables. Psychological Bulletin, 136(3), 375 to 389.",
@@ -242,5 +242,12 @@
     "linkText": "doi.org/10.1037/a0018883",
     "checked": "2026-12-07",
     "used": "Guide 09: short-term sleep deprivation affects cognitive domains including attention and working memory (abstract, PMC author manuscript)"
+  },
+  "HULL-2017": {
+    "cite": "Hull, L., Petrides, K. V., Allison, C., Smith, P., Baron-Cohen, S., Lai, M.-C. and Mandy, W. (2017). \"Putting on my best normal\": social camouflaging in adults with autism spectrum conditions. Journal of Autism and Developmental Disorders, 47(8), 2519 to 2534.",
+    "url": "https://doi.org/10.1007/s10803-017-3166-5",
+    "linkText": "doi.org/10.1007/s10803-017-3166-5",
+    "checked": "2026-12-07",
+    "used": "Guide 04: interviews with 92 autistic adults describe camouflaging as masking and compensation, with exhaustion among the consequences (abstract level check)"
   }
 }

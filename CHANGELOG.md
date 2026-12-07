@@ -1,5 +1,12 @@
 # Changelog
 
+## Stage 40 (Guide 04 release)
+- Guide 04: new optional section in chapter 1 before "Choose activities from your real life": intro, "Where do I start?" answer, how to use the examples, four expandable recognition cards (ADHD-related, autistic, dyslexic, giftedness with uneven ease), a nine-row vocabulary table, the transition text, a skip link and a contents entry (the guide template now lists h3 headings marked data-toc). About 720 visible words without the figures.
+- Graphs reuse the existing fictional profile datasets from tools/profile.mjs (Alex, Sam, Jordan, Taylor) through four new guide figures with the existing ease scale, alt text, accessible tables and Download, Cite and Share controls. Figures renumbered 1 to 8 in page order. The gifted example is not labelled twice-exceptional.
+- Sources: Hull 2017 verified and added; Hupfeld 2019, Buckle 2021, Carroll 2025 and Foley Nicpon 2011 reused for the specific statements made. Brief terms not supported at abstract level (phonological processing, cognitive stimulation, working memory as ADHD evidence) were simplified or omitted. Kirby 2025 unchanged as expert commentary.
+- Indexing: tools/release-indexing.mjs --pages create applied under the owner's authorisation in the Stage 40 brief. Guide 04 is approved and indexable with Article and BreadcrumbList JSON-LD, sitemap and image sitemap entries. New meta description. robots.txt untouched (all crawlers allowed, no training rules). Guide 09 stays noindex.
+- Tests: the Stage 32 guard test now uses Guide 09 as its unapproved subject; the IndexNow tests count 23 URLs; new Stage 40 test.
+
 ## Stage 39 (Guide 09 V2)
 - Guide 09 revised from the consolidated brief: new H1, SEO title "Why Do Simple Tasks Feel So Hard? | MySpikyProfile" and the supplied meta description; short answer and a new Figure 1 (complexity is not experienced difficulty) before the first section; Figure 2 now a single iceberg of five hidden demands; Figure 3 a four-quadrant start and sustain map; Figure 4 separates capability from the four experience lenses; Taylor chart is Figure 5 (same data and two series, export checked inside the viewBox).
 - New section 4, what neurodivergence research tells us (ADHD, autism, dyslexia, giftedness and twice-exceptionality, plus sleep and other contributors), each claim worded to what the source supports. Friction point section now ends in a light cream grid of four suggestions. Kirby handwriting example added as expert commentary.

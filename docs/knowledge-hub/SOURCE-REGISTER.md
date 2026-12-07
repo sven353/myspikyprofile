@@ -494,6 +494,20 @@ Claims supported: Short-term sleep deprivation can impair cognitive functions su
 
 Verified: 2026-12-07. Status: verified 2026-12-07 (abstract (PMC author manuscript)).
 
+### HULL-2017
+
+Hull, L., Petrides, K. V., Allison, C., Smith, P., Baron-Cohen, S., Lai, M.-C. and Mandy, W. (2017). "Putting on my best normal": social camouflaging in adults with autism spectrum conditions. Journal of Autism and Developmental Disorders, 47(8), 2519 to 2534.
+
+Authors: Hull, L. et al.. Year: 2017. Venue: Journal of Autism and Developmental Disorders 47(8).
+
+Link: https://doi.org/10.1007/s10803-017-3166-5
+
+Findings: Qualitative study of 92 autistic adults. Camouflaging is described as comprising masking and compensation techniques, with exhaustion among the reported consequences.
+
+Claims supported: Autistic adults describe masking and compensation, with exhaustion as a consequence (Guide 04 card).
+
+Verified: 2026-12-07. Status: verified 2026-12-07 (abstract (PubMed)).
+
 ## Not verified, not to be cited
 
 - GRANT-2009: cited in Doyle (2020) reference list, not read, not independently verified. Grant, D. (2009). The psychological assessment of neurodiversity. In D. Pollak (ed.), Neurodiversity in Higher Education. Chichester: Wiley-Blackwell, pp. 33 to 62.. Doyle (2020) lists it as reference 8. May contain the earliest within-individual definition. Unconfirmed.

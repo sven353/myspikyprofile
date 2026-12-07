@@ -283,18 +283,17 @@
         "Confirm the method steps match the tool's actual flow",
         "Confirm the activity list"
       ],
-      "indexing": "noindex",
+      "indexing": "index",
       "navTitle": "How to create your own Spiky Profile",
       "summary": "A step-by-step method and a free reflection worksheet: choose activities, rate perceived ease, look beyond the rating and try one small change.",
       "approval": {
         "editorial": "drafted-stage-34",
         "scientific": "drafted-stage-34",
-        "owner": false,
+        "owner": true,
         "blockers": [
-          "Owner final approval pending: docs/STAGE-36-ACCEPTANCE.md",
-          "Worksheets (main and six modules) need the owner's visual check in a desktop PDF reader",
+          "Worksheet PDFs: the owner's visual check in a desktop PDF reader is outstanding (release authorised in the Stage 40 brief)",
           "Four-dimension terminology not checked against the book, which was not supplied: author to confirm wording and attribution",
-          "Kirby 2025 paraphrase (K2) checked against the author-supplied printout in Stage 36"
+          "Recognition cards and vocabulary checked at abstract level only"
         ]
       }
     },

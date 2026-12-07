@@ -170,7 +170,7 @@ ${groups.map(([c, l]) => `<div class="hub-all-g" id="${c === "neurodivergence" ?
   function shell(meta, body, refsHtml) {
     const me = entryFor(meta), g = me && me.guide, cat = CAT[meta.category || (g && g.category)] || CAT.foundations;
     const text = body.replace(/<[^>]+>/g, " "), words = text.split(/\s+/).filter(Boolean).length, mins = Math.max(1, Math.round(words / 220));
-    const toc = []; body = body.replace(/<h2>([\s\S]*?)<\/h2>/g, (_, t) => { const id = slugify(t.replace(/<[^>]+>/g, "")); toc.push([id, t]); return `<h2 id="${id}">${t}</h2>`; });
+    const toc = []; body = body.replace(/<(h2|h3 data-toc)>([\s\S]*?)<\/h[23]>/g, (_, tag, t) => { const id = slugify(t.replace(/<[^>]+>/g, "")), h = tag[1]; toc.push([id, t, h === "3"]); return `<h${h} id="${id}">${t}</h${h}>`; });
     const url = SITE + meta.path, cite = `Mulfinger, S. (${(meta.published || "2026").slice(0, 4)}). ${meta.headline || meta.title}. My Spiky Profile. ${url}`;
     // Progressive publication. In a production build a link in the text to a page that is not published becomes plain text. The preview keeps the
     // complete editorial linking plan. Links appear on their own once the target is published.
@@ -185,7 +185,7 @@ ${groups.map(([c, l]) => `<div class="hub-all-g" id="${c === "neurodivergence" ?
     return `<article class="g-article" aria-labelledby="g-h">
 <header class="g-head"><div class="wrap g-head-in"><p class="ed-label">${cat.label}</p><h1 id="g-h">${esc(meta.headline || meta.title)}</h1><p class="g-sub">${esc(meta.subtitle || "")}</p>
 <p class="g-by"><span>By <a href="/about/">Dr. Sven Mulfinger</a></span><span>${pub}</span><span>${rev}</span><span>${mins} min read</span></p>${choice}${meta.shortAnswer ? `<div class="g-short">${meta.shortAnswer}</div>` : ""}${meta.heroFigure ? `<div class="g-hero">${meta.heroFigure}</div>` : ""}</div></header>
-<div class="wrap g-layout"><nav class="g-toc" aria-labelledby="g-toc-h"><details class="g-toc-d" open><summary id="g-toc-h" class="g-toc-h">In this guide</summary><ol>${toc.map(([id, t]) => `<li><a href="#${id}">${t}</a></li>`).join("")}<li><a href="#references">${esc(meta.refsHeading || "References")}</a></li></ol></details></nav>
+<div class="wrap g-layout"><nav class="g-toc" aria-labelledby="g-toc-h"><details class="g-toc-d" open><summary id="g-toc-h" class="g-toc-h">In this guide</summary><ol>${toc.map(([id, t, sub]) => `<li${sub ? ' class="g-toc-sub"' : ""}><a href="#${id}">${t}</a></li>`).join("")}<li><a href="#references">${esc(meta.refsHeading || "References")}</a></li></ol></details></nav>
 <div class="g-body prose">${body}</div></div>
 <div class="wrap g-after">
 <section class="g-refs" id="references" aria-labelledby="refs-h"><h2 id="refs-h">${esc(meta.refsHeading || "References")}</h2>${refsHtml}<p class="small">${esc(meta.evidenceNote || "Published research and the author's own conceptual framework are labelled separately in the text.")}</p></section>

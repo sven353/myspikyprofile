@@ -5,6 +5,7 @@
 // The comparison series is a grey dashed line with square markers; the main series is an orange solid line with round markers, so colour is never the only cue.
 import { C, exportSimple } from "./graphics.mjs";
 import { radarSvg } from "./radar.mjs";
+import { PROFILES } from "./profile.mjs";
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const FONT = "Inter, 'Helvetica Neue', Arial, sans-serif";
@@ -34,17 +35,26 @@ export const GF = {
   "g3-taylor": { id: "fig-examples-taylor-settings", slug: "spiky-profile-example-taylor-quieter-and-interrupted-settings", title: "Spiky Profile example: Taylor in two settings", page: "/guides/spiky-profile-examples/", guide: "GUIDE-03", num: 10, ...two("Quieter setting", PEOPLE.TaylorQuiet, "More interrupted setting", PEOPLE.TaylorInterrupted), who: "Taylor", caption: "Taylor: quieter setting (orange), more interrupted setting (grey, dashed). Invented observations, not an intervention effect." },
   "g9-taylor": { id: "fig-friction-taylor-settings", slug: "why-difficult-things-taylor-quieter-and-interrupted-settings", title: "Taylor in two settings: same activities, different conditions", page: "/guides/why-difficult-things-feel-easy/", guide: "GUIDE-09", num: 5, ...two("Quieter setting", PEOPLE.TaylorQuiet, "More interrupted setting", PEOPLE.TaylorInterrupted), who: "Taylor", caption: "Taylor, a fictional example: quieter setting (orange), more interrupted setting (grey, dashed). Invented ratings from the examples guide, not an intervention effect." },
   "g4-alex": { id: "fig-create-alex-ratings", slug: "create-spiky-profile-worked-example-alex", title: "Worked example: Alex's invented ratings", page: "/guides/how-to-create-your-own-spiky-profile/", guide: "GUIDE-04", num: 1, ...one("Alex"), caption: "Alex's invented ratings, consistent with the examples guide." },
-  "g4-linear": { id: "fig-create-linear-view", slug: "create-spiky-profile-linear-view", title: "How to draw a Spiky Profile: linear view", page: "/guides/how-to-create-your-own-spiky-profile/", guide: "GUIDE-04", num: 4, ...one("Alex"), caption: "Linear view: activities are separate rows, not time points." },
-  "g4-contexts": { id: "fig-create-alex-contexts", slug: "create-spiky-profile-alex-two-hypothetical-contexts", title: "Alex in two hypothetical contexts", page: "/guides/how-to-create-your-own-spiky-profile/", guide: "GUIDE-04", num: 3, ...two("Hypothetical context: clearer first steps and protected focus", PEOPLE.AlexContexts, "Original week", PEOPLE.Alex), who: "Alex", caption: "Alex in two hypothetical contexts: clearer first steps and protected focus (orange), original week (grey, dashed). Not observed improvement." },
+  "g4-linear": { id: "fig-create-linear-view", slug: "create-spiky-profile-linear-view", title: "How to draw a Spiky Profile: linear view", page: "/guides/how-to-create-your-own-spiky-profile/", guide: "GUIDE-04", num: 8, ...one("Alex"), caption: "Linear view: activities are separate rows, not time points." },
+  "g4-contexts": { id: "fig-create-alex-contexts", slug: "create-spiky-profile-alex-two-hypothetical-contexts", title: "Alex in two hypothetical contexts", page: "/guides/how-to-create-your-own-spiky-profile/", guide: "GUIDE-04", num: 7, ...two("Hypothetical context: clearer first steps and protected focus", PEOPLE.AlexContexts, "Original week", PEOPLE.Alex), who: "Alex", caption: "Alex in two hypothetical contexts: clearer first steps and protected focus (orange), original week (grey, dashed). Not observed improvement." },
 };
-export const RADAR = { id: "fig-create-radar-view", slug: "create-spiky-profile-radar-view", key: "g4-radar", title: "How to draw a Spiky Profile: radar view", page: "/guides/how-to-create-your-own-spiky-profile/", guide: "GUIDE-04", num: 2, main: { name: "Alex", vals: PEOPLE.Alex }, caption: "Radar view of the same six ratings. Axis numbers follow Figure 2 from top, clockwise. Outer ring = 7; innermost ring = 1." };
+
+// Stage 40: four recognition cards in GUIDE-04. They reuse the datasets of the existing condition profiles (tools/profile.mjs), not new values.
+const REC = (k, num, slug, title, caption) => { const p = PROFILES[k]; return { id: `fig-create-${k}-card`, slug, title, page: "/guides/how-to-create-your-own-spiky-profile/", guide: "GUIDE-04", num, acts: p.activities, who: p.person, ...two(p.scenarios[0].label, p.a, p.scenarios[1].label, p.b), caption }; };
+GF["g4-adhd"] = REC("adhd", 2, "create-spiky-profile-recognition-card-adhd-related", "Fictional example for the ADHD-related card: Alex in two contexts", "Alex, a fictional person: engaging project (orange), routine task (grey, dashed). Not a typical profile and not a diagnostic pattern. This Alex is a different person from the worked example.");
+GF["g4-autism"] = REC("autism", 3, "create-spiky-profile-recognition-card-autistic-experiences", "Fictional example for the autistic experiences card: Sam in two environments", "Sam, a fictional person: quiet and predictable (orange), busy and changing (grey, dashed). Not a typical profile and not a diagnostic pattern.");
+GF["g4-dyslexia"] = REC("dyslexia", 4, "create-spiky-profile-recognition-card-dyslexic-experiences", "Fictional example for the dyslexic experiences card: Jordan in two formats", "Jordan, a fictional person: written information (orange), accessible format (grey, dashed). Not a typical profile and not a diagnostic pattern.");
+GF["g4-gifted"] = REC("gifted", 5, "create-spiky-profile-recognition-card-giftedness", "Fictional example for the giftedness card: Taylor in two situations", "Taylor, a fictional person: complex challenge (orange), routine demands (grey, dashed). Not a typical profile and not a diagnostic pattern.");
+export const RADAR = { id: "fig-create-radar-view", slug: "create-spiky-profile-radar-view", key: "g4-radar", title: "How to draw a Spiky Profile: radar view", page: "/guides/how-to-create-your-own-spiky-profile/", guide: "GUIDE-04", num: 6, main: { name: "Alex", vals: PEOPLE.Alex }, caption: "Radar view of the same six ratings. Axis numbers follow Figure 1 from top, clockwise. Outer ring = 7; innermost ring = 1." };
 export const ALL_KEYS = [...Object.keys(GF), "g4-radar"];
 export const spec = (key) => (key === "g4-radar" ? RADAR : GF[key]);
+const actsOf = (f) => (f && f.acts) || ACTS;
 
 const who = (f) => f.who || f.main.name;
 export const altFor = (key) => { const f = spec(key); if (key === "g4-radar") return `Radar chart of Alex's six invented ratings of perceived ease, from 1, very demanding, at the innermost ring to 7, very easy, at the outer ring: ${ACTS.map((a, i) => `${i + 1}, ${a}, ${f.main.vals[i]}`).join("; ")}`;
-  return f.cmp ? `Horizontal line graph of invented perceived-ease ratings for six activities from 1, very demanding, to 7, very easy. ${f.main.name}: ${f.main.vals.join(", ")}. ${f.cmp.name}: ${f.cmp.vals.join(", ")}. Activity order: ${ACTS.join("; ")}`
-    : `Horizontal line graph of ${who(f)}'s six invented perceived-ease ratings from 1, very demanding, to 7, very easy: ${ACTS.map((a, i) => `${a} ${f.main.vals[i]}`).join("; ")}`; };
+  const A = actsOf(f);
+  return f.cmp ? `Horizontal line graph of invented perceived-ease ratings for six activities from 1, very demanding, to 7, very easy. ${f.main.name}: ${f.main.vals.join(", ")}. ${f.cmp.name}: ${f.cmp.vals.join(", ")}. Activity order: ${A.join("; ")}`
+    : `Horizontal line graph of ${who(f)}'s six invented perceived-ease ratings from 1, very demanding, to 7, very easy: ${A.map((a, i) => `${a} ${f.main.vals[i]}`).join("; ")}`; };
 
 const has = (v) => typeof v === "number" && Number.isFinite(v);
 const wrapLabel = (t, max) => { const out = []; let l = ""; for (const w of String(t).split(" ")) { if ((l + " " + w).trim().length > max && l) { out.push(l); l = w; } else l = (l + " " + w).trim(); } if (l) out.push(l); return out; };
@@ -52,7 +62,7 @@ let uid = 0;
 
 // Horizontal rows chart. compact = narrow layout with each label above its own track (readable at 320 px).
 export function hbarSvg(key, { compact = false, className = "gfx gfx-graph" } = {}) {
-  const f = spec(key), M = f.main, K = f.cmp, n = ACTS.length, ink = C.ink, mut = C.muted, grid = C.rule;
+  const f = spec(key), M = f.main, K = f.cmp, ACTS = actsOf(f), n = ACTS.length, ink = C.ink, mut = C.muted, grid = C.rule;
   const W = compact ? 360 : 760, x0 = compact ? 28 : 300, x1 = compact ? 332 : 716, dx = (x1 - x0) / 6, px = (v) => x0 + (v - 1) * dx;
   const top = compact ? 74 : 78, rh = compact ? 62 : 54, H = top + n * rh + (compact ? 44 : 52), fs = compact ? 14 : 15;
   const cy = (i) => top + i * rh + (compact ? 40 : rh / 2), id = `hb${++uid}`;
@@ -97,8 +107,8 @@ export function radarFig(vals = RADAR.main.vals, { compact = false } = {}) {
     text: { title: "Alex: radar view of perceived ease", desc: altFor("g4-radar"), profileLegend: "Alex, invented ratings", comparisonLegend: "", note: ["Invented values from 1 (very demanding)", "to 7 (very easy). Not a measurement."] } }).replace("</svg>", ringText + "</svg>");
 }
 
-export const dataRows = (key) => { const f = spec(key); return ACTS.map((a, i) => [`${i + 1}. ${a}`, ...[f.main, f.cmp].filter(Boolean).map((s) => (has(s.vals[i]) ? String(s.vals[i]) : "Not rated"))]); };
-export const csv = (key) => { const f = spec(key), h = ["activity_number", "activity", ...[f.main, f.cmp].filter(Boolean).map((s) => `${s.name} (perceived ease, 1 to 7)`)];
+export const dataRows = (key) => { const f = spec(key), ACTS = actsOf(f); return ACTS.map((a, i) => [`${i + 1}. ${a}`, ...[f.main, f.cmp].filter(Boolean).map((s) => (has(s.vals[i]) ? String(s.vals[i]) : "Not rated"))]); };
+export const csv = (key) => { const f = spec(key), ACTS = actsOf(f), h = ["activity_number", "activity", ...[f.main, f.cmp].filter(Boolean).map((s) => `${s.name} (perceived ease, 1 to 7)`)];
   return [h, ...ACTS.map((a, i) => [i + 1, a, ...[f.main, f.cmp].filter(Boolean).map((s) => (has(s.vals[i]) ? s.vals[i] : ""))])].map((r) => r.map((c) => (/[",\n]/.test(String(c)) ? `"${String(c).replace(/"/g, '""')}"` : c)).join(",")).join("\n") + "\n"; };
 export const exportFig = (key) => { const f = spec(key);
   return exportSimple(() => (key === "g4-radar" ? radarFig() : hbarSvg(key)), f.title, `${f.caption} ${SCALE_TXT}`, `${QUAL_TXT} The connecting line is a visual aid, not a timeline.`, key === "g4-radar" ? 760 : 860); };

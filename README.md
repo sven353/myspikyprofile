@@ -3,7 +3,7 @@
 The public website for My Spiky Profile, part of the Neurodisruptors initiative by Dr. Sven Mulfinger.
 A static website with no database, no accounts, no forms, no analytics and no tracking cookies.
 The discovery experience itself runs on neurodisruptors.com; this site links to it from `/discover/`.
-Current stage: 39 (Guide 09 V2: revised copy, five figures, eight new sources, research section; still noindex awaiting owner approval of the final text). Stage 38 content, the About navigation entry and the for-coaches professional development section are live. See CHANGELOG.md and docs/STAGE-39-GUIDE-09-V2.md.
+Current stage: 40 (Guide 04: optional section "Not sure where to start? Explore different ways of thinking" with four fictional recognition cards and a vocabulary table; Guide 04 indexed with owner authorisation). Guide 09 stays noindex awaiting approval of the final text. See CHANGELOG.md and docs/STAGE-40-GUIDE-04.md.
 
 ## Release packaging (mandatory for every production update)
 

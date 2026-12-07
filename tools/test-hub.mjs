@@ -21,7 +21,7 @@ build({ GUIDES_PREVIEW: "" });
 t("production (Stage 38): hub and four guides approved for indexing, Guide 04 and Guide 09 stay noindex", () => {
   assert.equal(cfg.guides.status, "public"); assert.equal(cfg.guides.indexing, "index"); assert.equal(cfg.guides.approval.owner, true);
   const P = ROOT + "/public/guides/", sm = rd(ROOT + "/public/sitemap.xml");
-  for (const f of ["index.html", "complete-guide-to-spiky-profiles/index.html", "spiky-profile-scientific-evidence/index.html", "spiky-profile-tests-compared/index.html", "spiky-profile-examples/index.html"]) {
+  for (const f of ["index.html", "complete-guide-to-spiky-profiles/index.html", "spiky-profile-scientific-evidence/index.html", "spiky-profile-tests-compared/index.html", "spiky-profile-examples/index.html", "how-to-create-your-own-spiky-profile/index.html"]) {
     const h = rd(P + f);
     assert.match(h, /<meta name="robots" content="index, follow">/, f);
     assert.match(h, /<link rel="canonical" href="https:\/\/myspikyprofile\.com\/guides\//, f + " canonical");
@@ -29,7 +29,7 @@ t("production (Stage 38): hub and four guides approved for indexing, Guide 04 an
     assert.ok(!/\u2014/.test(h), f + " no em dash");
     assert.ok(sm.includes("https://myspikyprofile.com/guides/" + f.replace("index.html", "")), f + " in the sitemap");
   }
-  for (const f of ["how-to-create-your-own-spiky-profile/index.html", "why-difficult-things-feel-easy/index.html"]) {
+  for (const f of ["why-difficult-things-feel-easy/index.html"]) {
     const h = rd(P + f); assert.match(h, /<meta name="robots" content="noindex, follow">/, f); assert.ok(!/application\/ld\+json/.test(h), f + " no JSON-LD while noindex");
     assert.ok(!sm.includes("/guides/" + f.replace("index.html", "")), f + " outside the sitemap");
   }
@@ -80,7 +80,7 @@ t("preview: drafts exist only in the local preview, planned guides have no page"
 t("production: unapproved drafts are never built or listed", () => {
   const prod = ROOT + "/public";
   for (const g of inv.guides.filter((x) => x.status !== "published")) assert.ok(!fs.existsSync(prod + g.route + "index.html"), g.id);
-  assert.ok(!/guides\/(how-to-create|why-difficult)/.test(rd(prod + "/sitemap.xml")), "unapproved guides are not in the production sitemap");
+  assert.ok(!/guides\/why-difficult/.test(rd(prod + "/sitemap.xml")), "unapproved guides are not in the production sitemap");
 });
 t("netlify.toml defines no preview contexts (previews are unprotected)", () => {
   const toml = rd(ROOT + "/netlify.toml");
@@ -109,23 +109,22 @@ t("status change: publishing a guide generates its page, link and sitemap entry;
 });
 t("Stage 32: indexing needs owner approval; approved pages get schema, sitemap and unblocked figures; unapproved figures are blocked", () => {
   const P0 = ROOT + "/public", hd = rd(P0 + "/_headers");
-  for (const f of ["create-spiky-profile-radar-view", "why-difficult-things-taylor-quieter-and-interrupted-settings"]) assert.ok(hd.includes(`/downloads/${f}.png\n  X-Robots-Tag: noindex`), f + " blocked while unapproved");
-  for (const f of ["spiky-profile-six-assessment-methods", "spiky-profile-example-taylor-quieter-and-interrupted-settings"]) assert.ok(!hd.includes(`/downloads/${f}.png\n  X-Robots-Tag: noindex`), f + " unblocked once approved");
-  assert.ok(!/<loc>[^<]*\/guides\/(how-to-create|why-difficult)/.test(rd(P0 + "/sitemap.xml")), "unapproved guides are not in the sitemap");
+  for (const f of ["why-difficult-things-taylor-quieter-and-interrupted-settings"]) assert.ok(hd.includes(`/downloads/${f}.png\n  X-Robots-Tag: noindex`), f + " blocked while unapproved");
+  for (const f of ["spiky-profile-six-assessment-methods", "spiky-profile-example-taylor-quieter-and-interrupted-settings", "create-spiky-profile-radar-view", "create-spiky-profile-recognition-card-adhd-related"]) assert.ok(!hd.includes(`/downloads/${f}.png\n  X-Robots-Tag: noindex`), f + " unblocked once approved");
+  assert.ok(!/<loc>[^<]*\/guides\/why-difficult/.test(rd(P0 + "/sitemap.xml")), "unapproved guides are not in the sitemap");
   const tmp = fs.mkdtempSync("/tmp/hub-s32-"), skip = new Set(["node_modules", "public", "public-preview", ".git"]);
   fs.cpSync(ROOT, tmp, { recursive: true, filter: (s) => !skip.has(path.basename(s)) });
   const gp = tmp + "/src/content/hub/guides.json", j = JSON.parse(rd(gp)), cp = tmp + "/site.config.json";
-  // 1. index without owner approval fails the build (Guide 04 is the unapproved subject)
-  j.guides.find((x) => x.id === "GUIDE-04").indexing = "index"; fs.writeFileSync(gp, JSON.stringify(j));
+  // 1. index without owner approval fails the build (Guide 09 is the unapproved subject)
+  j.guides.find((x) => x.id === "GUIDE-09").indexing = "index"; fs.writeFileSync(gp, JSON.stringify(j));
   assert.throws(() => execFileSync("node", [tmp + "/tools/build.mjs"], { cwd: tmp, stdio: "pipe" }), /Stage 32 guard|status 1/);
-  // 2. approving Guide 04 only: its page gets schema and its figures are released, Guide 09 stays blocked and noindex
-  j.guides.find((x) => x.id === "GUIDE-04").approval.owner = true; fs.writeFileSync(gp, JSON.stringify(j));
+  // 2. approving Guide 09 only: its page gets schema and its figures are released
+  j.guides.find((x) => x.id === "GUIDE-09").approval.owner = true; fs.writeFileSync(gp, JSON.stringify(j));
   execFileSync("node", [tmp + "/tools/build.mjs"], { cwd: tmp, stdio: "pipe" });
-  const P = tmp + "/public", h2 = rd(P + "/guides/how-to-create-your-own-spiky-profile/index.html"), hd2 = rd(P + "/_headers");
+  const P = tmp + "/public", h2 = rd(P + "/guides/why-difficult-things-feel-easy/index.html"), hd2 = fs.existsSync(P + "/_headers") ? rd(P + "/_headers") : "";
   assert.match(h2, /<meta name="robots" content="index, follow">/); assert.match(h2, /"@type":"Organization"/); assert.match(h2, /"image":"https:\/\/myspikyprofile\.com\//);
-  assert.ok(!hd2.includes("create-spiky-profile-radar-view"), "approved figure released");
-  assert.match(rd(P + "/guides/why-difficult-things-feel-easy/index.html"), /noindex, follow/);
-  assert.ok(hd2.includes("why-difficult-things-taylor-quieter-and-interrupted-settings"), "unapproved figure still blocked");
+  assert.ok(!hd2.includes("why-difficult-things-taylor-quieter-and-interrupted-settings"), "approved figure released");
+  assert.match(rd(P + "/guides/how-to-create-your-own-spiky-profile/index.html"), /index, follow/);
   // 3. the live hub landing is a CollectionPage with an ItemList that lists no unpublished guide
   const hub = rd(ROOT + "/public/guides/index.html"); assert.match(hub, /"@type":"CollectionPage"/); assert.match(hub, /"@type":"ItemList"/); assert.ok(!/adhd-and/.test(hub.match(/application\/ld\+json[^<]*/)[0]), "no unpublished guide in the ItemList");
   fs.rmSync(tmp, { recursive: true, force: true });
@@ -283,8 +282,8 @@ build({ GUIDES_PREVIEW: "" });
     assert.ok(GF.dataRows("g3-alex").every((r) => r.length === 2));
   });
   t("Stage 34 pages: noindex, canonical, outside the sitemap, no JSON-LD, tables and downloads present", () => {
-    for (const f of [G4]) { const h = rd(f); assert.match(h, /<meta name="robots" content="noindex, follow">/); assert.match(h, /<link rel="canonical" href="https:\/\/myspikyprofile\.com\/guides\//); assert.ok(!/application\/ld\+json/.test(h)); assert.ok(!/\u2014/.test(h), "no em dash"); assert.ok(!/\{\{|\[K[123]\]|\[\d\]/.test(h.replace(/<script[\s\S]*?<\/script>/g, "")), "no unresolved markers"); }
-    const sm = rd(P + "sitemap.xml"); assert.ok(sm.includes("spiky-profile-examples") && !sm.includes("how-to-create-your-own"), "examples indexed, Guide 04 not in sitemap");
+    for (const f of [G4]) { const h = rd(f); assert.match(h, /<meta name="robots" content="index, follow">/); assert.match(h, /<link rel="canonical" href="https:\/\/myspikyprofile\.com\/guides\//); assert.ok(/application\/ld\+json/.test(h)); assert.ok(!/\u2014/.test(h), "no em dash"); assert.ok(!/\{\{|\[K[123]\]|\[\d\]/.test(h.replace(/<script[\s\S]*?<\/script>/g, "")), "no unresolved markers"); }
+    const sm = rd(P + "sitemap.xml"); assert.ok(sm.includes("spiky-profile-examples") && sm.includes("how-to-create-your-own"), "examples and Guide 04 indexed");
     assert.equal((rd(G3).match(/<table/g) || []).length >= 9, true, "tables for figures, values, lenses and conversation");
     for (const k of GF.ALL_KEYS) { const f = GF.spec(k); for (const e of ["svg", "png", "csv"]) assert.ok(fs.existsSync(`${P}downloads/${f.slug}.${e}`), f.slug + "." + e); const ag = inv.guides.find((x) => x.id === f.guide); if (ag && !ag.approval.owner) assert.ok(rd(P + "_headers").includes(`/downloads/${f.slug}.png`), "figure blocked while unapproved: " + f.slug); }
   });
@@ -302,7 +301,7 @@ build({ GUIDES_PREVIEW: "" });
   });
   t("Stage 34 navigation and hub: the examples entry points at the guide, both guides listed, approval gate kept", () => {
     const h = rd(P + "guides/index.html"); assert.ok(h.includes('href="/guides/spiky-profile-examples/"') && h.includes('href="/guides/how-to-create-your-own-spiky-profile/"'));
-    { const g3 = inv.guides.find((x) => x.id === "GUIDE-03"), g = inv.guides.find((x) => x.id === "GUIDE-04"); assert.equal(g3.indexing, "index"); assert.equal(g3.approval.owner, true); assert.equal(g.status, "published"); assert.equal(g.indexing, "noindex"); assert.equal(g.approval.owner, false); }
+    { const g3 = inv.guides.find((x) => x.id === "GUIDE-03"), g = inv.guides.find((x) => x.id === "GUIDE-04"); assert.equal(g3.indexing, "index"); assert.equal(g3.approval.owner, true); assert.equal(g.status, "published"); assert.equal(g.indexing, "index"); assert.equal(g.approval.owner, true); }
   });
   t("Stage 35: worksheet button near the top of Guide 04, radar ring numbers clear of the axis, fillable limit stated, indexing script is a dry run by default", () => {
     const g4 = rd(P + "guides/how-to-create-your-own-spiky-profile/index.html"), pos = g4.indexOf("Download the free worksheet (PDF)");
@@ -325,10 +324,34 @@ build({ GUIDES_PREVIEW: "" });
     for (const [slug, pages] of [["good-days-demanding-days", 2], ["energy-reflection", 2], ["my-non-negotiables", 2], ["through-your-eyes", 2], ["understanding-how-others-operate", 2], ["how-to-work-with-me", 1]])
       for (const k of ["printable", "fillable"]) { const b = fs.readFileSync(`${P}downloads/spiky-profile-${slug}-${k}.pdf`).toString("latin1"); assert.equal((b.match(/\/Type\s*\/Page[^s]/g) || []).length, pages, slug + k); assert.ok(b.includes("/Lang")); if (k === "fillable") assert.ok(/\/FT\s*\/Tx/.test(b), slug + " fields"); else assert.ok(!/\/FT\s*\/Tx/.test(b)); }
     assert.ok(/Do not calculate decimal ratings, totals or averages/.test(text) && /Not rated/.test(text)); assert.ok(!/In preparation/.test(rd(P + "guides/index.html")), "no placeholder resources on the public hub");
-    assert.ok(g4.includes('content="noindex, follow"'), "indexing unchanged"); assert.ok(!/\u2014/.test(g4));
-    assert.equal(inv.guides.find((x) => x.id === "GUIDE-04").indexing, "noindex");
+    assert.ok(g4.includes('content="index, follow"'), "Guide 04 indexed from Stage 40"); assert.ok(!/\u2014/.test(g4));
+    assert.equal(inv.guides.find((x) => x.id === "GUIDE-04").indexing, "index");
   });
 }
+const PROFILE_CHECK = { gif: await import("./guide-figures.mjs"), prof: await import("./profile.mjs") };
+// ---------- Stage 40: Guide 04 recognition section and indexing ----------
+t("Stage 40: Guide 04 optional section, skip link, contents entry, figures, evidence, indexing", () => {
+  const P = ROOT + "/public/", h = rd(P + "guides/how-to-create-your-own-spiky-profile/index.html"), text = h.replace(/<[^>]+>/g, " ");
+  const iOpt = h.indexOf('class="g-opt"'), iChoose = h.indexOf('<h3 id="choose-your-own-activities">'), iStarter = h.indexOf("Starter bank of twelve activities");
+  assert.ok(iOpt > 0 && iOpt < iChoose && iChoose < iStarter, "section sits immediately before the starter bank heading");
+  assert.ok(h.includes('href="#choose-your-own-activities">Skip to choosing your own activities</a>'), "skip link");
+  assert.ok(/<nav class="g-toc"[\s\S]*?href="#not-sure-where-to-start-explore-different-ways-of-thinking"/.test(h), "contents entry");
+  assert.equal((h.match(/<details class="g-card"/g) || []).length, 4, "four cards");
+  for (const id of ["adhd", "autism", "dyslexia", "gifted"]) assert.ok(new RegExp(`id="fig-create-${id}-card"`).test(h), id + " figure once");
+  assert.equal((h.match(/Perceived ease: 1 = very demanding; 7 = very easy\./g) || []).length, 4, "scale line per card");
+  const GF = PROFILE_CHECK; assert.deepEqual(GF.gif.GF["g4-adhd"].main.vals, GF.prof.PROFILES.adhd.a); assert.deepEqual(GF.gif.GF["g4-gifted"].cmp.vals, GF.prof.PROFILES.gifted.b, "exact datasets reused");
+  for (const need of ["You do not need a label to begin this exercise", "You now have a few possible starting points. Choose six to ten activities from your own life", "Explore more fictional Spiky Profile examples", "I am lazy", "Nobody sees how tired I am", "twice-exceptional", "not a claim that dyslexic people share a particular strength", "High ability does not imply difficulties with routine tasks"]) assert.ok(text.includes(need), need);
+  assert.ok(h.includes('href="/guides/spiky-profile-scientific-evidence/"') && h.includes('href="/guides/spiky-profile-examples/"'));
+  assert.ok(!/coming soon|\u2014/i.test(text) , "no dead links, no em dash");
+  assert.ok(!/href="\/guides\/(adhd|autism|dyslexia|giftedness)-/.test(h), "unpublished condition guides are not linked");
+  assert.match(h, /<meta name="robots" content="index, follow">/); assert.ok(!/noindex/.test(h)); assert.match(h, /"@type":"Article"/); assert.match(h, /"@type":"BreadcrumbList"/);
+  assert.ok(h.includes("Create your own Spiky Profile with practical examples, cognitive vocabulary, free worksheets and reflection exercises to understand strengths, effort and energy."));
+  assert.ok(rd(P + "sitemap.xml").includes("/guides/how-to-create-your-own-spiky-profile/") && rd(P + "sitemap.xml").includes("recognition-card-giftedness.png"));
+  assert.ok(!/GPTBot|Google-Extended|Disallow: \/\S/.test(rd(P + "robots.txt")), "robots: no new crawler rules, search crawlers allowed");
+  assert.equal((h.match(/href="\/downloads\/spiky-profile-[a-z-]+-(printable|fillable)\.pdf"/g) || []).length >= 14, true, "seven worksheet pairs linked");
+  for (const k of ["HULL-2017", "HUPFELD-2019", "BUCKLE-2021", "CARROLL-2025", "FOLEY-NICPON-2011", "KIRBY-2025"]) assert.ok(h.includes('id="ref-' + k.toLowerCase()) || text.includes(JSON.parse(rd(ROOT + "/src/content/references.json"))[k].cite.slice(0, 30)), k + " listed");
+  const hd = fs.existsSync(P + "_headers") ? rd(P + "_headers") : ""; assert.ok(!hd.includes("create-spiky-profile-recognition-card"), "figures not blocked");
+});
 console.log(n + " hub tests passed");
 t("Stage 38: Guide 09 is complete, noindex until owner approval, and carries the agreed SEO and evidence rules", () => {
   const P = ROOT + "/public/", h = rd(P + "guides/why-difficult-things-feel-easy/index.html"), text = h.replace(/<script[\s\S]*?<\/script>/g, "").replace(/<[^>]+>/g, " ");

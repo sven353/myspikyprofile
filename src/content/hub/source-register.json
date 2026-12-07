@@ -444,6 +444,20 @@
       "accessStatus": "abstract (PMC author manuscript)",
       "verified": "2026-12-07",
       "status": "verified 2026-12-07 (abstract (PMC author manuscript))"
+    },
+    {
+      "key": "HULL-2017",
+      "fullCitation": "Hull, L., Petrides, K. V., Allison, C., Smith, P., Baron-Cohen, S., Lai, M.-C. and Mandy, W. (2017). \"Putting on my best normal\": social camouflaging in adults with autism spectrum conditions. Journal of Autism and Developmental Disorders, 47(8), 2519 to 2534.",
+      "authors": "Hull, L. et al.",
+      "year": 2017,
+      "venue": "Journal of Autism and Developmental Disorders 47(8)",
+      "doiOrUrl": "https://doi.org/10.1007/s10803-017-3166-5",
+      "findings": "Qualitative study of 92 autistic adults. Camouflaging is described as comprising masking and compensation techniques, with exhaustion among the reported consequences.",
+      "claimsSupported": "Autistic adults describe masking and compensation, with exhaustion as a consequence (Guide 04 card).",
+      "limitations": "Self-report interviews; not generalisable to all autistic people; checked at abstract level only.",
+      "accessStatus": "abstract (PubMed)",
+      "verified": "2026-12-07",
+      "status": "verified 2026-12-07 (abstract (PubMed))"
     }
   ],
   "unverified": [
