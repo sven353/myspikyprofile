@@ -101,7 +101,7 @@ Deploy previews and branch deploys are not indexed. Every page carries a canonic
 
 ## IndexNow
 
-Current stage: Stage 30 (logo and brand asset system) with Stage 29 corrections, ready for upload, not deployed. Outstanding: the rest of Stage 29 and the Bing owner checks. Next: upload, verify the deploy, finish Stage 29, then wait for per-article indexing approval.
+Current stage: Stage 31 (navigation and Knowledge Hub refinement, baseline main 6204d1a), ready for upload, not deployed. Stage 30 and the Stage 29 corrections are on main. Outstanding: the rest of Stage 29, the Bing owner checks, and no live page yet for How to read your profile or Everyday life and work. Next: upload, verify the deploy, finish Stage 29, then wait for per-article indexing approval. Navigation rules, route mapping and accessibility notes: docs/NAVIGATION-STAGE-31.md.
 
 Bing crawl status and the checks run on 6 December 2026 are in docs/seo/BING-INVESTIGATION-STAGE-29.md.
 

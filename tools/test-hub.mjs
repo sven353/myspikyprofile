@@ -33,12 +33,14 @@ t("production: hub public, noindex, two live editions, outside the sitemap", () 
   assert.ok(/User-agent: \*\nAllow: \//.test(rd(ROOT + "/public/robots.txt")), "production robots.txt unchanged");
   assert.ok(/href="\/about\/"[^>]*>Dr\. Sven Mulfinger/.test(rd(ROOT + "/public/index.html")), "homepage About link");
 });
-t("hub: every unpublished guide is a Coming soon entry, plain text, no link, no button, no handler", () => {
-  const h = rd(ROOT + "/public/guides/index.html"), items = h.match(/<li[^>]*class="is-soon"[\s\S]*?<\/li>/g) || [];
-  assert.equal(items.length, inv.guides.filter((g) => g.status !== "published").length);
-  for (const li of items) { assert.ok(/Coming soon/.test(li)); assert.ok(!/<a[\s>]|<button|onclick|href=|role="link"|tabindex/i.test(li), "soon item is inert: " + li.slice(0, 80)); }
-  const live = inv.guides.filter((g) => g.status !== "published").map((g) => g.route);
-  for (const r of live) assert.ok(!h.includes('href="' + r + '"'), "no link to " + r);
+t("hub (Stage 31): public lists show published guides only, no article numbers, no Published badge, no Coming soon, full inventory kept", () => {
+  const h = rd(ROOT + "/public/guides/index.html"), pub = inv.guides.flatMap((g) => g.editions || [g]).filter((e) => e.status === "published");
+  assert.ok(!/coming soon/i.test(h), "no Coming soon text");
+  assert.ok(!/GUIDE-\d|hub-g-n|hub-q-n|hub-chip|class="is-soon"/.test(h), "no internal numbers, chips or soon items");
+  assert.ok(!/>\s*Published\s*</.test(h), "no Published badge");
+  for (const e of pub) assert.ok(h.includes('href="' + e.route + '"'), "published guide is linked: " + e.route);
+  for (const g of inv.guides.filter((x) => x.status !== "published")) assert.ok(!h.includes('href="' + g.route + '"') && !h.includes(g.title), "unpublished guide not in public hub: " + g.id);
+  assert.equal(inv.guides.length, 15, "complete internal inventory kept");
 });
 t("reader choice: two crawlable links, current edition identified, on both articles", () => {
   for (const [f, cur, other] of [["complete-guide-to-spiky-profiles", "Essential guide", "/guides/spiky-profile-scientific-evidence/"], ["spiky-profile-scientific-evidence", "Scientific evidence review", "/guides/complete-guide-to-spiky-profiles/"]]) {
@@ -179,6 +181,50 @@ t("GUIDE-02: all providers in one data-driven table, no inline script or style (
     for (const r of ["/favicon-16.png", "/favicon-32.png", "/favicon-48.png", "/apple-touch-icon.png", "/assets/img/logo-mark-512.png"]) assert.ok(fs.existsSync(ROOT + "/public" + r), r + " is published");
     assert.ok(/"logo":\s*"https:\/\/myspikyprofile\.com\/assets\/img\/logo-mark-512\.png"/.test(home), "Organization logo URL unchanged");
     assert.ok(!/12\.0,21\.0 22\.0,45\.1/.test(fs.readFileSync(ROOT + "/public/favicon.svg", "utf8")), "old W favicon geometry is gone");
+  });
+}
+{
+  t("Stage 31 navigation: three groups by visitor intention, every link exists, nothing unpublished, no orphans", () => {
+    const P = ROOT + "/public", pages = [];
+    (function walk(d) { for (const f of fs.readdirSync(d, { withFileTypes: true })) f.isDirectory() ? walk(d + "/" + f.name) : f.name === "index.html" && pages.push(d + "/" + f.name); })(P);
+    const route = (f) => f.slice(P.length).replace(/index\.html$/, ""), routes = new Set(pages.map(route)), links = new Map();
+    for (const f of pages) { const h = rd(f); const own = route(f); for (const m of h.matchAll(/<a [^>]*href="(\/[^"#?]*)(#[^"]*)?"/g)) { if (m[1] !== own) { if (!links.has(m[1])) links.set(m[1], new Set()); links.get(m[1]).add(own); } } }
+    const home = rd(P + "/index.html"), nav = home.match(/<nav class="site-nav"[\s\S]*?<\/nav>/)[0];
+    const tops = [...nav.matchAll(/<button class="nav-trigger"[^>]*><span>([^<]*)<\/span>/g)].map((m) => m[1]);
+    assert.deepEqual(tops, ["Spiky Profiles", "Knowledge Hub"]);
+    assert.ok(/<li><a href="\/for-coaches\/">For professionals<\/a><\/li>/.test(nav) && /btn-nav-bar" href="[^"]+"[^>]*>Discover my profile/.test(home), "For professionals and the primary CTA");
+    assert.ok(!/>Understand<|>Guides<|Coming soon/.test(nav), "old menus are gone");
+    const labels = [...nav.matchAll(/<span class="sub-t">([^<]*)<\/span>/g)].map((m) => m[1]);
+    assert.deepEqual(labels, ["What is a Spiky Profile?", "Spiky Profile examples", "Tests and assessments", "How our tool works", "Frequently asked questions", "Scientific evidence", "ADHD", "Autism", "Dyslexia", "Giftedness", "Explore all guides"]);
+    const unpub = new Set(inv.guides.filter((g) => g.status !== "published").map((g) => g.route));
+    for (const m of nav.matchAll(/href="(\/[^"#]*)(#([^"]*))?"/g)) {
+      assert.ok(routes.has(m[1]), "nav target is built: " + m[1]); assert.ok(!unpub.has(m[1]), "nav never links an unpublished guide: " + m[1]);
+      if (m[3]) assert.ok(rd(P + m[1] + "index.html").includes('id="' + m[3] + '"'), "fragment exists: " + m[0]);
+    }
+    for (const f of pages) assert.equal([...rd(f).matchAll(/<nav class="site-nav"[\s\S]*?<\/nav>/g)].length, 1, "one main nav on " + route(f));
+    for (const r of routes) if (r !== "/" && r !== "/404.html") assert.ok(links.has(r), "orphan page: " + r);
+    for (const r of ["/research/", "/understand-your-mind/", "/spiky-profile-template/", "/about/"]) assert.ok(links.get(r) && links.get(r).size >= 2, "still linked from several pages: " + r);
+    const foot = home.match(/<footer[\s\S]*<\/footer>/)[0];
+    for (const u of ["neurodisruptors.com", "mulfinger.com", "kuma.partners"]) assert.ok(foot.includes(u), "footer keeps " + u);
+  });
+  t("Stage 31 articles: URLs, canonical and robots unchanged; reciprocal links; comparison stays independent", () => {
+    const P = ROOT + "/public/guides/";
+    for (const slug of ["complete-guide-to-spiky-profiles", "spiky-profile-scientific-evidence", "spiky-profile-tests-compared"]) {
+      const h = rd(P + slug + "/index.html");
+      assert.ok(h.includes('<link rel="canonical" href="https://myspikyprofile.com/guides/' + slug + '/">'), slug + " canonical");
+      assert.match(h, /<meta name="robots" content="noindex, follow">/, slug + " robots follows the Stage 29 decision");
+    }
+    const ess = rd(P + "complete-guide-to-spiky-profiles/index.html"), sci = rd(P + "spiky-profile-scientific-evidence/index.html"), cmp = rd(P + "spiky-profile-tests-compared/index.html");
+    assert.ok(ess.includes('href="/guides/spiky-profile-scientific-evidence/"') && sci.includes('href="/guides/complete-guide-to-spiky-profiles/"'), "reciprocal links");
+    assert.ok(!/g-ed-h"[^>]*>[^<]*editions/i.test(ess + sci), "no editions wording");
+    assert.ok(!/class="g-ed"/.test(cmp), "the comparison is not presented as an edition of the pair");
+    for (const h of [ess, sci, cmp]) assert.ok(!/coming soon/i.test(h.match(/<section class="g-rel"[\s\S]*?<\/section>/)?.[0] || ""), "no Coming soon in related guides");
+    const hub = rd(P + "index.html"); assert.ok(hub.includes('id="compare-tools"') && hub.includes('href="/guides/spiky-profile-tests-compared/"'), "hub shows the comparison on its own");
+  });
+  t("Stage 31 keyboard: arrow keys, Escape and focus return are scripted; focus styles exist", () => {
+    const js = rd(ROOT + "/src/assets/js/site.js"), css = rd(ROOT + "/src/assets/css/site.css");
+    for (const k of ["ArrowDown", "ArrowUp", "Escape", "focusout"]) assert.ok(js.includes(k), k);
+    assert.ok(/\.nav-trigger:focus-visible[^{]*\.sub a:focus-visible/.test(css) || /\.sub a:focus-visible/.test(css), "focus-visible styles");
   });
 }
 console.log(n + " hub tests passed");

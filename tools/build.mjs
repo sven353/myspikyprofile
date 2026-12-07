@@ -17,24 +17,31 @@ const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 const errors = [], warn = (m) => errors.push(m);
 
 // ---------- shared pieces ----------
+// Stage 31: navigation follows visitor intentions (Spiky Profiles, Knowledge Hub, For professionals), not the editorial inventory.
+// An item is shown only when its destination exists. href may be a function of the hub inventory that returns null while a guide is not published,
+// so a link appears on its own when the guide is published and never before. "hub: true" needs the Knowledge Hub landing page to be built.
+const pubRoute = (key) => { const e = HUB.byKey[key]; return e && HUB.published(e) ? e.route : null; };
+const catLive = (cat) => HUB.ENTRIES.some((e) => e.category === cat && HUB.published(e));
 const NAV = [
-  { k: "understand", label: "Understand", sub: [
-    ["spiky", "/what-is-a-spiky-profile/", "What is a Spiky Profile?", "The idea, in plain language"],
-    ["how", "/how-it-works/", "How it works", "What the reflection asks and what you get"],
-    ["mind", "/understand-your-mind/", "Understand your mind", "ADHD, autism, dyslexia and giftedness"],
-    ["research", "/research/", "Our perspective", "Research, evidence and limits"],
-    ["faq", "/faq/", "Frequently asked questions", "Short, honest answers"],
+  { k: "profiles", label: "Spiky Profiles", sub: [
+    { k: "spiky", href: "/what-is-a-spiky-profile/", t: "What is a Spiky Profile?", d: "The idea, in plain language" },
+    { k: "examples", href: () => pubRoute("GUIDE-03") || "/guides/#examples", hub: true, t: "Spiky Profile examples", d: "Three fictional profiles to compare" },
+    { k: "read", href: () => pubRoute("GUIDE-13"), t: "How to read your profile", d: "What the shape does and does not show" },
+    { k: "tests", href: () => pubRoute("GUIDE-02"), t: "Tests and assessments", d: "Free and paid tools compared" },
+    { k: "how", href: "/how-it-works/", t: "How our tool works", d: "What the reflection asks and what you get" },
+    { k: "faq", href: "/faq/", t: "Frequently asked questions", d: "Short, honest answers" },
   ] },
-  { k: "guides", label: "Guides", guides: true, sub: [
-    ["foundations", "/guides/#foundations", "Foundations", "Start with the core ideas"],
-    ["neurodivergence", "/guides/#neurodivergence", "Neurodivergence", "ADHD, autism, dyslexia and giftedness"],
-    ["everyday", "/guides/#everyday-life", "Everyday life", "Energy, environment and collaboration"],
-    ["resources", "/guides/#resources", "Free resources and templates", "Worksheets to keep"],
-    ["all", "/guides/", "Explore all guides", "Every guide in one place"],
+  { k: "hub", label: "Knowledge Hub", hub: true, prefixes: ["/guides/", "/understand-your-mind/"], sub: [
+    { k: "evidence", href: () => pubRoute("GUIDE-01:scientific"), t: "Scientific evidence", d: "The research and its limits" },
+    { k: "adhd", href: "/understand-your-mind/adhd/", t: "ADHD", d: "A fictional example profile" },
+    { k: "autism", href: "/understand-your-mind/autism/", t: "Autism", d: "A fictional example profile" },
+    { k: "dyslexia", href: "/understand-your-mind/dyslexia/", t: "Dyslexia", d: "A fictional example profile" },
+    { k: "giftedness", href: "/understand-your-mind/giftedness/", t: "Giftedness", d: "A fictional example profile" },
+    { k: "everyday", href: () => catLive("everyday") ? "/guides/#everyday-life" : null, t: "Everyday life and work", d: "Energy, effort and environment" },
+    { k: "all", href: "/guides/", hub: true, t: "Explore all guides", d: "Every published guide in one place" },
   ] },
   { k: "pro", href: "/for-coaches/", label: "For professionals" },
 ];
-// Stage 20: the Guides menu is public only when site.config.json guides.status is "public". GUIDES_PREVIEW=1 shows it in a local preview build only.
 const GUIDES_ON = CFG.guides?.status === "public" || PREVIEW;
 import { LOGO } from "./logo-data.mjs";
 import { FIGURES, bySlug, GALLERY, LIBRARY, ALT } from "./figures.mjs";
@@ -50,13 +57,17 @@ function ext(key, text, cls = "") {
   const l = CFG.links[key]; if (!l) { warn("unknown link key " + key); return text; }
   return `<a class="ext ${cls}" href="${esc(l.url)}" rel="noopener">${text}${extIcon}<span class="visually-hidden"> (external site)</span></a>`;
 }
-function header(active) {
+function header(active, path = "") {
   const chev = `<svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>`;
-  const items = NAV.filter((n) => !n.guides || GUIDES_ON).map((n) => {
-    if (!n.sub) return `<li><a href="${n.href}"${n.k === active ? ' aria-current="page"' : ""}>${n.label}</a></li>`;
-    const here = n.sub.some(([k]) => k === active);
-    return `<li class="has-sub${here ? " here" : ""}"><button class="nav-trigger" type="button" aria-expanded="false" aria-controls="sub-${n.k}"><span>${n.label}</span>${chev}</button>
-<ul class="sub" id="sub-${n.k}" aria-label="${n.label}">${n.sub.filter(([k]) => !n.guides || HUB.navOk(k)).map(([k, h, t, d]) => `<li><a href="${h}"${k === active ? ' aria-current="page"' : ""}><span class="sub-t">${t}</span><span class="sub-d">${d}</span></a></li>`).join("")}</ul></li>`;
+  // Resolve every item once. Items without a destination, or that need a hub that is closed, are dropped.
+  const groups = NAV.filter((n) => !n.hub || GUIDES_ON).map((n) => !n.sub ? n : { ...n, sub: n.sub.filter((i) => !i.hub || GUIDES_ON).map((i) => ({ ...i, href: typeof i.href === "function" ? i.href() : i.href })).filter((i) => i.href) }).filter((n) => !n.sub || n.sub.length);
+  // The item for this page is marked current only when its link has no fragment. The group for this page is the one that lists it, else the one whose route prefix contains it.
+  const isCur = (i) => !i.href.includes("#") && i.href === path;
+  const here = groups.find((n) => n.sub && n.sub.some(isCur)) || groups.find((n) => (n.prefixes || []).some((x) => path.startsWith(x)) && n.sub);
+  const items = groups.map((n) => {
+    if (!n.sub) return `<li><a href="${n.href}"${n.href === path || n.k === active ? ' aria-current="page"' : ""}>${n.label}</a></li>`;
+    return `<li class="has-sub${here === n ? " here" : ""}"><button class="nav-trigger" type="button" aria-expanded="false" aria-controls="sub-${n.k}"><span>${n.label}</span>${chev}</button>
+<ul class="sub" id="sub-${n.k}" aria-label="${n.label}">${n.sub.map((i) => `<li><a href="${i.href}"${isCur(i) ? ' aria-current="page"' : ""}><span class="sub-t">${i.t}</span><span class="sub-d">${i.d}</span></a></li>`).join("")}</ul></li>`;
   }).join("");
   return `<a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap header-inner">
@@ -72,10 +83,10 @@ function footer() {
   return `<footer class="site-footer"><div class="wrap">
 <div class="f-top"><div class="f-brand">${wordmark("on-dark")}<p class="f-tag">Understand your mind. Discover how to work with it.</p><p class="f-small">Powered by the Non-Linear Operating System.</p></div>
 <nav class="f-nav" aria-label="Footer">
-${col("Discover", ['<a href="/what-is-a-spiky-profile/">What is a Spiky Profile?</a>', '<a href="/how-it-works/">How it works</a>', `<a href="${esc(CFG.discovery.status === "public" ? CFG.discovery.url : "/discover/")}"${CFG.discovery.status === "public" ? ' rel="noopener"' : ""}>Discover my profile</a>`, ...(CFG.discovery.status === "public" ? ['<a href="/discover/">Before you begin</a>'] : []), '<a href="/spiky-profile-template/">Spiky Profile template</a>'])}
-${col("Understand", ['<a href="/understand-your-mind/adhd/">ADHD</a>', '<a href="/understand-your-mind/autism/">Autism</a>', '<a href="/understand-your-mind/dyslexia/">Dyslexia</a>', '<a href="/understand-your-mind/giftedness/">Giftedness</a>'])}
+${col("Spiky Profiles", ['<a href="/what-is-a-spiky-profile/">What is a Spiky Profile?</a>', '<a href="/how-it-works/">How our tool works</a>', `<a href="${esc(CFG.discovery.status === "public" ? CFG.discovery.url : "/discover/")}"${CFG.discovery.status === "public" ? ' rel="noopener"' : ""}>Discover my profile</a>`, ...(CFG.discovery.status === "public" ? ['<a href="/discover/">Before you begin</a>'] : []), '<a href="/spiky-profile-template/">Spiky Profile template</a>'])}
+${col("Knowledge Hub", [...(GUIDES_ON ? ['<a href="/guides/">Explore all guides</a>', ...[["GUIDE-01", "The essential guide"], ["GUIDE-01:scientific", "Scientific evidence"], ["GUIDE-02", "Tests and assessments"]].filter(([k]) => pubRoute(k)).map(([k, t]) => `<a href="${pubRoute(k)}">${t}</a>`)] : []), '<a href="/understand-your-mind/">Understand your mind</a>', '<a href="/understand-your-mind/adhd/">ADHD</a>', '<a href="/understand-your-mind/autism/">Autism</a>', '<a href="/understand-your-mind/dyslexia/">Dyslexia</a>', '<a href="/understand-your-mind/giftedness/">Giftedness</a>'])}
 ${col("Professionals", ['<a href="/for-coaches/">For coaches and professionals</a>', '<a href="/about/">About</a>', ext("ndHome", "Neurodisruptors"), ext("mulfinger", "Dr. Sven Mulfinger"), ext("kuma", "Kuma Partners")])}
-${col("Information", ['<a href="/faq/">FAQ</a>', '<a href="/privacy/">Privacy</a>', '<a href="/terms/">Terms</a>', '<a href="/accessibility/">Accessibility</a>'])}
+${col("Information", ['<a href="/research/">Our perspective</a>', '<a href="/faq/">FAQ</a>', '<a href="/privacy/">Privacy</a>', '<a href="/terms/">Terms</a>', '<a href="/accessibility/">Accessibility</a>'])}
 </nav></div>
 <p class="f-disclaimer">My Spiky Profile is a personal discovery experience. It is not a clinical assessment, diagnostic instrument or standardised cognitive ability test.</p>
 <p class="f-legal">© 2026 My Spiky Profile. A Neurodisruptors initiative by ${esc(CFG.operator.displayName)}, Barcelona, Spain. Operator details are in the <a href="/terms/#operator">terms</a>.</p>
@@ -696,7 +707,7 @@ for (const [dir, f] of pageFiles) {
   // Stage 8: every primary call to action goes straight to the Neurodisruptors application while discovery is public.
   // /discover/ stays as the educational landing page, linked from the footer and from text links.
   const direct = (t) => CFG.discovery.status !== "public" || meta.path === "/discover/" ? t : t.replace(/<a class="(btn[^"]*)" href="\/discover\/">([^<]*)<\/a>/g, (_, c, l) => `<a class="${c}" href="${esc(CFG.discovery.url)}" rel="noopener">${l}${extIcon}<span class="visually-hidden"> (continues on ${esc(CFG.discovery.host)})</span></a>`);
-  const html = externalLinks(direct(`${head(meta)}\n<body class="page-${meta.bodyClass || "default"}${meta.ui === "editorial" ? " ed" + (meta.calm ? " ed-calm" : "") : ""}">\n${header(meta.nav)}\n<main id="main" tabindex="-1">\n${crumbs(meta)}\n${body}\n</main>\n${footer()}\n${body.includes("data-wave") ? `<script src="/assets/js/spiky-charts.js?v=${V}"></script>\n` : ""}${body.includes("data-views") ? `<script src="/assets/js/spiky-views.js?v=${V}" defer></script>\n` : ""}</body>\n</html>\n`));
+  const html = externalLinks(direct(`${head(meta)}\n<body class="page-${meta.bodyClass || "default"}${meta.ui === "editorial" ? " ed" + (meta.calm ? " ed-calm" : "") : ""}">\n${header(meta.nav, meta.path)}\n<main id="main" tabindex="-1">\n${crumbs(meta)}\n${body}\n</main>\n${footer()}\n${body.includes("data-wave") ? `<script src="/assets/js/spiky-charts.js?v=${V}"></script>\n` : ""}${body.includes("data-views") ? `<script src="/assets/js/spiky-views.js?v=${V}" defer></script>\n` : ""}</body>\n</html>\n`));
   const dest = meta.path === "/404" ? OUT + "/404.html" : OUT + meta.path + "index.html";
   fs.mkdirSync(path.dirname(dest), { recursive: true }); fs.writeFileSync(dest, html);
   if (uid0 !== null) G.uidSwap(uid0);

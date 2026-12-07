@@ -1,5 +1,13 @@
 # Changelog
 
+## Stage 31 (Navigation and Knowledge Hub refinement)
+- Status: ready for upload, not deployed. Baseline: main at 6204d1a. No URL, canonical, robots, sitemap, llms.txt or structured data change (all 22 pages compared against a baseline build). The three articles keep indexation as set in Stage 29.
+- Done: header rebuilt as Spiky Profiles, Knowledge Hub, For professionals and the Discover my profile button, driven by publication state so no link can reach an unpublished page. Footer regrouped (Spiky Profiles, Knowledge Hub, Professionals, Information; Our perspective moved to Information). Hub page: no article numbers, no Published badge, no Coming soon entries, the pair presented as two complementary ways in with reciprocal links, the assessment comparison in its own band, a topics block for ADHD, autism, dyslexia and giftedness, and an Explore all guides list that grows as guides are published. The internal 15-guide inventory is unchanged. Related guides inside an article show published guides only.
+- Fixed: on phones, tapping a second menu while one was open closed the whole menu (found in testing, present before). Added ArrowDown, ArrowUp, Home and End in menus.
+- Docs and tests: docs/NAVIGATION-STAGE-31.md (previous and proposed navigation, route mapping, behaviour). Three new tests (navigation and orphans, articles and reciprocal links, keyboard). One old hub test replaced because it required Coming soon entries.
+- Outstanding: How to read your profile and Everyday life and work have no published page, so neither is in the menu yet (they appear on publication of GUIDE-13 and the first everyday guide). Spiky Profile examples points to the examples section of the hub, which is a noindex page. The hub and the three articles stay noindex until you approve. Stage 29 items listed under Stage 30 are still open. Real-browser checks were Chromium only.
+- Next steps: upload the packages, verify the deploy, then finish Stage 29. Do not start GUIDE-03 until asked.
+
 ## Stage 30 (Logo: vertical six-node identity)
 - Status: ready for upload, not deployed. No indexing, robots.txt, sitemap or crawler change. Details: docs/BRAND.md.
 - Done: new vector master (tools/make-logos.py), canonical files myspikyprofile-logo, -logo-white, -symbol, -favicon, social icon 1024, favicons 16/32/48/180/192/512. Header, footer, figures, download SVG and PNG exports, social cards and the worksheet PDF regenerate from the one master. Header height is unchanged.

@@ -20,7 +20,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (toggle && nav && toggle.getAttribute("aria-expanded") === "true" && !nav.contains(e.target) && !toggle.contains(e.target)) setMenu(false);
     document.querySelectorAll(".has-sub.open").forEach(function (li) { if (!li.contains(e.target)) { li.classList.remove("open"); li.querySelector(".nav-trigger").setAttribute("aria-expanded", "false"); } });
   });
-  // Menus (Understand, Guides): click or tap to open, one at a time. Escape closes and returns focus. Tabbing out closes.
+  // Menus (Spiky Profiles, Knowledge Hub): click or tap to open, one at a time. Escape closes and returns focus. Tabbing out closes.
   document.querySelectorAll(".nav-trigger").forEach(function (b) {
     var li = b.closest(".has-sub");
     b.addEventListener("click", function () {
@@ -28,7 +28,15 @@ document.addEventListener("DOMContentLoaded", function () {
       document.querySelectorAll(".has-sub.open").forEach(function (o) { o.classList.remove("open"); o.querySelector(".nav-trigger").setAttribute("aria-expanded", "false"); });
       li.classList.toggle("open", open); b.setAttribute("aria-expanded", String(open));
     });
-    li.addEventListener("focusout", function (e) { if (li.classList.contains("open") && e.relatedTarget && !li.contains(e.relatedTarget)) { li.classList.remove("open"); b.setAttribute("aria-expanded", "false"); } });
+    // Keyboard: ArrowDown opens the menu and moves into it. Inside a menu, ArrowDown and ArrowUp move between its links. Home and End jump to the first and last.
+    li.addEventListener("keydown", function (e) {
+      var links = [].slice.call(li.querySelectorAll(".sub a")), at = links.indexOf(document.activeElement), to = -1;
+      if (e.target === b && e.key === "ArrowDown") { e.preventDefault(); document.querySelectorAll(".has-sub.open").forEach(function (o) { o.classList.remove("open"); o.querySelector(".nav-trigger").setAttribute("aria-expanded", "false"); }); li.classList.add("open"); b.setAttribute("aria-expanded", "true"); links[0] && links[0].focus(); return; }
+      if (at < 0) return;
+      if (e.key === "ArrowDown") to = (at + 1) % links.length; else if (e.key === "ArrowUp") to = (at - 1 + links.length) % links.length; else if (e.key === "Home") to = 0; else if (e.key === "End") to = links.length - 1;
+      if (to >= 0) { e.preventDefault(); links[to].focus(); }
+    });
+    li.addEventListener("focusout", function (e) { if (window.matchMedia("(max-width: 52em)").matches) return; /* stacked mobile panel: closing on focus change moves the next trigger from under the finger */ if (li.classList.contains("open") && e.relatedTarget && !li.contains(e.relatedTarget)) { li.classList.remove("open"); b.setAttribute("aria-expanded", "false"); } });
   });
   // Knowledge Hub: example profile tabs. Without JavaScript every profile is shown in turn.
   document.querySelectorAll("[data-hub-tabs]").forEach(function (root) {

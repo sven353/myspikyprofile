@@ -47,27 +47,38 @@ export function createHub(ctx) {
 
   // ---------- question navigation ----------
   const questions = () => {
-    const [ess, sci] = [byKey["GUIDE-01"], byKey["GUIDE-01:scientific"]];
+    const [ess, sci, cmp] = [byKey["GUIDE-01"], byKey["GUIDE-01:scientific"], byKey["GUIDE-02"]];
     const rows = [
-      ["01", "What is a Spiky Profile?", "The essential guide, in everyday language.", published(ess) ? ess.route : null],
-      ["02", "What does the research say?", "The scientific evidence review, with its limits.", published(sci) ? sci.route : null],
-      ["03", "What might mine look like?", "Three fictional examples, linear and radar.", "#examples"],
-    ].filter((r) => r[3]);
-    return `<ol class="hub-qs">${rows.map(([n, t, d, h]) => `<li><a href="${h}"><span class="hub-q-n" aria-hidden="true">${n}</span><span class="hub-q-b"><span class="hub-q-t">${t}</span><span class="hub-q-d">${d}</span></span><span class="hub-q-a" aria-hidden="true">→</span></a></li>`).join("")}</ol>`;
+      ["What is a Spiky Profile?", "The essential guide, in everyday language.", published(ess) ? ess.route : null],
+      ["What does the research say?", "The scientific evidence review, with its limits.", published(sci) ? sci.route : null],
+      ["Which test or assessment fits my question?", "Free tools, paid profilers and professional assessments compared.", published(cmp) ? cmp.route : null],
+      ["What might mine look like?", "Three fictional examples, linear and radar.", "#examples"],
+    ].filter((r) => r[2]);
+    return `<ul class="hub-qs">${rows.map(([t, d, h]) => `<li><a href="${h}"><span class="hub-q-b"><span class="hub-q-t">${t}</span><span class="hub-q-d">${d}</span></span><span class="hub-q-a" aria-hidden="true">→</span></a></li>`).join("")}</ul>`;
   };
 
   // ---------- featured foundational guide: both editions ----------
   const featured = () => {
-    const g = byId["GUIDE-01"], eds = ENTRIES.filter((e) => e.id === "GUIDE-01"), live = eds.filter(published);
-    const toc = `<div class="hub-feat-toc"><p class="hub-feat-toc-h" id="feat-toc-h">Two editions of one guide</p><ol aria-labelledby="feat-toc-h">${eds.map((e) => `<li>${published(e) ? `<a href="${e.route}"><span class="hub-feat-ed">${esc(e.label)}</span> <span class="hub-feat-sum">${esc(e.summary)}</span></a>` : `<span class="hub-feat-ed">${esc(e.label)}</span> <span class="hub-soon">Coming soon</span>`}</li>`).join("")}</ol></div>`;
-    const lead = `<p class="hub-feat-lead">Start with the essential guide for everyday understanding, or read the scientific evidence review for the research and the limits of assessment.</p>`;
-    const act = live.length
-      ? `<p class="hub-feat-now">${live.map((e, i) => `<a class="btn ${i ? "btn-light" : "btn-primary"}" href="${e.route}">${esc(e.label === "Essential guide" ? "Read the essential guide" : "Read the scientific review")}</a>`).join(" ")}</p>`
-      : `<p class="hub-feat-state"><span class="hub-soon">Coming soon</span></p>`;
-    return `<div class="hub-feat-grid"><div class="hub-feat-copy"><p class="ed-label">Start here</p><h2 id="feat-h">${esc(g.title)}</h2>
+    const eds = ENTRIES.filter((e) => e.id === "GUIDE-01"), live = eds.filter(published), both = live.length > 1;
+    const how = { essential: "Everyday language, short sections and fictional examples. A good place to start if the idea is new to you.", scientific: "The research, the psychometric debates and the limits of assessment, with sources. A good place to start if you want the evidence." };
+    const toc = `<div class="hub-feat-toc"><p class="hub-feat-toc-h" id="feat-toc-h">Same subject, two depths</p><ol aria-labelledby="feat-toc-h">${live.map((e) => `<li><a href="${e.route}"><span class="hub-feat-ed">${esc(e.label)}</span> <span class="hub-feat-sum">${esc(how[e.edKey] || e.summary)}</span></a></li>`).join("")}</ol></div>`;
+    const lead = both
+      ? `<p class="hub-feat-lead">Two complementary ways to understand Spiky Profiles. Read the essential guide for everyday understanding, or the scientific evidence review for the research and the limits of assessment. Each links to the other, so you can move between them at any point.</p>`
+      : `<p class="hub-feat-lead">Start with the essential guide for everyday understanding.</p>`;
+    const act = live.length ? `<p class="hub-feat-now">${live.map((e, i) => `<a class="btn ${i ? "btn-light" : "btn-primary"}" href="${e.route}">${esc(e.label === "Essential guide" ? "Read the essential guide" : "Read the scientific review")}</a>`).join(" ")}</p>` : "";
+    return live.length ? `<div class="hub-feat-grid"><div class="hub-feat-copy"><p class="ed-label">Start here</p><h2 id="feat-h">${both ? "Two ways to understand Spiky Profiles" : esc(byId["GUIDE-01"].title)}</h2>
 ${lead}
 ${act}</div>
-${toc}</div>`;
+${toc}</div>` : "";
+  };
+
+  // Stage 31: the assessment comparison is an independent foundational article, not an edition of the essential guide.
+  const standalone = () => {
+    const g = byKey["GUIDE-02"]; if (!g || !published(g)) return "";
+    return `<section class="section hub-solo band-paper" id="compare-tools" aria-labelledby="solo-h"><div class="wrap hub-solo-grid">
+<div><p class="ed-label">Choosing a tool</p><h2 id="solo-h">${esc(g.navTitle ? "Which test or assessment fits your question?" : g.title)}</h2></div>
+<div><p class="lead">${esc(g.summary || "")}</p><p class="hub-solo-act"><a class="btn btn-primary" href="${g.route}">Read the comparison</a></p><p class="small">A separate article. It stands on its own and does not depend on the guides above.</p></div>
+</div></section>`;
   };
 
   // ---------- interactive examples ----------
@@ -111,6 +122,34 @@ ${EXAMPLES.map((e, i) => `<div class="hub-ex-panel" role="tabpanel" id="hex-${e.
   }).join("")}</ol>`;
   const catHead = (cat) => `<div class="hub-cat-head"><p class="ed-label">${CAT[cat].label}</p><p class="hub-cat-lead">${esc(CAT[cat].lead)}</p></div>`;
 
+  // ---------- Stage 31: scalable public lists ----------
+  // Public lists contain published guides only: no article numbers, no status chips, no Coming soon entries. The complete editorial inventory
+  // stays in guides.json and in the preview build. A category section appears by itself when its first guide is published.
+  const pubItem = (g) => `<li><div class="hub-g-b"><h3 class="hub-g-t"><a href="${g.route}">${esc(g.title)}</a></h3>${g.summary ? `<p class="hub-g-i">${esc(g.summary)}</p>` : ""}</div></li>`;
+  const TOPICS = [
+    ["/understand-your-mind/adhd/", "ADHD", "How attention can vary with context, and why starting or switching can take effort. A fictional example."],
+    ["/understand-your-mind/autism/", "Autism", "Sensory environments, predictability, communication preferences and hidden effort. A fictional example."],
+    ["/understand-your-mind/dyslexia/", "Dyslexia", "Reading and spelling demands, information formats and support. A fictional example."],
+    ["/understand-your-mind/giftedness/", "Giftedness", "Advanced ability in some areas, uneven ease and twice-exceptionality. A fictional example."],
+  ];
+  const topics = () => `<section class="section hub-cat hub-cat--neuro band-ink dark" id="neurodivergence" aria-labelledby="cat-n-h">
+  <div class="wrap hub-cat-grid">
+    <div>${catHead("neurodivergence")}<h2 id="cat-n-h" class="visually-hidden">Neurodivergence</h2>
+      <p class="hub-cat-note">A Spiky Profile does not diagnose, confirm or rule out any condition. If you are worried about your health, speak to a doctor or another qualified healthcare professional.</p>
+      <p class="hub-cat-note"><a href="/understand-your-mind/">Understand your mind</a> introduces all four topics. <a href="/research/">Our perspective</a> sets out the research and its limits.</p></div>
+    <ul class="hub-gl hub-gl--plain">${TOPICS.map(([h, t, d]) => `<li><div class="hub-g-b"><h3 class="hub-g-t"><a href="${h}">${t}</a></h3><p class="hub-g-i">${esc(d)}</p></div></li>`).join("")}</ul>
+  </div>
+</section>`;
+  const allGuides = () => {
+    if (preview) return ["foundations", "neurodivergence", "everyday"].map((c) => `<section class="section hub-cat" id="${c === "neurodivergence" ? "nd-guides" : CAT[c].id}" aria-labelledby="cat-${c}-h"><div class="wrap hub-cat-grid"><div>${catHead(c)}<h2 id="cat-${c}-h" class="visually-hidden">${CAT[c].label}</h2></div>${list(c)}</div></section>`).join("\n");
+    const groups = ["foundations", "neurodivergence", "everyday"].map((c) => [c, ENTRIES.filter((g) => g.category === c && published(g))]).filter(([, l]) => l.length);
+    if (!groups.length) return "";
+    return `<section class="section hub-all" id="all-guides" aria-labelledby="all-h"><div class="wrap">
+<div class="hub-head"><p class="ed-label">Every guide</p><h2 id="all-h">Explore all guides</h2><p class="lead">Each guide is listed here as soon as it is published.</p></div>
+${groups.map(([c, l]) => `<div class="hub-all-g" id="${c === "neurodivergence" ? "nd-guides" : CAT[c].id}"><h3 class="hub-all-h">${CAT[c].label}</h3><ul class="hub-gl hub-gl--plain">${l.map(pubItem).join("")}</ul></div>`).join("\n")}
+</div></section>`;
+  };
+
   // ---------- resource previews. No download control exists until a resource has a real file. ----------
   const resourceCard = (r) => {
     const fileOk = r.file && fs.existsSync(`${SRC}/downloads/${r.file}`);
@@ -132,12 +171,12 @@ ${EXAMPLES.map((e, i) => `<div class="hub-ex-panel" role="tabpanel" id="hex-${e.
     // complete editorial linking plan. Links appear on their own once the target is published.
     if (!preview) body = body.replace(/<a href="(\/guides\/[a-z0-9-]+\/)(?:#[^"]*)?"[^>]*>([\s\S]*?)<\/a>/g, (m, h, t) => { const tg = ENTRIES.find((x) => x.route === h); return tg && !published(tg) ? t : m; });
     // Related guides: a published page is a link. In production every other guide is shown as its title and the words Coming soon, never as a link.
-    const rel = (meta.related || []).map((k) => byKey[k]).filter(Boolean), rs = (meta.resources || []).map((id) => resById[id]).filter(Boolean);
-    const relLi = (r) => published(r) ? `<li><a href="${r.route}">${esc(r.title)}</a></li>` : `<li>${esc(r.title)} <span class="hub-soon">${preview ? STATE_LABEL[r.status] : "Coming soon"}</span></li>`;
+    const rel = (meta.related || []).map((k) => byKey[k]).filter((r) => r && (preview || published(r))), rs = (meta.resources || []).map((id) => resById[id]).filter(Boolean);
+    const relLi = (r) => published(r) ? `<li><a href="${r.route}">${esc(r.title)}</a></li>` : preview ? `<li>${esc(r.title)} <span class="hub-soon">${STATE_LABEL[r.status]}</span></li>` : "";
     const pub = meta.published ? `Published <time datetime="${meta.published}">${meta.published}</time>` : "Not published", rev = meta.reviewed ? `Reviewed <time datetime="${meta.reviewed}">${meta.reviewed}</time>` : "Editorial review in progress";
     // Reader choice: two crawlable links, the current edition identified for everyone, not by colour alone.
     const eds = g && g.editions ? ENTRIES.filter((e) => e.id === g.id) : [];
-    const choice = eds.length > 1 ? `<nav class="g-ed" aria-labelledby="g-ed-h"><p class="g-ed-h" id="g-ed-h">Two editions of this guide</p><ul class="g-ed-l">${eds.map((e) => { const cur = e.key === me.key; return `<li${cur ? ' class="is-current"' : ""}>${published(e) ? `<a href="${e.route}"${cur ? ' aria-current="page"' : ""}>${esc(e.label)}${cur ? '<span class="g-ed-now"> (you are here)</span>' : ""}</a>` : `<span>${esc(e.label)} <span class="hub-soon">Coming soon</span></span>`}</li>`; }).join("")}</ul><p class="g-ed-d">The essential guide focuses on everyday understanding. The scientific evidence review examines research and assessment limitations.</p></nav>` : "";
+    const choice = eds.length > 1 ? `<nav class="g-ed" aria-labelledby="g-ed-h"><p class="g-ed-h" id="g-ed-h">Two ways to understand Spiky Profiles</p><ul class="g-ed-l">${eds.map((e) => { const cur = e.key === me.key; return `<li${cur ? ' class="is-current"' : ""}>${published(e) ? `<a href="${e.route}"${cur ? ' aria-current="page"' : ""}>${esc(e.label)}${cur ? '<span class="g-ed-now"> (you are here)</span>' : ""}</a>` : `<span>${esc(e.label)} <span class="hub-soon">Coming soon</span></span>`}</li>`; }).join("")}</ul><p class="g-ed-d">The essential guide explains the idea in everyday language. The scientific evidence review examines the research and the limits of assessment. Each complements the other.</p></nav>` : "";
     return `<article class="g-article" aria-labelledby="g-h">
 <header class="g-head"><div class="wrap g-head-in"><p class="ed-label">${cat.label}</p><h1 id="g-h">${esc(meta.headline || meta.title)}</h1><p class="g-sub">${esc(meta.subtitle || "")}</p>
 <p class="g-by"><span>By <a href="/about/">Dr. Sven Mulfinger</a></span><span>${pub}</span><span>${rev}</span><span>${mins} min read</span></p>${choice}${meta.heroFigure ? `<div class="g-hero">${meta.heroFigure}</div>` : ""}</div></header>
@@ -161,5 +200,5 @@ ${meta.noCta ? "" : `<section class="g-cta" aria-labelledby="gcta-h"><h2 id="gct
     return html;
   };
   const navOk = (k) => preview || (k === "resources" ? RES.some((r) => r.file && fs.existsSync(`${SRC}/downloads/${r.file}`)) : true);
-  return { GUIDES, RES, STATUSES, ENTRIES, byId, byKey, hubOn, published, indexable, entryFor, shell, landing, navOk, macro: { graph, questions, featured, examples, facets, list, catHead, resources } };
+  return { GUIDES, RES, STATUSES, ENTRIES, byId, byKey, hubOn, published, indexable, entryFor, shell, landing, navOk, macro: { graph, questions, featured, standalone, topics, allGuides, examples, facets, list, catHead, resources } };
 }

@@ -2,7 +2,7 @@
   "_readme": "Central configuration. Change the discovery destination or a verified link here, commit, and Netlify rebuilds the site. Every link here was checked on the date given in 'checked'.",
   "siteUrl": "https://myspikyprofile.com",
   "siteName": "My Spiky Profile",
-  "assetVersion": "20261203",
+  "assetVersion": "20261207",
   "indexNow": {
     "_help": "IndexNow key. The same value must be the name and the only content of src/root/<key>.txt, which is served at the site root. The key is public by design. The build fails if the file is missing or wrong. See README.md, IndexNow.",
     "key": "9b23ad85af874c2b99bc6e8bdcaa729e"
