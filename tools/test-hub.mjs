@@ -36,7 +36,8 @@ t("production (Stage 38): hub and four guides approved for indexing, Guide 04 an
 });
 t("hub (Stage 31): public lists show published guides only, no article numbers, no Published badge, no Coming soon, full inventory kept", () => {
   const h = rd(ROOT + "/public/guides/index.html"), pub = inv.guides.flatMap((g) => g.editions || [g]).filter((e) => e.status === "published");
-  assert.ok(!/coming soon/i.test(h), "no Coming soon text");
+  // Launch pause (8 Dec 2026): the discovery button label "My Spiky Profile: coming soon" is about the application, not a guide.
+  assert.ok(!/coming soon/i.test(cfg.discovery.paused ? h.split(cfg.discovery.pausedLabel).join("") : h), "no Coming soon text");
   assert.ok(!/GUIDE-\d|hub-g-n|hub-q-n|hub-chip|class="is-soon"/.test(h), "no internal numbers, chips or soon items");
   assert.ok(!/>\s*Published\s*</.test(h), "no Published badge");
   for (const e of pub) assert.ok(h.includes('href="' + e.route + '"'), "published guide is linked: " + e.route);
@@ -229,7 +230,7 @@ t("GUIDE-02: all providers in one data-driven table, no inline script or style (
     const home = rd(P + "/index.html"), nav = home.match(/<nav class="site-nav"[\s\S]*?<\/nav>/)[0];
     const tops = [...nav.matchAll(/<button class="nav-trigger"[^>]*><span>([^<]*)<\/span>/g)].map((m) => m[1]);
     assert.deepEqual(tops, ["Spiky Profiles", "Knowledge Hub"]);
-    assert.ok(/<li><a href="\/for-coaches\/">For professionals<\/a><\/li>/.test(nav) && /btn-nav-bar" href="[^"]+"[^>]*>Discover my profile/.test(home), "For professionals and the primary CTA");
+    assert.ok(/<li><a href="\/for-coaches\/">For professionals<\/a><\/li>/.test(nav) && /btn-nav-bar" href="[^"]+"[^>]*>(Discover my profile|My Spiky Profile: coming soon)/.test(home), "For professionals and the primary CTA");
     assert.ok(!/>Understand<|>Guides<|Coming soon/.test(nav), "old menus are gone");
     const labels = [...nav.matchAll(/<span class="sub-t">([^<]*)<\/span>/g)].map((m) => m[1]);
     assert.deepEqual(labels, ["What is a Spiky Profile?", "Spiky Profile examples", "Tests and assessments", "How our tool works", "Frequently asked questions", "Scientific evidence", "ADHD example", "Autism example", "Dyslexia example", "Giftedness example", "Everyday life and work", "Explore all guides"]);
@@ -342,7 +343,7 @@ t("Stage 40: Guide 04 optional section, skip link, contents entry, figures, evid
   const GF = PROFILE_CHECK; assert.deepEqual(GF.gif.GF["g4-adhd"].main.vals, GF.prof.PROFILES.adhd.a); assert.deepEqual(GF.gif.GF["g4-gifted"].cmp.vals, GF.prof.PROFILES.gifted.b, "exact datasets reused");
   for (const need of ["You do not need a label to begin this exercise", "You now have a few possible starting points. Choose six to ten activities from your own life", "Explore more fictional Spiky Profile examples", "I am lazy", "Nobody sees how tired I am", "twice-exceptional", "not a claim that dyslexic people share a particular strength", "High ability does not imply difficulties with routine tasks"]) assert.ok(text.includes(need), need);
   assert.ok(h.includes('href="/guides/spiky-profile-scientific-evidence/"') && h.includes('href="/guides/spiky-profile-examples/"'));
-  assert.ok(!/coming soon|\u2014/i.test(text) , "no dead links, no em dash");
+  assert.ok(!/coming soon|\u2014/i.test(cfg.discovery.paused ? text.split(cfg.discovery.pausedLabel).join("") : text) , "no dead links, no em dash"); // launch pause label excepted (8 Dec 2026)
   assert.ok(!/href="\/guides\/(adhd|autism|dyslexia|giftedness)-/.test(h), "unpublished condition guides are not linked");
   assert.match(h, /<meta name="robots" content="index, follow">/); assert.ok(!/noindex/.test(h)); assert.match(h, /"@type":"Article"/); assert.match(h, /"@type":"BreadcrumbList"/);
   assert.ok(h.includes("Create your own Spiky Profile with practical examples, cognitive vocabulary, free worksheets and reflection exercises to understand strengths, effort and energy."));

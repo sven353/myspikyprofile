@@ -1,5 +1,11 @@
 # Changelog
 
+## Launch pause (8 Dec 2026)
+- New explorations on neurodisruptors.com are paused while the next generation of My Spiky Profile is built; that page carries the only launch notification form. This site adds no form or list.
+- `site.config.json`: `discovery.paused`, `pausedLabel` and `pausedNote`. While paused, every primary button to the discovery keeps its address and reads "My Spiky Profile: coming soon"; the footer link and the preview modal button (`src/assets/js/site.js`) read the same; `/discover/` shows the pause note above its button.
+- Tests: the two "no Coming soon text" checks of the guides hub and Guide 04 except the pause label. 22 IndexNow tests and 34 hub tests pass.
+- At launch: set `discovery.paused` to false and restore "Start your discovery" in `src/assets/js/site.js`.
+
 ## Stage 41 (social sharing)
 - Audit of every built page: metadata complete and absolute; live homepage image verified byte-identical to the repository (1200 x 630 PNG, image/png). Probable cause of the weak preview: small logo and thin graph at LinkedIn display size plus platform recompression and caching. Not proven on LinkedIn itself.
 - Cards: logo 64 px, subtitles 30 to 34 px, larger homepage radar and headline. New cards for Guide 04, examples guide, Guide 09, guides hub, About and FAQ. Guide 02 headline updated.

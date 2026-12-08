@@ -91,7 +91,7 @@ function footer() {
   return `<footer class="site-footer"><div class="wrap">
 <div class="f-top"><div class="f-brand">${wordmark("on-dark")}<p class="f-tag">Understand your mind. Discover how to work with it.</p><p class="f-small">Powered by the Non-Linear Operating System.</p></div>
 <nav class="f-nav" aria-label="Footer">
-${col("Spiky Profiles", ['<a href="/what-is-a-spiky-profile/">What is a Spiky Profile?</a>', '<a href="/how-it-works/">How our tool works</a>', `<a href="${esc(CFG.discovery.status === "public" ? CFG.discovery.url : "/discover/")}"${CFG.discovery.status === "public" ? ' rel="noopener"' : ""}>Discover my profile</a>`, ...(CFG.discovery.status === "public" ? ['<a href="/discover/">Before you begin</a>'] : []), '<a href="/spiky-profile-template/">Spiky Profile template</a>'])}
+${col("Spiky Profiles", ['<a href="/what-is-a-spiky-profile/">What is a Spiky Profile?</a>', '<a href="/how-it-works/">How our tool works</a>', `<a href="${esc(CFG.discovery.status === "public" ? CFG.discovery.url : "/discover/")}"${CFG.discovery.status === "public" ? ' rel="noopener"' : ""}>${CFG.discovery.paused ? esc(CFG.discovery.pausedLabel) : "Discover my profile"}</a>`, ...(CFG.discovery.status === "public" ? ['<a href="/discover/">Before you begin</a>'] : []), '<a href="/spiky-profile-template/">Spiky Profile template</a>'])}
 ${col("Knowledge Hub", [...(GUIDES_ON ? ['<a href="/guides/">Explore all guides</a>', ...[["GUIDE-01", "The essential guide"], ["GUIDE-01:scientific", "Scientific evidence"], ["GUIDE-02", "Tests and assessments"]].filter(([k]) => pubRoute(k)).map(([k, t]) => `<a href="${pubRoute(k)}">${t}</a>`)] : []), '<a href="/understand-your-mind/">Examples by condition</a>', ...Object.keys(COND).map((k) => { const l = condLink(k); return `<a href="${l.href}">${l.t}</a>`; })])}
 ${col("Professionals", ['<a href="/for-coaches/">For coaches and professionals</a>', '<a href="/about/">About</a>', ext("ndHome", "Neurodisruptors"), ext("mulfinger", "Dr. Sven Mulfinger"), ext("kuma", "Kuma Partners")])}
 ${col("Information", ['<a href="/research/">Our perspective</a>', '<a href="/faq/">FAQ</a>', '<a href="/privacy/">Privacy</a>', '<a href="/terms/">Terms</a>', '<a href="/accessibility/">Accessibility</a>'])}
@@ -543,7 +543,7 @@ function refs(keys) {
 }
 function discoverBlock() {
   const d = CFG.discovery;
-  if (d.status === "public") return `<div class="discover-go"><a class="btn btn-primary btn-lg" href="${esc(d.url)}" rel="noopener">Start My Spiky Profile on ${esc(d.host)}${extIcon}</a><p class="small">You will continue on ${esc(d.host)}, where the discovery experience runs under its own <a class="ext" href="${esc(d.privacyUrl)}" rel="noopener">privacy notice${extIcon}<span class="visually-hidden"> (external site)</span></a>.</p></div>`;
+  if (d.status === "public") return `<div class="discover-go">${d.paused ? `<p class="discover-paused">${esc(d.pausedNote)}</p>` : ""}<a class="btn btn-primary btn-lg" href="${esc(d.url)}" rel="noopener">${d.paused ? esc(d.pausedLabel) : `Start My Spiky Profile on ${esc(d.host)}`}${extIcon}</a><p class="small">You will continue on ${esc(d.host)}, where the discovery experience runs under its own <a class="ext" href="${esc(d.privacyUrl)}" rel="noopener">privacy notice${extIcon}<span class="visually-hidden"> (external site)</span></a>.</p></div>`;
   return `<div class="discover-go"><p>The discovery experience is not open to the public at the moment. Nothing on this page collects your details.</p><p>${ext("ndFramework", "Learn about the framework on Neurodisruptors", "btn btn-secondary")}</p></div>`;
 }
 
@@ -734,8 +734,11 @@ for (const [dir, f] of pageFiles) {
   if (dir === "guides" && PREVIEW) body = `<p class="hub-preview-bar" role="note">Preview build. Not published and not indexed.</p>\n` + body;
   // Stage 8: every primary call to action goes straight to the Neurodisruptors application while discovery is public.
   // /discover/ stays as the educational landing page, linked from the footer and from text links.
+  // Launch pause (8 Dec 2026): while discovery.paused is true, every primary button to the discovery reads discovery.pausedLabel.
+  // Same address, no new form or list on this site. /discover/ carries discovery.pausedNote (discoverBlock).
+  const paused = (t) => !CFG.discovery.paused ? t : t.replace(new RegExp(`(<a class="btn[^"]*" href="(?:\\/discover\\/|${esc(CFG.discovery.url).replace(/[.*+?^${}()|[\]\\/]/g, "\\$&")})"(?: rel="noopener")?>)([^<]*)`, "g"), (_, a) => a + esc(CFG.discovery.pausedLabel));
   const direct = (t) => CFG.discovery.status !== "public" || meta.path === "/discover/" ? t : t.replace(/<a class="(btn[^"]*)" href="\/discover\/">([^<]*)<\/a>/g, (_, c, l) => `<a class="${c}" href="${esc(CFG.discovery.url)}" rel="noopener">${l}${extIcon}<span class="visually-hidden"> (continues on ${esc(CFG.discovery.host)})</span></a>`);
-  const html = externalLinks(direct(`${head(meta)}\n<body class="page-${meta.bodyClass || "default"}${meta.ui === "editorial" ? " ed" + (meta.calm ? " ed-calm" : "") : ""}">\n${header(meta.nav, meta.path)}\n<main id="main" tabindex="-1">\n${crumbs(meta)}\n${body}\n</main>\n${footer()}\n${body.includes("data-wave") ? `<script src="/assets/js/spiky-charts.js?v=${V}"></script>\n` : ""}${body.includes("data-views") ? `<script src="/assets/js/spiky-views.js?v=${V}" defer></script>\n` : ""}</body>\n</html>\n`));
+  const html = externalLinks(paused(direct(`${head(meta)}\n<body class="page-${meta.bodyClass || "default"}${meta.ui === "editorial" ? " ed" + (meta.calm ? " ed-calm" : "") : ""}">\n${header(meta.nav, meta.path)}\n<main id="main" tabindex="-1">\n${crumbs(meta)}\n${body}\n</main>\n${footer()}\n${body.includes("data-wave") ? `<script src="/assets/js/spiky-charts.js?v=${V}"></script>\n` : ""}${body.includes("data-views") ? `<script src="/assets/js/spiky-views.js?v=${V}" defer></script>\n` : ""}</body>\n</html>\n`)));
   const dest = meta.path === "/404" ? OUT + "/404.html" : OUT + meta.path + "index.html";
   fs.mkdirSync(path.dirname(dest), { recursive: true }); fs.writeFileSync(dest, html);
   if (uid0 !== null) G.uidSwap(uid0);
