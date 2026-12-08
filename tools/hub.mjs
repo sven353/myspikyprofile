@@ -3,6 +3,7 @@
 // Guides and the landing page are built only when the hub is switched on (site.config.json guides.status "public", or GUIDES_PREVIEW=1
 // for a local preview build). Individual guides are public only when their status is "published". See docs/knowledge-hub/WORKFLOW.md.
 import fs from "node:fs";
+import { CARDS } from "./social.mjs";
 
 const CAT = {
   foundations: { label: "Foundations", id: "foundations", lead: "The ideas everything else rests on." },
@@ -192,7 +193,7 @@ ${groups.map(([c, l]) => `<div class="hub-all-g" id="${c === "neurodivergence" ?
 ${rel.length ? `<section class="g-rel" aria-labelledby="rel-h"><h2 id="rel-h">Related guides</h2><ul>${rel.map(relLi).join("")}</ul></section>` : ""}
 ${rs.length ? `<section class="g-res" aria-labelledby="gres-h"><h2 id="gres-h">Free resources to keep</h2><ul class="hub-shelf hub-shelf--s">${rs.map(resourceCard).join("")}</ul></section>` : ""}
 <section class="g-cite" aria-labelledby="cite-h"><h2 id="cite-h">Cite and share</h2><p class="cite-text">${esc(cite)}</p><button type="button" class="cite-copy" hidden>Copy citation</button>
-${shareBlock({ url, title: meta.headline || meta.title, text: `${meta.headline || meta.title}. A guide from My Spiky Profile:`, pin: `${SITE}${meta.pinImage || "/assets/img/og-image.png"}` })}</section>
+${shareBlock({ url, title: meta.headline || meta.title, text: `${meta.headline || meta.title}. A guide from My Spiky Profile:`, pin: `${SITE}${meta.pinImage || (CARDS.find((c) => c.path === meta.path) ? `/assets/img/social/${CARDS.find((c) => c.path === meta.path).slug}.png` : "/assets/img/og-image.png")}` })}</section>
 ${meta.noCta ? "" : `<section class="g-cta" aria-labelledby="gcta-h"><h2 id="gcta-h">Curious about your own pattern?</h2><p>A Spiky Profile is a personal self-reflection, free and without an email address. It is not a clinical assessment.</p><p><a class="btn btn-primary btn-lg" href="/discover/">Discover my Spiky Profile</a></p></section>`}
 </div></article>`;
   }

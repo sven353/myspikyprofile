@@ -1,5 +1,12 @@
 # Changelog
 
+## Stage 41 (social sharing)
+- Audit of every built page: metadata complete and absolute; live homepage image verified byte-identical to the repository (1200 x 630 PNG, image/png). Probable cause of the weak preview: small logo and thin graph at LinkedIn display size plus platform recompression and caching. Not proven on LinkedIn itself.
+- Cards: logo 64 px, subtitles 30 to 34 px, larger homepage radar and headline. New cards for Guide 04, examples guide, Guide 09, guides hub, About and FAQ. Guide 02 headline updated.
+- Metadata: og:image and twitter:image versioned with ?v=41, og:image:secure_url added, Article pages use og:type article with article times and author. Guide 09 card sent with X-Robots-Tag noindex. Homepage now has its own social title and description (new ogDescription field); the SEO title and description are unchanged. Other SEO titles, descriptions, canonicals, structured data, sitemap, robots and indexing approvals untouched.
+- Tests: new Stage 41 metadata test (all pages, image dimensions, versioning, generic card limited to utility pages).
+- Outstanding: manual platform checks (LinkedIn, Facebook, Pinterest, X, WhatsApp, Telegram, iMessage, Slack, Teams, Threads).
+
 ## Stage 40 (Guide 04 release)
 - Guide 04: new optional section in chapter 1 before "Choose activities from your real life": intro, "Where do I start?" answer, how to use the examples, four expandable recognition cards (ADHD-related, autistic, dyslexic, giftedness with uneven ease), a nine-row vocabulary table, the transition text, a skip link and a contents entry (the guide template now lists h3 headings marked data-toc). About 720 visible words without the figures.
 - Graphs reuse the existing fictional profile datasets from tools/profile.mjs (Alex, Sam, Jordan, Taylor) through four new guide figures with the existing ease scale, alt text, accessible tables and Download, Cite and Share controls. Figures renumbered 1 to 8 in page order. The gifted example is not labelled twice-exceptional.

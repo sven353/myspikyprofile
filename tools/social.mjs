@@ -20,12 +20,12 @@ const bars = (rows, x, y, wMax, h, gap, fill, track) => rows.map((v, i) => `<rec
 
 // Card chrome: logo, headline, one short line, art. Everything sits inside a 64px safe margin.
 function card({ bg, fg = C.ink, sub, head, art, dark = false, size = 56, width = 22 }) {
-  const lg = logoGroup({ my: dark ? "#fff" : C.ink, accent: dark ? C.bright : C.orange, x: 72, y: 58, h: 34 }).g;
-  const lines = wrap(head, width, 6), lh = Math.round(size * 1.08), y0 = 200 + (lines.length < 4 ? 30 : 0);
+  const lg = logoGroup({ my: dark ? "#fff" : C.ink, accent: dark ? C.bright : C.orange, x: 72, y: 46, h: 64 }).g;
+  const lines = wrap(head, width, 6), lh = Math.round(size * 1.08), y0 = 228 + (lines.length < 4 ? 22 : 0);
   const h = lines.map((l, i) => `<tspan x="72" dy="${i ? lh : 0}">${esc(l)}</tspan>`).join("");
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" font-family="${FONT}"><rect width="1200" height="630" fill="${bg}"/>${lg}
 <text x="72" y="${y0}" font-size="${size}" font-weight="720" letter-spacing="-1.6" fill="${fg}">${h}</text>
-<text x="72" y="568" font-size="22" fill="${dark ? C.onInk : "#4A4D49"}">${esc(sub)}</text>${art}</svg>`;
+<text x="72" y="574" font-size="${Math.min(34, Math.floor(1056 / (sub.length * 0.53)))}" font-weight="560" fill="${dark ? C.onInk : "#3A3D3A"}">${esc(sub)}</text>${art}</svg>`;
 }
 const SUB = "Personal discovery. Not a diagnostic assessment.";
 const panel = (x, y, w, h, fill, stroke) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="${fill}"${stroke ? ` stroke="${stroke}" stroke-width="2"` : ""}/>`;
@@ -47,19 +47,19 @@ function radarArt({ x, y, size, dark, compare = true }) {
 const ACTIVITIES_CARD = SPIKY.map((_, i) => `Activity ${i + 1}`);
 function heroCard({ bg, dark = false, head, size = 56, width = 20, y0 = 186, support, supportColor, qual, closing, closingY, art }) {
   const fg = dark ? "#fff" : C.ink, mute = dark ? C.onInk : "#4A4D49";
-  const lg = logoGroup({ my: dark ? "#fff" : C.ink, accent: dark ? C.bright : C.orange, x: 72, y: 52, h: 48 }).g;
+  const lg = logoGroup({ my: dark ? "#fff" : C.ink, accent: dark ? C.bright : C.orange, x: 72, y: 46, h: 62 }).g;
   const lines = wrap(head, width, 6), lh = Math.round(size * 1.1), hh = lines.map((l, i) => `<tspan x="72" dy="${i ? lh : 0}">${esc(l)}</tspan>`).join("");
   const yEnd = y0 + (lines.length - 1) * lh;
   const sup = support ? `<text x="72" y="${yEnd + 70}" font-size="34" font-weight="700" letter-spacing="-.4" fill="${supportColor || (dark ? C.bright : C.orange)}">${esc(support)}</text>` : "";
   const clo = closing ? `<text x="72" y="${closingY ?? yEnd + 70}" font-size="32" font-weight="650" letter-spacing="-.4" fill="${fg}">${esc(closing)}</text>` : "";
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" font-family="${FONT}"><rect width="1200" height="630" fill="${bg}"/>${dark ? '<rect width="1200" height="630" fill="url(#g)"/><defs><radialGradient id="g" cx="78%" cy="45%" r="55%"><stop offset="0" stop-color="#2F3633"/><stop offset="1" stop-color="#222625" stop-opacity="0"/></radialGradient></defs>' : ""}${lg}
 <text x="72" y="${y0}" font-size="${size}" font-weight="720" letter-spacing="-1.8" fill="${fg}">${hh}</text>${sup}${clo}
-<text x="72" y="590" font-size="24" fill="${mute}">${esc(qual)}</text><text x="1128" y="590" font-size="24" font-weight="650" text-anchor="end" fill="${mute}">myspikyprofile.com</text>${art}</svg>`;
+<text x="72" y="592" font-size="28" fill="${mute}">${esc(qual)}</text><text x="1128" y="592" font-size="28" font-weight="650" text-anchor="end" fill="${mute}">myspikyprofile.com</text>${art}</svg>`;
 }
 
 export const CARDS = [
   { slug: "guide-assessments", path: "/guides/spiky-profile-tests-compared/", alt: "A warm paper card with six equal tiles, each with a simple icon, and the headline: 2026 Spiky Profile test and assessment overview.",
-    svg: () => card({ bg: T.paper, head: "2026 Spiky Profile Test & Assessment Overview", width: 15, size: 52, sub: "Free and paid tools compared. No rankings.",
+    svg: () => card({ bg: T.paper, head: "Spiky Profile Tests and Assessments Compared", width: 15, size: 56, sub: "Free and paid tools. No rankings.",
       art: ["wave", "peaks", "focus", "sliders", "rings", "clinical"].map((n, i) => `<rect x="${640 + (i % 3) * 170}" y="${190 + Math.floor(i / 3) * 170}" width="150" height="150" rx="14" fill="#fff" stroke="rgba(34,38,37,.18)"/><g transform="translate(${665 + (i % 3) * 170} ${230 + Math.floor(i / 3) * 170}) scale(1.8)" fill="none" stroke="${C.orange}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[n].replace(/^<svg[^>]*>/, "").replace(/<\/svg>$/, "").replace(/currentColor/g, C.orange).replace(/var\(--paper\)/g, "#fff")}</g>`).join("") }) },
   { slug: "guide-essential", path: "/guides/complete-guide-to-spiky-profiles/", alt: "A warm paper card with an illustrative uneven line and the headline: What is a Spiky Profile? The essential guide.",
     svg: () => card({ bg: T.paper, head: "What is a Spiky Profile?", width: 16, size: 64, sub: "The essential guide. Illustrative profile shown.",
@@ -71,8 +71,8 @@ export const CARDS = [
     svg: () => card({ bg: T.ink, dark: true, fg: "#fff", head: "Same average. Different patterns.", width: 17, size: 62, sub: "The science behind Spiky Profiles",
       art: graph({ vals: [7, 1, 6, 2, 7, 2, 6, 1], cmp: [4, 4, 5, 3, 4, 5, 3, 4], dark: true, x: 640, y: 190, w: 520 }).replace(/#A7ABA8/g, T.sage) }) },
   { slug: "home", path: "/", alt: "A dark card with an orange radar chart of an illustrative Spiky Profile and the question: Why can the difficult feel easy, and the easy feel impossible? Discover your Spiky Profile.",
-    svg: () => heroCard({ bg: T.ink, dark: true, head: "Why can the difficult feel easy, and the easy feel impossible?", size: 54, width: 19, y0: 190, support: "Discover your Spiky Profile.", qual: "Free personal discovery. Not a diagnostic assessment.",
-      art: `${radarArt({ x: 710, y: 92, size: 400, dark: true })}<text x="910" y="540" font-size="22" text-anchor="middle" fill="${C.onInk}">Illustrative Spiky Profile</text>` }) },
+    svg: () => heroCard({ bg: T.ink, dark: true, head: "Why can the difficult feel easy, and the easy feel impossible?", size: 58, width: 19, y0: 206, support: "Discover your Spiky Profile.", qual: "Free personal discovery. Not a diagnostic assessment.",
+      art: `${radarArt({ x: 665, y: 72, size: 440, dark: true })}<text x="885" y="548" font-size="26" text-anchor="middle" fill="${C.onInk}">Illustrative Spiky Profile</text>` }) },
   { slug: "what-is-a-spiky-profile", path: "/what-is-a-spiky-profile/", alt: "A warm paper card showing the same illustrative Spiky Profile as a linear graph and as a radar chart, with the headline: Every mind has its own shape. Different strengths. Different challenges.",
     svg: () => { const lin = graph({ vals: SPIKY, cmp: EVEN, x: 100, y: 240, w: 450 }); return heroCard({ bg: T.paper, head: "Every mind has its own shape.", size: 58, width: 30, y0: 172, closing: "Different strengths. Different challenges.", closingY: 548, qual: "Illustrative profiles of perceived ease.",
       art: `<rect x="72" y="208" width="500" height="238" rx="16" fill="#fff" stroke="rgba(34,38,37,.14)"/><rect x="628" y="208" width="500" height="238" rx="16" fill="#fff" stroke="rgba(34,38,37,.14)"/>${lin}${radarArt({ x: 755, y: 213, size: 228, dark: false })}<text x="322" y="480" font-size="26" font-weight="650" text-anchor="middle" fill="${C.ink}">Linear view</text><text x="878" y="480" font-size="26" font-weight="650" text-anchor="middle" fill="${C.ink}">Radar view</text>` }); } },
@@ -98,6 +98,25 @@ export const CARDS = [
   { slug: "for-coaches", path: "/for-coaches/", alt: "A blue card with two overlapping profile panels and the headline: A better starting point for conversations.",
     svg: () => card({ bg: T.blue, head: "A better starting point for conversations.", width: 20, size: 54, sub: "For coaches and professionals. A conversation tool, not a test.",
       art: `${panel(660, 170, 300, 190, "#fff")}${graph({ vals: SPIKY, x: 676, y: 190, w: 268 })}${panel(840, 300, 300, 190, T.terra, C.ink)}${graph({ vals: [5, 3, 6, 2, 5, 3, 6, 3], x: 856, y: 320, w: 268 })}` }) },
+  // Stage 41: page-specific cards for pages that previously shared the generic image.
+  { slug: "guide-create", path: "/guides/how-to-create-your-own-spiky-profile/", alt: "A paper card with a printable worksheet and a small profile graph and the headline: How to Create Your Own Spiky Profile. Free worksheets and examples.",
+    svg: () => card({ bg: T.paper, head: "How to Create Your Own Spiky Profile", width: 14, size: 60, sub: "Free worksheets and fictional examples.",
+      art: `<rect x="650" y="130" width="290" height="390" rx="10" fill="#fff" stroke="${C.ink}" stroke-width="2"/><rect x="678" y="158" width="150" height="16" rx="4" fill="${C.ink}"/>${Array.from({ length: 7 }, (_, i) => `<rect x="678" y="${206 + i * 44}" width="${[200, 150, 190, 130, 210, 160, 180][i]}" height="9" rx="4" fill="rgba(34,38,37,.4)"/><circle cx="${690 + [180, 40, 120, 70, 200, 90, 150][i]}" cy="${240 + i * 44}" r="8" fill="${C.orange}"/><rect x="678" y="${236 + i * 44}" width="230" height="2" fill="#D8D5CE"/>`).join("")}${panel(880, 290, 260, 240, T.terra, C.ink)}${graph({ vals: SPIKY, x: 896, y: 342, w: 228 })}` }) },
+  { slug: "guide-examples", path: "/guides/spiky-profile-examples/", alt: "A blue card with two panels showing different illustrative uneven lines and the headline: Different minds. Different shapes. Fictional examples.",
+    svg: () => card({ bg: T.blue, head: "Different minds. Different shapes.", width: 14, size: 64, sub: "Fictional examples, not typical profiles.",
+      art: `${panel(650, 130, 270, 190, "#fff")}${graph({ vals: SPIKY, x: 664, y: 148, w: 242 })}${panel(880, 250, 270, 190, T.terra, C.ink)}${graph({ vals: [5, 3, 6, 2, 5, 3, 6, 3], x: 894, y: 268, w: 242 })}${panel(650, 380, 270, 150, "#fff")}${graph({ vals: EVEN, x: 664, y: 392, w: 242 })}` }) },
+  { slug: "guide-why-difficult", path: "/guides/why-difficult-things-feel-easy/", alt: "A dark card with two illustrative lines for the same task in different conditions and the headline: Why do simple tasks sometimes feel impossible?",
+    svg: () => card({ bg: T.ink, dark: true, fg: "#fff", head: "Why do simple tasks sometimes feel impossible?", width: 16, size: 58, sub: "Same task. Different conditions.",
+      art: graph({ vals: [6, 2, 6, 3, 6, 4, 5, 2], cmp: [5, 4, 5, 4, 5, 4, 5, 4], dark: true, x: 640, y: 170, w: 520 }) }) },
+  { slug: "guides", path: "/guides/", alt: "A sage card with a stack of four guide panels and the headline: Guides to Spiky Profiles.",
+    svg: () => card({ bg: T.sage, head: "Guides to Spiky Profiles", width: 14, size: 66, sub: "Practical, evidence-informed and free.",
+      art: [0, 1, 2, 3].map((i) => `${panel(660 + (i % 2) * 8, 130 + i * 100, 470, 84, "#fff", i === 0 ? C.ink : null)}<rect x="690" y="${160 + i * 100}" width="${[300, 240, 280, 200][i]}" height="14" rx="5" fill="${C.ink}"/><rect x="690" y="${186 + i * 100}" width="${[380, 330, 360, 300][i]}" height="9" rx="4" fill="rgba(34,38,37,.35)"/><circle cx="1090" cy="${172 + i * 100}" r="14" fill="${C.orange}"/>`).join("") }) },
+  { slug: "about", path: "/about/", alt: "A paper card with an illustrative uneven line and the headline: About My Spiky Profile. Who made it and why.",
+    svg: () => card({ bg: T.paper, head: "About My Spiky Profile", width: 14, size: 66, sub: "Who made it, and why.",
+      art: graph({ vals: SPIKY, cmp: EVEN, x: 640, y: 190, w: 520 }) }) },
+  { slug: "faq", path: "/faq/", alt: "A sage card with two answer panels and the headline: Spiky Profile questions, answered.",
+    svg: () => card({ bg: T.sage, head: "Spiky Profile questions, answered.", width: 14, size: 62, sub: "Plain answers. Not a diagnostic assessment.",
+      art: `${panel(660, 140, 440, 170, "#fff", C.ink)}<text x="690" y="238" font-size="96" font-weight="720" fill="${C.orange}">?</text><rect x="780" y="196" width="280" height="16" rx="6" fill="${C.ink}"/><rect x="780" y="232" width="250" height="10" rx="5" fill="rgba(34,38,37,.35)"/><rect x="780" y="256" width="200" height="10" rx="5" fill="rgba(34,38,37,.35)"/>${panel(700, 340, 440, 170, T.terra)}<rect x="740" y="384" width="300" height="16" rx="6" fill="${C.ink}"/><rect x="740" y="420" width="340" height="10" rx="5" fill="rgba(34,38,37,.4)"/><rect x="740" y="444" width="260" height="10" rx="5" fill="rgba(34,38,37,.4)"/>` }) },
   { slug: "discover", path: "/discover/", alt: "An orange card with a spiky line and the headline: Your discovery starts here.",
     svg: () => card({ bg: T.bright, head: "Your discovery starts here.", width: 16, size: 64, sub: "Free. No email needed. Not a diagnostic assessment.", art: graph({ vals: SPIKY, x: 640, y: 190, w: 520, accent: C.ink }).replace("rgba(34,38,37,.35)", "rgba(34,38,37,.55)") }) },
   // Figure cards, used as branded downloadable social graphics for two illustrations
@@ -105,6 +124,6 @@ export const CARDS = [
     svg: () => heroCard({ bg: T.terra, head: "Same result. Different cost.", size: 64, width: 16, y0: 200, closing: "You don’t always see what it takes.", qual: "Conceptual illustration.",
       art: `<rect x="640" y="130" width="488" height="400" rx="16" fill="#fff" stroke="rgba(34,38,37,.14)"/>${[["Person A", 0.32, 150], ["Person B", 0.9, 340]].map(([n, e, y]) => `<text x="672" y="${y + 24}" font-size="26" font-weight="700" fill="${C.ink}">${n}</text><rect x="672" y="${y + 40}" width="424" height="38" rx="8" fill="${C.ink}"/><text x="688" y="${y + 66}" font-size="20" font-weight="600" fill="#fff">Same visible result</text><text x="672" y="${y + 108}" font-size="20" fill="#4A4D49">Reported effort</text><rect x="672" y="${y + 118}" width="424" height="26" rx="8" fill="rgba(34,38,37,.12)"/><rect x="672" y="${y + 118}" width="${Math.round(424 * e)}" height="26" rx="8" fill="${C.orange}"/>`).join("")}` }) },
   { slug: "operating-conditions", path: null, alt: "A dark card with three illustrative profile lines for Natural, Supported and Overloaded conditions and the headline: Same mind. Different conditions.",
-    svg: () => card({ bg: T.ink, dark: true, fg: "#fff", head: "Same mind. Different conditions.", width: 16, size: 64, sub: "Natural, Supported and Overloaded. Illustrative, not personal results.",
+    svg: () => card({ bg: T.ink, dark: true, fg: "#fff", head: "Same mind. Different conditions.", width: 16, size: 64, sub: "Illustrative conditions, not personal results.",
       art: graph({ vals: STATES.supported.values, cmp: STATES.natural.values, ref: STATES.overloaded.values, dark: true, x: 640, y: 190, w: 520 }) }) },
 ];

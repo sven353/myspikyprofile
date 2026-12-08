@@ -352,6 +352,30 @@ t("Stage 40: Guide 04 optional section, skip link, contents entry, figures, evid
   for (const k of ["HULL-2017", "HUPFELD-2019", "BUCKLE-2021", "CARROLL-2025", "FOLEY-NICPON-2011", "KIRBY-2025"]) assert.ok(h.includes('id="ref-' + k.toLowerCase()) || text.includes(JSON.parse(rd(ROOT + "/src/content/references.json"))[k].cite.slice(0, 30)), k + " listed");
   const hd = fs.existsSync(P + "_headers") ? rd(P + "_headers") : ""; assert.ok(!hd.includes("create-spiky-profile-recognition-card"), "figures not blocked");
 });
+// ---------- Stage 41: social sharing metadata ----------
+t("Stage 41: every public page has complete, versioned, absolute social metadata and a real 1200 x 630 PNG", () => {
+  const P = ROOT + "/public/", walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(d + "/" + e.name) : e.name === "index.html" ? [d + "/" + e.name] : []);
+  const pages = walk(P.replace(/\/$/, "")), imgs = new Map();
+  assert.ok(pages.length >= 24);
+  for (const f of pages) {
+    const h = rd(f), og = (n) => (h.match(new RegExp(`<meta (?:property|name)="${n}" content="([^"]*)"`)) || [])[1], name = f.replace(P, "");
+    for (const k of ["og:title", "og:description", "og:image", "og:image:secure_url", "og:image:width", "og:image:height", "og:image:alt", "og:url", "og:type", "og:site_name", "twitter:card", "twitter:title", "twitter:description", "twitter:image", "twitter:image:alt"]) assert.ok(og(k), name + " missing " + k);
+    const img = og("og:image"); assert.match(img, /^https:\/\/myspikyprofile\.com\/assets\/img\/(social\/[a-z-]+|og-image)\.png\?v=41$/, name);
+    assert.equal(og("og:image:secure_url"), img); assert.equal(og("twitter:image"), img); assert.equal(og("twitter:card"), "summary_large_image");
+    assert.equal(og("og:image:width"), "1200"); assert.equal(og("og:image:height"), "630");
+    const file = P + img.replace("https://myspikyprofile.com/", "").split("?")[0], b = fs.readFileSync(file);
+    assert.equal(b.readUInt32BE(16), 1200); assert.equal(b.readUInt32BE(20), 630); assert.equal(b.subarray(1, 4).toString(), "PNG"); assert.ok(b.length < 600000, "image under 600 KB: " + img);
+    assert.equal(og("og:url"), (h.match(/<link rel="canonical" href="([^"]+)"/) || [])[1], name + " og:url equals canonical");
+    assert.ok(!/<meta property="og:[^>]*(result|reflection|participant)/i.test(h.replace(/og:(image:alt|description|title)[^>]*/g, "")), "no personal data in metadata");
+    imgs.set(img, (imgs.get(img) || []).concat(name));
+  }
+  const generic = imgs.get("https://myspikyprofile.com/assets/img/og-image.png?v=41") || [];
+  assert.deepEqual(generic.sort(), ["accessibility/index.html", "privacy/index.html", "terms/index.html"], "only utility pages use the generic card");
+  const key = rd(P + "guides/how-to-create-your-own-spiky-profile/index.html"); assert.ok(key.includes("social/guide-create.png?v=41") && key.includes('og:type" content="article"'));
+  assert.ok(rd(P + "_headers").includes("/assets/img/social/guide-why-difficult.png\n  X-Robots-Tag: noindex"), "unapproved page card kept out of image search");
+  assert.ok(!/why-difficult/.test(rd(P + "sitemap.xml")) && /noindex/.test(rd(P + "guides/why-difficult-things-feel-easy/index.html")), "Guide 09 still not released");
+  assert.ok(!/GPTBot|Google-Extended|Disallow: \/\S/.test(rd(P + "robots.txt")), "crawler rules untouched");
+});
 console.log(n + " hub tests passed");
 t("Stage 38: Guide 09 is complete, noindex until owner approval, and carries the agreed SEO and evidence rules", () => {
   const P = ROOT + "/public/", h = rd(P + "guides/why-difficult-things-feel-easy/index.html"), text = h.replace(/<script[\s\S]*?<\/script>/g, "").replace(/<[^>]+>/g, " ");
