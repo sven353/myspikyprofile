@@ -87,8 +87,10 @@ document.addEventListener("DOMContentLoaded", function () {
   if (links.length && typeof HTMLDialogElement === "function") {
     var dlg = document.createElement("dialog"); dlg.className = "preview-dlg"; dlg.setAttribute("aria-labelledby", "pv-title");
     dlg.innerHTML = '<div class="pv-bar"><p class="pv-flag">Fictional example</p><button type="button" class="pv-close">Close<span class="visually-hidden"> preview</span></button></div>' +
-      '<div class="pv-body"><div class="pv-img"><img alt="" width="1000" height="1416"></div><div class="pv-info"><h2 id="pv-title"></h2><p class="pv-what"></p><h3>What it can show</h3><p class="pv-can"></p><h3>What it cannot establish</h3><p class="pv-cannot"></p><a class="btn btn-primary pv-go" href="/discover/">My Spiky Profile: coming soon</a></div></div>';
+      '<div class="pv-body"><div class="pv-img"><img alt="" width="1000" height="1416"></div><div class="pv-info"><h2 id="pv-title"></h2><p class="pv-what"></p><h3>What it can show</h3><p class="pv-can"></p><h3>What it cannot establish</h3><p class="pv-cannot"></p><a class="btn btn-primary pv-go" href="/discover/"></a></div></div>';
     document.body.appendChild(dlg);
+    // The button reads like the site's own discovery button, so it follows site.config.json (launch pause or open).
+    var nav = document.querySelector(".btn-nav-bar"); dlg.querySelector(".pv-go").textContent = nav && nav.firstChild && nav.firstChild.nodeType === 3 ? nav.firstChild.nodeValue.trim() : "Discover my profile";
     var img = dlg.querySelector("img"), last = null;
     links.forEach(function (a) {
       a.addEventListener("click", function (e) {
