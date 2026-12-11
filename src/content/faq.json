@@ -71,7 +71,7 @@
   {
     "home": true,
     "q": "What happens to my personal information?",
-    "a": "<p>This website has no forms, no accounts, no analytics and no tracking cookies. Our hosting provider keeps short-lived technical logs, as explained in the <a href=\"/privacy/\">privacy notice</a>.</p><p>The discovery experience runs on {{discoveryHost}}. There, your answers and reports are created in your browser and you can download your reports without registering or giving an email address. Your answers stay in the browser tab for up to 12 hours unless you choose to save them. We cannot retrieve your reports for you, so download them before you close the tab. The details are in the <a class=\"ext\" href=\"{{discoveryPrivacy}}\" rel=\"noopener\">My Spiky Profile privacy notice<span class=\"visually-hidden\"> (external site)</span></a>.</p>"
+    "a": "<p>This website has no forms, no accounts, no analytics and no tracking cookies. Our hosting provider keeps short-lived technical logs, as explained in the <a href=\"/privacy/\">privacy notice</a>.</p><p>The discovery experience runs on {{discoveryHost}}. There, your answers and reports are created in your browser and you can save or print your report without registering or giving an email address. Your answers stay in your browser on your device until you delete them, and they are not sent to us. We cannot retrieve your report for you, so print it, save it as a PDF or export your record if you want to keep it. The details are in the <a class=\"ext\" href=\"{{discoveryPrivacy}}\" rel=\"noopener\">My Spiky Profile privacy notice<span class=\"visually-hidden\"> (external site)</span></a>.</p>"
   },
   {
     "home": true,
@@ -80,7 +80,7 @@
   },
   {
     "q": "How long does it take?",
-    "a": "<p>It depends on how long you want to reflect. You answer questions about everyday activities at your own pace, first for My Spiky Profile and then, if you choose, for My Operating Profile. You can pause and come back later in the same browser. We do not give a fixed time, because we have not yet measured it with enough participants.</p>"
+    "a": "<p>It depends on how long you want to reflect. You answer questions about everyday activities at your own pace. You can pause and come back later in the same browser. We do not give a fixed time, because we have not yet measured it with enough participants.</p>"
   },
   {
     "q": "Who created My Spiky Profile?",

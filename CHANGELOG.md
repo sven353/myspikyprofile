@@ -1,5 +1,12 @@
 # Changelog
 
+## Reopening (My Spiky Profile 0.17.1 public beta)
+- `site.config.json`: `discovery.paused` set to false. Every discovery entry point on all 25 pages (homepage, navigation, footer, guides, /discover/, preview dialog) again reads its normal label and links to https://neurodisruptors.com/my-spiky-profile/, the new public beta. The pause note on /discover/ is gone. `pausedLabel` and `pausedNote` stay in the config, unused, for a future pause.
+- No change to titles, descriptions, canonicals, robots, hreflang, structured data, sitemap or the file set (built and compared page by page). The "Coming soon" entries in the guides inventory are about unpublished guides, not the discovery, and are unchanged.
+- Tests: 22 IndexNow and 34 hub tests pass. Browser check (Chromium, local build): no pause wording, preview dialog button reads "Discover my profile", no script errors.
+- Uploaded only after the new assessment is live and verified on neurodisruptors.com.
+- Website corrections (owner-approved section C, 11 December 2026, plus the privacy-consistency items MSP-8 to MSP-11): My Operating Profile and How to work with me are shown as following in a later release (discover, how it works, report previews, homepage cards, FAQ, test comparison guide); the descriptions of what happens to answers now match My Spiky Profile 2 (local record, no usage statistics, optional feedback with Netlify data, 90 days); privacy links go to the current notice at https://neurodisruptors.com/my-spiky-profile/#privacy (`discovery.privacyUrl`). Titles, descriptions, canonicals and robots unchanged on all 25 pages.
+
 ## Launch pause (8 Dec 2026)
 - New explorations on neurodisruptors.com are paused while the next generation of My Spiky Profile is built; that page carries the only launch notification form. This site adds no form or list.
 - `site.config.json`: `discovery.paused`, `pausedLabel` and `pausedNote`. While paused, every primary button to the discovery keeps its address and reads "My Spiky Profile: coming soon"; the footer link and the preview modal button (`src/assets/js/site.js`) read the same; `/discover/` shows the pause note above its button.

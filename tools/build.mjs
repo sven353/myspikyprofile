@@ -550,8 +550,8 @@ function discoverBlock() {
 // Stage 16A: homepage variant of the shared report component. Same previews, same viewer (.shot-link), same fictional data.
 const HOME_REPORTS = [
   ["01", "My Spiky Profile", null, "Discover your cognitive contrasts.", "Explore what comes naturally, what feels more demanding and which contrasting experiences coexist within your mind."],
-  ["02", "My Operating Profile", "Optional next step", "Understand your energy and operating conditions.", "Explore what gives you energy, what drains it and what helps you operate."],
-  ["03", "How to work with me", "Optional next step", "Turn personal understanding into better conversations.", "Explore how you work, communicate and collaborate."],
+  ["02", "My Operating Profile", "In a later release", "Understand your energy and operating conditions.", "Explore what gives you energy, what drains it and what helps you operate."],
+  ["03", "How to work with me", "In a later release", "Turn personal understanding into better conversations.", "Explore how you work, communicate and collaborate."],
 ];
 function reportsHome() {
   const items = fs.readFileSync(SRC + "/content/reports.html", "utf8").match(/<li class="report">[\s\S]*?<\/li>/g) || [];

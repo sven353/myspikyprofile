@@ -34,7 +34,7 @@
    "price": "Free",
    "free": true,
    "purpose": "Ease, effort, energy and operating conditions",
-   "output": "Visual profile, optional Operating Profile and communication card",
+   "output": "Visual profile; Operating Profile and communication card in a later release",
    "methods": [
     1
    ],
