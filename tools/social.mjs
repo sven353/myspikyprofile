@@ -143,4 +143,4 @@ function gaArt(l) {
   return `<rect x="640" y="120" width="500" height="380" rx="16" fill="#fff" stroke="rgba(34,38,37,.14)"/>${person("a", 668)}${person("b", 908)}`;
 }
 for (const [l, seg] of [["en-GB", ""], ["de", "de/"], ["es", "es/"], ["fr", "fr/"]]) CARDS.push({ slug: "gender-masking-and-adaptation" + (seg ? "-" + seg.slice(0, 2) : ""), path: "/" + seg + "guides/gender-masking-and-adaptation/", alt: GA[l].cmp.alt,
-  svg: () => card({ bg: T.paper, head: GA[l].guide.title, width: 19, size: 44, sub: GA[l].cmp.caption, art: gaArt(l) }) });
+  svg: () => card({ bg: T.paper, head: GA[l].research.title, width: 22, size: 40, sub: GA[l].research.navDesc, art: gaArt(l) }) }); // 13 Dec 2026: final article title and navigation description

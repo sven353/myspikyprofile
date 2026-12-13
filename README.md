@@ -146,6 +146,10 @@ If the automatic submission was skipped or failed (for example because the domai
 then submits every canonical URL. Without arguments, `node tools/indexnow.mjs` only lists what would be submitted.
 Run `npm test` to run the IndexNow tests, which use local mock servers and never contact the real services.
 
+## Gender & neurodivergence (final research article, 13 Dec 2026)
+
+Supersedes the guide copy of the editorial release below, at the same URLs. The article copy is `research` in `src/content/gender-adaptation.json` (verbatim from the owner's final package); `tools/adaptation.mjs` renders it in four languages with linked citations, bibliography backlinks, the supplied illustrations (`src/downloads/autism-prevalence-review-case-composition-*.png`, `visible-performance-hidden-effort-concept-*.png`) and the visible FAQ. The guide sits in the Knowledge Hub category "Scientific research" (`tools/hub.mjs`), with a navigation entry below Scientific evidence and a feature on the Scientific evidence review (`{{adapt:evidence}}`). Sources were checked against titles and abstracts on 13 Dec 2026; this is not an independent scientific review and the page does not claim one.
+
 ## Gender, masking and adaptation (editorial release, 13 Dec 2026)
 
 Separate editorial release from the build contract "MSP Gender SEO GEO Final Four Language Build Contract". Public editorial pages only: no assessment, privacy, feedback or counting change, no V2-35 content.

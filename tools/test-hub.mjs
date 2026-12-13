@@ -233,7 +233,7 @@ t("GUIDE-02: all providers in one data-driven table, no inline script or style (
     assert.ok(/<li><a href="\/for-coaches\/">For professionals<\/a><\/li>/.test(nav) && /btn-nav-bar" href="[^"]+"[^>]*>(Discover my profile|My Spiky Profile: coming soon)/.test(home), "For professionals and the primary CTA");
     assert.ok(!/>Understand<|>Guides<|Coming soon/.test(nav), "old menus are gone");
     const labels = [...nav.matchAll(/<span class="sub-t">([^<]*)<\/span>/g)].map((m) => m[1]);
-    assert.deepEqual(labels, ["What is a Spiky Profile?", "Spiky Profile examples", "Tests and assessments", "How our tool works", "Frequently asked questions", "Scientific evidence", "ADHD example", "Autism example", "Dyslexia example", "Giftedness example", "Everyday life and work", "Explore all guides"]);
+    assert.deepEqual(labels, ["What is a Spiky Profile?", "Spiky Profile examples", "Tests and assessments", "How our tool works", "Frequently asked questions", "Scientific evidence", "Gender &amp; neurodivergence", "ADHD example", "Autism example", "Dyslexia example", "Giftedness example", "Everyday life and work", "Explore all guides"]);
     const unpub = new Set(inv.guides.filter((g) => g.status !== "published").map((g) => g.route));
     for (const m of nav.matchAll(/href="(\/[^"#]*)(#([^"]*))?"/g)) {
       assert.ok(routes.has(m[1]), "nav target is built: " + m[1]); assert.ok(!unpub.has(m[1]), "nav never links an unpublished guide: " + m[1]);

@@ -118,27 +118,48 @@ export function createAdaptation({ esc, SRC, SITE, CFG, wordmark, extIcon }) {
   };
 
   // ---------- guide body (shared by the English guide shell and the localized pages) ----------
-  const faqBlock = (l, full) => {
-    const f = T(l).faq;
-    if (!full) return `<h2>${esc(UI[l].faq)}</h2>\n<ul class="ad-faq-links">${f.map(([q], i) => `<li><a href="/faq/#${FAQ_IDS[i]}">${esc(q)}</a></li>`).join("")}</ul>`;
-    return `<section class="ad-faq" aria-labelledby="ad-faq-h"><h2 id="ad-faq-h">${esc(UI[l].faq)}</h2>${f.map(([q, a], i) => `<details class="ad-faq-q" id="faq-${i + 1}"><summary><h3>${esc(q)}</h3></summary><p>${esc(a)}</p></details>`).join("")}</section>`;
+  // Release of 13 Dec 2026: the final Gender & neurodivergence article replaces the earlier guide at the same URLs. Copy: `research` in
+  // the content file, verbatim. Citations [n] link to the bibliography; each reference links back to every place it is cited.
+  const R = (l) => T(l).research;
+  const BACK = { "en-GB": "Back to text", de: "Zurück zum Text", es: "Volver al texto", fr: "Retour au texte" };
+  const RFILES = (l) => ({ chart: `autism-prevalence-review-case-composition-${SHORT[l]}`, concept: `visible-performance-hidden-effort-concept-${SHORT[l]}` });
+  const slugify = (t) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/&[a-z]+;/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const cites = (l) => {
+    const back = {}; let n = 0;
+    const link = (text) => esc(text).replace(/\[(\d+(?:, \d+)*)\]/g, (_, list) => "[" + list.split(", ").map((k) => { const id = `cite-${k}-${++n}`; (back[k] = back[k] || []).push(id); return `<a class="ad-cite" href="#ref-${k}" id="${id}">${k}</a>`; }).join(", ") + "]");
+    return { link, back };
   };
+  const rDl = (l, k) => `<p class="ad-dl"><a href="/downloads/${RFILES(l)[k]}.png" download>${esc(UI[l].png)}</a></p>`;
+  const chartFig = (l, sec) => { const f = R(l).figureLabels.chart;
+    return `<figure class="ad-rfig" id="research-composition"><a class="ad-rfig-a" href="/downloads/${RFILES(l).chart}.png"><img src="/downloads/${RFILES(l).chart}.png" width="1200" height="480" loading="lazy" decoding="async" alt="${esc(`${f[0]}. ${f[1]}. ${f[3]}: ${f[2]}. ${f[5]}: ${f[4]}.`)}"></a><figcaption>${esc(sec.caption)}</figcaption></figure>\n${rDl(l, "chart")}`; };
+  const conceptFig = (l, sec) => { const f = R(l).figureLabels.concept;
+    return `<figure class="ad-rfig" id="adapt-layers"><a class="ad-rfig-a" href="/downloads/${RFILES(l).concept}.png"><img src="/downloads/${RFILES(l).concept}.png" width="1200" height="630" loading="lazy" decoding="async" alt="${esc(`${f[0]}: ${f.slice(1).join(", ")}.`)}"></a><figcaption>${esc(sec.caption)}</figcaption></figure>\n${rDl(l, "concept")}`; };
+  // Earlier English anchors stay valid (inbound links): each one now points to the section that carries its subject.
+  const OLD = { 0: ["why-consider-gender-and-social-expectations"], 6: ["what-do-we-mean-by-masking-and-compensation", "what-might-hidden-effort-look-like"], 8: ["what-my-spiky-profile-can-and-cannot-tell-you"] };
   const guideBody = (l) => {
-    const g = T(l).guide, s = g.sections, app = l === "en-GB" ? "/discover/" : esc(CFG.discovery.url);
-    const sec = (i, extra = "") => `<h2>${esc(s[i][0])}</h2>\n<p>${esc(s[i][1])}</p>${extra}`;
-    return `<p class="ad-lead">${esc(g.lead)}</p>
-${conceptInline(l)}
-${dl(l, "layers")}
-${sec(0)}
-${sec(1)}
-${sec(2, `\n${compareInline(l)}\n${dl(l, "cmp")}`)}
-${sec(3)}
-${sec(4)}
-<div class="ad-cta"><p><a class="btn btn-primary" href="${app}"${l === "en-GB" ? "" : ' rel="noopener"'}>${esc(g.ctaPrimary)}</a></p><p><a class="text-link" href="${UI[l].framework}" rel="noopener">${esc(g.ctaRelated)}</a></p></div>
-${faqBlock(l, l !== "en-GB")}`;
+    const r = R(l), en = l === "en-GB", { link, back } = cites(l);
+    const h2 = (t, id) => en ? `<h2>${esc(t)}</h2>` : `<h2 id="${id}">${esc(t)}</h2>`;
+    const secs = r.sections.map((x, i) => {
+      const anchors = (OLD[i] || []).filter(() => en).map((id) => `<span class="ad-anchor" id="${id}"></span>`).join("");
+      const fig = i === 5 ? `\n${chartFig(l, x)}` : i === 6 ? `\n${conceptFig(l, x)}` : "";
+      const cta = x.cta ? `\n<p class="ad-cta"><a class="btn btn-primary" href="${esc(x.cta.url)}" rel="noopener">${esc(x.cta.label)}</a></p>` : "";
+      return `${anchors}${h2(x.h, slugify(x.h))}\n<p>${link(x.p)}</p>${fig}${cta}`;
+    }).join("\n");
+    const faq = `${h2(r.faqHeading, slugify(r.faqHeading))}\n<div class="ad-faq">${r.faq.map(([q, a], i) => `<details class="ad-faq-q" id="faq-${i + 1}"><summary><h3>${esc(q)}</h3></summary><p>${link(a)}</p></details>`).join("")}</div>`;
+    const refs = `${h2(r.refsHeading, slugify(r.refsHeading))}\n<ol class="ad-refs">${r.refs.map((x, i) => {
+      const k = String(i + 1), m = x.match(/^(.*?)\s*(https:\/\/doi\.org\/\S+)$/), txt = m ? m[1] : x, url = m ? m[2] : "";
+      const bl = (back[k] || []).map((id, j) => `<a class="ad-back" href="#${id}" aria-label="${esc(BACK[l])}${back[k].length > 1 ? ` ${j + 1}` : ""}">↑</a>`).join(" ");
+      return `<li id="ref-${k}">${esc(txt)}${url ? ` <a href="${url}" rel="noopener">${esc(url.replace("https://", ""))}</a>` : ""} ${bl}</li>`;
+    }).join("")}</ol>`;
+    return `${en ? `<ul class="ad-langs ad-glangs">${LANGS.map((x) => `<li><a href="${route(x)}" lang="${x}" hreflang="${x === "en-GB" ? "en-GB" : SHORT[x]}" aria-label="${esc(UI[x].lang)}"${x === l ? ' aria-current="page"' : ""}>${SHORT[x].toUpperCase()}</a></li>`).join("")}</ul>\n` : ""}<p class="ad-lead">${link(r.intro)}</p>
+<p class="ad-scope">${esc(r.scope)}</p>
+${compareInline(l)}
+${dl(l, "cmp")}
+${secs}
+${faq}
+${refs}`;
   };
-  // English FAQ anchors on /faq/ (four new entries and the two merged ones), in the order of the copy.
-  const FAQ_IDS = ["neurodivergence-women-and-men", "what-is-neurodivergent-masking", "good-at-something-still-exhausting", "disclose-gender-or-diagnosis", "tell-me-adhd-or-autism", "leaders-hidden-effort"];
+  const faqLd = (l) => R(l).faq;
 
   // ---------- localized guide pages (DE, ES, FR): own lightweight chrome in the page language ----------
   const alternates = () => [...LANGS.map((l) => [l === "en-GB" ? "en-GB" : SHORT[l], route(l)]), ["x-default", route("en-GB")]];
@@ -154,23 +175,29 @@ ${faqBlock(l, l !== "en-GB")}`;
 <p class="f-legal">© 2026 My Spiky Profile. Dr. Sven Mulfinger, Barcelona. <a href="/privacy/" lang="en-GB" hreflang="en-GB">Privacy</a> · <a href="/terms/" lang="en-GB" hreflang="en-GB">Terms</a></p>
 </div></footer>`;
   const localPage = (l) => {
-    const t = T(l), meta = { path: route(l), lang: l, title: t.meta.title, description: t.meta.description, schemaType: "Article", headline: t.guide.title, updated: PUBLISHED, published: PUBLISHED,
-      breadcrumb: [["My Spiky Profile", "/"], [t.guide.title, route(l)]], alternates: alternates(), localized: true, bodyClass: "adapt-page", ui: "editorial", faqLd: t.faq };
+    const r = R(l), meta = { path: route(l), lang: l, title: r.title, description: r.description, schemaType: "Article", headline: r.title, updated: PUBLISHED, published: PUBLISHED,
+      breadcrumb: [["My Spiky Profile", "/"], [r.category, "/guides/#scientific-research"], [r.title, route(l)]], alternates: alternates(), localized: true, bodyClass: "adapt-page", ui: "editorial", faqLd: faqLd(l), ogImageAlt: r.title };
     const body = `<article class="ad-article" aria-labelledby="ad-h"><div class="wrap ad-wrap">
-<h1 id="ad-h">${esc(t.guide.title)}</h1>
+<p class="ad-cat">${esc(r.category)}</p>
+<h1 id="ad-h">${esc(r.title)}</h1>
 <p class="ad-by"><span>Dr. Sven Mulfinger</span> <span aria-hidden="true">·</span> <time datetime="${PUBLISHED}">${esc(UI[l].date)}</time></p>
 ${guideBody(l)}
 </div></article>`;
     return { meta, body };
   };
+  // Knowledge Hub and Scientific evidence features: title, navigation description and SEO description, as supplied.
   const hubFeature = () => {
-    const t = T("en-GB");
+    const r = R("en-GB");
     return `<section class="section hub-solo band-paper ad-hubfeat" id="gender-and-adaptation" aria-labelledby="adhub-h"><div class="wrap hub-solo-grid">
-<div><p class="ed-label">${esc(t.nav.navLabel)}</p><h2 id="adhub-h">${esc(t.guide.title)}</h2></div>
-<div><p class="lead">${esc(t.meta.description)}</p><p class="hub-solo-act"><a class="btn btn-primary" href="${route("en-GB")}">${esc(t.msp.guideCta)}</a></p></div>
+<div><p class="ed-label">${esc(r.category)}</p><h2 id="adhub-h">${esc(r.title)}</h2></div>
+<div><p class="lead">${esc(r.description)}</p><p class="hub-solo-act"><a class="btn btn-primary" href="${route("en-GB")}">${esc(r.navLabel)}</a></p></div>
 </div></section>`;
   };
+  const evidenceFeature = () => {
+    const r = R("en-GB");
+    return `<aside class="ad-evfeat" aria-labelledby="adev-h"><p class="ed-label">${esc(r.navLabel)}</p><p class="ad-evfeat-t" id="adev-h"><a href="${route("en-GB")}">${esc(r.title)}</a></p><p>${esc(r.navDesc)}</p></aside>`;
+  };
   const perspLink = () => `<p class="ad-plink"><a class="text-link" href="${route("en-GB")}">${esc(T("en-GB").msp.guideCta)} <span aria-hidden="true">→</span></a></p>`;
-  const macro = { home, hubfeature: hubFeature, persp: perspLink, guide: () => guideBody("en-GB") };
-  return { C, LANGS, route, alternates, localPage, localHeader, localFooter, macro, writeDownloads, downloadSvgs, FILES, UI, SHORT, FAQ_IDS };
+  const macro = { home, hubfeature: hubFeature, evidence: evidenceFeature, persp: perspLink, guide: () => guideBody("en-GB") };
+  return { C, R, LANGS, route, alternates, localPage, localHeader, localFooter, macro, writeDownloads, downloadSvgs, FILES, RFILES, UI, SHORT, faqLd };
 }

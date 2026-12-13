@@ -1,5 +1,13 @@
 # Changelog
 
+## Gender & neurodivergence (final research article, 13 Dec 2026)
+- The guide at /guides/gender-masking-and-adaptation/ (and /de/, /es/, /fr/) is replaced in place by the final article "Neurodivergence in women and men: what science knows and what remains unknown". Same URLs, canonicals, hreflang cluster and published date; all earlier anchors kept (old section anchors now point to the matching section). Copy from MSP_Gender_Research_Final_Claude.pdf, verbatim, in `src/content/gender-adaptation.json` (`research`).
+- Knowledge Hub: new category "Scientific research" (GUIDE-16 moved out of Everyday life), navigation entry "Gender & neurodivergence" directly below Scientific evidence, hub feature updated, feature on the Scientific evidence review (section 6), footer link renamed.
+- Article: linked bracket citations with backlinks from the bibliography (seven DOI references), visible FAQ (nine questions) with FAQPage in all four languages, Article with `citation`, breadcrumb Home > Guides > Scientific research. Byline shows Published and Updated; no review is claimed.
+- Illustrations: the supplied localized PNGs (autism prevalence case composition, visible performance concept) with alt text from their labels, visible captions and download links; the earlier comparison diagram is kept, the three-layer diagram is no longer shown (its files and anchor remain). The English guide now has the EN DE ES FR language links.
+- Social cards: new title and navigation description per language. Tests: navigation labels updated. 22 IndexNow and 34 hub tests pass.
+- Not changed: homepage section, /faq/, perspective-page links, discovery, privacy, counting, feedback, robots. No V2-35 content.
+
 ## Gender, masking and adaptation (editorial release, 13 Dec 2026)
 - New canonical guide GUIDE-16 in four languages: /guides/gender-masking-and-adaptation/ (en-GB, x-default) and /de/, /es/, /fr/ versions. Exact owner-approved copy from `src/content/gender-adaptation.json`. Self-canonical per language, reciprocal hreflang, Article and BreadcrumbList, FAQPage on DE, ES and FR only (questions visible there).
 - Homepage section after "Two things can be true", Knowledge Hub feature, link on the four perspective pages, footer link, four new /faq/ questions and two merged ones (45 to 49, all anchors kept).

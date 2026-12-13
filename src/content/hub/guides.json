@@ -855,9 +855,9 @@
     },
     {
       "id": "GUIDE-16",
-      "title": "Gender, masking and the invisible cost of adaptation",
+      "title": "Neurodivergence in women and men: what science knows and what remains unknown",
       "route": "/guides/gender-masking-and-adaptation/",
-      "category": "everyday",
+      "category": "research",
       "status": "published",
       "existingOverlap": [
         {
@@ -891,8 +891,8 @@
       "resources": [],
       "authorInput": [],
       "indexing": "index",
-      "navTitle": "Gender & adaptation",
-      "summary": "Explore how gender expectations, masking and learned adaptations may shape everyday mental effort, energy and recovery. A non-diagnostic guide for adults.",
+      "navTitle": "Gender & neurodivergence",
+      "summary": "Social expectations, masking and research gaps",
       "languages": {
         "en-GB": "/guides/gender-masking-and-adaptation/",
         "de": "/de/guides/gender-masking-and-adaptation/",
@@ -901,7 +901,7 @@
       },
       "approval": {
         "editorial": "owner-approved-2026-12-13",
-        "scientific": "not-applicable-no-research-claims; expanded library under V2-35 review",
+        "scientific": "Final editorial package of 13 Dec 2026 (MSP_Gender_Research_Final_Claude.pdf). Seven sources checked against titles and abstracts on 2026-12-13 (targeted checks, not a systematic or independent scientific review).",
         "owner": true,
         "blockers": []
       }

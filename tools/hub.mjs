@@ -9,6 +9,7 @@ const CAT = {
   foundations: { label: "Foundations", id: "foundations", lead: "The ideas everything else rests on." },
   neurodivergence: { label: "Neurodivergence", id: "neurodivergence", lead: "How uneven strengths and difficulties relate to ADHD, autism, dyslexia and giftedness, without turning a profile into a diagnosis." },
   everyday: { label: "Everyday life", id: "everyday-life", lead: "Energy, effort, environment and conversations: what to do with what you notice." },
+  research: { label: "Scientific research", id: "scientific-research", lead: "" }, // 13 Dec 2026: Gender & neurodivergence (GUIDE-16); no lead copy supplied
 };
 // Existing pages that already serve an intent. Guides link to them as "available now" until a guide is published.
 const EXISTING = {
@@ -124,7 +125,7 @@ ${EXAMPLES.map((e, i) => `<div class="hub-ex-panel" role="tabpanel" id="hex-${e.
     const ex = internal(g);
     return `<li id="${id}"><span class="hub-g-n" aria-hidden="true">${n}</span><div class="hub-g-b"><h3 class="hub-g-t">${published(g) ? `<a href="${g.route}">${esc(g.title)}</a>` : esc(g.title)}</h3><p class="hub-g-i">${esc(g.summary || g.primaryIntent)}</p><p class="hub-g-s">${chip(g)}${ex && !published(g) ? ` <span class="hub-g-now">Meanwhile: <a href="${ex.route}">${esc(EXISTING[ex.route])}</a></span>` : ""}</p></div></li>`;
   }).join("")}</ol>`;
-  const catHead = (cat) => `<div class="hub-cat-head"><p class="ed-label">${CAT[cat].label}</p><p class="hub-cat-lead">${esc(CAT[cat].lead)}</p></div>`;
+  const catHead = (cat) => `<div class="hub-cat-head"><p class="ed-label">${CAT[cat].label}</p>${CAT[cat].lead ? `<p class="hub-cat-lead">${esc(CAT[cat].lead)}</p>` : ""}</div>`;
 
   // ---------- Stage 31: scalable public lists ----------
   // Public lists contain published guides only: no article numbers, no status chips, no Coming soon entries. The complete editorial inventory
@@ -145,8 +146,8 @@ ${EXAMPLES.map((e, i) => `<div class="hub-ex-panel" role="tabpanel" id="hex-${e.
   </div>
 </section>`;
   const allGuides = () => {
-    if (preview) return ["foundations", "neurodivergence", "everyday"].map((c) => `<section class="section hub-cat" id="${c === "neurodivergence" ? "nd-guides" : CAT[c].id}" aria-labelledby="cat-${c}-h"><div class="wrap hub-cat-grid"><div>${catHead(c)}<h2 id="cat-${c}-h" class="visually-hidden">${CAT[c].label}</h2></div>${list(c)}</div></section>`).join("\n");
-    const groups = ["foundations", "neurodivergence", "everyday"].map((c) => [c, ENTRIES.filter((g) => g.category === c && published(g))]).filter(([, l]) => l.length);
+    if (preview) return ["foundations", "research", "neurodivergence", "everyday"].map((c) => `<section class="section hub-cat" id="${c === "neurodivergence" ? "nd-guides" : CAT[c].id}" aria-labelledby="cat-${c}-h"><div class="wrap hub-cat-grid"><div>${catHead(c)}<h2 id="cat-${c}-h" class="visually-hidden">${CAT[c].label}</h2></div>${list(c)}</div></section>`).join("\n");
+    const groups = ["foundations", "research", "neurodivergence", "everyday"].map((c) => [c, ENTRIES.filter((g) => g.category === c && published(g))]).filter(([, l]) => l.length);
     if (!groups.length) return "";
     return `<section class="section hub-all" id="all-guides" aria-labelledby="all-h"><div class="wrap">
 <div class="hub-head"><p class="ed-label">Every guide</p><h2 id="all-h">Explore all guides</h2><p class="lead">Each guide is listed here as soon as it is published.</p></div>
@@ -179,7 +180,7 @@ ${groups.map(([c, l]) => `<div class="hub-all-g" id="${c === "neurodivergence" ?
     // Related guides: a published page is a link. In production every other guide is shown as its title and the words Coming soon, never as a link.
     const rel = (meta.related || []).map((k) => byKey[k]).filter((r) => r && (preview || published(r))), rs = (meta.resources || []).map((id) => resById[id]).filter(Boolean);
     const relLi = (r) => published(r) ? `<li><a href="${r.route}">${esc(r.title)}</a></li>` : preview ? `<li>${esc(r.title)} <span class="hub-soon">${STATE_LABEL[r.status]}</span></li>` : "";
-    const pub = meta.published ? `Published <time datetime="${meta.published}">${meta.published}</time>` : "Not published", rev = meta.reviewed ? `Reviewed <time datetime="${meta.reviewed}">${meta.reviewed}</time>` : "Editorial review in progress";
+    const pub = meta.published ? `Published <time datetime="${meta.published}">${meta.published}</time>` : "Not published", rev = meta.reviewed ? `Reviewed <time datetime="${meta.reviewed}">${meta.reviewed}</time>` : meta.showUpdated ? `Updated <time datetime="${meta.updated}">${meta.updated}</time>` : "Editorial review in progress"; // showUpdated: no review claim (GUIDE-16, 13 Dec 2026)
     // Reader choice: two crawlable links, the current edition identified for everyone, not by colour alone.
     const eds = g && g.editions ? ENTRIES.filter((e) => e.id === g.id) : [];
     const choice = eds.length > 1 ? `<nav class="g-ed" aria-labelledby="g-ed-h"><p class="g-ed-h" id="g-ed-h">Two ways to understand Spiky Profiles</p><ul class="g-ed-l">${eds.map((e) => { const cur = e.key === me.key; return `<li${cur ? ' class="is-current"' : ""}>${published(e) ? `<a href="${e.route}"${cur ? ' aria-current="page"' : ""}>${esc(e.label)}${cur ? '<span class="g-ed-now"> (you are here)</span>' : ""}</a>` : `<span>${esc(e.label)} <span class="hub-soon">Coming soon</span></span>`}</li>`; }).join("")}</ul><p class="g-ed-d">The essential guide explains the idea in everyday language. The scientific evidence review examines the research and the limits of assessment. Each complements the other.</p></nav>` : "";

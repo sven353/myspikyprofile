@@ -27,6 +27,7 @@ const catLive = (cat) => HUB.ENTRIES.some((e) => e.category === cat && HUB.publi
 // examples and link to the example page. When the guide is published (status "published" in guides.json) the entry switches to the guide by itself.
 const COND = { adhd: ["GUIDE-05", "ADHD", "/understand-your-mind/adhd/"], autism: ["GUIDE-06", "Autism", "/understand-your-mind/autism/"], dyslexia: ["GUIDE-07", "Dyslexia", "/understand-your-mind/dyslexia/"], giftedness: ["GUIDE-08", "Giftedness", "/understand-your-mind/giftedness/"] };
 const condLink = (k) => { const [g, name, ex] = COND[k], r = pubRoute(g); return r ? { href: r, t: name, d: "Research and what a profile can show" } : { href: ex, t: name + " example", d: "A fictional example profile" }; };
+const GA_NAV = JSON.parse(fs.readFileSync(new URL("../src/content/gender-adaptation.json", import.meta.url), "utf8"))["en-GB"].research;
 const NAV = [
   { k: "profiles", label: "Spiky Profiles", sub: [
     { k: "spiky", href: "/what-is-a-spiky-profile/", t: "What is a Spiky Profile?", d: "The idea, in plain language" },
@@ -38,6 +39,7 @@ const NAV = [
   ] },
   { k: "hub", label: "Knowledge Hub", hub: true, prefixes: ["/guides/", "/understand-your-mind/"], sub: [
     { k: "evidence", href: () => pubRoute("GUIDE-01:scientific"), t: "Scientific evidence", d: "The research and its limits" },
+    { k: "gender", href: () => pubRoute("GUIDE-16"), t: esc(GA_NAV.navLabel), d: esc(GA_NAV.navDesc) }, // Gender & neurodivergence (13 Dec 2026), copy from src/content/gender-adaptation.json
     { k: "adhd", cond: "adhd", href: () => true },
     { k: "autism", cond: "autism", href: () => true },
     { k: "dyslexia", cond: "dyslexia", href: () => true },
@@ -95,7 +97,7 @@ function footer() {
 <div class="f-top"><div class="f-brand">${wordmark("on-dark")}<p class="f-tag">Understand your mind. Discover how to work with it.</p><p class="f-small">Powered by the Non-Linear Operating System.</p></div>
 <nav class="f-nav" aria-label="Footer">
 ${col("Spiky Profiles", ['<a href="/what-is-a-spiky-profile/">What is a Spiky Profile?</a>', '<a href="/how-it-works/">How our tool works</a>', `<a href="${esc(CFG.discovery.status === "public" ? CFG.discovery.url : "/discover/")}"${CFG.discovery.status === "public" ? ' rel="noopener"' : ""}>${CFG.discovery.paused ? esc(CFG.discovery.pausedLabel) : "Discover my profile"}</a>`, ...(CFG.discovery.status === "public" ? ['<a href="/discover/">Before you begin</a>'] : []), '<a href="/spiky-profile-template/">Spiky Profile template</a>'])}
-${col("Knowledge Hub", [...(GUIDES_ON ? ['<a href="/guides/">Explore all guides</a>', `<a href="${AD.route("en-GB")}">${esc(AD.C["en-GB"].nav.navLabel)}</a>`, ...[["GUIDE-01", "The essential guide"], ["GUIDE-01:scientific", "Scientific evidence"], ["GUIDE-02", "Tests and assessments"]].filter(([k]) => pubRoute(k)).map(([k, t]) => `<a href="${pubRoute(k)}">${t}</a>`)] : []), '<a href="/understand-your-mind/">Examples by condition</a>', ...Object.keys(COND).map((k) => { const l = condLink(k); return `<a href="${l.href}">${l.t}</a>`; })])}
+${col("Knowledge Hub", [...(GUIDES_ON ? ['<a href="/guides/">Explore all guides</a>', `<a href="${AD.route("en-GB")}">${esc(AD.R("en-GB").navLabel)}</a>`, ...[["GUIDE-01", "The essential guide"], ["GUIDE-01:scientific", "Scientific evidence"], ["GUIDE-02", "Tests and assessments"]].filter(([k]) => pubRoute(k)).map(([k, t]) => `<a href="${pubRoute(k)}">${t}</a>`)] : []), '<a href="/understand-your-mind/">Examples by condition</a>', ...Object.keys(COND).map((k) => { const l = condLink(k); return `<a href="${l.href}">${l.t}</a>`; })])}
 ${col("Professionals", ['<a href="/for-coaches/">For coaches and professionals</a>', '<a href="/about/">About</a>', ext("ndHome", "Neurodisruptors"), ext("mulfinger", "Dr. Sven Mulfinger"), ext("kuma", "Kuma Partners")])}
 ${col("Information", ['<a href="/research/">Our perspective</a>', '<a href="/faq/">FAQ</a>', '<a href="/privacy/">Privacy</a>', '<a href="/terms/">Terms</a>', '<a href="/accessibility/">Accessibility</a>'])}
 </nav></div>
@@ -622,7 +624,7 @@ function jsonld(meta) {
     graph.push({ "@type": "WebSite", "@id": SITE + "/#website", url: SITE + "/", name: "My Spiky Profile", inLanguage: "en-GB", publisher: { "@id": SITE + "/#organization" } });
     graph.push(orgNode());
   }
-  graph.push({ "@type": meta.schemaType || "WebPage", "@id": url + "#webpage", url, name: meta.title, description: meta.description, inLanguage: meta.lang || "en-GB", isPartOf: { "@id": SITE + "/#website" }, ...(meta.schemaType === "Article" ? { headline: meta.headline || meta.ogTitle || meta.title.split(" | ")[0], author: PERSON_REF, publisher: { "@id": SITE + "/#organization" }, dateModified: meta.updated, datePublished: meta.published || meta.updated, mainEntityOfPage: url, image: SITE + (CARDS.find((c) => c.path === meta.path) ? `/assets/img/social/${CARDS.find((c) => c.path === meta.path).slug}.png` : "/assets/img/og-image.png") } : {}) });
+  graph.push({ "@type": meta.schemaType || "WebPage", "@id": url + "#webpage", url, name: meta.title, description: meta.description, inLanguage: meta.lang || "en-GB", isPartOf: { "@id": SITE + "/#website" }, ...(meta.schemaType === "Article" ? { headline: meta.headline || meta.ogTitle || meta.title.split(" | ")[0], author: PERSON_REF, publisher: { "@id": SITE + "/#organization" }, dateModified: meta.updated, datePublished: meta.published || meta.updated, mainEntityOfPage: url, ...(meta.citations ? { citation: meta.citations } : {}), image: SITE + (CARDS.find((c) => c.path === meta.path) ? `/assets/img/social/${CARDS.find((c) => c.path === meta.path).slug}.png` : "/assets/img/og-image.png") } : {}) });
   if (meta.path === "/guides/") { // Stage 32: the hub is a collection of the published guides only
     const wp = graph.find((n) => n["@id"] === url + "#webpage"); wp["@type"] = "CollectionPage";
     wp.mainEntity = { "@type": "ItemList", itemListElement: HUB.ENTRIES.filter(HUB.published).map((e, i) => ({ "@type": "ListItem", position: i + 1, name: e.title, url: SITE + e.route })) };
@@ -637,7 +639,7 @@ function jsonld(meta) {
     graph.push({ "@type": "Article", "@id": aid, url: PUB.url, headline: PUB.headline, author: PERSON_REF, datePublished: PUB.published, inLanguage: "en", publisher: { "@type": "Organization", name: "Medium" } });
     wp.mentions = { "@id": aid };
   }
-  if (meta.faqLd) graph.push({ "@type": "FAQPage", "@id": url + "#faq", inLanguage: meta.lang, mainEntity: meta.faqLd.map(([q, a], i) => ({ "@type": "Question", "@id": `${url}#faq-${i + 1}`, name: q, acceptedAnswer: { "@type": "Answer", text: a } })) });
+  if (meta.faqLd) graph.push({ "@type": "FAQPage", "@id": url + "#faq", inLanguage: meta.lang || "en-GB", mainEntity: meta.faqLd.map(([q, a], i) => ({ "@type": "Question", "@id": `${url}#faq-${i + 1}`, name: q, acceptedAnswer: { "@type": "Answer", text: a } })) });
   if (meta.breadcrumb) graph.push({ "@type": "BreadcrumbList", itemListElement: meta.breadcrumb.map(([n, p], i) => ({ "@type": "ListItem", position: i + 1, name: n, item: SITE + p })) });
   if (meta.path === "/about/") graph.find((n) => n["@id"] === url + "#webpage").about = PERSON_REF;
   if (meta.path !== "/" && JSON.stringify(graph).includes(`"@id":"${SITE}/#organization"`)) graph.unshift(orgNode());
@@ -736,6 +738,8 @@ for (const [dir, f] of pageFiles) {
   }
   // Gender and adaptation (13 Dec 2026): the DE, ES and FR guide pages follow the same gate as the English guide (GUIDE-16).
   if (dir === "__adapt") { if (PREVIEW) meta.noindex = true; else { meta.live = true; if (!HUB.indexable(HUB.byId["GUIDE-16"])) meta.noindex = true; } }
+  // Gender & neurodivergence (13 Dec 2026): FAQPage for the visible FAQ and the bibliography as Article citations, in every language.
+  if (meta.guideId === "GUIDE-16" || dir === "__adapt") { const l = meta.lang || "en-GB"; meta.faqLd = AD.faqLd(l); meta.citations = AD.R(l).refs.map((r) => { const m = r.match(/^(.*?)\s*(https:\/\/doi\.org\/\S+)$/); return { "@type": "ScholarlyArticle", name: m ? m[1] : r, ...(m ? { url: m[2] } : {}) }; }); }
   CURRENT = meta;
   const uid0 = meta.path === "/faq/" ? G.uidSwap(5000) : null;
   let body = expand(raw.slice(m[0].length)); if (meta.chapters) body = chapters(body);

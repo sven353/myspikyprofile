@@ -879,3 +879,23 @@ main a:not(.btn):hover { text-decoration-thickness: 1px; }
 .ad-hdr .header-inner { gap: var(--s4); }
 .ad-hdr .ad-langnav { margin-left: auto; }
 @media (max-width: 40rem) { .ad-hdr .header-inner { flex-wrap: wrap; row-gap: 0; padding-bottom: var(--s3); } .ad-hdr .ad-langs { gap: 0; } .ad-hdr .brand svg { max-width: 9.5rem; } .ad-hdr .hdr-actions { width: 100%; margin-left: 0; } .ad-hdr-btn { width: 100%; justify-content: center; min-height: 44px; } }
+
+/* Gender & neurodivergence (13 Dec 2026): research article figures, citations, bibliography, FAQ, features */
+.ad-scope { font-size: .9375rem; color: #59615D; border-left: 3px solid #B04A21; padding-left: .8rem; margin: 0 0 1.5rem; }
+.ad-cat { font-size: .8125rem; letter-spacing: .08em; text-transform: uppercase; color: #B04A21; font-weight: 600; margin: 0 0 .5rem; }
+.ad-rfig { margin: 1.5rem 0 .5rem; }
+.ad-rfig img { display: block; width: 100%; height: auto; border: 1px solid #E2DED6; border-radius: 4px; background: #F7F5F0; }
+.ad-rfig figcaption { font-size: .9375rem; color: #59615D; margin-top: .5rem; }
+.ad-cite { font-variant-numeric: tabular-nums; text-decoration: underline; text-underline-offset: 2px; padding: 0 .1em; }
+.ad-cite:target, .ad-refs li:target { background: #F3E2D8; outline: 2px solid #F3E2D8; }
+.ad-refs { padding-left: 1.4rem; font-size: .9375rem; line-height: 1.55; }
+.ad-refs li { margin: 0 0 .75rem; overflow-wrap: anywhere; scroll-margin-top: 6rem; }
+.ad-refs .ad-back { display: inline-block; min-width: 24px; text-align: center; text-decoration: none; color: #B04A21; }
+.ad-cite { scroll-margin-top: 6rem; }
+.ad-anchor { display: block; position: relative; top: -6rem; visibility: hidden; height: 0; }
+.ad-glangs { margin: 0 0 1.25rem; }
+.ad-evfeat { margin: 2rem 0; padding: 1.25rem 1.4rem; background: #F7F5F0; border-left: 4px solid #B04A21; border-radius: 2px; }
+.ad-evfeat p { margin: 0 0 .35rem; }
+.ad-evfeat-t { font-size: 1.125rem; font-weight: 650; line-height: 1.35; }
+.ad-evfeat-t a { color: inherit; }
+.ad-rfig-a { display: block; }
