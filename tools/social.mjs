@@ -4,6 +4,8 @@
 import { C, SPIKY, EVEN, STATES, logoGroup, ICONS } from "./graphics.mjs";
 import { render, wrap } from "./wave.mjs";
 import { radarSvg } from "./radar.mjs";
+import fs from "node:fs";
+import { fileURLToPath } from "node:url";
 
 const FONT = "Inter, 'Helvetica Neue', Arial, sans-serif";
 const T = { terra: "#F1D6C5", sage: "#DCE4DA", blue: "#DCE0EB", paper: C.paper, ink: C.ink, orange: C.orange, bright: C.bright, rust: "#943B17" };
@@ -127,3 +129,18 @@ export const CARDS = [
     svg: () => card({ bg: T.ink, dark: true, fg: "#fff", head: "Same mind. Different conditions.", width: 16, size: 64, sub: "Illustrative conditions, not personal results.",
       art: graph({ vals: STATES.supported.values, cmp: STATES.natural.values, ref: STATES.overloaded.values, dark: true, x: 640, y: 190, w: 520 }) }) },
 ];
+
+// Gender and adaptation (13 Dec 2026): one card per language for /guides/gender-masking-and-adaptation/. Only owner-approved strings from
+// src/content/gender-adaptation.json: the localized guide title, the comparison caption and the comparison alt text. Same comparison as the page:
+// equal visible performance (orange), different illustrative effort, energy and adaptation (ink), no numbers, no gender-coded colours.
+const GA = JSON.parse(fs.readFileSync(fileURLToPath(new URL("../src/content/gender-adaptation.json", import.meta.url)), "utf8"));
+const GA_LEN = { a: [0.8, 0.3, 0.82, 0.24], b: [0.8, 0.86, 0.26, 0.84] };
+function gaArt(l) {
+  const L = GA[l].cmp.labels;
+  const person = (who, x) => { let y = 170, g = `<text x="${x}" y="${y}" font-size="26" font-weight="700" fill="${C.ink}">${esc(who === "a" ? L[0] : L[1])}</text>`; y += 18;
+    L.slice(2).forEach((r, i) => { y += 34; g += `<text x="${x}" y="${y}" font-size="18" fill="${C.ink}">${esc(r)}</text>`; y += 10; g += `<rect x="${x}" y="${y}" width="210" height="16" rx="3" fill="#E6E2D9"/><rect x="${x}" y="${y}" width="${Math.round(210 * GA_LEN[who][i])}" height="16" rx="3" fill="${i === 0 ? C.orange : C.ink}"/>`; y += 16; });
+    return g; };
+  return `<rect x="640" y="120" width="500" height="380" rx="16" fill="#fff" stroke="rgba(34,38,37,.14)"/>${person("a", 668)}${person("b", 908)}`;
+}
+for (const [l, seg] of [["en-GB", ""], ["de", "de/"], ["es", "es/"], ["fr", "fr/"]]) CARDS.push({ slug: "gender-masking-and-adaptation" + (seg ? "-" + seg.slice(0, 2) : ""), path: "/" + seg + "guides/gender-masking-and-adaptation/", alt: GA[l].cmp.alt,
+  svg: () => card({ bg: T.paper, head: GA[l].guide.title, width: 19, size: 44, sub: GA[l].cmp.caption, art: gaArt(l) }) });

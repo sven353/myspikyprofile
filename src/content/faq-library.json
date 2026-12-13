@@ -105,12 +105,14 @@
     },
     {
      "id": "good-at-something-still-exhausting",
-     "q": "Why can I be good at something and still find it exhausting?",
-     "a": "Performance and effort are different. An activity may produce excellent results while requiring considerable preparation, concentration or recovery. What others see does not necessarily reveal what it costs you.",
+     "q": "Can someone appear competent and still experience high mental effort?",
+     "a": "Yes. Visible performance and subjective effort describe different aspects of an experience. My Spiky Profile invites you to reflect on ease, effort and how activities leave you feeling, rather than judging your ability from your performance.",
+     "more": "<p>Performance and effort are different. An activity may produce excellent results while requiring considerable preparation, concentration or recovery. What others see does not necessarily reveal what it costs you.</p>",
      "fig": "effort",
      "old": [
       9
-     ]
+     ],
+     "merged": "2026-12-13: merged with the approved gender and adaptation question; the earlier answer is kept as depth"
     },
     {
      "id": "environment-changes-difficulty",
@@ -228,12 +230,24 @@
      ]
     },
     {
+     "id": "neurodivergence-women-and-men",
+     "q": "Can neurodivergence look different in women and men?",
+     "a": "Experiences can differ between individuals and groups. Sex, gender-related expectations, culture and recognition practices are distinct factors worth exploring. No single pattern applies to every woman or man. My Spiky Profile does not infer a neurotype from gender or behaviour."
+    },
+    {
+     "id": "what-is-neurodivergent-masking",
+     "q": "What is neurodivergent masking?",
+     "a": "Masking describes concealing or modifying aspects of behaviour in a social context. The term is used in neurodivergence research, but adapting behaviour is not exclusive to neurodivergent people and does not establish a diagnosis."
+    },
+    {
      "id": "tell-me-adhd-or-autism",
-     "q": "Can My Spiky Profile tell me whether I have ADHD or autism?",
-     "a": "No. It cannot diagnose, confirm or exclude ADHD, autism or any other condition. If you are considering a clinical assessment, consult an appropriately qualified healthcare professional.",
+     "q": "Does My Spiky Profile measure masking or diagnose ADHD or autism?",
+     "a": "No. It is a self-reflection tool, not a diagnostic or validated psychometric assessment. The expanded scientific content on masking, gender and adaptation is under review.",
+     "more": "<p>No. It cannot diagnose, confirm or exclude ADHD, autism or any other condition. If you are considering a clinical assessment, consult an appropriately qualified healthcare professional.</p>",
      "old": [
       5
-     ]
+     ],
+     "merged": "2026-12-13: merged with the approved gender and adaptation question; the earlier answer is kept as depth"
     },
     {
      "id": "identify-dyslexia-or-giftedness",
@@ -285,6 +299,11 @@
      "id": "help-at-work",
      "q": "Can understanding my Spiky Profile help me at work?",
      "a": "Reflecting on cognitive ease, effort and energy may help you describe your preferences, recognise demanding activities and explore more suitable working conditions. It does not predict job performance or suitability."
+    },
+    {
+     "id": "leaders-hidden-effort",
+     "q": "What can leaders learn from hidden effort?",
+     "a": "Leaders can ask people what helps them work effectively, what requires additional effort and what supports recovery. These conversations should respect privacy and avoid assumptions about diagnosis or gender."
     },
     {
      "id": "share-with-coach-or-psychologist",
@@ -345,6 +364,11 @@
      "id": "account-or-email-address",
      "q": "Do I need to create an account or provide an email address?",
      "a": "No. You can complete the discovery experience and download your reports without creating an account or providing an email address."
+    },
+    {
+     "id": "disclose-gender-or-diagnosis",
+     "q": "Do I need to disclose my gender or have a diagnosis?",
+     "a": "No. You can explore My Spiky Profile without a diagnosis or disclosing your gender. You may choose the perspectives you want to explore, or continue without selecting one."
     },
     {
      "id": "what-happens-to-my-personal-information",

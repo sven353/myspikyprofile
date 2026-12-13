@@ -1,0 +1,427 @@
+{
+ "_readme": "Gender, masking and adaptation editorial release (owner build contract of 13 December 2026, final four-language copy). Exact approved wording: do not edit without the owner. Used by tools/adaptation.mjs for the homepage section, the guide in four languages, the diagrams and the Knowledge Hub feature. The FAQ entries are also in faq-library.json (English). Scientific content stays out until reviewed (V2-35).",
+ "en-GB": {
+  "msp": {
+   "eyebrow": "BEYOND YOUR SPIKY PROFILE",
+   "headline": "How much of who you are reflects what you have learned to do to fit in?",
+   "intro": "Throughout our lives, we learn to meet expectations at home, at school, at work and in our relationships. Gender, culture and upbringing may shape those expectations. Some adaptations help us thrive; others can require effort that nobody else sees.",
+   "recognition": [
+    "I prepare far more than other people realise.",
+    "People see my competence but rarely my exhaustion.",
+    "I behave differently depending on who is around me.",
+    "I feel much more like myself in certain environments."
+   ],
+   "closing": "These experiences can have many explanations. Explore what comes naturally to you, what takes effort and what leaves you energised or depleted.",
+   "cta": "Discover my profile",
+   "guideCta": "Explore gender, masking and adaptation"
+  },
+  "nd": {
+   "eyebrow": "BEYOND THE COGNITIVE PROFILE",
+   "headline": "Performance is visible. Its cost often isn’t.",
+   "intro": "Two people may deliver equally impressive results while experiencing very different levels of mental effort and recovery. Understanding how people operate means exploring their cognitive experiences alongside the environments and expectations they navigate.",
+   "context": "Gender-related expectations are one part of this picture. Culture, upbringing, professional norms and individual circumstances may also influence how people adapt. No single pattern describes all women, all men or all neurodivergent people.",
+   "professional": "In leadership and teams, visible performance is only part of the conversation. Ask what conditions help people do their best work, what requires additional effort and what enables recovery. Avoid assuming that behaviour reveals a person’s diagnosis, gender or internal experience."
+  },
+  "nav": {
+   "navLabel": "Gender & adaptation",
+   "tabLabel": "Social expectations",
+   "interim": "Social expectations can shape how people adapt. We are reviewing research on gender, culture, masking and hidden effort. In the meantime, explore the general guide."
+  },
+  "guide": {
+   "title": "Gender, masking and the invisible cost of adaptation",
+   "lead": "Why can two people who appear equally capable experience everyday life so differently? One useful starting point is to distinguish how easily an activity feels, how much effort it takes and how someone feels afterwards.",
+   "sections": [
+    [
+     "What do we mean by masking and compensation?",
+     "Masking describes concealing or modifying aspects of behaviour to fit a situation. Compensation refers to strategies people use to manage a difficulty or demand. These terms overlap and their meanings vary across research contexts. Preparing for a meeting or adapting communication does not, by itself, indicate neurodivergence."
+    ],
+    [
+     "Why consider gender and social expectations?",
+     "People encounter different expectations about communication, organisation, achievement and emotional expression. Exploring these expectations may help us understand our own adaptations. Sex, gender identity, social roles and culture are distinct concepts; none determines how an individual will behave."
+    ],
+    [
+     "What might hidden effort look like?",
+     "Imagine two colleagues who deliver the same presentation. One feels energised afterwards. The other has spent considerable effort preparing, monitoring their behaviour and managing distractions, and needs time to recover. This fictional example illustrates why performance alone does not describe someone’s experience."
+    ],
+    [
+     "Explore your own experience",
+     "When do you feel free to behave naturally? Which expectations do you find effortful? What conditions help you recover? You do not need to disclose your gender or have a diagnosis to reflect on these questions."
+    ],
+    [
+     "What My Spiky Profile can and cannot tell you",
+     "My Spiky Profile is an exploratory self-reflection tool for adults. It is not a diagnostic instrument, intelligence test or validated psychometric assessment. Its ratings describe your reported experiences. The expanded scientific library on gender and adaptation is currently under review."
+    ]
+   ],
+   "ctaPrimary": "Discover my profile",
+   "ctaRelated": "The Non-Linear Operating System framework"
+  },
+  "faq": [
+   [
+    "Can neurodivergence look different in women and men?",
+    "Experiences can differ between individuals and groups. Sex, gender-related expectations, culture and recognition practices are distinct factors worth exploring. No single pattern applies to every woman or man. My Spiky Profile does not infer a neurotype from gender or behaviour."
+   ],
+   [
+    "What is neurodivergent masking?",
+    "Masking describes concealing or modifying aspects of behaviour in a social context. The term is used in neurodivergence research, but adapting behaviour is not exclusive to neurodivergent people and does not establish a diagnosis."
+   ],
+   [
+    "Can someone appear competent and still experience high mental effort?",
+    "Yes. Visible performance and subjective effort describe different aspects of an experience. My Spiky Profile invites you to reflect on ease, effort and how activities leave you feeling, rather than judging your ability from your performance."
+   ],
+   [
+    "Do I need to disclose my gender or have a diagnosis?",
+    "No. You can explore My Spiky Profile without a diagnosis or disclosing your gender. You may choose the perspectives you want to explore, or continue without selecting one."
+   ],
+   [
+    "Does My Spiky Profile measure masking or diagnose ADHD or autism?",
+    "No. It is a self-reflection tool, not a diagnostic or validated psychometric assessment. The expanded scientific content on masking, gender and adaptation is under review."
+   ],
+   [
+    "What can leaders learn from hidden effort?",
+    "Leaders can ask people what helps them work effectively, what requires additional effort and what supports recovery. These conversations should respect privacy and avoid assumptions about diagnosis or gender."
+   ]
+  ],
+  "meta": {
+   "title": "Gender, Masking & Hidden Effort | My Spiky Profile",
+   "description": "Explore how gender expectations, masking and learned adaptations may shape everyday mental effort, energy and recovery. A non-diagnostic guide for adults."
+  },
+  "cmp": {
+   "labels": [
+    "Person A",
+    "Person B",
+    "Visible performance",
+    "Mental effort",
+    "Energy afterwards",
+    "Adaptation required"
+   ],
+   "caption": "Illustrative experiences only. No measured values or gender assignments.",
+   "alt": "Illustrative comparison: equal visible performance, different mental effort, energy afterwards and adaptation required."
+  },
+  "concept": [
+   "How I experience tasks",
+   "Ease, attention, thinking and processing",
+   "How I have learned to adapt",
+   "Expectations, culture, environment and strategies",
+   "What it takes to operate",
+   "Mental effort, energy and recovery"
+  ]
+ },
+ "de": {
+  "msp": {
+   "eyebrow": "DEIN SPIKY PROFILE UND MEHR",
+   "headline": "Wie viel von dem, was dich ausmacht, hast du gelernt, um dazuzugehören?",
+   "intro": "Im Laufe unseres Lebens lernen wir, Erwartungen zu erfüllen: in der Familie, in der Schule, im Beruf und in Beziehungen. Geschlecht, Kultur und Erziehung können diese Erwartungen prägen. Manche Anpassungen helfen uns, uns zu entfalten. Andere kosten Kraft, ohne dass jemand es bemerkt.",
+   "recognition": [
+    "Ich bereite mich viel gründlicher vor, als andere ahnen.",
+    "Andere sehen, was ich leiste, aber selten, wie erschöpft ich bin.",
+    "Je nachdem, mit wem ich zusammen bin, verhalte ich mich anders.",
+    "In manchen Umgebungen fühle ich mich viel mehr wie ich selbst."
+   ],
+   "closing": "Diese Erfahrungen können viele Ursachen haben. Entdecke, was dir leichtfällt, was dich Anstrengung kostet und was dir Energie gibt oder nimmt.",
+   "cta": "Entdecke dein Profil",
+   "guideCta": "Geschlecht, Masking und Anpassung entdecken"
+  },
+  "nd": {
+   "eyebrow": "MEHR ALS DAS KOGNITIVE PROFIL",
+   "headline": "Leistung ist sichtbar. Was sie kostet, oft nicht.",
+   "intro": "Zwei Menschen können gleich beeindruckende Ergebnisse erzielen und dabei ganz unterschiedlich viel geistige Anstrengung und Erholung benötigen. Wer verstehen möchte, wie Menschen arbeiten und handeln, sollte ihre kognitiven Erfahrungen ebenso betrachten wie ihr Umfeld und die Erwartungen, mit denen sie umgehen.",
+   "context": "Geschlechtsspezifische Erwartungen sind ein Teil dieses Bildes. Auch Kultur, Erziehung, berufliche Normen und persönliche Umstände können beeinflussen, wie Menschen sich anpassen. Kein Muster gilt für alle Frauen, alle Männer oder alle neurodivergenten Menschen.",
+   "professional": "In der Führung und in Teams ist sichtbare Leistung nur ein Teil des Gesprächs. Frag danach, unter welchen Bedingungen Menschen am besten arbeiten, was sie zusätzliche Kraft kostet und was ihnen hilft, sich zu erholen. Zieh aus ihrem Verhalten keine Rückschlüsse auf eine Diagnose, ihr Geschlecht oder ihr inneres Erleben."
+  },
+  "nav": {
+   "navLabel": "Geschlecht & Anpassung",
+   "tabLabel": "Soziale Erwartungen",
+   "interim": "Soziale Erwartungen können beeinflussen, wie Menschen sich anpassen. Wir prüfen derzeit die Forschung zu Geschlecht, Kultur, Masking und unsichtbarer Anstrengung. Bis dahin findest du einen Einstieg in unserem allgemeinen Ratgeber."
+  },
+  "guide": {
+   "title": "Geschlecht, Masking und der unsichtbare Preis der Anpassung",
+   "lead": "Warum können zwei Menschen, die gleich kompetent wirken, ihren Alltag so unterschiedlich erleben? Ein guter Ausgangspunkt ist die Unterscheidung zwischen dem, was leichtfällt, der geistigen Anstrengung während einer Tätigkeit und dem Befinden danach.",
+   "sections": [
+    [
+     "Was bedeuten Masking und Kompensation?",
+     "Masking bezeichnet das Verbergen oder Verändern bestimmter Verhaltensweisen, um sich einer Situation anzupassen. Kompensation umfasst Strategien, mit denen Menschen Schwierigkeiten oder Anforderungen bewältigen. Die Begriffe überschneiden sich und werden in der Forschung unterschiedlich verwendet. Wer sich auf eine Besprechung vorbereitet oder seine Kommunikation anpasst, ist deshalb nicht automatisch neurodivergent."
+    ],
+    [
+     "Warum sind Geschlecht und soziale Erwartungen relevant?",
+     "Menschen begegnen unterschiedlichen Erwartungen an Kommunikation, Organisation, Leistung und den Ausdruck von Gefühlen. Sich damit auseinanderzusetzen kann helfen, eigene Anpassungen zu verstehen. Biologisches Geschlecht, Geschlechtsidentität, soziale Rollen und Kultur sind unterschiedliche Konzepte. Keines davon bestimmt, wie sich ein einzelner Mensch verhält."
+    ],
+    [
+     "Wie kann unsichtbare Anstrengung aussehen?",
+     "Stell dir zwei Kollegen vor, die dieselbe Präsentation halten. Einer fühlt sich danach voller Energie. Der andere hat viel Kraft in die Vorbereitung, die Kontrolle des eigenen Verhaltens und den Umgang mit Ablenkungen gesteckt und braucht anschließend Erholung. Dieses fiktive Beispiel zeigt, warum Leistung allein das persönliche Erleben nicht beschreibt."
+    ],
+    [
+     "Erkunde deine eigenen Erfahrungen",
+     "Wann kannst du dich ganz natürlich verhalten? Welche Erwartungen kosten dich Kraft? Unter welchen Bedingungen kannst du dich erholen? Für diese Fragen brauchst du weder eine Diagnose noch musst du dein Geschlecht angeben."
+    ],
+    [
+     "Was My Spiky Profile dir sagen kann – und was nicht",
+     "My Spiky Profile ist ein Angebot zur Selbsterkundung für Erwachsene. Es ist weder ein Diagnoseinstrument noch ein Intelligenztest oder ein validiertes psychometrisches Verfahren. Die Bewertungen beschreiben deine eigenen Erfahrungen. Die erweiterte wissenschaftliche Wissenssammlung zu Geschlecht und Anpassung wird derzeit geprüft."
+    ]
+   ],
+   "ctaPrimary": "Entdecke dein Profil",
+   "ctaRelated": "Das Framework des Non-Linear Operating System"
+  },
+  "faq": [
+   [
+    "Kann sich Neurodivergenz bei Frauen und Männern unterschiedlich zeigen?",
+    "Erfahrungen können sich zwischen einzelnen Menschen und Gruppen unterscheiden. Biologisches Geschlecht, geschlechtsspezifische Erwartungen, Kultur und die Art, wie Neurodivergenz erkannt wird, sind unterschiedliche Einflussbereiche. Kein Muster gilt für alle Frauen oder Männer. My Spiky Profile leitet aus Geschlecht oder Verhalten keinen Neurotyp ab."
+   ],
+   [
+    "Was ist Masking bei Neurodivergenz?",
+    "Masking bezeichnet das Verbergen oder Verändern von Verhaltensweisen in sozialen Situationen. Der Begriff wird in der Neurodivergenzforschung verwendet. Sich anzupassen ist jedoch nicht auf neurodivergente Menschen beschränkt und erlaubt keine Diagnose."
+   ],
+   [
+    "Kann jemand kompetent wirken und sich dabei geistig stark anstrengen?",
+    "Ja. Sichtbare Leistung und subjektive Anstrengung beschreiben unterschiedliche Aspekte einer Erfahrung. My Spiky Profile lädt dich ein, darüber nachzudenken, was dir leichtfällt, was dich Kraft kostet und wie du dich danach fühlst, statt aus deiner Leistung auf deine Fähigkeiten zu schließen."
+   ],
+   [
+    "Muss ich mein Geschlecht angeben oder eine Diagnose haben?",
+    "Nein. Du kannst My Spiky Profile ohne Diagnose und ohne Angabe deines Geschlechts nutzen. Du kannst selbst wählen, welche Perspektiven du erkunden möchtest, oder ohne Auswahl fortfahren."
+   ],
+   [
+    "Misst My Spiky Profile Masking oder diagnostiziert es ADHS oder Autismus?",
+    "Nein. Es dient der Selbstreflexion und ist kein diagnostisches oder validiertes psychometrisches Verfahren. Die erweiterten wissenschaftlichen Inhalte zu Masking, Geschlecht und Anpassung werden derzeit geprüft."
+   ],
+   [
+    "Was können Führungskräfte aus unsichtbarer Anstrengung lernen?",
+    "Führungskräfte können fragen, was Menschen hilft, wirksam zu arbeiten, was sie zusätzliche Kraft kostet und was ihre Erholung unterstützt. Solche Gespräche sollten die Privatsphäre respektieren und keine Annahmen über Diagnosen oder Geschlecht treffen."
+   ]
+  ],
+  "meta": {
+   "title": "Geschlecht, Masking und unsichtbare Anstrengung | My Spiky Profile",
+   "description": "Entdecke, wie geschlechtsspezifische Erwartungen, Masking und erlernte Anpassungen geistige Anstrengung, Energie und Erholung beeinflussen können. Ein Ratgeber für Erwachsene, keine Diagnose."
+  },
+  "cmp": {
+   "labels": [
+    "Person A",
+    "Person B",
+    "Sichtbare Leistung",
+    "Geistige Anstrengung",
+    "Energie danach",
+    "Erforderliche Anpassung"
+   ],
+   "caption": "Fiktive Beispiele, keine Messwerte oder Geschlechtszuordnungen.",
+   "alt": "Fiktiver Vergleich: gleiche sichtbare Leistung, unterschiedliche geistige Anstrengung, Energie danach und erforderliche Anpassung."
+  },
+  "concept": [
+   "Wie ich Aufgaben erlebe",
+   "Leichtigkeit, Aufmerksamkeit, Denken und Verarbeitung",
+   "Wie ich gelernt habe, mich anzupassen",
+   "Erwartungen, Kultur, Umfeld und Strategien",
+   "Was mich mein Handeln kostet",
+   "Geistige Anstrengung, Energie und Erholung"
+  ]
+ },
+ "es": {
+  "msp": {
+   "eyebrow": "MÁS ALLÁ DE TU SPIKY PROFILE",
+   "headline": "¿Cuánto de lo que eres tiene que ver con lo que has aprendido para encajar?",
+   "intro": "A lo largo de la vida aprendemos a responder a las expectativas de la familia, la escuela, el trabajo y nuestras relaciones. El género, la cultura y la educación pueden influir en esas expectativas. Algunas adaptaciones nos ayudan a desarrollarnos; otras nos exigen un esfuerzo que nadie ve.",
+   "recognition": [
+    "Me preparo mucho más de lo que los demás imaginan.",
+    "Los demás ven lo que soy capaz de hacer, pero rara vez ven mi agotamiento.",
+    "Me comporto de forma distinta según con quién esté.",
+    "En algunos entornos siento que puedo ser mucho más yo."
+   ],
+   "closing": "Estas experiencias pueden tener muchas explicaciones. Explora qué te sale de forma natural, qué te exige esfuerzo y qué te da o te quita energía.",
+   "cta": "Descubre tu perfil",
+   "guideCta": "Explora el género, el enmascaramiento y la adaptación"
+  },
+  "nd": {
+   "eyebrow": "MÁS ALLÁ DEL PERFIL COGNITIVO",
+   "headline": "El rendimiento se ve. Lo que cuesta, muchas veces no.",
+   "intro": "Dos personas pueden conseguir resultados igual de buenos y experimentar niveles muy distintos de esfuerzo mental y necesidad de recuperación. Para entender cómo funcionan las personas, conviene explorar tanto sus experiencias cognitivas como los entornos y las expectativas con los que conviven.",
+   "context": "Las expectativas relacionadas con el género son una parte de esta realidad. La cultura, la educación, las normas profesionales y las circunstancias personales también pueden influir en cómo nos adaptamos. No hay un patrón que describa a todas las mujeres, a todos los hombres o a todas las personas neurodivergentes.",
+   "professional": "En el liderazgo y en los equipos, el rendimiento visible es solo una parte de la conversación. Pregunta qué condiciones ayudan a las personas a trabajar mejor, qué les exige un esfuerzo adicional y qué les permite recuperarse. Evita deducir de su comportamiento un diagnóstico, su género o cómo viven la situación."
+  },
+  "nav": {
+   "navLabel": "Género y adaptación",
+   "tabLabel": "Expectativas sociales",
+   "interim": "Las expectativas sociales pueden influir en cómo nos adaptamos. Estamos revisando la investigación sobre género, cultura, enmascaramiento y esfuerzo invisible. Mientras tanto, puedes consultar nuestra guía general."
+  },
+  "guide": {
+   "title": "Género, enmascaramiento y el coste invisible de la adaptación",
+   "lead": "¿Por qué dos personas que parecen igual de competentes pueden vivir el día a día de forma tan distinta? Un buen punto de partida es distinguir entre la facilidad con la que se realiza una actividad, el esfuerzo que requiere y cómo te sientes después.",
+   "sections": [
+    [
+     "¿Qué entendemos por enmascaramiento y compensación?",
+     "El enmascaramiento (masking) consiste en ocultar o modificar aspectos del comportamiento para adaptarse a una situación. La compensación engloba las estrategias que utilizamos para afrontar una dificultad o una exigencia. Ambos conceptos se solapan y su significado varía según el contexto de investigación. Preparar una reunión o adaptar nuestra forma de comunicarnos no indica, por sí solo, neurodivergencia."
+    ],
+    [
+     "¿Por qué tener en cuenta el género y las expectativas sociales?",
+     "Nos encontramos con distintas expectativas sobre cómo comunicarnos, organizarnos, rendir y expresar nuestras emociones. Explorar esas expectativas puede ayudarnos a entender nuestras propias adaptaciones. El sexo, la identidad de género, los roles sociales y la cultura son conceptos distintos; ninguno determina cómo se comportará una persona."
+    ],
+    [
+     "¿Qué aspecto puede tener el esfuerzo invisible?",
+     "Imagina a dos compañeros que hacen la misma presentación. Uno termina con energía. El otro ha dedicado mucho esfuerzo a prepararse, controlar su comportamiento y gestionar las distracciones, y necesita tiempo para recuperarse. Este ejemplo ficticio ilustra por qué el rendimiento no basta para describir la experiencia de una persona."
+    ],
+    [
+     "Explora tu propia experiencia",
+     "¿Cuándo sientes que puedes comportarte con naturalidad? ¿Qué expectativas te exigen más esfuerzo? ¿Qué condiciones te ayudan a recuperarte? No necesitas tener un diagnóstico ni indicar tu género para reflexionar sobre estas preguntas."
+    ],
+    [
+     "Qué puede decirte My Spiky Profile y qué no",
+     "My Spiky Profile es una herramienta de autoexploración para adultos. No es un instrumento de diagnóstico, un test de inteligencia ni una evaluación psicométrica validada. Tus respuestas describen tus propias experiencias. Estamos revisando la ampliación de los contenidos científicos sobre género y adaptación."
+    ]
+   ],
+   "ctaPrimary": "Descubre tu perfil",
+   "ctaRelated": "El marco del Non-Linear Operating System"
+  },
+  "faq": [
+   [
+    "¿Puede manifestarse la neurodivergencia de forma distinta en mujeres y hombres?",
+    "Las experiencias pueden variar entre personas y grupos. El sexo, las expectativas de género, la cultura y las formas de identificar la neurodivergencia son factores distintos que conviene explorar. No existe un patrón común a todas las mujeres o a todos los hombres. My Spiky Profile no deduce un neurotipo a partir del género o del comportamiento."
+   ],
+   [
+    "¿Qué es el enmascaramiento en la neurodivergencia?",
+    "El enmascaramiento consiste en ocultar o modificar aspectos del comportamiento en situaciones sociales. El término se utiliza en la investigación sobre neurodivergencia, pero adaptar el comportamiento no es exclusivo de las personas neurodivergentes ni permite establecer un diagnóstico."
+   ],
+   [
+    "¿Se puede parecer competente y experimentar un gran esfuerzo mental?",
+    "Sí. El rendimiento visible y el esfuerzo subjetivo describen aspectos distintos de una experiencia. My Spiky Profile te invita a reflexionar sobre la facilidad, el esfuerzo y cómo te sientes después de una actividad, sin juzgar tus capacidades a partir de tu rendimiento."
+   ],
+   [
+    "¿Tengo que indicar mi género o tener un diagnóstico?",
+    "No. Puedes explorar My Spiky Profile sin diagnóstico y sin indicar tu género. Puedes elegir las perspectivas que quieras explorar o continuar sin seleccionar ninguna."
+   ],
+   [
+    "¿My Spiky Profile mide el enmascaramiento o diagnostica el TDAH o el autismo?",
+    "No. Es una herramienta de autorreflexión, no una evaluación diagnóstica ni psicométrica validada. Los nuevos contenidos científicos sobre enmascaramiento, género y adaptación están en revisión."
+   ],
+   [
+    "¿Qué pueden aprender los líderes del esfuerzo invisible?",
+    "Pueden preguntar qué ayuda a las personas a trabajar mejor, qué les exige un esfuerzo adicional y qué favorece su recuperación. Estas conversaciones deben respetar la privacidad y evitar suposiciones sobre el diagnóstico o el género."
+   ]
+  ],
+  "meta": {
+   "title": "Género, enmascaramiento y esfuerzo invisible | My Spiky Profile",
+   "description": "Explora cómo las expectativas de género, el enmascaramiento y las adaptaciones aprendidas pueden influir en el esfuerzo mental, la energía y la recuperación. Guía no diagnóstica para adultos."
+  },
+  "cmp": {
+   "labels": [
+    "Persona A",
+    "Persona B",
+    "Rendimiento visible",
+    "Esfuerzo mental",
+    "Energía después",
+    "Adaptación necesaria"
+   ],
+   "caption": "Ejemplos ficticios, sin mediciones ni atribución de género.",
+   "alt": "Comparación ficticia: mismo rendimiento visible, distinto esfuerzo mental, energía posterior y adaptación necesaria."
+  },
+  "concept": [
+   "Cómo vivo las tareas",
+   "Facilidad, atención, pensamiento y procesamiento",
+   "Cómo he aprendido a adaptarme",
+   "Expectativas, cultura, entorno y estrategias",
+   "Qué esfuerzo me supone funcionar",
+   "Esfuerzo mental, energía y recuperación"
+  ]
+ },
+ "fr": {
+  "msp": {
+   "eyebrow": "AU-DELÀ DE VOTRE SPIKY PROFILE",
+   "headline": "Dans quelle mesure êtes-vous devenu la personne que vous avez appris à être pour vous intégrer ?",
+   "intro": "Tout au long de la vie, nous apprenons à répondre aux attentes de notre famille, de l’école, du travail et de notre entourage. Le genre, la culture et l’éducation peuvent façonner ces attentes. Certaines adaptations nous aident à nous épanouir ; d’autres exigent un effort que personne ne voit.",
+   "recognition": [
+    "Je me prépare bien plus que les autres ne l’imaginent.",
+    "Les autres voient mes compétences, mais rarement mon épuisement.",
+    "Mon comportement change selon les personnes qui m’entourent.",
+    "Dans certains environnements, je me sens beaucoup plus moi-même."
+   ],
+   "closing": "Ces expériences peuvent avoir de nombreuses explications. Explorez ce qui vous vient naturellement, ce qui vous demande un effort et ce qui vous donne ou vous prend de l’énergie.",
+   "cta": "Découvrez votre profil",
+   "guideCta": "Explorer le genre, le camouflage et l’adaptation"
+  },
+  "nd": {
+   "eyebrow": "AU-DELÀ DU PROFIL COGNITIF",
+   "headline": "La performance se voit. Son coût, souvent moins.",
+   "intro": "Deux personnes peuvent obtenir des résultats tout aussi remarquables, tout en éprouvant des niveaux très différents d’effort mental et de besoin de récupération. Comprendre leur fonctionnement suppose de s’intéresser à leurs expériences cognitives autant qu’aux environnements et aux attentes auxquels elles sont confrontées.",
+   "context": "Les attentes liées au genre font partie de cette réalité. La culture, l’éducation, les normes professionnelles et les circonstances personnelles peuvent aussi influencer la manière de s’adapter. Aucun profil ne décrit l’ensemble des femmes, des hommes ou des personnes neurodivergentes.",
+   "professional": "Dans le leadership et le travail en équipe, la performance visible ne constitue qu’une partie du sujet. Demandez quelles conditions permettent à chacun de donner le meilleur de lui-même, ce qui exige un effort supplémentaire et ce qui favorise la récupération. Évitez de déduire du comportement un diagnostic, un genre ou un vécu intérieur."
+  },
+  "nav": {
+   "navLabel": "Genre et adaptation",
+   "tabLabel": "Attentes sociales",
+   "interim": "Les attentes sociales peuvent influencer la manière dont nous nous adaptons. Nous examinons actuellement les recherches sur le genre, la culture, le camouflage et l’effort invisible. En attendant, consultez notre guide général."
+  },
+  "guide": {
+   "title": "Genre, camouflage et coût invisible de l’adaptation",
+   "lead": "Pourquoi deux personnes qui semblent aussi compétentes l’une que l’autre peuvent-elles vivre leur quotidien si différemment ? Une première piste consiste à distinguer la facilité ressentie lors d’une activité, l’effort qu’elle demande et la manière dont on se sent ensuite.",
+   "sections": [
+    [
+     "Que désignent le camouflage et la compensation ?",
+     "Le camouflage (masking) désigne le fait de dissimuler ou de modifier certains comportements pour s’adapter à une situation. La compensation recouvre les stratégies utilisées pour faire face à une difficulté ou à une exigence. Ces notions se recoupent et leur sens varie selon les contextes de recherche. Préparer une réunion ou adapter sa communication ne suffit pas à caractériser une neurodivergence."
+    ],
+    [
+     "Pourquoi tenir compte du genre et des attentes sociales ?",
+     "Nous sommes confrontés à des attentes différentes en matière de communication, d’organisation, de réussite et d’expression des émotions. Les explorer peut nous aider à comprendre nos propres adaptations. Le sexe, l’identité de genre, les rôles sociaux et la culture sont des notions distinctes ; aucune ne détermine à elle seule le comportement d’une personne."
+    ],
+    [
+     "À quoi peut ressembler l’effort invisible ?",
+     "Imaginez deux collègues qui font la même présentation. L’un en ressort plein d’énergie. L’autre a consacré beaucoup d’efforts à la préparation, à la surveillance de son comportement et à la gestion des distractions, et a besoin de temps pour récupérer. Cet exemple fictif montre que la performance ne suffit pas à décrire le vécu d’une personne."
+    ],
+    [
+     "Explorez votre propre expérience",
+     "Quand vous sentez-vous libre de vous comporter naturellement ? Quelles attentes vous demandent un effort ? Quelles conditions vous aident à récupérer ? Vous n’avez besoin ni d’un diagnostic ni d’indiquer votre genre pour réfléchir à ces questions."
+    ],
+    [
+     "Ce que My Spiky Profile peut vous apprendre, et ses limites",
+     "My Spiky Profile est un outil d’exploration de soi destiné aux adultes. Il ne s’agit ni d’un instrument diagnostique, ni d’un test d’intelligence, ni d’une évaluation psychométrique validée. Vos réponses décrivent vos propres expériences. Les nouveaux contenus scientifiques sur le genre et l’adaptation sont en cours d’examen."
+    ]
+   ],
+   "ctaPrimary": "Découvrez votre profil",
+   "ctaRelated": "Le cadre du Non-Linear Operating System"
+  },
+  "faq": [
+   [
+    "La neurodivergence peut-elle se manifester différemment chez les femmes et les hommes ?",
+    "Les expériences peuvent varier selon les personnes et les groupes. Le sexe, les attentes liées au genre, la culture et les pratiques de repérage sont des facteurs distincts à explorer. Aucun schéma ne s’applique à toutes les femmes ou à tous les hommes. My Spiky Profile ne déduit pas de neurotype à partir du genre ou du comportement."
+   ],
+   [
+    "Qu’est-ce que le camouflage dans la neurodivergence ?",
+    "Le camouflage consiste à dissimuler ou à modifier certains comportements dans un contexte social. Le terme est utilisé dans la recherche sur la neurodivergence, mais l’adaptation du comportement n’est pas propre aux personnes neurodivergentes et ne permet pas de poser un diagnostic."
+   ],
+   [
+    "Peut-on paraître compétent tout en fournissant un effort mental important ?",
+    "Oui. La performance visible et l’effort ressenti décrivent deux aspects différents d’une expérience. My Spiky Profile vous invite à réfléchir à la facilité, à l’effort et à votre état après une activité, sans juger vos capacités à partir de votre performance."
+   ],
+   [
+    "Dois-je indiquer mon genre ou avoir un diagnostic ?",
+    "Non. Vous pouvez explorer My Spiky Profile sans diagnostic et sans indiquer votre genre. Vous pouvez choisir les perspectives qui vous intéressent ou continuer sans en sélectionner."
+   ],
+   [
+    "My Spiky Profile mesure-t-il le camouflage ou diagnostique-t-il le TDAH ou l’autisme ?",
+    "Non. C’est un outil de réflexion personnelle, et non une évaluation diagnostique ou psychométrique validée. Les nouveaux contenus scientifiques sur le camouflage, le genre et l’adaptation sont en cours d’examen."
+   ],
+   [
+    "Que peuvent apprendre les dirigeants de l’effort invisible ?",
+    "Ils peuvent demander ce qui aide les personnes à travailler efficacement, ce qui exige un effort supplémentaire et ce qui favorise leur récupération. Ces échanges doivent respecter la vie privée et éviter les suppositions concernant le diagnostic ou le genre."
+   ]
+  ],
+  "meta": {
+   "title": "Genre, camouflage et effort invisible | My Spiky Profile",
+   "description": "Explorez comment les attentes liées au genre, le camouflage et les adaptations acquises peuvent influencer l’effort mental, l’énergie et la récupération. Guide non diagnostique pour adultes."
+  },
+  "cmp": {
+   "labels": [
+    "Personne A",
+    "Personne B",
+    "Performance visible",
+    "Effort mental",
+    "Énergie après l’activité",
+    "Adaptation nécessaire"
+   ],
+   "caption": "Exemples fictifs, sans mesures ni attribution de genre.",
+   "alt": "Comparaison fictive : même performance visible, mais effort mental, énergie après l’activité et adaptation nécessaire différents."
+  },
+  "concept": [
+   "Comment je vis les tâches",
+   "Facilité, attention, pensée et traitement de l’information",
+   "Comment j’ai appris à m’adapter",
+   "Attentes, culture, environnement et stratégies",
+   "Ce que mon fonctionnement me demande",
+   "Effort mental, énergie et récupération"
+  ]
+ }
+}

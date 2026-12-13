@@ -7,10 +7,10 @@ const inv = JSON.parse(rd(ROOT + "/src/content/hub/guides.json")), res = JSON.pa
 const cfg = JSON.parse(rd(ROOT + "/site.config.json"));
 let n = 0; const t = (name, fn) => { fn(); n++; console.log("ok " + name); };
 
-t("inventory has 15 guides with unique ids and routes", () => {
-  assert.equal(inv.guides.length, 15);
-  assert.equal(new Set(inv.guides.map((g) => g.id)).size, 15);
-  assert.equal(new Set(inv.guides.map((g) => g.route)).size, 15);
+t("inventory has 16 guides (GUIDE-16 gender and adaptation, 13 Dec 2026) with unique ids and routes", () => {
+  assert.equal(inv.guides.length, 16);
+  assert.equal(new Set(inv.guides.map((g) => g.id)).size, 16);
+  assert.equal(new Set(inv.guides.map((g) => g.route)).size, 16);
   for (const g of inv.guides) { assert.ok(inv.statuses.includes(g.status), g.id + " status"); assert.ok(g.primaryIntent && g.outline?.length, g.id + " fields"); }
 });
 t("resource library has 11 resources and no file is claimed before it exists", () => {
@@ -42,7 +42,7 @@ t("hub (Stage 31): public lists show published guides only, no article numbers, 
   assert.ok(!/>\s*Published\s*</.test(h), "no Published badge");
   for (const e of pub) assert.ok(h.includes('href="' + e.route + '"'), "published guide is linked: " + e.route);
   for (const g of inv.guides.filter((x) => x.status !== "published")) assert.ok(!h.includes('href="' + g.route + '"') && !h.includes(g.title), "unpublished guide not in public hub: " + g.id);
-  assert.equal(inv.guides.length, 15, "complete internal inventory kept");
+  assert.equal(inv.guides.length, 16, "complete internal inventory kept");
 });
 t("reader choice: two crawlable links, current edition identified, on both articles", () => {
   for (const [f, cur, other] of [["complete-guide-to-spiky-profiles", "Essential guide", "/guides/spiky-profile-scientific-evidence/"], ["spiky-profile-scientific-evidence", "Scientific evidence review", "/guides/complete-guide-to-spiky-profiles/"]]) {
@@ -239,7 +239,10 @@ t("GUIDE-02: all providers in one data-driven table, no inline script or style (
       assert.ok(routes.has(m[1]), "nav target is built: " + m[1]); assert.ok(!unpub.has(m[1]), "nav never links an unpublished guide: " + m[1]);
       if (m[3]) assert.ok(rd(P + m[1] + "index.html").includes('id="' + m[3] + '"'), "fragment exists: " + m[0]);
     }
-    for (const f of pages) assert.equal([...rd(f).matchAll(/<nav class="site-nav"[\s\S]*?<\/nav>/g)].length, 1, "one main nav on " + route(f));
+    // Gender and adaptation (13 Dec 2026): the DE, ES and FR guide pages have a light localized header (language switcher) instead of the English site navigation.
+    const localized = (f) => /^\/(de|es|fr)\//.test(route(f));
+    for (const f of pages) if (!localized(f)) assert.equal([...rd(f).matchAll(/<nav class="site-nav"[\s\S]*?<\/nav>/g)].length, 1, "one main nav on " + route(f));
+    for (const f of pages.filter(localized)) assert.ok(/class="ad-langnav"/.test(rd(f)) && !/<nav class="site-nav"/.test(rd(f)), "localized header on " + route(f));
     for (const r of routes) if (r !== "/" && r !== "/404.html") assert.ok(links.has(r), "orphan page: " + r);
     for (const r of ["/research/", "/understand-your-mind/", "/spiky-profile-template/", "/about/"]) assert.ok(links.get(r) && links.get(r).size >= 2, "still linked from several pages: " + r);
     const foot = home.match(/<footer[\s\S]*<\/footer>/)[0];

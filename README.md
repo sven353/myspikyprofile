@@ -46,7 +46,7 @@ wrong IndexNow key file.
 | `site.config.json` | Central configuration: the discovery destination, every verified external link, the operator details |
 | `src/pages/` | One file per page. A `<!--meta ...-->` block at the top holds the address, title, description and breadcrumb |
 | `src/content/faq.json` | Homepage FAQ source. `"home": true` shows a question on the homepage. Superseded on /faq/ by `faq-library.json`, kept so every earlier question stays on file |
-| `src/content/faq-library.json` | The 45 questions of /faq/ in six topics. Each entry has a stable `id` (its anchor), the supplied answer `a`, optional depth `more` (HTML), optional `refs`, optional `fig` and `old` (the earlier `faq-all-N` anchors it keeps alive) |
+| `src/content/faq-library.json` | The 49 questions of /faq/ in six topics (45 until the gender and adaptation release of 13 Dec 2026). Each entry has a stable `id` (its anchor), the supplied answer `a`, optional depth `more` (HTML), optional `refs`, optional `fig` and `old` (the earlier `faq-all-N` anchors it keeps alive) |
 | `src/content/references.json` | Sources cited on the educational pages, with the date each link was checked |
 | `src/assets/css/site.css` | All styles. Design tokens (colours, type, spacing) are at the top |
 | `src/assets/js/site.js` | Site script: mobile menu, submenu, FAQ accordion, copy citation, effort slider, matrix selection |
@@ -57,6 +57,9 @@ wrong IndexNow key file.
 | `src/downloads/` | High-resolution PNG versions of the downloadable graphics |
 | `src/root/` | Files served at the site root: favicons, the web manifest and the IndexNow key file |
 | `tools/build.mjs` | The build and release checks |
+| `src/content/gender-adaptation.json` | Owner-approved four-language copy (EN-GB, DE du, ES tú, FR vous) of the gender, masking and adaptation release. Use the strings exactly as stored |
+| `tools/adaptation.mjs` | Gender and adaptation: homepage section, guide body in four languages, the two diagrams (inline and downloadable SVG), Knowledge Hub feature, perspective-page link and the light localized header and footer of the DE, ES and FR guide pages |
+| `tools/export-adaptation.cjs` | Dev tool: renders the eight diagram PNGs in `src/downloads/` from the built SVGs (Playwright). Run after a diagram change: `NODE_PATH=<playwright modules> node tools/export-adaptation.cjs` |
 | `plugins/indexnow/` | Netlify build plugin that submits URLs to IndexNow after a production deploy |
 | `tools/indexnow.mjs`, `tools/test-indexnow.mjs` | Manual submission tool and the tests for the IndexNow integration. Not used by Netlify |
 | `tools/graphics.mjs` | Illustrative values and the non-wave illustrations (effort, hidden effort, matrix, Venn, dimensions, relationships) drawn as SVG |
@@ -142,6 +145,18 @@ If the automatic submission was skipped or failed (for example because the domai
 `node tools/build.mjs && node tools/indexnow.mjs --submit-all` on a computer. It checks that the key file is live and
 then submits every canonical URL. Without arguments, `node tools/indexnow.mjs` only lists what would be submitted.
 Run `npm test` to run the IndexNow tests, which use local mock servers and never contact the real services.
+
+## Gender, masking and adaptation (editorial release, 13 Dec 2026)
+
+Separate editorial release from the build contract "MSP Gender SEO GEO Final Four Language Build Contract". Public editorial pages only: no assessment, privacy, feedback or counting change, no V2-35 content.
+
+- Canonical guide, owned by this site (GUIDE-16, Everyday life): `/guides/gender-masking-and-adaptation/` (en-GB, x-default) with `/de/`, `/es/` and `/fr/` versions at the same path under the language prefix. Each language is self-canonical, the four carry a reciprocal hreflang cluster (en-GB, de, es, fr, x-default), Article plus BreadcrumbList structured data, and FAQPage only on the DE, ES and FR pages where the six questions are visible on the page. The EN guide links to the six answers on /faq/ instead (FAQPage stays on /faq/ only, no duplicate).
+- This site has no locale system, so the DE, ES and FR guides are the only localized pages. They use a light localized header and footer (language switcher, discovery button, privacy and terms links that point to the English pages and are marked `lang="en-GB"`). The localized meta descriptions run to about 190 characters (exact approved copy), so the description limit is 200 for those pages only.
+- Homepage section `#adaptation` right after "Two things can be true" (English only: there is no localized homepage). Knowledge Hub feature `#gender-and-adaptation` on /guides/, a guide link on the four perspective pages (/understand-your-mind/...), the footer Knowledge Hub link "Gender & adaptation".
+- /faq/: four new questions and two merged into existing ones (the earlier answers stay in "more", every anchor is kept). 49 questions.
+- Diagrams: local SVG drawn by `tools/adaptation.mjs` in the site palette (paper #F7F5F0, ink #222625, orange #B04A21, muted #59615D). Equal visible-performance bars, different illustrative effort, energy and adaptation bars, no numbers, no gender-coded colours. Downloads in `/downloads/` (SVG built, PNG in `src/downloads/`).
+- Social cards: one per language (`src/assets/img/social/gender-masking-and-adaptation[-de|-es|-fr].png`), drawn from the approved strings only.
+- Sitemap and IndexNow: the four guide URLs are in the sitemap; the existing IndexNow plugin submits them after the production deploy. Robots and AI crawler permissions unchanged.
 
 ## Stage 6: shared interactive graphs and explainer redesign
 

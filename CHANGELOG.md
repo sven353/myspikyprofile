@@ -1,5 +1,14 @@
 # Changelog
 
+## Gender, masking and adaptation (editorial release, 13 Dec 2026)
+- New canonical guide GUIDE-16 in four languages: /guides/gender-masking-and-adaptation/ (en-GB, x-default) and /de/, /es/, /fr/ versions. Exact owner-approved copy from `src/content/gender-adaptation.json`. Self-canonical per language, reciprocal hreflang, Article and BreadcrumbList, FAQPage on DE, ES and FR only (questions visible there).
+- Homepage section after "Two things can be true", Knowledge Hub feature, link on the four perspective pages, footer link, four new /faq/ questions and two merged ones (45 to 49, all anchors kept).
+- Two local SVG diagrams (comparison and three layers) with localized labels and accessible text, downloadable as SVG and PNG in four languages.
+- Build: optional page language, og:locale, hreflang alternates, FAQPage node and localized "opens in a new tab" note; description limit 200 for the localized guide pages; hub shell can omit References.
+- Social cards: one 1200 x 630 card per language (`tools/social.mjs`), built only from the approved title, caption and alt text; rendered with `tools/export-adaptation.cjs`.
+- Tests: IndexNow URL count 23 to 27, guide inventory 15 to 16, the DE, ES and FR guide pages checked for their localized header instead of the English navigation; the DE, ES and FR pages follow the GUIDE-16 indexing gate and stay out of the preview sitemap. 22 IndexNow and 34 hub tests pass.
+- No change to the discovery, privacy, feedback, counting, robots or AI crawler permissions. No V2-35 content.
+
 ## Reopening (My Spiky Profile 0.17.1 public beta)
 - `site.config.json`: `discovery.paused` set to false. Every discovery entry point on all 25 pages (homepage, navigation, footer, guides, /discover/, preview dialog) again reads its normal label and links to https://neurodisruptors.com/my-spiky-profile/, the new public beta. The pause note on /discover/ is gone. `pausedLabel` and `pausedNote` stay in the config, unused, for a future pause.
 - No change to titles, descriptions, canonicals, robots, hreflang, structured data, sitemap or the file set (built and compared page by page). The "Coming soon" entries in the guides inventory are about unpublished guides, not the discovery, and are unchanged.

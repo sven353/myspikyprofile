@@ -852,6 +852,59 @@
         "Approve example wording",
         "Confirm privacy and consent notes"
       ]
+    },
+    {
+      "id": "GUIDE-16",
+      "title": "Gender, masking and the invisible cost of adaptation",
+      "route": "/guides/gender-masking-and-adaptation/",
+      "category": "everyday",
+      "status": "published",
+      "existingOverlap": [
+        {
+          "route": "/what-is-a-spiky-profile/",
+          "degree": "low"
+        }
+      ],
+      "overlapRecommendation": "Canonical public guide on gender, social expectations, masking and adaptation. neurodisruptors.com/framework/ owns the framework explanation and links here; no cross-domain canonical.",
+      "primaryIntent": "Can neurodivergence look different in women and men? What is masking?",
+      "secondaryIntents": [
+        "neurodivergent masking",
+        "hidden cognitive effort",
+        "gender expectations and neurodivergence",
+        "masking at work"
+      ],
+      "outline": [
+        "What do we mean by masking and compensation?",
+        "Why consider gender and social expectations?",
+        "What might hidden effort look like?",
+        "Explore your own experience",
+        "What My Spiky Profile can and cannot tell you"
+      ],
+      "researchRequirements": [
+        "Claim-linked references after the V2-35 scientific review (Gemini audit and independent review); none published in this release"
+      ],
+      "proposedVisuals": [
+        "Comparison: equal visible performance, different effort, energy and adaptation",
+        "Three layers: experience, adaptation, cost"
+      ],
+      "relatedGuides": [],
+      "resources": [],
+      "authorInput": [],
+      "indexing": "index",
+      "navTitle": "Gender & adaptation",
+      "summary": "Explore how gender expectations, masking and learned adaptations may shape everyday mental effort, energy and recovery. A non-diagnostic guide for adults.",
+      "languages": {
+        "en-GB": "/guides/gender-masking-and-adaptation/",
+        "de": "/de/guides/gender-masking-and-adaptation/",
+        "es": "/es/guides/gender-masking-and-adaptation/",
+        "fr": "/fr/guides/gender-masking-and-adaptation/"
+      },
+      "approval": {
+        "editorial": "owner-approved-2026-12-13",
+        "scientific": "not-applicable-no-research-claims; expanded library under V2-35 review",
+        "owner": true,
+        "blockers": []
+      }
     }
   ]
 }

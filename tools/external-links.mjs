@@ -8,7 +8,7 @@ export const isExternal = (href) => { const m = /^https?:\/\/([^\/?#:]+)/i.exec(
 const NOTE = "opens in a new tab";
 const CHROME = /(<(?:header|footer|nav|table)\b[\s\S]*?<\/(?:header|footer|nav|table)>)/gi;
 const ICON = `<svg class="ext-ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4 2h6v6M10 2 3 9" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>`;
-function fix(a, open, inner, icon) {
+function fix(a, open, inner, icon, NOTE) {
   const href = (/\shref="([^"]*)"/.exec(open) || [])[1];
   if (!isExternal(href) || /\sdownload(\s|=|>)/.test(open)) return a;
   let o = open;
@@ -24,8 +24,8 @@ function fix(a, open, inner, icon) {
   if (icon && !/ext-ico/.test(i) && !/<(img|svg)\b/.test(i) && !/class="[^"]*\bbtn\b/.test(o)) i = i.replace(/(<span class="visually-hidden")/, ICON + "$1");
   return o + i + "</a>";
 }
-export function externalLinks(html) {
+export function externalLinks(html, note = NOTE) {
   return html.split(CHROME).map((seg, n) => { const icon = n % 2 === 0; // odd segments are header, footer, nav and tables
-    return seg.replace(/(<a\b[^>]*>)([\s\S]*?)<\/a>/gi, (a, open, inner) => fix(a, open, inner, icon)); }).join("");
+    return seg.replace(/(<a\b[^>]*>)([\s\S]*?)<\/a>/gi, (a, open, inner) => fix(a, open, inner, icon, note)); }).join("");
 }
 export function auditExternal(html) { const bad = []; for (const m of html.matchAll(/<a\b[^>]*>/gi)) { const o = m[0], href = (/\shref="([^"]*)"/.exec(o) || [])[1]; if (isExternal(href) && !/\sdownload(\s|=|>)/.test(o)) { if (!/\starget="_blank"/.test(o) || !/\srel="[^"]*\bnoopener\b/.test(o)) bad.push(href); } else if (href && !isExternal(href) && /\starget="_blank"/.test(o) && /^(\/|#)/.test(href)) bad.push("internal opens new tab: " + href); } return bad; }

@@ -58,6 +58,7 @@ import { createHub } from "./hub.mjs";
 import { SPECS as HSPECS, exportHub, hubCsv, hubJson } from "./figure-specs.mjs";
 import { createHubFigures } from "./hub-figures.mjs";
 import { externalLinks, auditExternal } from "./external-links.mjs";
+import { createAdaptation } from "./adaptation.mjs";
 const logoSymbol = () => `<g class="lg-sym"><line class="lg-ref" x1="${LOGO.ref.x}" x2="${LOGO.ref.x}" y1="${LOGO.ref.y1}" y2="${LOGO.ref.y2}" stroke-width="${LOGO.ref.sw}" stroke-dasharray="${LOGO.ref.dash}" stroke-opacity=".75"/><polyline points="${LOGO.nodes.map(([x, y]) => x + "," + y).join(" ")}" fill="none" stroke-width="${LOGO.sw}" stroke-linejoin="round" stroke-linecap="round"/>${LOGO.nodes.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="${LOGO.r}"/>`).join("")}</g>`;
 const wordmark = (cls = "") => `<svg class="logo ${cls}" viewBox="-8 -4 ${Math.round(LOGO.width) + 16} ${LOGO.height + 8}" aria-hidden="true" focusable="false">${logoSymbol()}<path class="lg-a" d="${LOGO.paths.my}"/><path class="lg-b" d="${LOGO.paths.spiky}"/><path class="lg-a" d="${LOGO.paths.profile}"/></svg>`;
 const extIcon = `<svg class="ext-ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4 2h6v6M10 2 3 9" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>`;
@@ -65,6 +66,8 @@ function ext(key, text, cls = "") {
   const l = CFG.links[key]; if (!l) { warn("unknown link key " + key); return text; }
   return `<a class="ext ${cls}" href="${esc(l.url)}" rel="noopener">${text}${extIcon}<span class="visually-hidden"> (external site)</span></a>`;
 }
+const AD = createAdaptation({ esc, SRC, SITE, CFG, wordmark, extIcon }); // gender, masking and adaptation release (13 Dec 2026)
+const NEWTAB = { de: "öffnet in einem neuen Tab", es: "se abre en una pestaña nueva", fr: "s’ouvre dans un nouvel onglet" };
 function header(active, path = "") {
   const chev = `<svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>`;
   // Resolve every item once. Items without a destination, or that need a hub that is closed, are dropped.
@@ -92,7 +95,7 @@ function footer() {
 <div class="f-top"><div class="f-brand">${wordmark("on-dark")}<p class="f-tag">Understand your mind. Discover how to work with it.</p><p class="f-small">Powered by the Non-Linear Operating System.</p></div>
 <nav class="f-nav" aria-label="Footer">
 ${col("Spiky Profiles", ['<a href="/what-is-a-spiky-profile/">What is a Spiky Profile?</a>', '<a href="/how-it-works/">How our tool works</a>', `<a href="${esc(CFG.discovery.status === "public" ? CFG.discovery.url : "/discover/")}"${CFG.discovery.status === "public" ? ' rel="noopener"' : ""}>${CFG.discovery.paused ? esc(CFG.discovery.pausedLabel) : "Discover my profile"}</a>`, ...(CFG.discovery.status === "public" ? ['<a href="/discover/">Before you begin</a>'] : []), '<a href="/spiky-profile-template/">Spiky Profile template</a>'])}
-${col("Knowledge Hub", [...(GUIDES_ON ? ['<a href="/guides/">Explore all guides</a>', ...[["GUIDE-01", "The essential guide"], ["GUIDE-01:scientific", "Scientific evidence"], ["GUIDE-02", "Tests and assessments"]].filter(([k]) => pubRoute(k)).map(([k, t]) => `<a href="${pubRoute(k)}">${t}</a>`)] : []), '<a href="/understand-your-mind/">Examples by condition</a>', ...Object.keys(COND).map((k) => { const l = condLink(k); return `<a href="${l.href}">${l.t}</a>`; })])}
+${col("Knowledge Hub", [...(GUIDES_ON ? ['<a href="/guides/">Explore all guides</a>', `<a href="${AD.route("en-GB")}">${esc(AD.C["en-GB"].nav.navLabel)}</a>`, ...[["GUIDE-01", "The essential guide"], ["GUIDE-01:scientific", "Scientific evidence"], ["GUIDE-02", "Tests and assessments"]].filter(([k]) => pubRoute(k)).map(([k, t]) => `<a href="${pubRoute(k)}">${t}</a>`)] : []), '<a href="/understand-your-mind/">Examples by condition</a>', ...Object.keys(COND).map((k) => { const l = condLink(k); return `<a href="${l.href}">${l.t}</a>`; })])}
 ${col("Professionals", ['<a href="/for-coaches/">For coaches and professionals</a>', '<a href="/about/">About</a>', ext("ndHome", "Neurodisruptors"), ext("mulfinger", "Dr. Sven Mulfinger"), ext("kuma", "Kuma Partners")])}
 ${col("Information", ['<a href="/research/">Our perspective</a>', '<a href="/faq/">FAQ</a>', '<a href="/privacy/">Privacy</a>', '<a href="/terms/">Terms</a>', '<a href="/accessibility/">Accessibility</a>'])}
 </nav></div>
@@ -574,6 +577,7 @@ function finalArt() {
 function expand(s) {
   return s
     .replace(/\{\{mini:([a-z]+)\}\}/g, (_, k) => miniature(k))
+    .replace(/\{\{adapt:([a-z]+)\}\}/g, (_, k) => (AD.macro[k] ? AD.macro[k]() : (warn("unknown adapt macro " + k), "")))
     .replace(/\{\{gfig:([a-z0-9-]+)(?:\|([^}]*))?\}\}/g, (_, k, cap) => (GF_KEYS.includes(k) ? GFIG(k, cap) : (warn("unknown gfig " + k), "")))
     .replace(/\{\{hubfig:([a-z]+)(?:#(\d+))?\|([^}]*)\}\}/g, (_, n, num, cap) => (HUBFIG[n] ? HUBFIG[n](cap, num) : (warn("unknown hubfig " + n), "")))
     .replace(/\{\{hub:([a-zA-Z]+)(?::([a-z-]+))?\}\}/g, (_, n, a) => (HUB.macro[n] ? HUB.macro[n](a) : (warn("unknown hub macro " + n), "")))
@@ -618,7 +622,7 @@ function jsonld(meta) {
     graph.push({ "@type": "WebSite", "@id": SITE + "/#website", url: SITE + "/", name: "My Spiky Profile", inLanguage: "en-GB", publisher: { "@id": SITE + "/#organization" } });
     graph.push(orgNode());
   }
-  graph.push({ "@type": meta.schemaType || "WebPage", "@id": url + "#webpage", url, name: meta.title, description: meta.description, inLanguage: "en-GB", isPartOf: { "@id": SITE + "/#website" }, ...(meta.schemaType === "Article" ? { headline: meta.headline || meta.ogTitle || meta.title.split(" | ")[0], author: PERSON_REF, publisher: { "@id": SITE + "/#organization" }, dateModified: meta.updated, datePublished: meta.published || meta.updated, mainEntityOfPage: url, image: SITE + (CARDS.find((c) => c.path === meta.path) ? `/assets/img/social/${CARDS.find((c) => c.path === meta.path).slug}.png` : "/assets/img/og-image.png") } : {}) });
+  graph.push({ "@type": meta.schemaType || "WebPage", "@id": url + "#webpage", url, name: meta.title, description: meta.description, inLanguage: meta.lang || "en-GB", isPartOf: { "@id": SITE + "/#website" }, ...(meta.schemaType === "Article" ? { headline: meta.headline || meta.ogTitle || meta.title.split(" | ")[0], author: PERSON_REF, publisher: { "@id": SITE + "/#organization" }, dateModified: meta.updated, datePublished: meta.published || meta.updated, mainEntityOfPage: url, image: SITE + (CARDS.find((c) => c.path === meta.path) ? `/assets/img/social/${CARDS.find((c) => c.path === meta.path).slug}.png` : "/assets/img/og-image.png") } : {}) });
   if (meta.path === "/guides/") { // Stage 32: the hub is a collection of the published guides only
     const wp = graph.find((n) => n["@id"] === url + "#webpage"); wp["@type"] = "CollectionPage";
     wp.mainEntity = { "@type": "ItemList", itemListElement: HUB.ENTRIES.filter(HUB.published).map((e, i) => ({ "@type": "ListItem", position: i + 1, name: e.title, url: SITE + e.route })) };
@@ -633,6 +637,7 @@ function jsonld(meta) {
     graph.push({ "@type": "Article", "@id": aid, url: PUB.url, headline: PUB.headline, author: PERSON_REF, datePublished: PUB.published, inLanguage: "en", publisher: { "@type": "Organization", name: "Medium" } });
     wp.mentions = { "@id": aid };
   }
+  if (meta.faqLd) graph.push({ "@type": "FAQPage", "@id": url + "#faq", inLanguage: meta.lang, mainEntity: meta.faqLd.map(([q, a], i) => ({ "@type": "Question", "@id": `${url}#faq-${i + 1}`, name: q, acceptedAnswer: { "@type": "Answer", text: a } })) });
   if (meta.breadcrumb) graph.push({ "@type": "BreadcrumbList", itemListElement: meta.breadcrumb.map(([n, p], i) => ({ "@type": "ListItem", position: i + 1, name: n, item: SITE + p })) });
   if (meta.path === "/about/") graph.find((n) => n["@id"] === url + "#webpage").about = PERSON_REF;
   if (meta.path !== "/" && JSON.stringify(graph).includes(`"@id":"${SITE}/#organization"`)) graph.unshift(orgNode());
@@ -646,7 +651,7 @@ function head(meta) {
   const isArt = meta.schemaType === "Article";
   const alt = card ? card.alt : "The My Spiky Profile wordmark beside an illustrative Spiky Profile graph";
   return `<!doctype html>
-<html lang="en-GB" class="no-js">
+<html lang="${meta.lang || "en-GB"}" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -664,7 +669,7 @@ ${meta.noindex ? `<meta name="robots" content="noindex, follow">${meta.live ? `\
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:alt" content="${esc(alt)}">
-<meta property="og:locale" content="en_GB">${isArt ? `
+<meta property="og:locale" content="${meta.lang ? AD.UI[meta.lang].locale : "en_GB"}">${(meta.alternates || []).map(([h, p]) => `\n<link rel="alternate" hreflang="${h}" href="${SITE + p}">`).join("")}${isArt ? `
 <meta property="article:published_time" content="${meta.published || meta.updated}">
 <meta property="article:modified_time" content="${meta.updated}">
 <meta property="article:author" content="https://mulfinger.com/">` : ""}
@@ -699,6 +704,7 @@ for (const f of fs.readdirSync(SRC + "/root")) fs.copyFileSync(SRC + "/root/" + 
 fs.mkdirSync(OUT + "/downloads", { recursive: true });
 const LEGACY = new Set(["spiky", "conditions", "conditions-natural", "conditions-supported", "conditions-overloaded", "effort", "matrix", "venn", "dimensions", "relationships", "journey"]); // keys whose my-spiky-profile-<key> URLs already exist
 for (const k of Object.keys(HSPECS)) DL[k] = [HSPECS[k].title, () => exportHub(k)];
+AD.writeDownloads(OUT); // gender and adaptation diagrams, one SVG per language; the PNGs are in src/downloads (tools/export-adaptation.mjs)
 for (const k of Object.keys(HSPECS)) { const f = bySlug[k]; if (hubCsv(k)) fs.writeFileSync(`${OUT}/downloads/${f.slug}.csv`, hubCsv(k)); fs.writeFileSync(`${OUT}/downloads/${f.slug}.json`, hubJson(k)); }
 for (const k of GF_KEYS) fs.writeFileSync(`${OUT}/downloads/${bySlug[k].slug}.csv`, gfCsv(k));
 for (const [n, [, fn]] of Object.entries(DL)) { const svg = fn(); if (LEGACY.has(n)) fs.writeFileSync(`${OUT}/downloads/my-spiky-profile-${n}.svg`, svg); fs.writeFileSync(`${OUT}/downloads/${bySlug[n].slug}.svg`, svg); }
@@ -710,8 +716,11 @@ const HUB = createHub({ esc, W, P, table, shareBlock, SITE, CFG, SRC, extIcon, s
 const pages = [];
 const pageFiles = fs.readdirSync(SRC + "/pages").filter((x) => x.endsWith(".html")).sort().map((f) => ["pages", f]);
 if (HUB.hubOn) pageFiles.push(...fs.readdirSync(SRC + "/guides").filter((x) => x.endsWith(".html")).sort().map((f) => ["guides", f]));
+// Gender and adaptation (13 Dec 2026): the canonical guide in German, Spanish and French, built from src/content/gender-adaptation.json.
+if (HUB.hubOn && HUB.published(HUB.byId["GUIDE-16"])) pageFiles.push(...["de", "es", "fr"].map((l) => ["__adapt", l]));
 for (const [dir, f] of pageFiles) {
-  const raw = fs.readFileSync(SRC + "/" + dir + "/" + f, "utf8"), m = raw.match(/^<!--meta\s*([\s\S]*?)-->/);
+  const lp = dir === "__adapt" ? AD.localPage(f) : null;
+  const raw = lp ? `<!--meta ${JSON.stringify(lp.meta)}-->` + lp.body : fs.readFileSync(SRC + "/" + dir + "/" + f, "utf8"), m = raw.match(/^<!--meta\s*([\s\S]*?)-->/);
   if (!m) { warn(f + ": no meta block"); continue; }
   const meta = JSON.parse(m[1]);
   // Stage 21 and 24: workflow gate. A guide page is built for production only when its inventory status (per edition) is "published".
@@ -725,6 +734,8 @@ for (const [dir, f] of pageFiles) {
     else { meta.live = true; if (!(landing ? CFG.guides?.indexing === "index" && CFG.guides?.approval?.owner === true : HUB.indexable(me))) meta.noindex = true; }
     meta.ui = "editorial"; meta.bodyClass = "hub"; meta.nav = meta.nav || "all";
   }
+  // Gender and adaptation (13 Dec 2026): the DE, ES and FR guide pages follow the same gate as the English guide (GUIDE-16).
+  if (dir === "__adapt") { if (PREVIEW) meta.noindex = true; else { meta.live = true; if (!HUB.indexable(HUB.byId["GUIDE-16"])) meta.noindex = true; } }
   CURRENT = meta;
   const uid0 = meta.path === "/faq/" ? G.uidSwap(5000) : null;
   let body = expand(raw.slice(m[0].length)); if (meta.chapters) body = chapters(body);
@@ -738,7 +749,8 @@ for (const [dir, f] of pageFiles) {
   // Same address, no new form or list on this site. /discover/ carries discovery.pausedNote (discoverBlock).
   const paused = (t) => !CFG.discovery.paused ? t : t.replace(new RegExp(`(<a class="btn[^"]*" href="(?:\\/discover\\/|${esc(CFG.discovery.url).replace(/[.*+?^${}()|[\]\\/]/g, "\\$&")})"(?: rel="noopener")?>)([^<]*)`, "g"), (_, a) => a + esc(CFG.discovery.pausedLabel));
   const direct = (t) => CFG.discovery.status !== "public" || meta.path === "/discover/" ? t : t.replace(/<a class="(btn[^"]*)" href="\/discover\/">([^<]*)<\/a>/g, (_, c, l) => `<a class="${c}" href="${esc(CFG.discovery.url)}" rel="noopener">${l}${extIcon}<span class="visually-hidden"> (continues on ${esc(CFG.discovery.host)})</span></a>`);
-  const html = externalLinks(paused(direct(`${head(meta)}\n<body class="page-${meta.bodyClass || "default"}${meta.ui === "editorial" ? " ed" + (meta.calm ? " ed-calm" : "") : ""}">\n${header(meta.nav, meta.path)}\n<main id="main" tabindex="-1">\n${crumbs(meta)}\n${body}\n</main>\n${footer()}\n${body.includes("data-wave") ? `<script src="/assets/js/spiky-charts.js?v=${V}"></script>\n` : ""}${body.includes("data-views") ? `<script src="/assets/js/spiky-views.js?v=${V}" defer></script>\n` : ""}</body>\n</html>\n`)));
+  const loc = meta.localized;
+  const html = externalLinks(paused(direct(`${head(meta)}\n<body class="page-${meta.bodyClass || "default"}${meta.ui === "editorial" ? " ed" + (meta.calm ? " ed-calm" : "") : ""}">\n${loc ? AD.localHeader(meta.lang) : header(meta.nav, meta.path)}\n<main id="main" tabindex="-1">\n${loc ? "" : crumbs(meta)}\n${body}\n</main>\n${loc ? AD.localFooter(meta.lang) : footer()}\n${body.includes("data-wave") ? `<script src="/assets/js/spiky-charts.js?v=${V}"></script>\n` : ""}${body.includes("data-views") ? `<script src="/assets/js/spiky-views.js?v=${V}" defer></script>\n` : ""}</body>\n</html>\n`)), loc ? NEWTAB[meta.lang] : undefined);
   const dest = meta.path === "/404" ? OUT + "/404.html" : OUT + meta.path + "index.html";
   fs.mkdirSync(path.dirname(dest), { recursive: true }); fs.writeFileSync(dest, html);
   if (uid0 !== null) G.uidSwap(uid0);
@@ -772,7 +784,7 @@ for (const p of pages) {
   if (titles.has(p.meta.title)) warn(`${rel}: duplicate title`); titles.set(p.meta.title, rel);
   for (const bad of auditExternal(h)) warn(`${rel}: link policy: ${bad}`);
   if (descs.has(p.meta.description)) warn(`${rel}: duplicate description`); descs.set(p.meta.description, rel);
-  if ((!p.meta.noindex || p.meta.live) && (p.meta.description.length < 70 || p.meta.description.length > 170)) warn(`${rel}: description length ${p.meta.description.length}`);
+  if ((!p.meta.noindex || p.meta.live) && (p.meta.description.length < 70 || p.meta.description.length > (p.meta.localized ? 200 : 170))) warn(`${rel}: description length ${p.meta.description.length}`);
   if (CFG.discovery.status === "public" && p.meta.path !== "/discover/" && /<a class="btn[^"]*" href="\/discover\/"/.test(h)) warn(`${rel}: a primary button still points to /discover/ instead of the application`);
   if (!p.meta.noindex || p.meta.live) { // Stage 7: social metadata. The image must exist as a 1200 x 630 PNG at an absolute HTTPS URL.
     const og = (n) => (h.match(new RegExp(`<meta (?:property|name)="${n}" content="([^"]*)"`)) || [])[1];
