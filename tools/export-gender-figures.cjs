@@ -9,7 +9,7 @@ const C = JSON.parse(fs.readFileSync(SRC + "/content/gender-adaptation.json", "u
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 (async () => {
   const br = await chromium.launch();
-  for (const l of ["en-GB", "de", "es", "fr"]) for (const s of C[l].research.sections.filter((x) => x.fig)) {
+  for (const l of ["en-GB", "de", "es", "fr"]) for (const s of (C[l].research.sections || []).filter((x) => x.fig)) {
     const f = s.fig, svg = "data:image/svg+xml;base64," + fs.readFileSync(SRC + "/downloads/" + f.file + ".svg").toString("base64"); // embedded: a blank page cannot load file URLs
     const p = await br.newPage({ viewport: { width: 900, height: 600 } });
     await p.setContent(`<!doctype html><html lang="${l}"><head><meta charset="utf-8"><title>${esc(f.caption)}</title><style>@font-face{font-family:Inter;src:url('${FONT}') format('woff2');font-weight:100 900}@font-face{font-family:Inter;src:url('${FONT2}') format('woff2');font-weight:100 900;unicode-range:U+0100-02AF}html,body{margin:0;background:#F7F5F0}main{width:820px;padding:40px}img{display:block;width:100%;height:auto}p{font-family:Inter,Arial,sans-serif;color:#59615D;margin:14px 0 0;font-size:15px}.u{font-size:12px;margin-top:6px}</style></head><body><main><img src="${svg}" alt=""><p>${esc(f.caption)}</p><p class="u">myspikyprofile.com</p></main></body></html>`);

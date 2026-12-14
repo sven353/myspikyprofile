@@ -1,5 +1,13 @@
 # Changelog
 
+## Neurodivergence in women and men (expanded leadership guide, English only, 14 Dec 2026)
+- /guides/gender-masking-and-adaptation/ now carries the complete expanded leadership guide (My_Spiky_Profile_Expanded_Leadership_Guide.pdf, 21 pages) verbatim and in its order: introduction and four dimensions, personal perspective, sections 01 to 11, the two evidence pages, practice pages (energy inventory, rhythm, non-negotiables, worksheet, spiky profile), relationships, the two leadership pages and the 22 references with DOI links.
+- Six charts recreated as responsive HTML and SVG in the site palette (ADHD age at recognition, autism odds ratios, conditions, four energy patterns, illustrative day, profile before and after adaptations). Values and captions as in the PDF; each reads as text and the line charts carry a hidden data table.
+- Worksheets and reflection prompts: tables, fill-in lines, the three non-negotiables and the adaptation map print cleanly.
+- English only: the de, es and fr versions are no longer built and redirect (301) to the English guide (netlify.toml). No hreflang cluster, sitemap lists the English URL only. Their download files and social cards stay in the repo, unlinked.
+- Metadata: new title, description, breadcrumb, 25 min reading time, Article citations for the 22 references, English social card re-rendered. Every anchor of the previous English versions still resolves.
+- Not changed: other guides, assessment, privacy, counting, feedback, robots. Tests: 34 hub and 22 IndexNow tests pass (IndexNow URL count 27 to 24).
+
 ## Gender, adaptation and invisible effort (editorial release, 14 Dec 2026)
 - The guide at /guides/gender-masking-and-adaptation/ (and /de/, /es/, /fr/) is replaced in place by "Neurodivergence in women and men: recognition, adaptation and invisible effort" and its three translations. Same URLs, self-canonicals, hreflang cluster, published date (13 Dec) and author; modified 14 Dec. Copy from MSP_Gender_Editorial_Claude_Contract.pdf and the handoff files, verbatim (`research` in src/content/gender-adaptation.json). Description: the first paragraph, cut at a complete sentence within the build limits.
 - Scientific gate: all 22 DOIs and the article's claims checked against accessible primary sources (claim-level check while building, not an independent scientific review). One sentence per language is withheld (`research.withheld`): reference [14] covers sensory and emotional overexcitability only, not uneven cognitive profiles. Reference [14] stays in the bibliography as supplied.

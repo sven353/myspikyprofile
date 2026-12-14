@@ -721,7 +721,7 @@ const pages = [];
 const pageFiles = fs.readdirSync(SRC + "/pages").filter((x) => x.endsWith(".html")).sort().map((f) => ["pages", f]);
 if (HUB.hubOn) pageFiles.push(...fs.readdirSync(SRC + "/guides").filter((x) => x.endsWith(".html")).sort().map((f) => ["guides", f]));
 // Gender and adaptation (13 Dec 2026): the canonical guide in German, Spanish and French, built from src/content/gender-adaptation.json.
-if (HUB.hubOn && HUB.published(HUB.byId["GUIDE-16"])) pageFiles.push(...["de", "es", "fr"].map((l) => ["__adapt", l]));
+// 14 Dec 2026: GUIDE-16 is English only; /de/, /es/ and /fr/guides/gender-masking-and-adaptation/ redirect to it (netlify.toml).
 for (const [dir, f] of pageFiles) {
   const lp = dir === "__adapt" ? AD.localPage(f) : null;
   const raw = lp ? `<!--meta ${JSON.stringify(lp.meta)}-->` + lp.body : fs.readFileSync(SRC + "/" + dir + "/" + f, "utf8"), m = raw.match(/^<!--meta\s*([\s\S]*?)-->/);
@@ -741,7 +741,7 @@ for (const [dir, f] of pageFiles) {
   // Gender and adaptation (13 Dec 2026): the DE, ES and FR guide pages follow the same gate as the English guide (GUIDE-16).
   if (dir === "__adapt") { if (PREVIEW) meta.noindex = true; else { meta.live = true; if (!HUB.indexable(HUB.byId["GUIDE-16"])) meta.noindex = true; } }
   // Gender & neurodivergence (13 Dec 2026): FAQPage for the visible FAQ and the bibliography as Article citations, in every language.
-  if (meta.guideId === "GUIDE-16" || dir === "__adapt") { const l = meta.lang || "en-GB"; meta.faqLd = AD.faqLd(l); meta.images = AD.images(l); meta.readMinutes = AD.minutes(l); meta.citations = AD.R(l).refs.map((r) => { const m = r.match(/^(.*?)\s*(https:\/\/doi\.org\/\S+)$/); return { "@type": "ScholarlyArticle", name: m ? m[1] : r, ...(m ? { url: m[2] } : {}) }; }); }
+  if (meta.guideId === "GUIDE-16" || dir === "__adapt") { const l = meta.lang || "en-GB"; meta.faqLd = AD.faqLd(l); meta.citations = AD.R(l).refs.map((r) => { const m = r.match(/^(.*?)\s*(https:\/\/doi\.org\/\S+)$/); return { "@type": "ScholarlyArticle", name: m ? m[1] : r, ...(m ? { url: m[2] } : {}) }; }); }
   CURRENT = meta;
   const uid0 = meta.path === "/faq/" ? G.uidSwap(5000) : null;
   let body = expand(raw.slice(m[0].length)); if (meta.chapters) body = chapters(body);

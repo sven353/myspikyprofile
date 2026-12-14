@@ -1102,3 +1102,83 @@ body.ed .faq-topic { text-decoration: none; }
 .g-card-in h4 { margin: var(--s3) 0 var(--s2); font-size: var(--fs-s); }
 .g-card-in ul { margin: 0 0 var(--s3); padding-left: 1.2rem; }
 .g-card-in .small { margin: 0 0 var(--s2); }
+
+/* Neurodivergence in women and men (expanded leadership guide, 14 Dec 2026): section labels, reflection prompts, notes,
+   evidence blocks, charts, worksheets and references. Site palette only; every chart reads as text without its bars. */
+.g-body .lg-kicker { font-size: var(--fs-xs); letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: var(--orange-text); margin: var(--s8) 0 -.25rem; }
+.g-body .lg-kicker + h2 { margin-top: .35rem; }
+.g-body .lg-ask { padding-left: var(--s4); border-left: 2px solid var(--rule); }
+.g-body .lg-note { font-size: var(--fs-s); color: var(--muted); }
+.g-body .lg-close { font-weight: 650; }
+.g-callout.lg-box p + p { margin-top: .6rem; }
+.g-callout .lg-q { font-size: var(--fs-m); }
+.g-body .lg-ev { border-top: 1px solid var(--rule); padding-top: var(--s2); }
+.g-body .lg-ev h3 { margin-top: var(--s3); }
+.lg-table th[scope="row"] { font-weight: 600; text-align: left; }
+.lg-table th, .lg-table td { padding: .55rem .75rem; border-bottom: 1px solid var(--rule); vertical-align: top; text-align: left; }
+.lg-table thead th { background: var(--paper-2); font-weight: 600; }
+.lg-anchor { display: block; position: relative; top: -6rem; height: 0; }
+/* charts */
+.lg-fig { margin: var(--s5) 0; padding: var(--s4) var(--s5); background: var(--paper-2); border-radius: 8px; }
+.lg-fig-t { font-weight: 650; margin: 0 0 var(--s3); }
+.lg-fig figcaption { font-size: var(--fs-xs); color: var(--muted); margin-top: var(--s3); }
+.lg-bars { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; }
+.lg-bars li { display: grid; grid-template-columns: minmax(7.5rem, 30%) 1fr 2.6rem; align-items: center; gap: .75rem; font-size: var(--fs-s); }
+.lg-bars--s li { grid-template-columns: 6.5rem 1fr; }
+.lg-bt { height: .9rem; background: rgba(34,38,37,.06); border-radius: 2px; overflow: hidden; }
+.lg-b { display: block; height: 100%; border-radius: 0 2px 2px 0; }
+.lg-bv { font-weight: 700; font-variant-numeric: tabular-nums; }
+.lg-ink, .lg-bg-ink { background: var(--ink-2); } .lg-orange, .lg-bg-orange { background: var(--orange); } .lg-green, .lg-bg-green { background: var(--green); }
+.lg-pats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s5) var(--s6); }
+.lg-pat-t { font-weight: 650; margin: 0 0 .5rem; font-size: var(--fs-s); }
+.lg-legend { list-style: none; margin: 0 0 var(--s3); padding: 0; display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; font-size: var(--fs-s); }
+.lg-key { display: inline-block; width: 1.4rem; height: 3px; vertical-align: middle; margin-right: .45rem; border-radius: 2px; }
+.lg-lc { display: grid; grid-template-columns: 1.5rem 1fr; grid-template-rows: auto auto; gap: .4rem .5rem; }
+.lg-ly { position: relative; grid-row: 1; font-size: var(--fs-xs); color: var(--muted); }
+.lg-ly span { position: absolute; right: 0; transform: translateY(-50%); font-variant-numeric: tabular-nums; }
+.lg-plot { position: relative; grid-row: 1; grid-column: 2; height: clamp(11rem, 30vw, 14rem); }
+.lg-plot svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.lg-grid { stroke: var(--rule); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.lg-ln { fill: none; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.lg-s-ink { stroke: var(--ink-2); } .lg-s-orange { stroke: var(--orange); } .lg-s-green { stroke: var(--green); }
+.lg-dot { position: absolute; width: .7rem; height: .7rem; border-radius: 50%; transform: translate(-50%, -50%); box-shadow: 0 0 0 2px var(--paper-2); }
+.lg-lx { grid-column: 2; display: grid; font-size: var(--fs-xs); text-align: center; color: var(--ink); }
+.lg-lx span { padding: 0 .1rem; overflow-wrap: anywhere; hyphens: auto; }
+/* worksheets */
+.lg-blank { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .4rem .6rem; }
+.lg-blank-l { font-weight: 650; color: var(--orange-text); }
+.lg-blank--q { flex-direction: column; align-items: stretch; }
+.lg-blank--q .lg-blank-l { color: var(--ink); font-weight: 600; }
+.lg-line { flex: 1 1 10rem; min-height: 1.6rem; border-bottom: 1px solid var(--grey); }
+.lg-sheet { margin: var(--s5) 0; padding: var(--s4) var(--s5); border: 1px solid var(--rule); border-radius: 8px; }
+.lg-sheet-h { font-weight: 700; margin: 0 0 var(--s3); }
+.lg-nn { margin: 0 0 var(--s4); padding-left: 1.4rem; display: grid; gap: .6rem; }
+.lg-nn li { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .4rem .6rem; }
+.lg-ws td { height: 2.6rem; min-width: 6rem; border-left: 1px solid var(--rule); }
+/* references */
+.lg-refs { padding-left: 1.6rem; font-size: var(--fs-s); }
+.lg-refs li { margin-bottom: .45rem; }
+.lg-refs a[href^="https://doi.org/"] { overflow-wrap: anywhere; }
+.lg-back { margin-left: .25rem; text-decoration: none; }
+.lg-cite { text-decoration-thickness: 1px; }
+@media (max-width: 40rem) {
+  .lg-fig { padding: var(--s4); margin-left: calc(-1 * var(--s2)); margin-right: calc(-1 * var(--s2)); }
+  .lg-bars li { grid-template-columns: 1fr 2.4rem; gap: .15rem .6rem; }
+  .lg-bars li .lg-bl { grid-column: 1 / -1; }
+  .lg-bars--s li { grid-template-columns: 6rem 1fr; } .lg-bars--s li .lg-bl { grid-column: auto; }
+  .lg-pats { grid-template-columns: 1fr; gap: var(--s4); }
+  .lg-lx { font-size: .6875rem; }
+}
+@media print {
+  .lg-fig, .lg-sheet, .lg-table, .g-callout { break-inside: avoid; }
+  .lg-b, .lg-dot, .lg-key { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .lg-ws td { height: 2.2rem; } .lg-back, .ad-rel { display: none; }
+}
+.g-body .lg-th { font-weight: 650; margin-bottom: var(--s2); }
+.lg-nn { list-style: none; padding-left: 0; counter-reset: lgnn; }
+.lg-nn li::before { counter-increment: lgnn; content: counter(lgnn) "."; font-weight: 700; min-width: 1.2rem; }
+.lg-lx span { overflow-wrap: normal; hyphens: manual; }
+@media (max-width: 40rem) {
+  .lg-lx { height: 4.2rem; }
+  .lg-lx span { white-space: nowrap; transform: rotate(-40deg) translate(-.2rem, 0); transform-origin: top right; text-align: right; justify-self: end; margin-right: 45%; }
+}

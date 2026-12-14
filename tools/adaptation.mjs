@@ -233,6 +233,6 @@ ${guideBody(l)}
     return `<aside class="ad-evfeat" aria-labelledby="adev-h"><p class="ed-label">${esc(r.navLabel)}</p><p class="ad-evfeat-t" id="adev-h"><a href="${route("en-GB")}">${esc(r.title)}</a></p><p>${esc(r.navDesc)}</p></aside>`;
   };
   const perspLink = () => `<p class="ad-plink"><a class="text-link" href="${route("en-GB")}">${esc(T("en-GB").msp.guideCta)} <span aria-hidden="true">→</span></a></p>`;
-  const macro = { home, hubfeature: hubFeature, evidence: evidenceFeature, persp: perspLink, guide: () => guideBody("en-GB") };
+  const macro = { home, hubfeature: hubFeature, evidence: evidenceFeature, persp: perspLink }; // 14 Dec 2026: the English guide body is static HTML (expanded leadership guide)
   return { C, R, LANGS, route, alternates, localPage, localHeader, localFooter, macro, writeDownloads, downloadSvgs, FILES, UI, SHORT, faqLd, images, minutes };
 }

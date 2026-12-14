@@ -57,7 +57,7 @@ wrong IndexNow key file.
 | `src/downloads/` | High-resolution PNG versions of the downloadable graphics |
 | `src/root/` | Files served at the site root: favicons, the web manifest and the IndexNow key file |
 | `tools/build.mjs` | The build and release checks |
-| `src/content/gender-adaptation.json` | Owner-approved four-language copy (EN-GB, DE du, ES tú, FR vous) of the gender, masking and adaptation release. Use the strings exactly as stored. `research` is the article of 14 Dec 2026 (Gender, adaptation and invisible effort); `research.withheld` lists sentences kept off the page by the scientific gate |
+| `src/content/gender-adaptation.json` | (Since 14 Dec 2026 the guide is English only; see the expanded leadership guide section.) Owner-approved four-language copy (EN-GB, DE du, ES tú, FR vous) of the gender, masking and adaptation release. Use the strings exactly as stored. `research` is the article of 14 Dec 2026 (Gender, adaptation and invisible effort); `research.withheld` lists sentences kept off the page by the scientific gate |
 | `tools/export-gender-figures.cjs` | Developer tool: PDF downloads of the article figures and the four guide social cards. The supplied SVG and PNG figures are never modified |
 | `tools/adaptation.mjs` | Gender and adaptation: homepage section, guide body in four languages, the two diagrams (inline and downloadable SVG), Knowledge Hub feature, perspective-page link and the light localized header and footer of the DE, ES and FR guide pages |
 | `tools/export-adaptation.cjs` | Dev tool: renders the eight diagram PNGs in `src/downloads/` from the built SVGs (Playwright). Run after a diagram change: `NODE_PATH=<playwright modules> node tools/export-adaptation.cjs` |
@@ -146,6 +146,10 @@ If the automatic submission was skipped or failed (for example because the domai
 `node tools/build.mjs && node tools/indexnow.mjs --submit-all` on a computer. It checks that the key file is live and
 then submits every canonical URL. Without arguments, `node tools/indexnow.mjs` only lists what would be submitted.
 Run `npm test` to run the IndexNow tests, which use local mock servers and never contact the real services.
+
+## Neurodivergence in women and men (expanded leadership guide, 14 Dec 2026)
+
+Supersedes the two releases below for the guide body. The English guide is static HTML in `src/guides/gender-masking-and-adaptation.html` (verbatim from the owner's final PDF; charts, worksheets and references inline, styles under `.lg-*` in `editorial.css`). It is English only: `tools/build.mjs` no longer builds the de, es and fr article pages and `netlify.toml` redirects them to the English URL. `research` in `src/content/gender-adaptation.json` still feeds the hub, the Scientific evidence feature, the social card and the citation metadata (en-GB); the de, es and fr copy is kept but marked retired.
 
 ## Gender & neurodivergence (final research article, 13 Dec 2026)
 

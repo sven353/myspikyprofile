@@ -89,3 +89,60 @@
 
 # Stage 22: no preview contexts. Netlify reports no password or SSO protection on this project, so a deploy preview of
 # unapproved guides would be publicly reachable. The hub preview (GUIDES_PREVIEW=1 node tools/build.mjs) is local only.
+
+# 14 Dec 2026: the guide "Neurodivergence in women and men" is published in English only. Its German, Spanish and French
+# versions are retired and redirect permanently to the English guide.
+
+[[redirects]]
+  from = "/de/guides/gender-masking-and-adaptation/"
+  to = "/guides/gender-masking-and-adaptation/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/de/guides/gender-masking-and-adaptation"
+  to = "/guides/gender-masking-and-adaptation/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/de/guides/gender-masking-and-adaptation/index.html"
+  to = "/guides/gender-masking-and-adaptation/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/es/guides/gender-masking-and-adaptation/"
+  to = "/guides/gender-masking-and-adaptation/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/es/guides/gender-masking-and-adaptation"
+  to = "/guides/gender-masking-and-adaptation/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/es/guides/gender-masking-and-adaptation/index.html"
+  to = "/guides/gender-masking-and-adaptation/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/fr/guides/gender-masking-and-adaptation/"
+  to = "/guides/gender-masking-and-adaptation/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/fr/guides/gender-masking-and-adaptation"
+  to = "/guides/gender-masking-and-adaptation/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/fr/guides/gender-masking-and-adaptation/index.html"
+  to = "/guides/gender-masking-and-adaptation/"
+  status = 301
+  force = true

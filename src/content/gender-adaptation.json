@@ -1,5 +1,5 @@
 {
- "_readme": "Gender, masking and adaptation editorial release (owner build contract of 13 December 2026, final four-language copy). Exact approved wording: do not edit without the owner. Used by tools/adaptation.mjs for the homepage section, the guide in four languages, the diagrams and the Knowledge Hub feature. The FAQ entries are also in faq-library.json (English). Scientific content stays out until reviewed (V2-35). Release of 14 Dec 2026 (Gender, adaptation and invisible effort): `research` holds the four-language article from MSP_Gender_Editorial_Claude_Contract.pdf and the handoff files en-GB.md, de.md, es.md, fr.md, verbatim. Figure captions and the call to action label are the contract strings. `withheld` lists sentences kept out of the public page by the scientific gate; the generator removes them at build time.",
+ "_readme": "Gender, masking and adaptation editorial release (owner build contract of 13 December 2026, final four-language copy). Exact approved wording: do not edit without the owner. Used by tools/adaptation.mjs for the homepage section, the guide in four languages, the diagrams and the Knowledge Hub feature. The FAQ entries are also in faq-library.json (English). Scientific content stays out until reviewed (V2-35). Release of 14 Dec 2026 (Gender, adaptation and invisible effort): `research` holds the four-language article from MSP_Gender_Editorial_Claude_Contract.pdf and the handoff files en-GB.md, de.md, es.md, fr.md, verbatim. Figure captions and the call to action label are the contract strings. `withheld` lists sentences kept out of the public page by the scientific gate; the generator removes them at build time. Release of 14 Dec 2026 (expanded leadership guide): the guide is English only; the de, es and fr article copy is retired (redirects to the English guide).",
  "en-GB": {
   "msp": {
    "eyebrow": "BEYOND YOUR SPIKY PROFILE",
@@ -107,114 +107,38 @@
   ],
   "research": {
    "category": "Scientific research",
-   "title": "Neurodivergence in women and men: recognition, adaptation and invisible effort",
+   "title": "Neurodivergence in women and men",
+   "subtitle": "The minds we have, the behaviours we learn and the energy we need",
    "url": "https://myspikyprofile.com/guides/gender-masking-and-adaptation/",
-   "description": "Two colleagues leave the same strategy meeting. Both contributed equally well.",
+   "description": "Why do so many capable women reach adulthood without recognising their own neurodivergence? Why do some men remain unrecognised too?",
    "navLabel": "Gender & neurodivergence",
    "navDesc": "Social expectations, masking and research gaps",
-   "intro": "Two colleagues leave the same strategy meeting. Both contributed equally well. One feels ready for the next challenge; the other needs quiet before being able to concentrate again. Their performance tells us little about its personal cost. Research on ADHD, autism, dyslexia and high intellectual ability helps us understand why recognition and everyday experiences can differ, without reducing anyone to a gender stereotype.",
-   "sections": [
-    {
-     "h": "Four influences, not two kinds of brain",
-     "p": "Biological sex includes reproductive and hormonal characteristics; gender identity concerns how a person identifies. Gender roles are cultural expectations, while diagnostic and environmental filters include referral practices, assessment methods and workplace norms. A group difference does not tell us which influence caused it. Studies use different sex and gender categories; we retain their reported terminology and recognise that binary comparisons do not describe everyone."
-    },
-    {
-     "h": "ADHD: why recognition can come later",
-     "p": "A Swedish register study of 85,330 people with ADHD found a mean age at first recorded diagnosis or treatment of 23.5 years in females and 19.6 in males, a gap of 3.9 years [1]. This measures clinical recognition, not onset. Community research suggests that visible hyperactivity and conduct problems can influence referral and diagnosis, particularly in girls [2,3]. Quiet inattention can also be missed in boys and men; women can experience marked hyperactivity. Higher psychiatric comorbidity in the Swedish female group does not establish that delayed recognition caused it.",
-     "fig": {
-      "n": 1,
-      "file": "adhd-age-first-recorded-diagnosis-female-male-sweden-en",
-      "caption": "[1] Skoglund et al. (2024)"
-     }
-    },
-    {
-     "h": "Hormones and changing conditions",
-     "p": "Research is exploring how ovarian hormonal changes may relate to ADHD experiences across the menstrual cycle and life stages [4,5]. The evidence remains limited and heterogeneous; mood, sleep, stress and daily demands may also change. There is no established universal symptom curve. If a familiar activity feels different at different times, observing the context may be useful. This is not a basis for diagnosis or treatment changes."
-    },
-    {
-     "h": "Autism: how we look changes what we find",
-     "p": "A meta-analysis of 54 studies found a male-to-female odds ratio of 4.56 (95% CI 4.10–5.07) in studies relying on existing diagnoses, compared with 3.25 (2.93–3.62) in studies screening populations [6]. These are odds ratios, not percentages of diagnosed girls. The difference suggests that ascertainment methods matter; it does not quantify exactly how many people were missed.",
-     "fig": {
-      "n": 2,
-      "file": "autism-male-female-odds-ratio-existing-diagnoses-vs-screening-en",
-      "caption": "[6] Loomes et al. (2017)"
-     }
-    },
-    {
-     "h": "Camouflaging is not exclusive to women",
-     "p": "Autism research distinguishes compensation (learning strategies to navigate social situations), masking (concealing characteristics) and assimilation (trying to blend in) [7]. In an adult study, autistic women reported higher overall camouflaging, masking and assimilation than autistic men after adjustment for age and autistic traits; compensation did not differ significantly [8]. Men also reported camouflaging. Associations with poorer mental health do not establish causality [9]. Some adaptations are useful and freely chosen; others may feel compulsory. Ask what a strategy costs you, rather than assuming it is harmful or specific to a gender."
-    },
-    {
-     "h": "Dyslexia: the effort behind fluent work",
-     "p": "Population studies found more reading difficulties in boys even when referral bias was reduced [10]. This does not establish a universal sex ratio for clinical dyslexia. Adult research highlights persistent differences in reading speed and spelling, and workplace studies describe preparation, assistive tools and hidden effort [11,12]. A lawyer may argue fluently but need additional time to check written briefs. Direct evidence comparing adult women and men on these strategies remains limited in the literature reviewed here."
-    },
-    {
-     "h": "Giftedness and overlapping experiences",
-     "p": "High intellectual ability is not a clinical diagnosis. An IQ of 130 is a conventional threshold in some frameworks, not a biological boundary [13]. High ability does not imply a particular sensory, emotional or uneven cognitive profile [14]. A forty-year follow-up of mathematically precocious US adolescents found different adult career and time-allocation patterns among women and men, despite exceptional achievements in both groups [15]. These historical cohorts cannot explain the causes of the differences or represent all gifted adults today. High ability may coexist with ADHD, autism or dyslexia. Twice-exceptionality has more specific educational definitions involving giftedness and additional qualifying support needs [16]. Strengths and difficulties may obscure one another; neither can be inferred from this guide."
-    },
-    {
-     "h": "The invisible cost of performance",
-     "p": "My Spiky Profile separates perceived ease, mental effort during an activity and subjective mental energy afterwards. Research on effort, fatigue and recovery informs this conceptual distinction [17–19]; it does not validate our questionnaire. An easy task can be draining and a difficult task rewarding. Social expectations may add another layer: general-population research examines leadership stereotypes, household planning and masculine help-seeking norms [20–22]. These findings suggest questions about adaptation, not proven gender-specific neurodivergent mechanisms.",
-     "fig": {
-      "n": 3,
-      "file": "ease-effort-energy-illustrative-comparison-en",
-      "caption": "Illustrative levels, not measurements [17–19]"
-     }
-    },
-    {
-     "h": "Who has science studied?",
-     "p": "The Swedish ADHD register includes 37,591 females among 85,330 people with ADHD [1]. The autism camouflaging study includes 182 women, 108 men and 16 non-binary adults in its autistic group [8]. These are different populations with different recruitment methods. Neither describes the gender balance of neurodivergence research as a whole. Inclusion alone does not establish that gender differences were adequately studied.",
-     "fig": {
-      "n": 4,
-      "file": "research-samples-gender-composition-adhd-register-autism-camouflaging-en",
-      "caption": "[1,8] Different populations"
-     }
-    },
-    {
-     "h": "Explore your own experience",
-     "p": "Which activity looks easy to others but requires effort from you? Where do you feel free to communicate naturally? Which adaptations help, and which feel compulsory? Over the next week, observe one activity on three occasions: note ease, effort, energy afterwards and what changed in the environment. Look for patterns, not a diagnosis."
-    },
-    {
-     "h": "For leaders: design for sustainable performance",
-     "p": "Try explicit priorities, advance meeting materials, flexible ways to contribute, quiet work options and conversations about recovery. Ask individuals what helps rather than assigning support by gender or diagnosis. Explore My Spiky Profile to reflect on your own patterns. It is an educational self-exploration tool, not a diagnostic assessment, IQ test or validated psychometric instrument."
-    }
-   ],
-   "cta": {
-    "label": "Explore My Spiky Profile",
-    "url": "https://neurodisruptors.com/my-spiky-profile/"
-   },
-   "refsHeading": "Scientific references",
+   "refsHeading": "Scientific references and limitations",
    "refs": [
-    "Skoglund et al. (2024), Time after time https://doi.org/10.1111/jcpp.13920",
-    "Mowlem et al. (2019), Sex differences in predicting ADHD clinical diagnosis https://doi.org/10.1007/s00787-018-1211-3",
-    "Young et al. (2020), Females with ADHD: expert consensus https://doi.org/10.1186/s12888-020-02707-9",
-    "Eng et al. (2024), ADHD and the menstrual cycle https://doi.org/10.1016/j.yhbeh.2023.105466",
-    "Osianlis et al. (2025), ADHD and sex hormones in females: systematic review https://doi.org/10.1177/10870547251332319",
-    "Loomes et al. (2017), Male-to-female ratio in autism https://doi.org/10.1016/j.jaac.2017.03.013",
-    "Hull et al. (2019), CAT-Q development and validation https://doi.org/10.1007/s10803-018-3792-6",
-    "Hull et al. (2020), Gender differences in self-reported camouflaging https://doi.org/10.1177/1362361319864804",
-    "Khudiakova et al. (2024), Camouflaging and mental health meta-analysis https://doi.org/10.1016/j.rasd.2024.102492",
-    "Rutter et al. (2004), Sex differences in developmental reading disability https://doi.org/10.1001/jama.291.16.2007",
-    "Reis et al. (2020), Reading skills in adults with dyslexia https://doi.org/10.1007/s11881-020-00205-x",
-    "Wissell et al. (2022), You Don’t Look Dyslexic https://doi.org/10.3390/ijerph191710719",
-    "Subotnik et al. (2011), Rethinking giftedness https://doi.org/10.1177/1529100611418056",
-    "Winkler & Voight (2016), Giftedness and overexcitability https://doi.org/10.1177/0016986216657588",
-    "Lubinski et al. (2014), Life paths and accomplishments https://doi.org/10.1177/0956797614551371",
-    "Foley-Nicpon et al. (2011), Empirical investigation of twice-exceptionality https://doi.org/10.1177/0016986210382575",
-    "Shenhav et al. (2017), Mental effort https://doi.org/10.1146/annurev-neuro-072116-031526",
-    "Boksem & Tops (2008), Mental fatigue https://doi.org/10.1016/j.brainresrev.2008.07.001",
-    "Sonnentag & Fritz (2007), Recovery Experience Questionnaire https://doi.org/10.1037/1076-8998.12.3.204",
-    "Eagly & Karau (2002), Role congruity theory https://doi.org/10.1037/0033-295X.109.3.573",
-    "Daminger (2019), Cognitive dimension of household labor https://doi.org/10.1177/0003122419859007",
-    "Addis & Mahalik (2003), Men, masculinity and help seeking https://doi.org/10.1037/0003-066X.58.1.5"
+    "Skoglund et al. (2024). Time after time. https://doi.org/10.1111/jcpp.13920",
+    "Mowlem et al. (2019). Sex differences in predicting ADHD clinical diagnosis. https://doi.org/10.1007/s00787-018-1211-3",
+    "Young et al. (2020). Females with ADHD: expert consensus. https://doi.org/10.1186/s12888-020-02707-9",
+    "Eng et al. (2024). ADHD and the menstrual cycle. https://doi.org/10.1016/j.yhbeh.2023.105466",
+    "Osianlis et al. (2025). ADHD and sex hormones in females: systematic review. https://doi.org/10.1177/10870547251332319",
+    "Loomes et al. (2017). Male-to-female ratio in autism. https://doi.org/10.1016/j.jaac.2017.03.013",
+    "Hull et al. (2019). CAT-Q development and validation. https://doi.org/10.1007/s10803-018-3792-6",
+    "Hull et al. (2020). Gender differences in self-reported camouflaging. https://doi.org/10.1177/1362361319864804",
+    "Khudiakova et al. (2024). Camouflaging and mental health meta-analysis. https://doi.org/10.1016/j.rasd.2024.102492",
+    "Rutter et al. (2004). Sex differences in developmental reading disability. https://doi.org/10.1001/jama.291.16.2007",
+    "Reis et al. (2020). Reading skills in adults with dyslexia. https://doi.org/10.1007/s11881-020-00205-x",
+    "Wissell et al. (2022). You Don’t Look Dyslexic. https://doi.org/10.3390/ijerph191710719",
+    "Subotnik et al. (2011). Rethinking giftedness. https://doi.org/10.1177/1529100611418056",
+    "Winkler & Voight (2016). Giftedness and overexcitability (background). https://doi.org/10.1177/0016986216657588",
+    "Lubinski et al. (2014). Life paths and accomplishments. https://doi.org/10.1177/0956797614551371",
+    "Foley-Nicpon et al. (2011). Empirical investigation of twice-exceptionality. https://doi.org/10.1177/0016986210382575",
+    "Shenhav et al. (2017). Mental effort. https://doi.org/10.1146/annurev-neuro-072116-031526",
+    "Boksem & Tops (2008). Mental fatigue. https://doi.org/10.1016/j.brainresrev.2008.07.001",
+    "Sonnentag & Fritz (2007). Recovery Experience Questionnaire. https://doi.org/10.1037/1076-8998.12.3.204",
+    "Eagly & Karau (2002). Role congruity theory. https://doi.org/10.1037/0033-295X.109.3.573",
+    "Daminger (2019). Cognitive dimension of household labor. https://doi.org/10.1177/0003122419859007",
+    "Addis & Mahalik (2003). Men, masculinity and help seeking. https://doi.org/10.1037/0003-066X.58.1.5"
    ],
-   "withheld": [
-    {
-     "section": 6,
-     "sentence": "High ability does not imply a particular sensory, emotional or uneven cognitive profile [14].",
-     "reason": "Scientific gate (contract section 02): reference [14] (Winkler & Voight 2016) reports small effects for sensual and emotional overexcitability and does not examine uneven cognitive profiles. Kept out of the public page until the owner decides; delete this entry to publish it."
-    }
-   ]
+   "note": "14 Dec 2026: the English guide is the expanded leadership guide (My_Spiky_Profile_Expanded_Leadership_Guide.pdf); its body is static HTML in src/guides/gender-masking-and-adaptation.html. This block feeds the hub, the Scientific evidence feature, the social card and the citation metadata."
   }
  },
  "de": {
@@ -431,7 +355,8 @@
      "sentence": "Hohe intellektuelle Fähigkeiten bedingen kein bestimmtes sensorisches, emotionales oder ungleichmäßiges kognitives Profil [14].",
      "reason": "Scientific gate (contract section 02): reference [14] (Winkler & Voight 2016) reports small effects for sensual and emotional overexcitability and does not examine uneven cognitive profiles. Kept out of the public page until the owner decides; delete this entry to publish it."
     }
-   ]
+   ],
+   "retired": "14 Dec 2026: no longer published. The page redirects (301) to the English guide (netlify.toml). Kept for reference only."
   }
  },
  "es": {
@@ -648,7 +573,8 @@
      "sentence": "No implican un perfil sensorial, emocional o cognitivo desigual determinado [14].",
      "reason": "Scientific gate (contract section 02): reference [14] (Winkler & Voight 2016) reports small effects for sensual and emotional overexcitability and does not examine uneven cognitive profiles. Kept out of the public page until the owner decides; delete this entry to publish it."
     }
-   ]
+   ],
+   "retired": "14 Dec 2026: no longer published. The page redirects (301) to the English guide (netlify.toml). Kept for reference only."
   }
  },
  "fr": {
@@ -865,7 +791,8 @@
      "sentence": "Il n’implique pas de profil sensoriel, émotionnel ou cognitif hétérogène particulier [14].",
      "reason": "Scientific gate (contract section 02): reference [14] (Winkler & Voight 2016) reports small effects for sensual and emotional overexcitability and does not examine uneven cognitive profiles. Kept out of the public page until the owner decides; delete this entry to publish it."
     }
-   ]
+   ],
+   "retired": "14 Dec 2026: no longer published. The page redirects (301) to the English guide (netlify.toml). Kept for reference only."
   }
  }
 }
