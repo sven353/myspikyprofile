@@ -149,6 +149,8 @@ Run `npm test` to run the IndexNow tests, which use local mock servers and never
 
 ## Neurodivergence in women and men (expanded leadership guide, 14 Dec 2026)
 
+Since 14 Dec 2026 (graph corrections) the six guide charts are static HTML with inline SVG on numeric coordinates (`.lg-rows`, `.lg-plot2`, `.lg-lsvg` in `src/assets/css/editorial.css`), and the guide embeds the existing ADHD and dyslexia profile PNG and SVG downloads (`profile-adhd-illustration`, `profile-dyslexia-illustration`). Values are on the figures themselves; change them by editing the markup.
+
 Supersedes the two releases below for the guide body. The English guide is static HTML in `src/guides/gender-masking-and-adaptation.html` (verbatim from the owner's final PDF; charts, worksheets and references inline, styles under `.lg-*` in `editorial.css`). It is English only: `tools/build.mjs` no longer builds the de, es and fr article pages and `netlify.toml` redirects them to the English URL. `research` in `src/content/gender-adaptation.json` still feeds the hub, the Scientific evidence feature, the social card and the citation metadata (en-GB); the de, es and fr copy is kept but marked retired.
 
 ## Gender & neurodivergence (final research article, 13 Dec 2026)

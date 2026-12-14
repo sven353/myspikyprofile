@@ -1,5 +1,12 @@
 # Changelog
 
+## Gender guide graph corrections (English only, 14 Dec 2026)
+- The six charts of /guides/gender-masking-and-adaptation/ (ADHD age at recognition, autism odds ratios, conditions, four energy patterns, daily energy, profile before and after adaptations) are rebuilt with numeric SVG geometry. Each bar, whisker, dot and line point is placed from its value on a fixed axis, so a stylesheet width rule or a print engine can no longer stretch bars to equal length or collapse axis labels.
+- ADHD age: shared zero baseline, 0 to 25 years axis, labelled "Mean age (years)". Autism: dot and whisker plot with a reference line at 1 and a 0 to 6 axis. Conditions: 0 to 7 axis. Four patterns: one 0 to 7 scale for all bars, every bar labelled with its value, panels stack on mobile. Line charts: ticks 1 to 7, category labels beneath their points, visible markers, y-axis labels, legend on the profile chart; on narrow screens they scroll sideways instead of overlapping labels, and print at full width.
+- Hidden data tables, captions, references and chart positions are unchanged.
+- Two illustrative Spiky Profile figures added from the existing ADHD (Alex) and dyslexia (Jordan) profile assets, with descriptive alt text, a values table, downloads and the requested captions: "An illustrative ADHD Spiky Profile" in the ADHD section and "An illustrative dyslexia Spiky Profile" in the dyslexia section.
+- Not changed: article prose, references, exercises, navigation, canonical URL, redirects, robots.txt, other guides. CSS added to src/assets/css/editorial.css.
+
 ## Neurodivergence in women and men (expanded leadership guide, English only, 14 Dec 2026)
 - /guides/gender-masking-and-adaptation/ now carries the complete expanded leadership guide (My_Spiky_Profile_Expanded_Leadership_Guide.pdf, 21 pages) verbatim and in its order: introduction and four dimensions, personal perspective, sections 01 to 11, the two evidence pages, practice pages (energy inventory, rhythm, non-negotiables, worksheet, spiky profile), relationships, the two leadership pages and the 22 references with DOI links.
 - Six charts recreated as responsive HTML and SVG in the site palette (ADHD age at recognition, autism odds ratios, conditions, four energy patterns, illustrative day, profile before and after adaptations). Values and captions as in the PDF; each reads as text and the line charts carry a hidden data table.

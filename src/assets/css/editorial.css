@@ -1182,3 +1182,50 @@ body.ed .faq-topic { text-decoration: none; }
   .lg-lx { height: 4.2rem; }
   .lg-lx span { white-space: nowrap; transform: rotate(-40deg) translate(-.2rem, 0); transform-origin: top right; text-align: right; justify-self: end; margin-right: 45%; }
 }
+
+/* Gender guide charts v2 (14 Dec 2026): numeric SVG geometry on a fixed axis. Bars and markers are positioned from the data, never from a track width. */
+.lg-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+.lg-row { display: grid; grid-template-columns: minmax(7rem, 28%) minmax(0, 1fr) 2.2rem; align-items: center; gap: .2rem .6rem; margin: 0; }
+.lg-rows-s .lg-row { grid-template-columns: 6.2rem minmax(0, 1fr) 1.4rem; }
+.lg-plot2 { position: relative; display: block; height: 1.5rem; }
+.lg-plot2 svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; display: block; }
+.lg-wrow .lg-plot2 { height: 2.6rem; }
+.lg-axisrow .lg-plot2 { height: 1.3rem; }
+.lg-axisrow .lg-plot2 svg { height: .45rem; bottom: auto; }
+.lg-g2 { stroke: var(--rule); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.lg-ax { stroke: var(--grey, #8a8f8d); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.lg-r { stroke: none; }
+.lg-r.lg-ink, .lg-mk.lg-s-ink { fill: var(--ink-2); } .lg-r.lg-orange, .lg-mk.lg-s-orange { fill: var(--orange); } .lg-r.lg-green, .lg-mk.lg-s-green { fill: var(--green); }
+.lg-tk { position: absolute; top: .5rem; transform: translateX(-50%); font-size: var(--fs-xs); color: var(--muted); font-variant-numeric: tabular-nums; line-height: 1; }
+.lg-rv { position: absolute; top: 50%; transform: translateY(-50%); margin-left: .35rem; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; font-size: var(--fs-s); }
+.lg-rv-top { top: 0; transform: translate(-50%, 0); margin-left: 0; font-size: var(--fs-xs); }
+.lg-rows:not(.lg-rows-w) .lg-rv { position: absolute; }
+.lg-axtitle { margin-top: -.15rem; } .lg-axt { font-size: var(--fs-xs); color: var(--muted); text-align: center; }
+.lg-dt { position: absolute; top: 1.5rem; width: .8rem; height: .8rem; border-radius: 50%; transform: translate(-50%, -50%); }
+.lg-dt.lg-ink { background: var(--ink-2); } .lg-dt.lg-orange { background: var(--orange); }
+.lg-ref2 { stroke: var(--ink-2); stroke-width: 1.5; stroke-dasharray: 3 3; vector-effect: non-scaling-stroke; }
+.lg-wh { stroke: var(--ink-2); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.lg-keyline { font-size: var(--fs-xs); color: var(--muted); margin: var(--s2) 0 0; }
+.lg-wrow .lg-sp, .lg-row .lg-sp { display: block; }
+.lg-swipe { display: none; font-size: var(--fs-xs); color: var(--muted); margin: .25rem 0 0; }
+.lg-scroll { overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch; }
+.lg-lsvg { display: block; width: 100%; height: auto; min-width: 30rem; overflow: visible; }
+.lg-g3 { stroke: var(--rule); stroke-width: 1; } .lg-ax3 { stroke: var(--grey, #8a8f8d); stroke-width: 1.2; }
+.lg-ln3 { fill: none; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.lg-ln3.lg-s-ink { stroke: var(--ink-2); } .lg-ln3.lg-s-orange { stroke: var(--orange); } .lg-ln3.lg-s-green { stroke: var(--green); }
+.lg-yt, .lg-xt, .lg-yl { font: inherit; font-family: inherit; fill: var(--ink); font-size: 14px; }
+.lg-yt { fill: var(--muted); font-variant-numeric: tabular-nums; } .lg-yl { fill: var(--muted); font-size: 13px; }
+.lg-pfig img { display: block; width: 100%; height: auto; border-radius: 6px; }
+.lg-pfig .fig-dl { font-size: var(--fs-xs); margin: var(--s2) 0 0; }
+@media (max-width: 40rem) {
+  .lg-swipe { display: block; }
+  .lg-row { grid-template-columns: 5.6rem minmax(0, 1fr) 1.6rem; }
+  .lg-rows-s .lg-row { grid-template-columns: 5rem minmax(0, 1fr) 1rem; }
+  .lg-rv { font-size: var(--fs-xs); }
+  .lg-lsvg { min-width: 32rem; }
+}
+@media print {
+  .lg-swipe { display: none !important; } .lg-scroll { overflow: visible; } .lg-lsvg { min-width: 0; width: 100%; }
+  .lg-r, .lg-mk, .lg-dt, .lg-ln3, .lg-key { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .lg-pfig img { max-height: 11cm; width: auto; max-width: 100%; }
+}
