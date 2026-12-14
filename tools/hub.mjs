@@ -171,7 +171,7 @@ ${groups.map(([c, l]) => `<div class="hub-all-g" id="${c === "neurodivergence" ?
   const slugify = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   function shell(meta, body, refsHtml) {
     const me = entryFor(meta), g = me && me.guide, cat = CAT[meta.category || (g && g.category)] || CAT.foundations;
-    const text = body.replace(/<[^>]+>/g, " "), words = text.split(/\s+/).filter(Boolean).length, mins = Math.max(1, Math.round(words / 220));
+    const text = body.replace(/<[^>]+>/g, " "), words = text.split(/\s+/).filter(Boolean).length, mins = meta.readMinutes || Math.max(1, Math.round(words / 220)); // readMinutes: GUIDE-16 counts its article copy only (14 Dec 2026)
     const toc = []; body = body.replace(/<(h2|h3 data-toc)>([\s\S]*?)<\/h[23]>/g, (_, tag, t) => { const id = slugify(t.replace(/<[^>]+>/g, "")), h = tag[1]; toc.push([id, t, h === "3"]); return `<h${h} id="${id}">${t}</h${h}>`; });
     const url = SITE + meta.path, cite = `Mulfinger, S. (${(meta.published || "2026").slice(0, 4)}). ${meta.headline || meta.title}. My Spiky Profile. ${url}`;
     // Progressive publication. In a production build a link in the text to a page that is not published becomes plain text. The preview keeps the

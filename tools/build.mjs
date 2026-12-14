@@ -634,6 +634,8 @@ function jsonld(meta) {
     wp.mainEntity = FAQLIB.flatMap((c) => c.items).map((it) => ({ "@type": "Question", "@id": `${url}#${it.id}`, name: it.q, acceptedAnswer: { "@type": "Answer", text: plain(faqAnswer(it)) } }));
   }
   for (const f of pageFigs(meta)) graph.push({ "@type": "ImageObject", "@id": `${url}#${f.id}-image`, name: f.title, caption: f.title, contentUrl: `${SITE}/downloads/${f.slug}.png`, url: `${SITE}${f.page}#${f.id}`, encodingFormat: "image/png", ...pngSize(f.slug), inLanguage: "en-GB", creator: PERSON_REF, representativeOfPage: false });
+  // Gender, adaptation and invisible effort (14 Dec 2026): the four figures of the article in the page language.
+  for (const im of meta.images || []) graph.push({ "@type": "ImageObject", "@id": `${url}#${im.id}-image`, name: im.caption, caption: im.caption, description: im.alt, contentUrl: `${SITE}/downloads/${im.file}.png`, url: `${url}#${im.id}`, encodingFormat: "image/png", width: im.w, height: im.h, inLanguage: meta.lang || "en-GB", creator: PERSON_REF, representativeOfPage: false });
   if (["/about/", "/what-is-a-spiky-profile/", "/research/"].includes(meta.path)) { // Stage 18: the external Medium article, linked to the existing author entity
     const wp = graph.find((n) => n["@id"] === url + "#webpage"), aid = `${PUB.url}#article`;
     graph.push({ "@type": "Article", "@id": aid, url: PUB.url, headline: PUB.headline, author: PERSON_REF, datePublished: PUB.published, inLanguage: "en", publisher: { "@type": "Organization", name: "Medium" } });
@@ -739,7 +741,7 @@ for (const [dir, f] of pageFiles) {
   // Gender and adaptation (13 Dec 2026): the DE, ES and FR guide pages follow the same gate as the English guide (GUIDE-16).
   if (dir === "__adapt") { if (PREVIEW) meta.noindex = true; else { meta.live = true; if (!HUB.indexable(HUB.byId["GUIDE-16"])) meta.noindex = true; } }
   // Gender & neurodivergence (13 Dec 2026): FAQPage for the visible FAQ and the bibliography as Article citations, in every language.
-  if (meta.guideId === "GUIDE-16" || dir === "__adapt") { const l = meta.lang || "en-GB"; meta.faqLd = AD.faqLd(l); meta.citations = AD.R(l).refs.map((r) => { const m = r.match(/^(.*?)\s*(https:\/\/doi\.org\/\S+)$/); return { "@type": "ScholarlyArticle", name: m ? m[1] : r, ...(m ? { url: m[2] } : {}) }; }); }
+  if (meta.guideId === "GUIDE-16" || dir === "__adapt") { const l = meta.lang || "en-GB"; meta.faqLd = AD.faqLd(l); meta.images = AD.images(l); meta.readMinutes = AD.minutes(l); meta.citations = AD.R(l).refs.map((r) => { const m = r.match(/^(.*?)\s*(https:\/\/doi\.org\/\S+)$/); return { "@type": "ScholarlyArticle", name: m ? m[1] : r, ...(m ? { url: m[2] } : {}) }; }); }
   CURRENT = meta;
   const uid0 = meta.path === "/faq/" ? G.uidSwap(5000) : null;
   let body = expand(raw.slice(m[0].length)); if (meta.chapters) body = chapters(body);
@@ -762,7 +764,7 @@ for (const [dir, f] of pageFiles) {
 }
 if (CFG.guides?.indexing === "index" && CFG.guides?.approval?.owner !== true) throw new Error("Stage 32 guard: guides.indexing is index without owner approval for the hub landing page");
 const today = new Date().toISOString().slice(0, 10);
-fs.writeFileSync(OUT + "/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${pages.filter((p) => !p.meta.noindex).map((p) => `  <url><loc>${SITE + p.meta.path}</loc><lastmod>${p.meta.updated || today}</lastmod>${pageFigs(p.meta, true).map((f) => `<image:image><image:loc>${SITE}/downloads/${f.slug}.png</image:loc></image:image>`).join("")}</url>`).join("\n")}\n</urlset>\n`);
+fs.writeFileSync(OUT + "/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${pages.filter((p) => !p.meta.noindex).map((p) => `  <url><loc>${SITE + p.meta.path}</loc><lastmod>${p.meta.updated || today}</lastmod>${pageFigs(p.meta, true).map((f) => `<image:image><image:loc>${SITE}/downloads/${f.slug}.png</image:loc></image:image>`).join("")}${(p.meta.images || []).map((im) => `<image:image><image:loc>${SITE}/downloads/${im.file}.png</image:loc></image:image>`).join("")}</url>`).join("\n")}\n</urlset>\n`);
 fs.writeFileSync(OUT + "/robots.txt", PREVIEW ? `User-agent: *\nDisallow: /\n` : `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`); // the preview site is never indexable
 
 // Stage 32: figure files are kept out of image search while every page that uses them is not approved for indexing. Generated, so approval changes

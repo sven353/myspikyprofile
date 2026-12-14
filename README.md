@@ -57,7 +57,8 @@ wrong IndexNow key file.
 | `src/downloads/` | High-resolution PNG versions of the downloadable graphics |
 | `src/root/` | Files served at the site root: favicons, the web manifest and the IndexNow key file |
 | `tools/build.mjs` | The build and release checks |
-| `src/content/gender-adaptation.json` | Owner-approved four-language copy (EN-GB, DE du, ES tú, FR vous) of the gender, masking and adaptation release. Use the strings exactly as stored |
+| `src/content/gender-adaptation.json` | Owner-approved four-language copy (EN-GB, DE du, ES tú, FR vous) of the gender, masking and adaptation release. Use the strings exactly as stored. `research` is the article of 14 Dec 2026 (Gender, adaptation and invisible effort); `research.withheld` lists sentences kept off the page by the scientific gate |
+| `tools/export-gender-figures.cjs` | Developer tool: PDF downloads of the article figures and the four guide social cards. The supplied SVG and PNG figures are never modified |
 | `tools/adaptation.mjs` | Gender and adaptation: homepage section, guide body in four languages, the two diagrams (inline and downloadable SVG), Knowledge Hub feature, perspective-page link and the light localized header and footer of the DE, ES and FR guide pages |
 | `tools/export-adaptation.cjs` | Dev tool: renders the eight diagram PNGs in `src/downloads/` from the built SVGs (Playwright). Run after a diagram change: `NODE_PATH=<playwright modules> node tools/export-adaptation.cjs` |
 | `plugins/indexnow/` | Netlify build plugin that submits URLs to IndexNow after a production deploy |

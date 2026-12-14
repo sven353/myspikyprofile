@@ -1,5 +1,5 @@
 {
- "_readme": "Gender, masking and adaptation editorial release (owner build contract of 13 December 2026, final four-language copy). Exact approved wording: do not edit without the owner. Used by tools/adaptation.mjs for the homepage section, the guide in four languages, the diagrams and the Knowledge Hub feature. The FAQ entries are also in faq-library.json (English). Scientific content stays out until reviewed (V2-35). Release of 13 Dec 2026 (Gender & neurodivergence): `research` holds the final four-language article from MSP_Gender_Research_Final_Claude.pdf, verbatim (French typography: no-break space before ? ! ; :). `figureLabels` are the labels printed in the supplied illustrations, used for alt text. The earlier `guide`, `faq`, `meta` and `concept` copy is superseded on the guide pages; `msp`, `nd`, `nav` and `cmp` remain in use (homepage section, Neurodisruptors, comparison diagram).",
+ "_readme": "Gender, masking and adaptation editorial release (owner build contract of 13 December 2026, final four-language copy). Exact approved wording: do not edit without the owner. Used by tools/adaptation.mjs for the homepage section, the guide in four languages, the diagrams and the Knowledge Hub feature. The FAQ entries are also in faq-library.json (English). Scientific content stays out until reviewed (V2-35). Release of 14 Dec 2026 (Gender, adaptation and invisible effort): `research` holds the four-language article from MSP_Gender_Editorial_Claude_Contract.pdf and the handoff files en-GB.md, de.md, es.md, fr.md, verbatim. Figure captions and the call to action label are the contract strings. `withheld` lists sentences kept out of the public page by the scientific gate; the generator removes them at build time.",
  "en-GB": {
   "msp": {
    "eyebrow": "BEYOND YOUR SPIKY PROFILE",
@@ -107,123 +107,114 @@
   ],
   "research": {
    "category": "Scientific research",
-   "title": "Neurodivergence in women and men: what science knows and what remains unknown",
+   "title": "Neurodivergence in women and men: recognition, adaptation and invisible effort",
    "url": "https://myspikyprofile.com/guides/gender-masking-and-adaptation/",
-   "description": "Neurodivergence, gender and masking: explore ADHD, autism, dyslexia and giftedness, research gaps and the hidden effort of adaptation.",
+   "description": "Two colleagues leave the same strategy meeting. Both contributed equally well.",
    "navLabel": "Gender & neurodivergence",
    "navDesc": "Social expectations, masking and research gaps",
-   "intro": "Two people can produce the same results at work and experience very different demands along the way. One may speak spontaneously in a meeting; another may rehearse beforehand and need quiet afterwards. Gender-related expectations can be part of this story, but they never explain an individual on their own. This guide examines selected scientific findings and the limits of what we know.",
-   "scope": "Selected research; not a systematic review or independent clinical review.",
+   "intro": "Two colleagues leave the same strategy meeting. Both contributed equally well. One feels ready for the next challenge; the other needs quiet before being able to concentrate again. Their performance tells us little about its personal cost. Research on ADHD, autism, dyslexia and high intellectual ability helps us understand why recognition and everyday experiences can differ, without reducing anyone to a gender stereotype.",
    "sections": [
     {
-     "h": "Sex, gender and recognition",
-     "p": "Sex-related biological characteristics, gender identity and learned social roles are distinct. Research does not always measure them separately. Expectations about being organised, agreeable, independent or emotionally controlled vary across families, cultures and workplaces. They may shape what people reveal or conceal. These are possible influences, not fixed characteristics of women or men."
+     "h": "Four influences, not two kinds of brain",
+     "p": "Biological sex includes reproductive and hormonal characteristics; gender identity concerns how a person identifies. Gender roles are cultural expectations, while diagnostic and environmental filters include referral practices, assessment methods and workplace norms. A group difference does not tell us which influence caused it. Studies use different sex and gender categories; we retain their reported terminology and recognise that binary comparisons do not describe everyone."
     },
     {
-     "h": "ADHD: difficulties that may go unnoticed",
-     "p": "A clinical consensus and a research review highlight barriers to recognising ADHD in girls and women, including less conspicuous difficulties and compensatory strategies [1, 2]. Group averages overlap: women can be hyperactive and men can experience predominantly inattentive difficulties. Being organised through extensive preparation does not establish ADHD. Nor does professional success exclude it. Research on hormonal transitions is evolving; this guide makes no individual hormonal or treatment predictions."
+     "h": "ADHD: why recognition can come later",
+     "p": "A Swedish register study of 85,330 people with ADHD found a mean age at first recorded diagnosis or treatment of 23.5 years in females and 19.6 in males, a gap of 3.9 years [1]. This measures clinical recognition, not onset. Community research suggests that visible hyperactivity and conduct problems can influence referral and diagnosis, particularly in girls [2,3]. Quiet inattention can also be missed in boys and men; women can experience marked hyperactivity. Higher psychiatric comorbidity in the Swedish female group does not establish that delayed recognition caused it.",
+     "fig": {
+      "n": 1,
+      "file": "adhd-age-first-recorded-diagnosis-female-male-sweden-en",
+      "caption": "[1] Skoglund et al. (2024)"
+     }
     },
     {
-     "h": "Autism: camouflaging and recognition",
-     "p": "A review of 29 studies found an association between self-reported camouflaging and poorer mental health, but highlighted limitations in how participants were recruited and described [4]. A later survey of 306 autistic and 472 non-autistic adults without intellectual disability found higher self-reported camouflaging among autistic women than autistic men, but no corresponding difference among non-autistic women and men. Compensation scores did not differ between autistic women and men; non-binary comparisons were underpowered [5]. These findings concern particular samples and self-reports, not universal behaviour or causation."
+     "h": "Hormones and changing conditions",
+     "p": "Research is exploring how ovarian hormonal changes may relate to ADHD experiences across the menstrual cycle and life stages [4,5]. The evidence remains limited and heterogeneous; mood, sleep, stress and daily demands may also change. There is no established universal symptom curve. If a familiar activity feels different at different times, observing the context may be useful. This is not a basis for diagnosis or treatment changes."
     },
     {
-     "h": "Dyslexia: recognition is not the same as reading ability",
-     "p": "Four epidemiological studies examined sex differences in childhood reading disability [6]. Their findings caution against explaining all differences through referral bias alone. They do not establish how adults compensate at work. Ask directly about reading, writing and the strategies people use."
+     "h": "Autism: how we look changes what we find",
+     "p": "A meta-analysis of 54 studies found a male-to-female odds ratio of 4.56 (95% CI 4.10–5.07) in studies relying on existing diagnoses, compared with 3.25 (2.93–3.62) in studies screening populations [6]. These are odds ratios, not percentages of diagnosed girls. The difference suggests that ascertainment methods matter; it does not quantify exactly how many people were missed.",
+     "fig": {
+      "n": 2,
+      "file": "autism-male-female-odds-ratio-existing-diagnoses-vs-screening-en",
+      "caption": "[6] Loomes et al. (2017)"
+     }
     },
     {
-     "h": "Giftedness, IQ and overlapping experiences",
-     "p": "An IQ around 130 is a conventional threshold in some intellectual assessment frameworks, not a biological boundary. Giftedness has several definitions. A review of gifted adults found a limited research base [7]. High IQ does not establish sensory sensitivity, autism or an uneven profile. Twice-exceptionality describes coexisting exceptional abilities and difficulties under varying definitions. MSP cannot establish either giftedness or twice-exceptionality."
+     "h": "Camouflaging is not exclusive to women",
+     "p": "Autism research distinguishes compensation (learning strategies to navigate social situations), masking (concealing characteristics) and assimilation (trying to blend in) [7]. In an adult study, autistic women reported higher overall camouflaging, masking and assimilation than autistic men after adjustment for age and autistic traits; compensation did not differ significantly [8]. Men also reported camouflaging. Associations with poorer mental health do not establish causality [9]. Some adaptations are useful and freely chosen; others may feel compulsory. Ask what a strategy costs you, rather than assuming it is harmful or specific to a gender."
+    },
+    {
+     "h": "Dyslexia: the effort behind fluent work",
+     "p": "Population studies found more reading difficulties in boys even when referral bias was reduced [10]. This does not establish a universal sex ratio for clinical dyslexia. Adult research highlights persistent differences in reading speed and spelling, and workplace studies describe preparation, assistive tools and hidden effort [11,12]. A lawyer may argue fluently but need additional time to check written briefs. Direct evidence comparing adult women and men on these strategies remains limited in the literature reviewed here."
+    },
+    {
+     "h": "Giftedness and overlapping experiences",
+     "p": "High intellectual ability is not a clinical diagnosis. An IQ of 130 is a conventional threshold in some frameworks, not a biological boundary [13]. High ability does not imply a particular sensory, emotional or uneven cognitive profile [14]. A forty-year follow-up of mathematically precocious US adolescents found different adult career and time-allocation patterns among women and men, despite exceptional achievements in both groups [15]. These historical cohorts cannot explain the causes of the differences or represent all gifted adults today. High ability may coexist with ADHD, autism or dyslexia. Twice-exceptionality has more specific educational definitions involving giftedness and additional qualifying support needs [16]. Strengths and difficulties may obscure one another; neither can be inferred from this guide."
+    },
+    {
+     "h": "The invisible cost of performance",
+     "p": "My Spiky Profile separates perceived ease, mental effort during an activity and subjective mental energy afterwards. Research on effort, fatigue and recovery informs this conceptual distinction [17–19]; it does not validate our questionnaire. An easy task can be draining and a difficult task rewarding. Social expectations may add another layer: general-population research examines leadership stereotypes, household planning and masculine help-seeking norms [20–22]. These findings suggest questions about adaptation, not proven gender-specific neurodivergent mechanisms.",
+     "fig": {
+      "n": 3,
+      "file": "ease-effort-energy-illustrative-comparison-en",
+      "caption": "Illustrative levels, not measurements [17–19]"
+     }
     },
     {
      "h": "Who has science studied?",
-     "p": "A 2017 synthesis of 54 autism prevalence studies included 53,712 autistic children: 43,972 boys and 9,740 girls [3]. The pooled male-to-female odds ratio was 3.25 in studies actively screening populations and 4.56 in studies relying on existing diagnoses. This suggests recognition methods matter. The figure below shows the composition of cases in that review, not the sex distribution of all autism research, nor a current prevalence estimate. We have no comparable audited totals for all four perspectives. A study can include women without analysing gender differences; recruitment, age, culture and diagnostic access also matter. A contrasting example: the adult camouflaging survey [5] included 182 autistic women, 108 autistic men and 16 autistic non-binary participants. Its sample was not male-dominated; the small non-binary group limited comparisons. These counts describe gender identity as reported in the study, not biological sex. We cannot calculate a field-wide male/female research ratio from these selected papers.",
-     "caption": "Case composition, not the distribution of all research participants."
-    },
-    {
-     "h": "The invisible cost of adaptation",
-     "p": "Masking can involve concealing visible behaviours; compensation can involve developing alternative strategies. These terms overlap and their definitions depend on the research context. Rehearsing a presentation, using reminders or choosing a quieter room may help anyone. Such strategies are not proof of neurodivergence. The same task may feel easy yet tiring, or demanding yet energising. My Spiky Profile invites you to distinguish perceived ease, experienced effort and how mentally energised or depleted you feel afterwards. These are subjective reflections, not validated measurements of biological energy.",
-     "caption": "Conceptual illustration; not a measured model."
-    },
-    {
-     "h": "What leaders can do",
-     "p": "Ask about the conditions that make work sustainable, rather than assuming that a strong result means a task was effortless. Offer clear expectations, advance agendas, quiet work options and different ways to contribute. Make support available without requiring disclosure. These are practical suggestions, not proven interventions for every neurotype."
+     "p": "The Swedish ADHD register includes 37,591 females among 85,330 people with ADHD [1]. The autism camouflaging study includes 182 women, 108 men and 16 non-binary adults in its autistic group [8]. These are different populations with different recruitment methods. Neither describes the gender balance of neurodivergence research as a whole. Inclusion alone does not establish that gender differences were adequately studied.",
+     "fig": {
+      "n": 4,
+      "file": "research-samples-gender-composition-adhd-register-autism-camouflaging-en",
+      "caption": "[1,8] Different populations"
+     }
     },
     {
      "h": "Explore your own experience",
-     "p": "Think of a recent meeting or task. What felt natural? What did you prepare that others did not see? Did you feel able to ask for clarification or take a break? How did you feel afterwards? Compare two settings over a week, without changing protective strategies or disclosing anything you prefer to keep private. If difficulties affect daily life, a qualified professional can help assess them. My Spiky Profile is an exploratory tool, not a diagnostic assessment or IQ test.",
-     "cta": {
-      "label": "Explore My Spiky Profile",
-      "url": "https://neurodisruptors.com/my-spiky-profile/"
-     }
+     "p": "Which activity looks easy to others but requires effort from you? Where do you feel free to communicate naturally? Which adaptations help, and which feel compulsory? Over the next week, observe one activity on three occasions: note ease, effort, energy afterwards and what changed in the environment. Look for patterns, not a diagnosis."
+    },
+    {
+     "h": "For leaders: design for sustainable performance",
+     "p": "Try explicit priorities, advance meeting materials, flexible ways to contribute, quiet work options and conversations about recovery. Ask individuals what helps rather than assigning support by gender or diagnosis. Explore My Spiky Profile to reflect on your own patterns. It is an educational self-exploration tool, not a diagnostic assessment, IQ test or validated psychometric instrument."
     }
    ],
-   "faqHeading": "Frequently asked questions",
-   "faq": [
-    [
-     "Does neurodivergence look different in women and men?",
-     "Sometimes group-level differences are reported, particularly in ADHD and autism recognition, but experiences overlap substantially [1, 2, 5]. Gender cannot determine an individual profile."
-    ],
-    [
-     "Why can ADHD be recognised later in women?",
-     "Less visible difficulties, referral practices and compensation may contribute to missed recognition [1, 2]. No single explanation applies to everyone."
-    ],
-    [
-     "Do autistic women mask more than men?",
-     "One adult survey found higher average self-reported camouflaging among autistic women, but not higher compensation scores [5]. Men can camouflage too."
-    ],
-    [
-     "Is neurodivergence research biased towards men?",
-     "Some historical samples and recognition pathways favour male representation [1, 3]. There is no single verified percentage for all neurodivergence research."
-    ],
-    [
-     "Does high IQ imply sensory sensitivity or autism?",
-     "No. Intellectual ability, sensory experiences and autism are distinct. Co-occurrence is possible; one does not establish another."
-    ],
-    [
-     "Can masking be inferred from exhaustion?",
-     "No. Exhaustion has many possible explanations. Ask about actual adaptation, effort and recovery rather than inferring a cause."
-    ],
-    [
-     "Does My Spiky Profile diagnose neurodivergence?",
-     "No. It supports personal reflection and does not diagnose ADHD, autism or dyslexia, or measure IQ."
-    ],
-    [
-     "Can hormones influence ADHD experiences?",
-     "Research on hormonal transitions is developing. This article does not establish individual effects or treatment recommendations."
-    ],
-    [
-     "What can leaders learn from hidden effort?",
-     "Ask about preparation, effort and recovery, and offer flexible working conditions without requiring disclosure."
-    ]
-   ],
+   "cta": {
+    "label": "Explore My Spiky Profile",
+    "url": "https://neurodisruptors.com/my-spiky-profile/"
+   },
    "refsHeading": "Scientific references",
    "refs": [
-    "Young et al. (2020). Females with ADHD: An expert consensus statement taking a lifespan approach. BMC Psychiatry, 20, 404. https://doi.org/10.1186/s12888-020-02707-9",
-    "Hinshaw et al. (2022). Annual Research Review: Attention-deficit/hyperactivity disorder in girls and women: underrepresentation, longitudinal processes, and key directions. Journal of Child Psychology and Psychiatry. https://doi.org/10.1111/jcpp.13480",
-    "Loomes, Hull & Mandy (2017). What Is the Male-to-Female Ratio in Autism Spectrum Disorder? A Systematic Review and Meta-Analysis. JAACAP, 56, 466–474. https://doi.org/10.1016/j.jaac.2017.03.013",
-    "Cook, Hull, Crane & Mandy (2021). Camouflaging in autism: A systematic review. Clinical Psychology Review, 89, 102080. https://doi.org/10.1016/j.cpr.2021.102080",
-    "Hull et al. (2020). Gender differences in self-reported camouflaging in autistic and non-autistic adults. Autism, 24, 352–363. https://doi.org/10.1177/1362361319864804",
-    "Rutter et al. (2004). Sex differences in developmental reading disability: new findings from 4 epidemiological studies. JAMA, 291, 2007–2012. https://doi.org/10.1001/jama.291.16.2007",
-    "Rinn & Bishop (2015). Gifted Adults: A Systematic Review and Analysis of the Literature. Gifted Child Quarterly, 59, 213–235. https://doi.org/10.1177/0016986215600795"
+    "Skoglund et al. (2024), Time after time https://doi.org/10.1111/jcpp.13920",
+    "Mowlem et al. (2019), Sex differences in predicting ADHD clinical diagnosis https://doi.org/10.1007/s00787-018-1211-3",
+    "Young et al. (2020), Females with ADHD: expert consensus https://doi.org/10.1186/s12888-020-02707-9",
+    "Eng et al. (2024), ADHD and the menstrual cycle https://doi.org/10.1016/j.yhbeh.2023.105466",
+    "Osianlis et al. (2025), ADHD and sex hormones in females: systematic review https://doi.org/10.1177/10870547251332319",
+    "Loomes et al. (2017), Male-to-female ratio in autism https://doi.org/10.1016/j.jaac.2017.03.013",
+    "Hull et al. (2019), CAT-Q development and validation https://doi.org/10.1007/s10803-018-3792-6",
+    "Hull et al. (2020), Gender differences in self-reported camouflaging https://doi.org/10.1177/1362361319864804",
+    "Khudiakova et al. (2024), Camouflaging and mental health meta-analysis https://doi.org/10.1016/j.rasd.2024.102492",
+    "Rutter et al. (2004), Sex differences in developmental reading disability https://doi.org/10.1001/jama.291.16.2007",
+    "Reis et al. (2020), Reading skills in adults with dyslexia https://doi.org/10.1007/s11881-020-00205-x",
+    "Wissell et al. (2022), You Don’t Look Dyslexic https://doi.org/10.3390/ijerph191710719",
+    "Subotnik et al. (2011), Rethinking giftedness https://doi.org/10.1177/1529100611418056",
+    "Winkler & Voight (2016), Giftedness and overexcitability https://doi.org/10.1177/0016986216657588",
+    "Lubinski et al. (2014), Life paths and accomplishments https://doi.org/10.1177/0956797614551371",
+    "Foley-Nicpon et al. (2011), Empirical investigation of twice-exceptionality https://doi.org/10.1177/0016986210382575",
+    "Shenhav et al. (2017), Mental effort https://doi.org/10.1146/annurev-neuro-072116-031526",
+    "Boksem & Tops (2008), Mental fatigue https://doi.org/10.1016/j.brainresrev.2008.07.001",
+    "Sonnentag & Fritz (2007), Recovery Experience Questionnaire https://doi.org/10.1037/1076-8998.12.3.204",
+    "Eagly & Karau (2002), Role congruity theory https://doi.org/10.1037/0033-295X.109.3.573",
+    "Daminger (2019), Cognitive dimension of household labor https://doi.org/10.1177/0003122419859007",
+    "Addis & Mahalik (2003), Men, masculinity and help seeking https://doi.org/10.1037/0003-066X.58.1.5"
    ],
-   "figureLabels": {
-    "chart": [
-     "Autism prevalence review: composition of identified cases",
-     "54 studies · 53,712 cases · Loomes et al. (2017) [3]",
-     "81.9%",
-     "Boys · 43,972",
-     "18.1%",
-     "Girls · 9,740"
-    ],
-    "concept": [
-     "Visible performance",
-     "Preparation",
-     "Adaptation",
-     "Mental effort",
-     "Recovery"
-    ]
-   }
+   "withheld": [
+    {
+     "section": 6,
+     "sentence": "High ability does not imply a particular sensory, emotional or uneven cognitive profile [14].",
+     "reason": "Scientific gate (contract section 02): reference [14] (Winkler & Voight 2016) reports small effects for sensual and emotional overexcitability and does not examine uneven cognitive profiles. Kept out of the public page until the owner decides; delete this entry to publish it."
+    }
+   ]
   }
  },
  "de": {
@@ -333,123 +324,114 @@
   ],
   "research": {
    "category": "Wissenschaftliche Forschung",
-   "title": "Neurodivergenz bei Frauen und Männern: Was die Forschung weiß und was noch offen ist",
+   "title": "Neurodivergenz bei Frauen und Männern: Erkennung, Anpassung und unsichtbare Anstrengung",
    "url": "https://myspikyprofile.com/de/guides/gender-masking-and-adaptation/",
-   "description": "Neurodivergenz, Geschlecht und Masking: Forschung zu ADHS, Autismus, Legasthenie und Hochbegabung sowie unsichtbarem Anpassungsaufwand.",
+   "description": "Zwei Kollegen verlassen dieselbe Strategiebesprechung. Beide haben gleich viel beigetragen.",
    "navLabel": "Geschlecht & Neurodivergenz",
    "navDesc": "Soziale Erwartungen, Masking und Forschungslücken",
-   "intro": "Zwei Menschen können im Beruf dieselben Ergebnisse erzielen und dabei ganz unterschiedliche Belastungen erleben. Eine Person spricht spontan in einer Besprechung, eine andere bereitet sich intensiv vor und braucht danach Ruhe. Geschlechtsspezifische Erwartungen können dabei eine Rolle spielen, erklären aber nie einen Menschen vollständig. Dieser Beitrag stellt ausgewählte Forschungsergebnisse und ihre Grenzen vor.",
-   "scope": "Ausgewählte Forschung; keine systematische Gesamtübersicht oder unabhängige klinische Prüfung.",
+   "intro": "Zwei Kollegen verlassen dieselbe Strategiebesprechung. Beide haben gleich viel beigetragen. Eine Person freut sich auf die nächste Aufgabe, die andere braucht zunächst Ruhe, um sich wieder konzentrieren zu können. Die Leistung verrät wenig darüber, was sie persönlich gekostet hat. Forschung zu ADHS, Autismus, Legasthenie und Hochbegabung hilft, Unterschiede in der Erkennung und im Alltag zu verstehen, ohne Menschen auf Geschlechterklischees zu reduzieren.",
    "sections": [
     {
-     "h": "Geschlecht, soziale Rollen und Erkennung",
-     "p": "Biologische Geschlechtsmerkmale, Geschlechtsidentität und erlernte soziale Rollen sind unterschiedliche Dinge. Studien erfassen sie nicht immer getrennt. Erwartungen an Organisation, Rücksichtnahme, Selbstständigkeit oder emotionale Kontrolle unterscheiden sich je nach Familie, Kultur und Arbeitsplatz. Sie können beeinflussen, was Menschen zeigen oder verbergen. Das sind mögliche Einflüsse, keine festen Eigenschaften von Frauen oder Männern."
+     "h": "Vier Einflüsse statt zweier Gehirntypen",
+     "p": "Das biologische Geschlecht umfasst unter anderem reproduktive und hormonelle Merkmale. Die Geschlechtsidentität beschreibt, welchem Geschlecht sich eine Person zugehörig fühlt. Geschlechterrollen sind kulturelle Erwartungen; diagnostische und umweltbedingte Filter umfassen Überweisungspraxis, Untersuchungsmethoden und Arbeitsnormen. Ein Gruppenunterschied verrät nicht seine Ursache. Studien verwenden unterschiedliche Kategorien; wir übernehmen die jeweils berichteten Bezeichnungen. Binäre Vergleiche erfassen nicht alle Menschen."
     },
     {
-     "h": "ADHS: Schwierigkeiten, die unbemerkt bleiben können",
-     "p": "Ein klinischer Expertenkonsens und eine Forschungsübersicht beschreiben Hindernisse bei der Erkennung von ADHS bei Mädchen und Frauen, darunter weniger auffällige Schwierigkeiten und Kompensationsstrategien [1, 2]. Die Gruppen überschneiden sich stark: Frauen können hyperaktiv sein, Männer vorwiegend unaufmerksam. Wer sich durch intensive Vorbereitung gut organisiert, hat deshalb nicht automatisch ADHS. Beruflicher Erfolg schließt ADHS ebenso wenig aus. Die Forschung zu hormonellen Übergängen entwickelt sich weiter; individuelle hormonelle oder therapeutische Vorhersagen sind hier nicht möglich."
-    },
-    {
-     "h": "Autismus: Masking und Erkennung",
-     "p": "Eine Übersichtsarbeit über 29 Studien fand einen Zusammenhang zwischen selbst berichtetem Camouflaging und schlechterer psychischer Gesundheit. Sie weist zugleich auf Grenzen bei der Auswahl und Beschreibung der Teilnehmenden hin [4]. Eine spätere Befragung von 306 autistischen und 472 nichtautistischen Erwachsenen ohne intellektuelle Beeinträchtigung ergab höhere selbstberichtete Camouflaging-Werte bei autistischen Frauen als bei autistischen Männern. Bei nichtautistischen Frauen und Männern zeigte sich dieser Unterschied nicht. Die Kompensationswerte unterschieden sich bei autistischen Frauen und Männern nicht; für Vergleiche mit nichtbinären Personen war die Stichprobe zu klein [5]. Die Ergebnisse gelten für bestimmte Stichproben und Selbstberichte, nicht für alle Menschen oder als Kausalnachweis."
-    },
-    {
-     "h": "Legasthenie: Erkennung und Lesefähigkeit sind nicht dasselbe",
-     "p": "Vier epidemiologische Studien untersuchten Geschlechtsunterschiede bei Leseschwierigkeiten im Kindesalter [6]. Ihre Ergebnisse sprechen dagegen, sämtliche Unterschiede allein mit Verzerrungen bei der Überweisung zur Diagnostik zu erklären. Über Kompensationsstrategien im Berufsleben sagen sie wenig aus. Frage deshalb konkret nach Lesen, Schreiben und den genutzten Strategien."
-    },
-    {
-     "h": "Hochbegabung, IQ und Überschneidungen",
-     "p": "Ein IQ um 130 ist in manchen Verfahren der Intelligenzdiagnostik ein üblicher Richtwert, keine biologische Grenze. Hochbegabung wird unterschiedlich definiert. Eine Übersichtsarbeit zeigt, dass die Forschung zu hochbegabten Erwachsenen begrenzt ist [7]. Ein hoher IQ belegt weder sensorische Empfindlichkeit noch Autismus oder ein ungleichmäßiges Profil. Twice-Exceptionality bezeichnet das Zusammentreffen außergewöhnlicher Fähigkeiten und Schwierigkeiten. MSP kann weder Hochbegabung noch Twice-Exceptionality feststellen."
-    },
-    {
-     "h": "Wer wurde in der Forschung untersucht?",
-     "p": "Eine Metaanalyse von 54 Autismus-Prävalenzstudien aus dem Jahr 2017 umfasste 53.712 autistische Kinder: 43.972 Jungen und 9.740 Mädchen [3]. Das gepoolte Chancenverhältnis Jungen zu Mädchen lag bei aktiver Untersuchung der Bevölkerung bei 3,25, bei Studien mit bereits bestehenden Diagnosen bei 4,56. Die Erhebungsmethode spielt offenbar eine Rolle. Die Grafik zeigt die Zusammensetzung der Fälle in dieser Übersicht, nicht die Geschlechterverteilung der gesamten Autismusforschung oder eine aktuelle Prävalenzschätzung. Vergleichbare geprüfte Gesamtzahlen für alle vier Perspektiven fehlen. Auch wenn Frauen an einer Studie teilnehmen, werden Geschlechtsunterschiede nicht zwingend untersucht. Alter, Kultur, Rekrutierung und Zugang zur Diagnostik sind ebenfalls wichtig. Ein Gegenbeispiel: An der Befragung zum Camouflaging [5] nahmen 182 autistische Frauen, 108 autistische Männer und 16 autistische nichtbinäre Personen teil. Männer waren hier nicht in der Mehrheit; die kleine nichtbinäre Gruppe schränkt Vergleiche ein. Die Zahlen beziehen sich auf die angegebene Geschlechtsidentität, nicht auf das biologische Geschlecht. Aus diesen ausgewählten Arbeiten lässt sich kein Geschlechterverhältnis für das gesamte Forschungsfeld ableiten.",
-     "caption": "Zusammensetzung der Fälle, nicht aller Forschungsteilnehmenden."
-    },
-    {
-     "h": "Der unsichtbare Aufwand der Anpassung",
-     "p": "Masking kann bedeuten, sichtbare Verhaltensweisen zu verbergen; Kompensation kann darin bestehen, alternative Strategien zu entwickeln. Die Begriffe überschneiden sich und werden je nach Forschungskontext unterschiedlich definiert. Einen Vortrag zu üben, Erinnerungen zu nutzen oder einen ruhigeren Raum zu wählen, kann jedem Menschen helfen. Das beweist keine Neurodivergenz. Eine Aufgabe kann leicht und dennoch ermüdend sein oder anstrengend und zugleich belebend. My Spiky Profile lädt dich ein, subjektive Leichtigkeit, mentale Anstrengung und dein Energiegefühl danach getrennt zu betrachten. Das sind persönliche Einschätzungen, keine validierten Messungen biologischer Energie.",
-     "caption": "Konzeptgrafik, kein gemessenes Modell."
-    },
-    {
-     "h": "Was Führungskräfte tun können",
-     "p": "Frage nach den Bedingungen, unter denen Menschen dauerhaft gut arbeiten können. Ein gutes Ergebnis bedeutet nicht automatisch, dass die Aufgabe leicht war. Klare Erwartungen, vorab verschickte Tagesordnungen, ruhige Arbeitsplätze und verschiedene Möglichkeiten zur Beteiligung können hilfreich sein. Unterstützung sollte ohne Offenlegung persönlicher Informationen zugänglich sein. Das sind praktische Anregungen, keine für alle Neurotypen nachgewiesenen Maßnahmen."
-    },
-    {
-     "h": "Erkunde deine eigene Erfahrung",
-     "p": "Denk an eine Besprechung oder Aufgabe. Was fiel dir leicht? Was hast du vorbereitet, ohne dass andere es bemerkt haben? Konntest du nachfragen oder eine Pause machen? Wie hast du dich danach gefühlt? Vergleiche eine Woche lang zwei Situationen, ohne schützende Strategien aufzugeben oder Persönliches preiszugeben. Wenn Schwierigkeiten deinen Alltag beeinträchtigen, kann eine qualifizierte Fachperson bei der Abklärung helfen. My Spiky Profile dient der Selbstreflexion und ist weder Diagnostik noch IQ-Test.",
-     "cta": {
-      "label": "Entdecke My Spiky Profile",
-      "url": "https://neurodisruptors.com/de/my-spiky-profile/"
+     "h": "ADHS: Warum die Erkennung später erfolgen kann",
+     "p": "Eine schwedische Registerstudie mit 85.330 Menschen mit ADHS ergab bei der ersten dokumentierten Diagnose oder Behandlung ein Durchschnittsalter von 23,5 Jahren bei weiblichen und 19,6 Jahren bei männlichen Personen: ein Unterschied von 3,9 Jahren [1]. Gemessen wurde die klinische Erkennung, nicht der Beginn. Bevölkerungsstudien deuten darauf hin, dass sichtbare Hyperaktivität und Verhaltensprobleme die Überweisung und Diagnose beeinflussen können, besonders bei Mädchen [2,3]. Auch bei Jungen und Männern kann stille Unaufmerksamkeit übersehen werden; Frauen können ausgeprägte Hyperaktivität erleben. Die häufigeren psychiatrischen Begleiterkrankungen in der weiblichen Gruppe belegen keinen ursächlichen Effekt der späteren Erkennung.",
+     "fig": {
+      "n": 1,
+      "file": "adhd-age-first-recorded-diagnosis-female-male-sweden-de",
+      "caption": "[1] Skoglund et al. (2024)"
      }
+    },
+    {
+     "h": "Hormone und wechselnde Bedingungen",
+     "p": "Die Forschung untersucht, wie Veränderungen der Eierstockhormone mit ADHS-Erfahrungen im Menstruationszyklus und in verschiedenen Lebensphasen zusammenhängen könnten [4,5]. Die Befundlage ist begrenzt und uneinheitlich; auch Stimmung, Schlaf, Stress und Alltagsanforderungen können sich verändern. Eine allgemeingültige Symptomkurve ist nicht belegt. Wenn sich eine vertraute Tätigkeit zu verschiedenen Zeiten unterschiedlich anfühlt, kann es hilfreich sein, den Kontext zu beobachten. Daraus lassen sich weder Diagnosen noch Therapieänderungen ableiten."
+    },
+    {
+     "h": "Autismus: Die Suchmethode beeinflusst das Ergebnis",
+     "p": "Eine Metaanalyse von 54 Studien ergab ein Chancenverhältnis männlich zu weiblich von 4,56 (95-%-KI 4,10–5,07) bei Studien mit bestehenden Diagnosen und 3,25 (2,93–3,62) bei systematischer Untersuchung der Bevölkerung [6]. Das sind Odds Ratios, keine Anteile diagnostizierter Mädchen. Der Unterschied zeigt die Bedeutung der Erfassungsmethode, beziffert aber nicht genau, wie viele Menschen übersehen wurden.",
+     "fig": {
+      "n": 2,
+      "file": "autism-male-female-odds-ratio-existing-diagnoses-vs-screening-de",
+      "caption": "[6] Loomes et al. (2017)"
+     }
+    },
+    {
+     "h": "Camouflaging ist nicht auf Frauen beschränkt",
+     "p": "Die Autismusforschung unterscheidet Kompensation (erlernte Strategien für soziale Situationen), Masking (Verbergen von Merkmalen) und Assimilation (Bemühen, dazuzugehören) [7]. In einer Erwachsenenstudie berichteten autistische Frauen nach Berücksichtigung von Alter und autistischen Merkmalen mehr Camouflaging insgesamt, Masking und Assimilation als autistische Männer; bei Kompensation gab es keinen signifikanten Unterschied [8]. Auch Männer berichteten Camouflaging. Zusammenhänge mit schlechterer psychischer Gesundheit belegen keine Kausalität [9]. Manche Anpassungen sind hilfreich und freiwillig, andere fühlen sich erzwungen an. Frage dich, was eine Strategie dich kostet, statt sie pauschal als schädlich oder geschlechtsspezifisch einzuordnen."
+    },
+    {
+     "h": "Legasthenie: Die Anstrengung hinter souveräner Arbeit",
+     "p": "Bevölkerungsstudien fanden auch bei geringerer Verzerrung durch Überweisungen häufiger Leseschwierigkeiten bei Jungen [10]. Daraus folgt kein allgemeingültiges Geschlechterverhältnis für klinisch festgestellte Legasthenie. Erwachsenenstudien zeigen anhaltende Unterschiede bei Lesegeschwindigkeit und Rechtschreibung; Arbeitsplatzstudien beschreiben Vorbereitung, Hilfsmittel und unsichtbare Anstrengung [11,12]. Ein Anwalt kann mündlich überzeugend argumentieren und dennoch mehr Zeit für schriftliche Unterlagen benötigen. Direkte Vergleiche der Strategien erwachsener Frauen und Männer sind in der hier betrachteten Literatur begrenzt."
+    },
+    {
+     "h": "Hochbegabung und sich überschneidende Erfahrungen",
+     "p": "Hochbegabung ist keine klinische Diagnose. Ein IQ von 130 ist in manchen Modellen ein gebräuchlicher Grenzwert, keine biologische Grenze [13]. Hohe intellektuelle Fähigkeiten bedingen kein bestimmtes sensorisches, emotionales oder ungleichmäßiges kognitives Profil [14]. Eine vierzigjährige Nachbeobachtung mathematisch besonders begabter US-Jugendlicher zeigte unterschiedliche berufliche Verläufe und Zeitverteilungen bei Frauen und Männern, bei außergewöhnlichen Leistungen in beiden Gruppen [15]. Diese historischen Kohorten erklären weder die Ursachen noch repräsentieren sie alle heutigen hochbegabten Erwachsenen. Hochbegabung kann mit ADHS, Autismus oder Legasthenie zusammentreffen. Twice-Exceptionality hat im Bildungsbereich spezifischere Definitionen, die Hochbegabung und einen zusätzlichen qualifizierenden Unterstützungsbedarf verbinden [16]. Stärken und Schwierigkeiten können einander verdecken; aus diesem Artikel lässt sich keines von beiden ableiten."
+    },
+    {
+     "h": "Die unsichtbaren Kosten von Leistung",
+     "p": "My Spiky Profile unterscheidet subjektiv erlebte Leichtigkeit, mentale Anstrengung während einer Tätigkeit und subjektive mentale Energie danach. Forschung zu Anstrengung, Ermüdung und Erholung informiert diese konzeptionelle Unterscheidung [17–19], validiert aber nicht unseren Fragebogen. Eine leichte Aufgabe kann erschöpfen, eine schwierige kann beleben. Soziale Erwartungen können hinzukommen: Forschung in der Allgemeinbevölkerung untersucht Führungsstereotype, Haushaltsplanung und männliche Normen der Hilfesuche [20–22]. Daraus ergeben sich Fragen zur Anpassung, keine nachgewiesenen geschlechtsspezifischen neurodivergenten Mechanismen.",
+     "fig": {
+      "n": 3,
+      "file": "ease-effort-energy-illustrative-comparison-de",
+      "caption": "Illustrative Werte, keine Messung [17–19]"
+     }
+    },
+    {
+     "h": "Wen hat die Forschung untersucht?",
+     "p": "Das schwedische ADHS-Register umfasst 37.591 weibliche Personen unter 85.330 Menschen mit ADHS [1]. Die autistische Gruppe der Camouflaging-Studie umfasst 182 Frauen, 108 Männer und 16 nichtbinäre Erwachsene [8]. Es handelt sich um unterschiedliche Populationen und Rekrutierungsmethoden. Keine beschreibt die Geschlechterverteilung der gesamten Neurodivergenzforschung. Die bloße Teilnahme belegt nicht, dass Geschlechterunterschiede ausreichend untersucht wurden.",
+     "fig": {
+      "n": 4,
+      "file": "research-samples-gender-composition-adhd-register-autism-camouflaging-de",
+      "caption": "[1,8] Unterschiedliche Populationen"
+     }
+    },
+    {
+     "h": "Erkunde deine eigenen Erfahrungen",
+     "p": "Welche Tätigkeit wirkt für andere leicht, kostet dich aber Anstrengung? Wo kannst du so kommunizieren, wie es dir entspricht? Welche Anpassungen helfen dir, welche fühlen sich erzwungen an? Beobachte in der nächsten Woche eine Tätigkeit dreimal: Notiere Leichtigkeit, Anstrengung, Energie danach und Veränderungen im Umfeld. Suche nach Mustern, nicht nach einer Diagnose."
+    },
+    {
+     "h": "Für Führungskräfte: nachhaltige Leistung ermöglichen",
+     "p": "Probiere klare Prioritäten, frühzeitig bereitgestellte Besprechungsunterlagen, flexible Beteiligungsmöglichkeiten, ruhige Arbeitsoptionen und Gespräche über Erholung aus. Frage Menschen, was ihnen hilft, statt Unterstützung nach Geschlecht oder Diagnose zuzuweisen. Erkunde mit My Spiky Profile deine eigenen Muster. Das Angebot dient der Selbstreflexion und Bildung; es ist weder ein diagnostisches Verfahren noch ein IQ-Test oder ein validiertes psychometrisches Instrument."
     }
    ],
-   "faqHeading": "Häufige Fragen",
-   "faq": [
-    [
-     "Zeigt sich Neurodivergenz bei Frauen und Männern unterschiedlich?",
-     "Teilweise zeigen Studien Gruppenunterschiede, besonders bei der Erkennung von ADHS und Autismus. Die Erfahrungen überschneiden sich stark [1, 2, 5]."
-    ],
-    [
-     "Warum wird ADHS bei Frauen manchmal später erkannt?",
-     "Weniger sichtbare Schwierigkeiten, Überweisungspraktiken und Kompensation können dazu beitragen [1, 2]."
-    ],
-    [
-     "Maskieren autistische Frauen häufiger als Männer?",
-     "Eine Erwachsenenbefragung fand höhere durchschnittliche Camouflaging-Werte bei Frauen, aber keine höheren Kompensationswerte [5]. Auch Männer maskieren."
-    ],
-    [
-     "Ist die Neurodivergenzforschung auf Männer ausgerichtet?",
-     "Einige historische Stichproben und Erkennungswege begünstigen männliche Repräsentation [1, 3]. Eine geprüfte Gesamtquote fehlt."
-    ],
-    [
-     "Bedeutet ein hoher IQ sensorische Empfindlichkeit oder Autismus?",
-     "Nein. Intelligenz, sensorische Erfahrungen und Autismus sind unterschiedliche Merkmale, die gemeinsam auftreten können."
-    ],
-    [
-     "Lässt sich Masking aus Erschöpfung ableiten?",
-     "Nein. Erschöpfung hat viele mögliche Ursachen. Frage nach tatsächlicher Anpassung, Anstrengung und Erholung."
-    ],
-    [
-     "Diagnostiziert My Spiky Profile Neurodivergenz?",
-     "Nein. Es dient der Selbstreflexion, diagnostiziert weder ADHS, Autismus noch Legasthenie und misst keinen IQ."
-    ],
-    [
-     "Können Hormone das Erleben von ADHS beeinflussen?",
-     "Die Forschung zu hormonellen Übergängen entwickelt sich weiter. Dieser Beitrag erlaubt keine individuellen Vorhersagen oder Behandlungsempfehlungen."
-    ],
-    [
-     "Was können Führungskräfte aus unsichtbarer Anstrengung lernen?",
-     "Frage nach Vorbereitung, Anstrengung und Erholung und biete flexible Arbeitsbedingungen an, ohne persönliche Offenlegung zu verlangen."
-    ]
-   ],
+   "cta": {
+    "label": "My Spiky Profile erkunden",
+    "url": "https://neurodisruptors.com/my-spiky-profile/"
+   },
    "refsHeading": "Wissenschaftliche Quellen",
    "refs": [
-    "Young et al. (2020). Females with ADHD: An expert consensus statement taking a lifespan approach. BMC Psychiatry, 20, 404. https://doi.org/10.1186/s12888-020-02707-9",
-    "Hinshaw et al. (2022). Annual Research Review: Attention-deficit/hyperactivity disorder in girls and women: underrepresentation, longitudinal processes, and key directions. Journal of Child Psychology and Psychiatry. https://doi.org/10.1111/jcpp.13480",
-    "Loomes, Hull & Mandy (2017). What Is the Male-to-Female Ratio in Autism Spectrum Disorder? A Systematic Review and Meta-Analysis. JAACAP, 56, 466–474. https://doi.org/10.1016/j.jaac.2017.03.013",
-    "Cook, Hull, Crane & Mandy (2021). Camouflaging in autism: A systematic review. Clinical Psychology Review, 89, 102080. https://doi.org/10.1016/j.cpr.2021.102080",
-    "Hull et al. (2020). Gender differences in self-reported camouflaging in autistic and non-autistic adults. Autism, 24, 352–363. https://doi.org/10.1177/1362361319864804",
-    "Rutter et al. (2004). Sex differences in developmental reading disability: new findings from 4 epidemiological studies. JAMA, 291, 2007–2012. https://doi.org/10.1001/jama.291.16.2007",
-    "Rinn & Bishop (2015). Gifted Adults: A Systematic Review and Analysis of the Literature. Gifted Child Quarterly, 59, 213–235. https://doi.org/10.1177/0016986215600795"
+    "Skoglund et al. (2024), Time after time https://doi.org/10.1111/jcpp.13920",
+    "Mowlem et al. (2019), Sex differences in predicting ADHD clinical diagnosis https://doi.org/10.1007/s00787-018-1211-3",
+    "Young et al. (2020), Females with ADHD: expert consensus https://doi.org/10.1186/s12888-020-02707-9",
+    "Eng et al. (2024), ADHD and the menstrual cycle https://doi.org/10.1016/j.yhbeh.2023.105466",
+    "Osianlis et al. (2025), ADHD and sex hormones in females: systematic review https://doi.org/10.1177/10870547251332319",
+    "Loomes et al. (2017), Male-to-female ratio in autism https://doi.org/10.1016/j.jaac.2017.03.013",
+    "Hull et al. (2019), CAT-Q development and validation https://doi.org/10.1007/s10803-018-3792-6",
+    "Hull et al. (2020), Gender differences in self-reported camouflaging https://doi.org/10.1177/1362361319864804",
+    "Khudiakova et al. (2024), Camouflaging and mental health meta-analysis https://doi.org/10.1016/j.rasd.2024.102492",
+    "Rutter et al. (2004), Sex differences in developmental reading disability https://doi.org/10.1001/jama.291.16.2007",
+    "Reis et al. (2020), Reading skills in adults with dyslexia https://doi.org/10.1007/s11881-020-00205-x",
+    "Wissell et al. (2022), You Don’t Look Dyslexic https://doi.org/10.3390/ijerph191710719",
+    "Subotnik et al. (2011), Rethinking giftedness https://doi.org/10.1177/1529100611418056",
+    "Winkler & Voight (2016), Giftedness and overexcitability https://doi.org/10.1177/0016986216657588",
+    "Lubinski et al. (2014), Life paths and accomplishments https://doi.org/10.1177/0956797614551371",
+    "Foley-Nicpon et al. (2011), Empirical investigation of twice-exceptionality https://doi.org/10.1177/0016986210382575",
+    "Shenhav et al. (2017), Mental effort https://doi.org/10.1146/annurev-neuro-072116-031526",
+    "Boksem & Tops (2008), Mental fatigue https://doi.org/10.1016/j.brainresrev.2008.07.001",
+    "Sonnentag & Fritz (2007), Recovery Experience Questionnaire https://doi.org/10.1037/1076-8998.12.3.204",
+    "Eagly & Karau (2002), Role congruity theory https://doi.org/10.1037/0033-295X.109.3.573",
+    "Daminger (2019), Cognitive dimension of household labor https://doi.org/10.1177/0003122419859007",
+    "Addis & Mahalik (2003), Men, masculinity and help seeking https://doi.org/10.1037/0003-066X.58.1.5"
    ],
-   "figureLabels": {
-    "chart": [
-     "Autismus-Prävalenzstudien: Zusammensetzung der Fälle",
-     "54 Studien · 53.712 Fälle · Loomes et al. (2017) [3]",
-     "81.9%",
-     "Jungen · 43,972",
-     "18.1%",
-     "Mädchen · 9,740"
-    ],
-    "concept": [
-     "Sichtbare Leistung",
-     "Vorbereitung",
-     "Anpassung",
-     "Mentale Anstrengung",
-     "Erholung"
-    ]
-   }
+   "withheld": [
+    {
+     "section": 6,
+     "sentence": "Hohe intellektuelle Fähigkeiten bedingen kein bestimmtes sensorisches, emotionales oder ungleichmäßiges kognitives Profil [14].",
+     "reason": "Scientific gate (contract section 02): reference [14] (Winkler & Voight 2016) reports small effects for sensual and emotional overexcitability and does not examine uneven cognitive profiles. Kept out of the public page until the owner decides; delete this entry to publish it."
+    }
+   ]
   }
  },
  "es": {
@@ -559,123 +541,114 @@
   ],
   "research": {
    "category": "Investigación científica",
-   "title": "Neurodivergencia en mujeres y hombres: qué sabemos y qué nos queda por descubrir",
+   "title": "Neurodivergencia en mujeres y hombres: reconocimiento, adaptación y esfuerzo invisible",
    "url": "https://myspikyprofile.com/es/guides/gender-masking-and-adaptation/",
-   "description": "Neurodivergencia y género: investigación sobre TDAH, autismo, dislexia y altas capacidades, enmascaramiento y esfuerzo invisible.",
+   "description": "Dos personas salen de la misma reunión estratégica. Ambas han contribuido por igual. Una está lista para el siguiente reto; la otra necesita un rato de tranquilidad para volver a concentrarse.",
    "navLabel": "Género y neurodivergencia",
    "navDesc": "Expectativas sociales, enmascaramiento y lagunas científicas",
-   "intro": "Dos personas pueden conseguir los mismos resultados en el trabajo y vivir experiencias muy distintas. Una interviene espontáneamente en una reunión; otra ensaya antes y necesita tranquilidad después. Las expectativas asociadas al género pueden influir, pero nunca explican por sí solas a una persona. Esta guía recoge estudios seleccionados y explica sus límites.",
-   "scope": "Estudios seleccionados; no es una revisión sistemática ni una evaluación clínica independiente.",
+   "intro": "Dos personas salen de la misma reunión estratégica. Ambas han contribuido por igual. Una está lista para el siguiente reto; la otra necesita un rato de tranquilidad para volver a concentrarse. El rendimiento dice poco sobre el coste personal de conseguirlo. La investigación sobre TDAH, autismo, dislexia y altas capacidades ayuda a entender las diferencias en el reconocimiento y en la vida cotidiana sin reducir a nadie a un estereotipo de género.",
    "sections": [
     {
-     "h": "Sexo, género y reconocimiento",
-     "p": "Las características biológicas relacionadas con el sexo, la identidad de género y los roles sociales aprendidos son conceptos distintos. Los estudios no siempre los miden por separado. Las expectativas de organización, amabilidad, independencia o control emocional varían según la familia, la cultura y el entorno laboral. Pueden influir en lo que mostramos u ocultamos. No son rasgos inherentes a las mujeres o a los hombres."
+     "h": "Cuatro influencias, no dos tipos de cerebro",
+     "p": "El sexo biológico incluye características reproductivas y hormonales. La identidad de género se refiere a cómo se identifica una persona. Los roles de género son expectativas culturales; los filtros diagnósticos y ambientales incluyen las prácticas de derivación, los métodos de evaluación y las normas laborales. Una diferencia entre grupos no revela su causa. Conservamos las categorías utilizadas por cada estudio: las comparaciones binarias no representan a todo el mundo."
     },
     {
-     "h": "TDAH: dificultades que pueden pasar desapercibidas",
-     "p": "Un consenso clínico y una revisión científica describen obstáculos para reconocer el TDAH en niñas y mujeres, entre ellos las dificultades menos visibles y las estrategias de compensación [1, 2]. Existe un amplio solapamiento: las mujeres pueden presentar hiperactividad y los hombres, dificultades predominantemente de inatención. Organizarse mediante una preparación exhaustiva no demuestra que exista TDAH. El éxito profesional tampoco lo descarta. La investigación sobre transiciones hormonales sigue evolucionando; esta guía no hace predicciones individuales ni recomendaciones terapéuticas."
+     "h": "TDAH: por qué puede reconocerse más tarde",
+     "p": "Un estudio de registros suecos con 85.330 personas con TDAH situó la edad media del primer diagnóstico o tratamiento registrado en 23,5 años en el grupo femenino y 19,6 en el masculino: 3,9 años de diferencia [1]. Mide el reconocimiento clínico, no el inicio. Los estudios poblacionales sugieren que la hiperactividad visible y los problemas de conducta pueden influir en la derivación y el diagnóstico, especialmente en niñas [2,3]. La inatención poco visible también puede pasar desapercibida en niños y hombres; las mujeres pueden experimentar hiperactividad intensa. La mayor comorbilidad psiquiátrica del grupo femenino no demuestra que el retraso sea su causa.",
+     "fig": {
+      "n": 1,
+      "file": "adhd-age-first-recorded-diagnosis-female-male-sweden-es",
+      "caption": "[1] Skoglund et al. (2024)"
+     }
     },
     {
-     "h": "Autismo: camuflaje y reconocimiento",
-     "p": "Una revisión de 29 estudios encontró una asociación entre el camuflaje declarado por los participantes y una peor salud mental, aunque señaló limitaciones en la selección y descripción de las muestras [4]. Una encuesta posterior a 306 adultos autistas y 472 no autistas sin discapacidad intelectual encontró puntuaciones medias de camuflaje autoinformado más altas en mujeres autistas que en hombres autistas, sin esa diferencia entre mujeres y hombres no autistas. No hubo diferencias en compensación entre mujeres y hombres autistas; la muestra no permitía comparaciones suficientemente potentes con personas no binarias [5]. Son resultados de muestras concretas y autoinformes, no reglas universales ni pruebas de causalidad."
+     "h": "Hormonas y condiciones cambiantes",
+     "p": "La investigación estudia cómo los cambios hormonales ováricos pueden relacionarse con las experiencias del TDAH a lo largo del ciclo menstrual y de distintas etapas vitales [4,5]. La evidencia es limitada y heterogénea; también pueden cambiar el estado de ánimo, el sueño, el estrés y las exigencias diarias. No existe una curva universal de síntomas demostrada. Si una actividad habitual se vive de forma distinta según el momento, puede ser útil observar el contexto. Esto no permite establecer diagnósticos ni modificar tratamientos."
     },
     {
-     "h": "Dislexia: detectar una dificultad no equivale a medir la lectura",
-     "p": "Cuatro estudios epidemiológicos analizaron las diferencias por sexo en las dificultades lectoras durante la infancia [6]. Sus resultados cuestionan que todas las diferencias se deban únicamente al sesgo de derivación. No permiten saber cómo compensan los adultos en el trabajo. Conviene preguntar directamente por la lectura, la escritura y las estrategias que utiliza cada persona."
+     "h": "Autismo: cómo buscamos influye en lo que encontramos",
+     "p": "Un metaanálisis de 54 estudios obtuvo una razón de momios entre el grupo masculino y el femenino de 4,56 (IC del 95 %: 4,10–5,07) al utilizar diagnósticos existentes y de 3,25 (2,93–3,62) al realizar cribados poblacionales [6]. Son odds ratios, no porcentajes de niñas diagnosticadas. La diferencia indica que el método de identificación importa, pero no cuantifica exactamente cuántas personas pasaron desapercibidas.",
+     "fig": {
+      "n": 2,
+      "file": "autism-male-female-odds-ratio-existing-diagnoses-vs-screening-es",
+      "caption": "[6] Loomes et al. (2017)"
+     }
     },
     {
-     "h": "Altas capacidades, CI y experiencias que coinciden",
-     "p": "Un CI en torno a 130 es un umbral convencional en algunos modelos de evaluación intelectual, no una frontera biológica. Existen distintas definiciones de altas capacidades. Una revisión sobre adultos con altas capacidades señala que la investigación es limitada [7]. Un CI alto no demuestra sensibilidad sensorial, autismo ni un perfil desigual. La doble excepcionalidad describe la coexistencia de capacidades excepcionales y dificultades, según distintas definiciones. MSP no permite identificar ninguna de las dos."
+     "h": "El camuflaje no es exclusivo de las mujeres",
+     "p": "La investigación sobre autismo distingue compensación (estrategias aprendidas para desenvolverse socialmente), enmascaramiento (ocultar características) y asimilación (intentar encajar) [7]. En un estudio de adultos, las mujeres autistas comunicaron más camuflaje global, enmascaramiento y asimilación que los hombres autistas tras ajustar por edad y rasgos autistas; la compensación no mostró diferencias significativas [8]. Los hombres también comunicaron camuflaje. Las asociaciones con peor salud mental no demuestran causalidad [9]. Algunas adaptaciones son útiles y voluntarias; otras se viven como obligatorias. Pregúntate qué coste tiene una estrategia para ti, sin asumir que sea perjudicial o propia de un género."
+    },
+    {
+     "h": "Dislexia: el esfuerzo detrás de un trabajo fluido",
+     "p": "Los estudios poblacionales encontraron más dificultades lectoras en niños incluso al reducir el sesgo de derivación [10]. Esto no establece una proporción universal por sexo para la dislexia clínica. Los estudios en adultos destacan diferencias persistentes en velocidad lectora y ortografía; los trabajos sobre empleo describen preparación, herramientas de apoyo y esfuerzo invisible [11,12]. Un abogado puede argumentar con fluidez y necesitar más tiempo para revisar escritos. La evidencia directa que compara estas estrategias en mujeres y hombres adultos es limitada en la literatura revisada aquí."
+    },
+    {
+     "h": "Altas capacidades y experiencias que se solapan",
+     "p": "Las altas capacidades intelectuales no constituyen un diagnóstico clínico. Un CI de 130 es un umbral convencional en algunos modelos, no una frontera biológica [13]. No implican un perfil sensorial, emocional o cognitivo desigual determinado [14]. Un seguimiento de cuarenta años de adolescentes estadounidenses con talento matemático excepcional encontró trayectorias laborales y distribuciones del tiempo distintas entre mujeres y hombres, con logros extraordinarios en ambos grupos [15]. Estas cohortes históricas no explican las causas ni representan a todas las personas adultas con altas capacidades actuales. Las altas capacidades pueden coexistir con TDAH, autismo o dislexia. La doble excepcionalidad tiene definiciones educativas más específicas que combinan altas capacidades y necesidades adicionales de apoyo que cumplen determinados criterios [16]. Las fortalezas y dificultades pueden ocultarse mutuamente; esta guía no permite inferirlas."
+    },
+    {
+     "h": "El coste invisible del rendimiento",
+     "p": "My Spiky Profile distingue la facilidad percibida, el esfuerzo mental durante una actividad y la energía mental subjetiva posterior. La investigación sobre esfuerzo, fatiga y recuperación orienta esta distinción conceptual [17–19], pero no valida nuestro cuestionario. Una tarea fácil puede agotar y una difícil resultar estimulante. Las expectativas sociales pueden añadir otra capa: estudios en población general analizan estereotipos de liderazgo, planificación doméstica y normas masculinas sobre pedir ayuda [20–22]. Estos hallazgos sugieren preguntas sobre adaptación, no mecanismos neurodivergentes específicos de género demostrados.",
+     "fig": {
+      "n": 3,
+      "file": "ease-effort-energy-illustrative-comparison-es",
+      "caption": "Niveles ilustrativos, no mediciones [17–19]"
+     }
     },
     {
      "h": "¿A quién ha estudiado la ciencia?",
-     "p": "Un metaanálisis de 2017 de 54 estudios de prevalencia del autismo incluyó 53.712 menores autistas: 43.972 niños y 9.740 niñas [3]. La razón de momios agrupada de niños frente a niñas fue de 3,25 en estudios con búsqueda activa de casos y de 4,56 en los que partían de diagnósticos existentes. La forma de identificar los casos parece importar. El gráfico muestra la composición de los casos de esa revisión, no la distribución por sexo de toda la investigación sobre autismo ni una estimación actual de prevalencia. No disponemos de cifras globales auditadas comparables para las cuatro perspectivas. Incluir mujeres no significa necesariamente analizar diferencias de género. También importan la edad, la cultura, la selección y el acceso al diagnóstico. Un ejemplo que contrasta con el anterior: en la encuesta sobre camuflaje [5] participaron 182 mujeres autistas, 108 hombres autistas y 16 personas autistas no binarias. Los hombres no eran mayoría; el reducido grupo no binario limita las comparaciones. Las cifras reflejan la identidad de género declarada, no el sexo biológico. Estos trabajos seleccionados no permiten calcular la proporción de hombres y mujeres en todo el campo de investigación.",
-     "caption": "Composición de los casos, no de todos los participantes en investigación."
-    },
-    {
-     "h": "El coste invisible de adaptarse",
-     "p": "El enmascaramiento puede consistir en ocultar conductas visibles; la compensación, en desarrollar estrategias alternativas. Los términos se solapan y sus definiciones dependen del contexto científico. Ensayar una presentación, utilizar recordatorios o buscar un lugar tranquilo puede ayudar a cualquiera. No demuestra neurodivergencia. Una tarea puede resultar fácil y agotadora, o exigente y estimulante. My Spiky Profile te invita a distinguir la facilidad percibida, el esfuerzo mental y cómo te sientes de energía después. Son valoraciones subjetivas, no mediciones validadas de energía biológica.",
-     "caption": "Ilustración conceptual, no un modelo medido."
-    },
-    {
-     "h": "Qué pueden hacer los líderes",
-     "p": "Pregunta qué condiciones permiten trabajar de forma sostenible, sin dar por hecho que un buen resultado implica poco esfuerzo. Ofrece expectativas claras, órdenes del día con antelación, espacios tranquilos y distintas formas de participar. Facilita el apoyo sin exigir que nadie revele información personal. Son propuestas prácticas, no intervenciones demostradas para todos los neurotipos."
+     "p": "El registro sueco de TDAH incluye 37.591 personas del grupo femenino entre 85.330 personas con TDAH [1]. El grupo autista del estudio sobre camuflaje incluye 182 mujeres, 108 hombres y 16 personas adultas no binarias [8]. Son poblaciones y métodos de captación distintos. Ninguna describe la distribución por género de toda la investigación sobre neurodivergencia. La mera inclusión no demuestra que las diferencias se hayan estudiado adecuadamente.",
+     "fig": {
+      "n": 4,
+      "file": "research-samples-gender-composition-adhd-register-autism-camouflaging-es",
+      "caption": "[1,8] Poblaciones distintas"
+     }
     },
     {
      "h": "Explora tu propia experiencia",
-     "p": "Piensa en una reunión o tarea reciente. ¿Qué te salió de forma natural? ¿Qué preparaste sin que nadie lo viera? ¿Pudiste pedir aclaraciones o hacer una pausa? ¿Cómo te sentiste después? Compara dos entornos durante una semana, sin abandonar estrategias que te protegen ni revelar información que prefieras mantener en privado. Si las dificultades afectan a tu vida cotidiana, un profesional cualificado puede ayudarte a evaluarlas. My Spiky Profile es una herramienta de reflexión personal, no una prueba diagnóstica ni un test de CI.",
-     "cta": {
-      "label": "Descubre My Spiky Profile",
-      "url": "https://neurodisruptors.com/es/my-spiky-profile/"
-     }
+     "p": "¿Qué actividad parece fácil a los demás pero te exige esfuerzo? ¿Dónde puedes comunicarte con naturalidad? ¿Qué adaptaciones te ayudan y cuáles sientes como obligatorias? Durante la próxima semana, observa una actividad en tres ocasiones: anota la facilidad, el esfuerzo, la energía posterior y qué ha cambiado en el entorno. Busca patrones, no un diagnóstico."
+    },
+    {
+     "h": "Para líderes: facilitar un rendimiento sostenible",
+     "p": "Prueba prioridades explícitas, documentación previa a las reuniones, formas flexibles de participar, opciones de trabajo tranquilo y conversaciones sobre recuperación. Pregunta a cada persona qué le ayuda, en lugar de asignar apoyos según género o diagnóstico. Explora tus patrones con My Spiky Profile. Es una herramienta educativa de autoexploración, no una evaluación diagnóstica, un test de CI ni un instrumento psicométrico validado."
     }
    ],
-   "faqHeading": "Preguntas frecuentes",
-   "faq": [
-    [
-     "¿Se manifiesta la neurodivergencia de forma distinta en mujeres y hombres?",
-     "Algunos estudios muestran diferencias medias, especialmente en el reconocimiento del TDAH y el autismo, pero existe un amplio solapamiento [1, 2, 5]."
-    ],
-    [
-     "¿Por qué a veces se reconoce más tarde el TDAH en mujeres?",
-     "Las dificultades menos visibles, las prácticas de derivación y la compensación pueden contribuir [1, 2]."
-    ],
-    [
-     "¿Las mujeres autistas enmascaran más que los hombres?",
-     "Una encuesta encontró mayor camuflaje autoinformado medio, pero no mayor compensación [5]. Los hombres también pueden enmascarar."
-    ],
-    [
-     "¿Existe un sesgo masculino en la investigación sobre neurodivergencia?",
-     "Algunas muestras históricas y vías de reconocimiento favorecen la representación masculina [1, 3]. No existe una cifra global verificada."
-    ],
-    [
-     "¿Un CI alto implica sensibilidad sensorial o autismo?",
-     "No. Son características distintas que pueden coexistir, pero una no demuestra las demás."
-    ],
-    [
-     "¿Se puede deducir el enmascaramiento a partir del agotamiento?",
-     "No. El agotamiento tiene muchas posibles causas. Conviene preguntar por la adaptación, el esfuerzo y la recuperación."
-    ],
-    [
-     "¿My Spiky Profile diagnostica la neurodivergencia?",
-     "No. Facilita la reflexión personal; no diagnostica TDAH, autismo ni dislexia, ni mide el CI."
-    ],
-    [
-     "¿Pueden las hormonas influir en la experiencia del TDAH?",
-     "La investigación sobre las transiciones hormonales sigue avanzando. Este artículo no permite predecir efectos individuales ni recomendar tratamientos."
-    ],
-    [
-     "¿Qué pueden aprender los líderes del esfuerzo invisible?",
-     "Pregunta por la preparación, el esfuerzo y la recuperación, y ofrece condiciones de trabajo flexibles sin exigir información personal."
-    ]
-   ],
+   "cta": {
+    "label": "Explora My Spiky Profile",
+    "url": "https://neurodisruptors.com/my-spiky-profile/"
+   },
    "refsHeading": "Referencias científicas",
    "refs": [
-    "Young et al. (2020). Females with ADHD: An expert consensus statement taking a lifespan approach. BMC Psychiatry, 20, 404. https://doi.org/10.1186/s12888-020-02707-9",
-    "Hinshaw et al. (2022). Annual Research Review: Attention-deficit/hyperactivity disorder in girls and women: underrepresentation, longitudinal processes, and key directions. Journal of Child Psychology and Psychiatry. https://doi.org/10.1111/jcpp.13480",
-    "Loomes, Hull & Mandy (2017). What Is the Male-to-Female Ratio in Autism Spectrum Disorder? A Systematic Review and Meta-Analysis. JAACAP, 56, 466–474. https://doi.org/10.1016/j.jaac.2017.03.013",
-    "Cook, Hull, Crane & Mandy (2021). Camouflaging in autism: A systematic review. Clinical Psychology Review, 89, 102080. https://doi.org/10.1016/j.cpr.2021.102080",
-    "Hull et al. (2020). Gender differences in self-reported camouflaging in autistic and non-autistic adults. Autism, 24, 352–363. https://doi.org/10.1177/1362361319864804",
-    "Rutter et al. (2004). Sex differences in developmental reading disability: new findings from 4 epidemiological studies. JAMA, 291, 2007–2012. https://doi.org/10.1001/jama.291.16.2007",
-    "Rinn & Bishop (2015). Gifted Adults: A Systematic Review and Analysis of the Literature. Gifted Child Quarterly, 59, 213–235. https://doi.org/10.1177/0016986215600795"
+    "Skoglund et al. (2024), Time after time https://doi.org/10.1111/jcpp.13920",
+    "Mowlem et al. (2019), Sex differences in predicting ADHD clinical diagnosis https://doi.org/10.1007/s00787-018-1211-3",
+    "Young et al. (2020), Females with ADHD: expert consensus https://doi.org/10.1186/s12888-020-02707-9",
+    "Eng et al. (2024), ADHD and the menstrual cycle https://doi.org/10.1016/j.yhbeh.2023.105466",
+    "Osianlis et al. (2025), ADHD and sex hormones in females: systematic review https://doi.org/10.1177/10870547251332319",
+    "Loomes et al. (2017), Male-to-female ratio in autism https://doi.org/10.1016/j.jaac.2017.03.013",
+    "Hull et al. (2019), CAT-Q development and validation https://doi.org/10.1007/s10803-018-3792-6",
+    "Hull et al. (2020), Gender differences in self-reported camouflaging https://doi.org/10.1177/1362361319864804",
+    "Khudiakova et al. (2024), Camouflaging and mental health meta-analysis https://doi.org/10.1016/j.rasd.2024.102492",
+    "Rutter et al. (2004), Sex differences in developmental reading disability https://doi.org/10.1001/jama.291.16.2007",
+    "Reis et al. (2020), Reading skills in adults with dyslexia https://doi.org/10.1007/s11881-020-00205-x",
+    "Wissell et al. (2022), You Don’t Look Dyslexic https://doi.org/10.3390/ijerph191710719",
+    "Subotnik et al. (2011), Rethinking giftedness https://doi.org/10.1177/1529100611418056",
+    "Winkler & Voight (2016), Giftedness and overexcitability https://doi.org/10.1177/0016986216657588",
+    "Lubinski et al. (2014), Life paths and accomplishments https://doi.org/10.1177/0956797614551371",
+    "Foley-Nicpon et al. (2011), Empirical investigation of twice-exceptionality https://doi.org/10.1177/0016986210382575",
+    "Shenhav et al. (2017), Mental effort https://doi.org/10.1146/annurev-neuro-072116-031526",
+    "Boksem & Tops (2008), Mental fatigue https://doi.org/10.1016/j.brainresrev.2008.07.001",
+    "Sonnentag & Fritz (2007), Recovery Experience Questionnaire https://doi.org/10.1037/1076-8998.12.3.204",
+    "Eagly & Karau (2002), Role congruity theory https://doi.org/10.1037/0033-295X.109.3.573",
+    "Daminger (2019), Cognitive dimension of household labor https://doi.org/10.1177/0003122419859007",
+    "Addis & Mahalik (2003), Men, masculinity and help seeking https://doi.org/10.1037/0003-066X.58.1.5"
    ],
-   "figureLabels": {
-    "chart": [
-     "Estudios de prevalencia del autismo: composición de los casos",
-     "54 estudios · 53.712 casos · Loomes et al. (2017) [3]",
-     "81.9%",
-     "Niños · 43,972",
-     "18.1%",
-     "Niñas · 9,740"
-    ],
-    "concept": [
-     "Rendimiento visible",
-     "Preparación",
-     "Adaptación",
-     "Esfuerzo mental",
-     "Recuperación"
-    ]
-   }
+   "withheld": [
+    {
+     "section": 6,
+     "sentence": "No implican un perfil sensorial, emocional o cognitivo desigual determinado [14].",
+     "reason": "Scientific gate (contract section 02): reference [14] (Winkler & Voight 2016) reports small effects for sensual and emotional overexcitability and does not examine uneven cognitive profiles. Kept out of the public page until the owner decides; delete this entry to publish it."
+    }
+   ]
   }
  },
  "fr": {
@@ -785,123 +758,114 @@
   ],
   "research": {
    "category": "Recherche scientifique",
-   "title": "Neurodivergence chez les femmes et les hommes : ce que la science sait et ce qu’il reste à découvrir",
+   "title": "Neurodivergence chez les femmes et les hommes : repérage, adaptation et effort invisible",
    "url": "https://myspikyprofile.com/fr/guides/gender-masking-and-adaptation/",
-   "description": "Neurodivergence et genre : TDAH, autisme, dyslexie, haut potentiel, camouflage, effort invisible et limites de la recherche.",
+   "description": "Deux personnes sortent de la même réunion stratégique. Toutes deux ont apporté une contribution comparable.",
    "navLabel": "Genre et neurodivergence",
    "navDesc": "Attentes sociales, camouflage et lacunes de la recherche",
-   "intro": "Deux personnes peuvent obtenir les mêmes résultats au travail tout en vivant des expériences très différentes. L’une intervient spontanément en réunion ; l’autre prépare ses interventions et a besoin de calme ensuite. Les attentes liées au genre peuvent jouer un rôle, sans jamais suffire à expliquer une personne. Ce guide présente une sélection de travaux scientifiques et leurs limites.",
-   "scope": "Travaux sélectionnés ; ni revue systématique exhaustive ni expertise clinique indépendante.",
+   "intro": "Deux personnes sortent de la même réunion stratégique. Toutes deux ont apporté une contribution comparable. L’une est prête à relever le prochain défi ; l’autre a besoin de calme pour retrouver sa concentration. La performance révèle peu de choses sur son coût personnel. Les recherches sur le TDAH, l’autisme, la dyslexie et le haut potentiel intellectuel éclairent les différences de repérage et de vécu sans réduire les personnes à des stéréotypes de genre.",
    "sections": [
     {
-     "h": "Sexe, genre et reconnaissance",
-     "p": "Les caractéristiques biologiques liées au sexe, l’identité de genre et les rôles sociaux acquis sont des notions distinctes. Les études ne les mesurent pas toujours séparément. Les attentes en matière d’organisation, de bienveillance, d’autonomie ou de maîtrise émotionnelle varient selon les familles, les cultures et les milieux professionnels. Elles peuvent influencer ce que chacun montre ou dissimule. Il ne s’agit pas de caractéristiques propres aux femmes ou aux hommes."
+     "h": "Quatre influences, et non deux types de cerveau",
+     "p": "Le sexe biologique comprend notamment des caractéristiques reproductives et hormonales. L’identité de genre concerne la manière dont une personne se définit. Les rôles de genre relèvent des attentes culturelles ; les filtres diagnostiques et environnementaux incluent les pratiques d’orientation, les méthodes d’évaluation et les normes professionnelles. Une différence entre groupes ne révèle pas sa cause. Nous conservons les catégories rapportées par chaque étude : les comparaisons binaires ne représentent pas tout le monde."
     },
     {
-     "h": "TDAH : des difficultés parfois peu visibles",
-     "p": "Un consensus clinique et une revue de la littérature décrivent les obstacles au repérage du TDAH chez les filles et les femmes, notamment des difficultés moins visibles et des stratégies de compensation [1, 2]. Les expériences se recoupent largement : les femmes peuvent présenter une hyperactivité et les hommes des difficultés principalement attentionnelles. Une organisation obtenue au prix d’une préparation importante ne prouve pas un TDAH. La réussite professionnelle ne l’exclut pas non plus. Les recherches sur les transitions hormonales évoluent ; ce guide ne formule aucune prédiction individuelle ni recommandation thérapeutique."
+     "h": "TDAH : pourquoi le repérage peut être tardif",
+     "p": "Une étude de registres suédois portant sur 85 330 personnes ayant un TDAH situe l’âge moyen du premier diagnostic ou traitement enregistré à 23,5 ans dans le groupe féminin et 19,6 ans dans le groupe masculin, soit 3,9 ans d’écart [1]. Elle mesure le repérage clinique, non le début du TDAH. Des études en population suggèrent que l’hyperactivité visible et les problèmes de comportement peuvent influencer l’orientation et le diagnostic, notamment chez les filles [2,3]. Une inattention discrète peut aussi passer inaperçue chez les garçons et les hommes ; les femmes peuvent présenter une hyperactivité marquée. Les comorbidités psychiatriques plus fréquentes dans le groupe féminin ne prouvent pas que le retard en soit la cause.",
+     "fig": {
+      "n": 1,
+      "file": "adhd-age-first-recorded-diagnosis-female-male-sweden-fr",
+      "caption": "[1] Skoglund et al. (2024)"
+     }
     },
     {
-     "h": "Autisme : camouflage et reconnaissance",
-     "p": "Une revue de 29 études a relevé une association entre le camouflage déclaré et une moins bonne santé mentale, tout en soulignant les limites du recrutement et de la description des participants [4]. Une enquête ultérieure auprès de 306 adultes autistes et 472 adultes non autistes sans déficience intellectuelle a relevé des scores moyens de camouflage autodéclaré plus élevés chez les femmes autistes que chez les hommes autistes, sans différence correspondante chez les personnes non autistes. Les scores de compensation ne différaient pas entre femmes et hommes autistes ; les comparaisons avec les personnes non binaires manquaient de puissance statistique [5]. Ces résultats concernent des échantillons et des déclarations spécifiques, sans établir de règle universelle ni de causalité."
+     "h": "Hormones et conditions changeantes",
+     "p": "La recherche explore les liens possibles entre les variations hormonales ovariennes et le vécu du TDAH au cours du cycle menstruel et des étapes de vie [4,5]. Les données restent limitées et hétérogènes ; l’humeur, le sommeil, le stress et les exigences quotidiennes peuvent également varier. Aucune courbe universelle des symptômes n’est établie. Si une activité familière est vécue différemment selon les moments, observer le contexte peut être utile. Cela ne permet ni de poser un diagnostic ni de modifier un traitement."
     },
     {
-     "h": "Dyslexie : repérage et capacité de lecture",
-     "p": "Quatre études épidémiologiques ont examiné les différences selon le sexe dans les difficultés de lecture chez l’enfant [6]. Leurs résultats invitent à ne pas attribuer toutes les différences aux seuls biais d’orientation vers un diagnostic. Ils ne permettent pas de déterminer comment les adultes compensent au travail. Interrogez directement les personnes sur la lecture, l’écriture et leurs stratégies."
+     "h": "Autisme : la méthode de repérage influence les résultats",
+     "p": "Une méta-analyse de 54 études rapporte un rapport de cotes masculin/féminin de 4,56 (IC à 95 % : 4,10–5,07) pour les études fondées sur les diagnostics existants et de 3,25 (2,93–3,62) pour le dépistage en population [6]. Il s’agit de rapports de cotes, non de pourcentages de filles diagnostiquées. L’écart souligne l’importance de la méthode de repérage sans quantifier précisément les personnes non repérées.",
+     "fig": {
+      "n": 2,
+      "file": "autism-male-female-odds-ratio-existing-diagnoses-vs-screening-fr",
+      "caption": "[6] Loomes et al. (2017)"
+     }
     },
     {
-     "h": "Haut potentiel intellectuel, QI et expériences associées",
-     "p": "Un QI autour de 130 constitue un seuil conventionnel dans certains cadres d’évaluation intellectuelle, et non une frontière biologique. Le haut potentiel intellectuel (HPI) fait l’objet de plusieurs définitions. Une revue souligne le manque de recherches sur les adultes à haut potentiel [7]. Un QI élevé ne démontre ni une sensibilité sensorielle, ni un autisme, ni un profil hétérogène. La double exceptionnalité désigne la coexistence de capacités exceptionnelles et de difficultés, selon des définitions variables. MSP ne permet pas de les établir."
+     "h": "Le camouflage social n’est pas réservé aux femmes",
+     "p": "La recherche sur l’autisme distingue la compensation (stratégies apprises pour naviguer dans les situations sociales), le masquage (dissimulation de caractéristiques) et l’assimilation (efforts pour se fondre dans le groupe) [7]. Dans une étude chez l’adulte, les femmes autistes ont déclaré davantage de camouflage global, de masquage et d’assimilation que les hommes autistes après ajustement sur l’âge et les traits autistiques ; la compensation ne différait pas significativement [8]. Les hommes ont également déclaré se camoufler. Les associations avec une moins bonne santé mentale ne prouvent pas de causalité [9]. Certaines adaptations sont utiles et choisies, d’autres semblent imposées. Interrogez-vous sur leur coût sans présumer qu’elles sont nocives ou propres à un genre."
     },
     {
-     "h": "Qui la science a-t-elle étudié ?",
-     "p": "Une méta-analyse de 2017 regroupant 54 études de prévalence de l’autisme comptait 53 712 enfants autistes : 43 972 garçons et 9 740 filles [3]. Le rapport de cotes combiné garçons/filles était de 3,25 dans les études recherchant activement les cas et de 4,56 dans celles s’appuyant sur des diagnostics existants. La méthode de repérage semble donc importante. Le graphique présente la composition des cas de cette revue, pas la répartition par sexe de toute la recherche sur l’autisme ni une estimation actuelle de prévalence. Nous ne disposons pas de totaux audités comparables pour les quatre perspectives. Inclure des femmes ne signifie pas analyser les différences de genre. L’âge, la culture, le recrutement et l’accès au diagnostic comptent aussi. Un exemple contrasté : l’enquête sur le camouflage [5] comptait 182 femmes autistes, 108 hommes autistes et 16 personnes autistes non binaires. Les hommes n’étaient pas majoritaires ; le faible effectif non binaire limite les comparaisons. Ces chiffres concernent l’identité de genre déclarée, et non le sexe biologique. Ces travaux sélectionnés ne permettent pas de calculer la représentation des femmes et des hommes dans l’ensemble du domaine.",
-     "caption": "Composition des cas, pas de tous les participants à la recherche."
+     "h": "Dyslexie : l’effort derrière un travail maîtrisé",
+     "p": "Les études en population ont observé davantage de difficultés de lecture chez les garçons même lorsque le biais d’orientation était réduit [10]. Cela n’établit pas un rapport universel entre les sexes pour la dyslexie diagnostiquée. Les études chez l’adulte soulignent des différences persistantes de vitesse de lecture et d’orthographe ; les recherches professionnelles décrivent la préparation, les outils d’aide et l’effort invisible [11,12]. Un avocat peut plaider avec aisance tout en ayant besoin de davantage de temps pour relire ses écrits. Les comparaisons directes entre femmes et hommes adultes sur ces stratégies restent limitées dans la littérature examinée ici."
     },
     {
-     "h": "Le coût invisible de l’adaptation",
-     "p": "Le camouflage peut consister à dissimuler certains comportements ; la compensation, à développer des stratégies alternatives. Les notions se recoupent et leurs définitions varient selon les travaux. Répéter une présentation, utiliser des rappels ou choisir un espace calme peut aider tout le monde. Cela ne prouve pas une neurodivergence. Une tâche peut sembler facile et épuisante, ou exigeante et stimulante. My Spiky Profile vous invite à distinguer la facilité ressentie, l’effort mental et votre sensation d’énergie après l’activité. Il s’agit d’appréciations subjectives, non de mesures validées d’une énergie biologique.",
-     "caption": "Illustration conceptuelle, pas un modèle mesuré."
+     "h": "Haut potentiel intellectuel et expériences qui se recoupent",
+     "p": "Le haut potentiel intellectuel n’est pas un diagnostic clinique. Un QI de 130 est un seuil conventionnel dans certains cadres, non une frontière biologique [13]. Il n’implique pas de profil sensoriel, émotionnel ou cognitif hétérogène particulier [14]. Un suivi sur quarante ans d’adolescents américains particulièrement doués en mathématiques a relevé des trajectoires professionnelles et des répartitions du temps différentes chez les femmes et les hommes, avec des réussites exceptionnelles dans les deux groupes [15]. Ces cohortes historiques n’expliquent pas les causes et ne représentent pas tous les adultes à haut potentiel actuels. Le haut potentiel peut coexister avec un TDAH, un autisme ou une dyslexie. La double exceptionnalité répond à des définitions éducatives plus spécifiques associant haut potentiel et besoins de soutien supplémentaires répondant à certains critères [16]. Forces et difficultés peuvent se masquer mutuellement ; ce guide ne permet pas de les inférer."
     },
     {
-     "h": "Ce que les dirigeants peuvent faire",
-     "p": "Demandez quelles conditions permettent de travailler durablement, sans supposer qu’un bon résultat implique peu d’effort. Proposez des attentes claires, des ordres du jour à l’avance, des espaces calmes et plusieurs façons de contribuer. Rendez le soutien accessible sans exiger de révélation personnelle. Il s’agit de pistes pratiques, non d’interventions validées pour tous les neurotypes."
+     "h": "Le coût invisible de la performance",
+     "p": "My Spiky Profile distingue la facilité perçue, l’effort mental pendant une activité et l’énergie mentale subjective ressentie ensuite. Les recherches sur l’effort, la fatigue et la récupération éclairent cette distinction conceptuelle [17–19], sans valider notre questionnaire. Une tâche facile peut épuiser, une tâche difficile peut stimuler. Les attentes sociales peuvent s’y ajouter : des recherches en population générale étudient les stéréotypes de leadership, la planification domestique et les normes masculines de recours à l’aide [20–22]. Elles suggèrent des pistes de réflexion sur l’adaptation, non des mécanismes neurodivergents propres à un genre démontrés.",
+     "fig": {
+      "n": 3,
+      "file": "ease-effort-energy-illustrative-comparison-fr",
+      "caption": "Niveaux illustratifs, non mesurés [17–19]"
+     }
+    },
+    {
+     "h": "Qui la science a-t-elle étudié ?",
+     "p": "Le registre suédois du TDAH comprend 37 591 personnes du groupe féminin parmi 85 330 personnes ayant un TDAH [1]. Le groupe autiste de l’étude sur le camouflage comprend 182 femmes, 108 hommes et 16 adultes non binaires [8]. Les populations et les méthodes de recrutement diffèrent. Aucune ne décrit la répartition des genres dans l’ensemble de la recherche sur la neurodivergence. L’inclusion seule ne garantit pas une étude adéquate des différences.",
+     "fig": {
+      "n": 4,
+      "file": "research-samples-gender-composition-adhd-register-autism-camouflaging-fr",
+      "caption": "[1,8] Populations différentes"
+     }
     },
     {
      "h": "Explorez votre propre expérience",
-     "p": "Pensez à une réunion ou à une tâche récente. Qu’est-ce qui vous est venu naturellement ? Qu’avez-vous préparé sans que les autres le voient ? Pouviez-vous demander des précisions ou faire une pause ? Comment vous sentiez-vous ensuite ? Comparez deux contextes pendant une semaine, sans renoncer à vos stratégies de protection ni divulguer ce que vous souhaitez garder privé. Si des difficultés affectent votre quotidien, un professionnel qualifié peut vous aider à les évaluer. My Spiky Profile est un outil de réflexion personnelle, ni un diagnostic ni un test de QI.",
-     "cta": {
-      "label": "Découvrez My Spiky Profile",
-      "url": "https://neurodisruptors.com/fr/my-spiky-profile/"
-     }
+     "p": "Quelle activité paraît facile aux autres mais vous demande des efforts ? Où pouvez-vous communiquer naturellement ? Quelles adaptations vous aident et lesquelles vous semblent imposées ? La semaine prochaine, observez une activité à trois reprises : notez la facilité, l’effort, l’énergie ressentie ensuite et les changements de contexte. Cherchez des régularités, non un diagnostic."
+    },
+    {
+     "h": "Pour les dirigeants : favoriser une performance durable",
+     "p": "Essayez des priorités explicites, des documents transmis avant les réunions, des modes de contribution flexibles, des espaces calmes et des échanges sur la récupération. Demandez à chacun ce qui l’aide plutôt que d’attribuer un soutien selon le genre ou le diagnostic. Explorez vos propres régularités avec My Spiky Profile. C’est un outil éducatif d’exploration personnelle, non une évaluation diagnostique, un test de QI ou un instrument psychométrique validé."
     }
    ],
-   "faqHeading": "Questions fréquentes",
-   "faq": [
-    [
-     "La neurodivergence se manifeste-t-elle différemment chez les femmes et les hommes ?",
-     "Certaines études observent des différences moyennes, notamment dans le repérage du TDAH et de l’autisme, mais les expériences se recoupent largement [1, 2, 5]."
-    ],
-    [
-     "Pourquoi le TDAH est-il parfois reconnu plus tard chez les femmes ?",
-     "Des difficultés moins visibles, les pratiques d’orientation et la compensation peuvent y contribuer [1, 2]."
-    ],
-    [
-     "Les femmes autistes se camouflent-elles davantage que les hommes ?",
-     "Une enquête a trouvé des scores moyens de camouflage plus élevés, mais pas de compensation plus élevée [5]. Les hommes peuvent aussi se camoufler."
-    ],
-    [
-     "La recherche sur la neurodivergence présente-t-elle un biais masculin ?",
-     "Certains échantillons historiques et parcours de repérage favorisent la représentation masculine [1, 3]. Aucun pourcentage global vérifié n’est disponible."
-    ],
-    [
-     "Un QI élevé implique-t-il une sensibilité sensorielle ou un autisme ?",
-     "Non. Ces caractéristiques sont distinctes et peuvent coexister sans que l’une établisse les autres."
-    ],
-    [
-     "Peut-on déduire le camouflage de l’épuisement ?",
-     "Non. L’épuisement a de nombreuses causes possibles. Il faut interroger l’adaptation, l’effort et la récupération."
-    ],
-    [
-     "My Spiky Profile diagnostique-t-il la neurodivergence ?",
-     "Non. Il aide à réfléchir à son expérience, sans diagnostiquer le TDAH, l’autisme ou la dyslexie, ni mesurer le QI."
-    ],
-    [
-     "Les hormones peuvent-elles influencer le vécu du TDAH ?",
-     "Les recherches sur les transitions hormonales progressent. Cet article ne permet ni de prédire des effets individuels ni de recommander un traitement."
-    ],
-    [
-     "Que peuvent apprendre les dirigeants de l’effort invisible ?",
-     "Interrogez les personnes sur la préparation, l’effort et la récupération, et proposez des conditions de travail souples sans exiger de révélation personnelle."
-    ]
-   ],
+   "cta": {
+    "label": "Explorer My Spiky Profile",
+    "url": "https://neurodisruptors.com/my-spiky-profile/"
+   },
    "refsHeading": "Références scientifiques",
    "refs": [
-    "Young et al. (2020). Females with ADHD: An expert consensus statement taking a lifespan approach. BMC Psychiatry, 20, 404. https://doi.org/10.1186/s12888-020-02707-9",
-    "Hinshaw et al. (2022). Annual Research Review: Attention-deficit/hyperactivity disorder in girls and women: underrepresentation, longitudinal processes, and key directions. Journal of Child Psychology and Psychiatry. https://doi.org/10.1111/jcpp.13480",
-    "Loomes, Hull & Mandy (2017). What Is the Male-to-Female Ratio in Autism Spectrum Disorder? A Systematic Review and Meta-Analysis. JAACAP, 56, 466–474. https://doi.org/10.1016/j.jaac.2017.03.013",
-    "Cook, Hull, Crane & Mandy (2021). Camouflaging in autism: A systematic review. Clinical Psychology Review, 89, 102080. https://doi.org/10.1016/j.cpr.2021.102080",
-    "Hull et al. (2020). Gender differences in self-reported camouflaging in autistic and non-autistic adults. Autism, 24, 352–363. https://doi.org/10.1177/1362361319864804",
-    "Rutter et al. (2004). Sex differences in developmental reading disability: new findings from 4 epidemiological studies. JAMA, 291, 2007–2012. https://doi.org/10.1001/jama.291.16.2007",
-    "Rinn & Bishop (2015). Gifted Adults: A Systematic Review and Analysis of the Literature. Gifted Child Quarterly, 59, 213–235. https://doi.org/10.1177/0016986215600795"
+    "Skoglund et al. (2024), Time after time https://doi.org/10.1111/jcpp.13920",
+    "Mowlem et al. (2019), Sex differences in predicting ADHD clinical diagnosis https://doi.org/10.1007/s00787-018-1211-3",
+    "Young et al. (2020), Females with ADHD: expert consensus https://doi.org/10.1186/s12888-020-02707-9",
+    "Eng et al. (2024), ADHD and the menstrual cycle https://doi.org/10.1016/j.yhbeh.2023.105466",
+    "Osianlis et al. (2025), ADHD and sex hormones in females: systematic review https://doi.org/10.1177/10870547251332319",
+    "Loomes et al. (2017), Male-to-female ratio in autism https://doi.org/10.1016/j.jaac.2017.03.013",
+    "Hull et al. (2019), CAT-Q development and validation https://doi.org/10.1007/s10803-018-3792-6",
+    "Hull et al. (2020), Gender differences in self-reported camouflaging https://doi.org/10.1177/1362361319864804",
+    "Khudiakova et al. (2024), Camouflaging and mental health meta-analysis https://doi.org/10.1016/j.rasd.2024.102492",
+    "Rutter et al. (2004), Sex differences in developmental reading disability https://doi.org/10.1001/jama.291.16.2007",
+    "Reis et al. (2020), Reading skills in adults with dyslexia https://doi.org/10.1007/s11881-020-00205-x",
+    "Wissell et al. (2022), You Don’t Look Dyslexic https://doi.org/10.3390/ijerph191710719",
+    "Subotnik et al. (2011), Rethinking giftedness https://doi.org/10.1177/1529100611418056",
+    "Winkler & Voight (2016), Giftedness and overexcitability https://doi.org/10.1177/0016986216657588",
+    "Lubinski et al. (2014), Life paths and accomplishments https://doi.org/10.1177/0956797614551371",
+    "Foley-Nicpon et al. (2011), Empirical investigation of twice-exceptionality https://doi.org/10.1177/0016986210382575",
+    "Shenhav et al. (2017), Mental effort https://doi.org/10.1146/annurev-neuro-072116-031526",
+    "Boksem & Tops (2008), Mental fatigue https://doi.org/10.1016/j.brainresrev.2008.07.001",
+    "Sonnentag & Fritz (2007), Recovery Experience Questionnaire https://doi.org/10.1037/1076-8998.12.3.204",
+    "Eagly & Karau (2002), Role congruity theory https://doi.org/10.1037/0033-295X.109.3.573",
+    "Daminger (2019), Cognitive dimension of household labor https://doi.org/10.1177/0003122419859007",
+    "Addis & Mahalik (2003), Men, masculinity and help seeking https://doi.org/10.1037/0003-066X.58.1.5"
    ],
-   "figureLabels": {
-    "chart": [
-     "Études de prévalence de l’autisme : composition des cas",
-     "54 études · 53 712 cas · Loomes et al. (2017) [3]",
-     "81.9%",
-     "Garçons · 43,972",
-     "18.1%",
-     "Filles · 9,740"
-    ],
-    "concept": [
-     "Performance visible",
-     "Préparation",
-     "Adaptation",
-     "Effort mental",
-     "Récupération"
-    ]
-   }
+   "withheld": [
+    {
+     "section": 6,
+     "sentence": "Il n’implique pas de profil sensoriel, émotionnel ou cognitif hétérogène particulier [14].",
+     "reason": "Scientific gate (contract section 02): reference [14] (Winkler & Voight 2016) reports small effects for sensual and emotional overexcitability and does not examine uneven cognitive profiles. Kept out of the public page until the owner decides; delete this entry to publish it."
+    }
+   ]
   }
  }
 }
