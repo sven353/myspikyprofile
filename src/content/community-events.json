@@ -1,0 +1,9 @@
+{
+  "_help": "Community events. An event is shown on /community/events/ only when every field of its entry is filled and confirmed: title, start (ISO 8601 with offset), timeZone (IANA), format, language, host, url. Nothing is invented. Entries in 'pending' are not shown.",
+  "events": [],
+  "pending": [
+    { "url": "https://www.linkedin.com/events/7540014750747893761", "note": "Supplied by the owner on 21 Dec 2026. Details (title, date, time zone, format, language, host) still to be confirmed." },
+    { "url": "https://www.linkedin.com/events/7540011674624258048", "note": "Supplied by the owner on 21 Dec 2026. Details still to be confirmed." },
+    { "url": "https://www.linkedin.com/events/7540018487109320704", "note": "Supplied by the owner on 21 Dec 2026. Details still to be confirmed." }
+  ]
+}

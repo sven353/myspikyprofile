@@ -12,6 +12,9 @@
     state = st;
     var open = st && (st.mode === "LIVE" || st.mode === "TEST");
     $$("[data-cm-closed]").forEach(function (e) { show(e, !open); });
+    $$("[data-cm-open]").forEach(function (e) { show(e, !!open); });
+    var dots = $$("[data-cm-dots] i"), filled = open && st.counters ? Math.min(st.counters.confirmed, dots.length) : 0;
+    dots.forEach(function (d, i) { d.classList.toggle("is-filled", i < filled); });
     var box = $("[data-cm-progress]");
     if (box) {
       var c = $("[data-cm-counters]", box);
@@ -22,7 +25,11 @@
         $("[data-cm-net]", box).textContent = eur(st.counters.netPaidCents);
         var a = $("[data-cm-asof]", box); if (a && st.counters.asOf) a.textContent = "Updated " + new Date(st.counters.asOf).toLocaleString("en-GB", { dateStyle: "long", timeStyle: "short" }) + ".";
       }
-      if (st.mode === "PAUSED" || st.mode === "CLOSED") { var t = $("p", box); if (t) t.textContent = st.mode === "PAUSED" ? "The founding campaign is paused. New memberships are not available right now." : "The founding campaign has closed."; }
+      if (!open) {
+        var msg = $("[data-cm-statusmsg]", box), chip = $("[data-cm-chip] span", box);
+        if (st.mode === "PAUSED") { if (msg) msg.textContent = "Membership is temporarily paused."; if (chip) chip.textContent = "Campaign paused"; }
+        else if (st.mode === "CLOSED") { if (msg) msg.textContent = "The founding campaign has closed."; if (chip) chip.textContent = "Campaign closed"; }
+      }
     }
     var tpl = $("[data-cm-terms-tpl]"), tgt = $("[data-cm-terms]");
     if (tpl && tgt) { tgt.innerHTML = open ? tpl.innerHTML : ""; show(tgt, !!open); }

@@ -243,8 +243,9 @@ t("GUIDE-02: all providers in one data-driven table, no inline script or style (
     const localized = (f) => /^\/(de|es|fr)\//.test(route(f));
     for (const f of pages) if (!localized(f)) assert.equal([...rd(f).matchAll(/<nav class="site-nav"[\s\S]*?<\/nav>/g)].length, 1, "one main nav on " + route(f));
     for (const f of pages.filter(localized)) assert.ok(/class="ad-langnav"/.test(rd(f)) && !/<nav class="site-nav"/.test(rd(f)), "localized header on " + route(f));
+    // The contribute page is linked only while its form exists (community.backend true), so no dead call to action appears in DRAFT.
     // Community checkout return pages (21 Dec 2026) are noindex and reached only by the payment provider redirect, so they are not linked.
-    for (const r of routes) if (r !== "/" && r !== "/404.html" && !r.startsWith("/community/checkout/")) assert.ok(links.has(r), "orphan page: " + r);
+    for (const r of routes) if (r !== "/" && r !== "/404.html" && !r.startsWith("/community/checkout/") && !(r === "/community/contribute/" && JSON.parse(fs.readFileSync(ROOT + "/site.config.json", "utf8")).community?.backend !== true)) assert.ok(links.has(r), "orphan page: " + r);
     for (const r of ["/research/", "/understand-your-mind/", "/spiky-profile-template/", "/about/"]) assert.ok(links.get(r) && links.get(r).size >= 2, "still linked from several pages: " + r);
     const foot = home.match(/<footer[\s\S]*<\/footer>/)[0];
     for (const u of ["neurodisruptors.com", "mulfinger.com", "kuma.partners"]) assert.ok(foot.includes(u), "footer keeps " + u);

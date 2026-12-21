@@ -604,7 +604,7 @@ function expand(s) {
     .replace(/\{\{faq:([a-z]+)\}\}/g, (_, w) => faq(w))
     .replace(/\{\{refs:([A-Za-z0-9,\- ]+)\}\}/g, (_, k) => refs(k))
     .replace(/\{\{share:([a-z-]+)\}\}/g, (_, k) => shareMacro(k))
-    .replace(/\{\{community:([a-z]+)(?:\|([a-z]+))?\}\}/g, (_, k, a) => (CM.macro[k] ? CM.macro[k](a) : (warn("unknown community macro " + k), "")))
+    .replace(/\{\{community:([a-z]+)(?:\|([a-z0-9]+))?\}\}/g, (_, k, a) => (CM.macro[k] ? CM.macro[k](a) : (warn("unknown community macro " + k), "")))
     .replace(/\{\{discover\}\}/g, () => discoverBlock())
     .replace(/\{\{discoveryPrivacy\}\}/g, () => esc(CFG.discovery.privacyUrl))
     .replace(/\{\{discoveryHost\}\}/g, () => esc(CFG.discovery.host))

@@ -124,6 +124,7 @@
     "status": "public",
     "indexing": "index",
     "backend": false,
-    "ideaField": false
+    "ideaField": false,
+    "phases": ["planned", "planned", "planned", "planned"]
   }
 }
