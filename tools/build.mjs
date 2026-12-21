@@ -48,10 +48,19 @@ const NAV = [
     { k: "everyday", href: () => catLive("everyday") ? "/guides/#everyday-life" : null, t: "Everyday life and work", d: "Energy, effort and environment" },
     { k: "all", href: "/guides/", hub: true, t: "Explore all guides", d: "Every published guide in one place" },
   ] },
+  { k: "community", label: "Community", community: true, prefixes: ["/community/", "/purpose/", "/impact/"], sub: [
+    { k: "cm-home", href: "/community/", t: "Explore the community", d: "Different minds, shared discoveries" },
+    { k: "cm-101", href: "/community/founding-members/", t: "101 Different Minds", d: "The founding campaign" },
+    { k: "cm-events", href: "/community/events/", t: "Events", d: "Spiky Circles and gatherings" },
+    { k: "cm-roadmap", href: "/community/roadmap/", t: "Roadmap", d: "Four phases, honest status" },
+    { k: "cm-impact", href: "/impact/", t: "Our commitments", d: "Responsible growth and accountability" },
+  ] },
   { k: "pro", href: "/for-coaches/", label: "For professionals" },
   { k: "about", href: "/about/", label: "About" },
 ];
 const GUIDES_ON = CFG.guides?.status === "public" || PREVIEW;
+const COMM_ON = CFG.community?.status === "public"; // Community pillar (21 Dec 2026): routes, navigation and footer links exist only while this is public
+const CM = createCommunity({ esc, CFG });
 import { LOGO } from "./logo-data.mjs";
 import { FIGURES, bySlug, GALLERY, LIBRARY, ALT } from "./figures.mjs";
 import { createGuideFigures, exportFig as gfExport, csv as gfCsv, ALL_KEYS as GF_KEYS } from "./guide-figures.mjs";
@@ -60,6 +69,7 @@ import { createHub } from "./hub.mjs";
 import { SPECS as HSPECS, exportHub, hubCsv, hubJson } from "./figure-specs.mjs";
 import { createHubFigures } from "./hub-figures.mjs";
 import { externalLinks, auditExternal } from "./external-links.mjs";
+import { createCommunity } from "./community.mjs";
 import { createAdaptation } from "./adaptation.mjs";
 const logoSymbol = () => `<g class="lg-sym"><line class="lg-ref" x1="${LOGO.ref.x}" x2="${LOGO.ref.x}" y1="${LOGO.ref.y1}" y2="${LOGO.ref.y2}" stroke-width="${LOGO.ref.sw}" stroke-dasharray="${LOGO.ref.dash}" stroke-opacity=".75"/><polyline points="${LOGO.nodes.map(([x, y]) => x + "," + y).join(" ")}" fill="none" stroke-width="${LOGO.sw}" stroke-linejoin="round" stroke-linecap="round"/>${LOGO.nodes.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="${LOGO.r}"/>`).join("")}</g>`;
 const wordmark = (cls = "") => `<svg class="logo ${cls}" viewBox="-8 -4 ${Math.round(LOGO.width) + 16} ${LOGO.height + 8}" aria-hidden="true" focusable="false">${logoSymbol()}<path class="lg-a" d="${LOGO.paths.my}"/><path class="lg-b" d="${LOGO.paths.spiky}"/><path class="lg-a" d="${LOGO.paths.profile}"/></svg>`;
@@ -73,7 +83,7 @@ const NEWTAB = { de: "öffnet in einem neuen Tab", es: "se abre en una pestaña 
 function header(active, path = "") {
   const chev = `<svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>`;
   // Resolve every item once. Items without a destination, or that need a hub that is closed, are dropped.
-  const groups = NAV.filter((n) => !n.hub || GUIDES_ON).map((n) => !n.sub ? n : { ...n, sub: n.sub.filter((i) => !i.hub || GUIDES_ON).map((i) => i.cond ? { ...i, ...condLink(i.cond) } : { ...i, href: typeof i.href === "function" ? i.href() : i.href }).filter((i) => i.href) }).filter((n) => !n.sub || n.sub.length);
+  const groups = NAV.filter((n) => (!n.hub || GUIDES_ON) && (!n.community || COMM_ON)).map((n) => !n.sub ? n : { ...n, sub: n.sub.filter((i) => !i.hub || GUIDES_ON).map((i) => i.cond ? { ...i, ...condLink(i.cond) } : { ...i, href: typeof i.href === "function" ? i.href() : i.href }).filter((i) => i.href) }).filter((n) => !n.sub || n.sub.length);
   // The item for this page is marked current only when its link has no fragment. The group for this page is the one that lists it, else the one whose route prefix contains it.
   const isCur = (i) => !i.href.includes("#") && i.href === path;
   const here = groups.find((n) => n.sub && n.sub.some(isCur)) || groups.find((n) => (n.prefixes || []).some((x) => path.startsWith(x)) && n.sub);
@@ -98,6 +108,7 @@ function footer() {
 <nav class="f-nav" aria-label="Footer">
 ${col("Spiky Profiles", ['<a href="/what-is-a-spiky-profile/">What is a Spiky Profile?</a>', '<a href="/how-it-works/">How our tool works</a>', `<a href="${esc(CFG.discovery.status === "public" ? CFG.discovery.url : "/discover/")}"${CFG.discovery.status === "public" ? ' rel="noopener"' : ""}>${CFG.discovery.paused ? esc(CFG.discovery.pausedLabel) : "Discover my profile"}</a>`, ...(CFG.discovery.status === "public" ? ['<a href="/discover/">Before you begin</a>'] : []), '<a href="/spiky-profile-template/">Spiky Profile template</a>'])}
 ${col("Knowledge Hub", [...(GUIDES_ON ? ['<a href="/guides/">Explore all guides</a>', `<a href="${AD.route("en-GB")}">${esc(AD.R("en-GB").navLabel)}</a>`, ...[["GUIDE-01", "The essential guide"], ["GUIDE-01:scientific", "Scientific evidence"], ["GUIDE-02", "Tests and assessments"]].filter(([k]) => pubRoute(k)).map(([k, t]) => `<a href="${pubRoute(k)}">${t}</a>`)] : []), '<a href="/understand-your-mind/">Examples by condition</a>', ...Object.keys(COND).map((k) => { const l = condLink(k); return `<a href="${l.href}">${l.t}</a>`; })])}
+${COMM_ON ? col("Community", ['<a href="/community/">Community</a>', '<a href="/community/founding-members/">Founding members</a>', '<a href="/purpose/">Purpose</a>', '<a href="/impact/">Our commitments</a>', '<a href="/community/charter/">Community charter</a>', '<a href="/community/events/">Events</a>', '<a href="/community/roadmap/">Roadmap</a>']) : ""}
 ${col("Professionals", ['<a href="/for-coaches/">For coaches and professionals</a>', '<a href="/about/">About</a>', ext("ndHome", "Neurodisruptors"), ext("mulfinger", "Dr. Sven Mulfinger"), ext("kuma", "Kuma Partners")])}
 ${col("Information", ['<a href="/research/">Our perspective</a>', '<a href="/faq/">FAQ</a>', '<a href="/privacy/">Privacy</a>', '<a href="/terms/">Terms</a>', '<a href="/accessibility/">Accessibility</a>'])}
 </nav></div>
@@ -593,6 +604,7 @@ function expand(s) {
     .replace(/\{\{faq:([a-z]+)\}\}/g, (_, w) => faq(w))
     .replace(/\{\{refs:([A-Za-z0-9,\- ]+)\}\}/g, (_, k) => refs(k))
     .replace(/\{\{share:([a-z-]+)\}\}/g, (_, k) => shareMacro(k))
+    .replace(/\{\{community:([a-z]+)(?:\|([a-z]+))?\}\}/g, (_, k, a) => (CM.macro[k] ? CM.macro[k](a) : (warn("unknown community macro " + k), "")))
     .replace(/\{\{discover\}\}/g, () => discoverBlock())
     .replace(/\{\{discoveryPrivacy\}\}/g, () => esc(CFG.discovery.privacyUrl))
     .replace(/\{\{discoveryHost\}\}/g, () => esc(CFG.discovery.host))
@@ -650,7 +662,7 @@ function jsonld(meta) {
   return `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": graph })}</script>`;
 }
 function head(meta) {
-  const card = CARDS.find((c) => c.path === meta.path), url = SITE + meta.path;
+  const card = CARDS.find((c) => c.path === meta.path || c.paths?.includes(meta.path)), url = SITE + meta.path;
   const img = SITE + (card ? `/assets/img/social/${card.slug}.png` : "/assets/img/og-image.png") + SOCIAL_V; // Stage 41: versioned URL so platforms refetch replaced cards
   const isArt = meta.schemaType === "Article";
   const alt = card ? card.alt : "The My Spiky Profile wordmark beside an illustrative Spiky Profile graph";
@@ -742,6 +754,7 @@ for (const [dir, f] of pageFiles) {
   if (dir === "__adapt") { if (PREVIEW) meta.noindex = true; else { meta.live = true; if (!HUB.indexable(HUB.byId["GUIDE-16"])) meta.noindex = true; } }
   // Gender & neurodivergence (13 Dec 2026): FAQPage for the visible FAQ and the bibliography as Article citations, in every language.
   if (meta.guideId === "GUIDE-16" || dir === "__adapt") { const l = meta.lang || "en-GB"; meta.faqLd = AD.faqLd(l); meta.citations = AD.R(l).refs.map((r) => { const m = r.match(/^(.*?)\s*(https:\/\/doi\.org\/\S+)$/); return { "@type": "ScholarlyArticle", name: m ? m[1] : r, ...(m ? { url: m[2] } : {}) }; }); }
+  if (meta.community) { if (!COMM_ON) continue; meta.live = true; if (!meta.noindex && CFG.community?.indexing !== "index") meta.noindex = true; }
   CURRENT = meta;
   const uid0 = meta.path === "/faq/" ? G.uidSwap(5000) : null;
   let body = expand(raw.slice(m[0].length)); if (meta.chapters) body = chapters(body);
@@ -756,7 +769,7 @@ for (const [dir, f] of pageFiles) {
   const paused = (t) => !CFG.discovery.paused ? t : t.replace(new RegExp(`(<a class="btn[^"]*" href="(?:\\/discover\\/|${esc(CFG.discovery.url).replace(/[.*+?^${}()|[\]\\/]/g, "\\$&")})"(?: rel="noopener")?>)([^<]*)`, "g"), (_, a) => a + esc(CFG.discovery.pausedLabel));
   const direct = (t) => CFG.discovery.status !== "public" || meta.path === "/discover/" ? t : t.replace(/<a class="(btn[^"]*)" href="\/discover\/">([^<]*)<\/a>/g, (_, c, l) => `<a class="${c}" href="${esc(CFG.discovery.url)}" rel="noopener">${l}${extIcon}<span class="visually-hidden"> (continues on ${esc(CFG.discovery.host)})</span></a>`);
   const loc = meta.localized;
-  const html = externalLinks(paused(direct(`${head(meta)}\n<body class="page-${meta.bodyClass || "default"}${meta.ui === "editorial" ? " ed" + (meta.calm ? " ed-calm" : "") : ""}">\n${loc ? AD.localHeader(meta.lang) : header(meta.nav, meta.path)}\n<main id="main" tabindex="-1">\n${loc ? "" : crumbs(meta)}\n${body}\n</main>\n${loc ? AD.localFooter(meta.lang) : footer()}\n${body.includes("data-wave") ? `<script src="/assets/js/spiky-charts.js?v=${V}"></script>\n` : ""}${body.includes("data-views") ? `<script src="/assets/js/spiky-views.js?v=${V}" defer></script>\n` : ""}</body>\n</html>\n`)), loc ? NEWTAB[meta.lang] : undefined);
+  const html = externalLinks(paused(direct(`${head(meta)}\n<body class="page-${meta.bodyClass || "default"}${meta.ui === "editorial" ? " ed" + (meta.calm ? " ed-calm" : "") : ""}">\n${loc ? AD.localHeader(meta.lang) : header(meta.nav, meta.path)}\n<main id="main" tabindex="-1">\n${loc ? "" : crumbs(meta)}\n${body}\n</main>\n${loc ? AD.localFooter(meta.lang) : footer()}\n${body.includes("data-wave") ? `<script src="/assets/js/spiky-charts.js?v=${V}"></script>\n` : ""}${body.includes("data-views") ? `<script src="/assets/js/spiky-views.js?v=${V}" defer></script>\n` : ""}${body.includes("data-cm-") ? `<script src="/assets/js/community.js?v=${V}" defer></script>\n` : ""}</body>\n</html>\n`)), loc ? NEWTAB[meta.lang] : undefined);
   const dest = meta.path === "/404" ? OUT + "/404.html" : OUT + meta.path + "index.html";
   fs.mkdirSync(path.dirname(dest), { recursive: true }); fs.writeFileSync(dest, html);
   if (uid0 !== null) G.uidSwap(uid0);
@@ -773,7 +786,7 @@ fs.writeFileSync(OUT + "/robots.txt", PREVIEW ? `User-agent: *\nDisallow: /\n` :
   const used = {};
   for (const p of pages) for (const f of pageFigs(p.meta, true)) (used[f.slug] ||= []).push(!p.meta.noindex);
   const blocked = Object.entries(used).filter(([, v]) => v.every((x) => !x)).map(([s]) => s).sort();
-  const cardsBlocked = pages.filter((p) => p.meta.noindex).map((p) => CARDS.find((c) => c.path === p.meta.path)).filter(Boolean).map((c) => c.slug); // Stage 41: the social card of an unapproved page is kept out of image search too
+  const cardsBlocked = pages.filter((p) => p.meta.noindex).map((p) => CARDS.find((c) => c.path === p.meta.path || c.paths?.includes(p.meta.path))).filter(Boolean).map((c) => c.slug); // Stage 41: the social card of an unapproved page is kept out of image search too
   const lines = PREVIEW ? [] : [...blocked.flatMap((s) => [".png", ".svg"].map((e) => `/downloads/${s}${e}\n  X-Robots-Tag: noindex\n`)), ...cardsBlocked.map((s) => `/assets/img/social/${s}.png\n  X-Robots-Tag: noindex\n`)];
   if (lines.length) fs.writeFileSync(OUT + "/_headers", `# Generated by tools/build.mjs (Stage 32). Figures used only by pages that are not approved for indexing.\n${lines.join("\n")}`);
 }

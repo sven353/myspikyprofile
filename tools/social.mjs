@@ -144,3 +144,17 @@ function gaArt(l) {
 }
 for (const [l, seg] of [["en-GB", ""], ["de", "de/"], ["es", "es/"], ["fr", "fr/"]]) CARDS.push({ slug: "gender-masking-and-adaptation" + (seg ? "-" + seg.slice(0, 2) : ""), path: "/" + seg + "guides/gender-masking-and-adaptation/", alt: GA[l].cmp.alt,
   svg: () => card({ bg: T.paper, head: GA[l].research.title, width: 22, size: 40, sub: GA[l].research.navDesc, art: gaArt(l) }) }); // 13 Dec 2026: final article title and navigation description
+
+// Community pillar (21 Dec 2026): campaign cards use the supplied illustrative photograph; the photograph carries no typography, the text is drawn here.
+const cmCard = (lines, sub, size) => {
+  const lg = logoGroup({ my: "#fff", accent: C.bright, x: 72, y: 46, h: 64 }).g, lh = Math.round(size * 1.1);
+  const img = fs.readFileSync(fileURLToPath(new URL("../src/assets/img/community/101-hero-1000.webp", import.meta.url))).toString("base64");
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" font-family="${FONT}"><rect width="1200" height="630" fill="#1b1e1d"/>
+<image href="data:image/webp;base64,${img}" x="165" y="45" width="1040" height="585" preserveAspectRatio="xMidYMid slice"/>
+<defs><linearGradient id="cmg" x1="0" x2="1"><stop offset="0" stop-color="#1b1e1d" stop-opacity="1"/><stop offset=".78" stop-color="#1b1e1d" stop-opacity="1"/><stop offset="1" stop-color="#1b1e1d" stop-opacity="0"/></linearGradient></defs><rect width="400" height="630" fill="url(#cmg)"/>${lg}
+<text x="72" y="236" font-size="${size}" font-weight="720" letter-spacing="-1.4" fill="#fff">${lines.map((l, k) => `<tspan x="72" dy="${k ? lh : 0}">${esc(l)}</tspan>`).join("")}</text>
+<text x="72" y="574" font-size="30" font-weight="560" fill="${C.onInk}">${esc(sub)}</text>
+<rect x="1016" y="590" width="170" height="40" fill="rgba(27,30,29,.75)"/><text x="1030" y="616" font-size="20" fill="#fff">Illustrative image.</text></svg>`;
+};
+CARDS.push({ slug: "community", path: "/community/", paths: ["/purpose/", "/impact/", "/community/charter/", "/community/roadmap/", "/community/contribute/", "/community/events/"], alt: "A dark card with an illustrative group portrait of seven adults and the headline: Make the world work for every kind of mind.", svg: () => cmCard(["Make the world", "work for every", "kind of mind."], "Community", 40) });
+CARDS.push({ slug: "community-101", path: "/community/founding-members/", alt: "A dark card with an illustrative group portrait of seven adults and the headline: 101 Different Minds, founding members of the My Spiky Profile community.", svg: () => cmCard(["101", "Different", "Minds"], "Founding members", 60) });

@@ -229,11 +229,11 @@ t("GUIDE-02: all providers in one data-driven table, no inline script or style (
     for (const f of pages) { const h = rd(f); const own = route(f); for (const m of h.matchAll(/<a [^>]*href="(\/[^"#?]*)(#[^"]*)?"/g)) { if (m[1] !== own) { if (!links.has(m[1])) links.set(m[1], new Set()); links.get(m[1]).add(own); } } }
     const home = rd(P + "/index.html"), nav = home.match(/<nav class="site-nav"[\s\S]*?<\/nav>/)[0];
     const tops = [...nav.matchAll(/<button class="nav-trigger"[^>]*><span>([^<]*)<\/span>/g)].map((m) => m[1]);
-    assert.deepEqual(tops, ["Spiky Profiles", "Knowledge Hub"]);
+    assert.deepEqual(tops, ["Spiky Profiles", "Knowledge Hub", "Community"]);
     assert.ok(/<li><a href="\/for-coaches\/">For professionals<\/a><\/li>/.test(nav) && /btn-nav-bar" href="[^"]+"[^>]*>(Discover my profile|My Spiky Profile: coming soon)/.test(home), "For professionals and the primary CTA");
     assert.ok(!/>Understand<|>Guides<|Coming soon/.test(nav), "old menus are gone");
     const labels = [...nav.matchAll(/<span class="sub-t">([^<]*)<\/span>/g)].map((m) => m[1]);
-    assert.deepEqual(labels, ["What is a Spiky Profile?", "Spiky Profile examples", "Tests and assessments", "How our tool works", "Frequently asked questions", "Scientific evidence", "Gender &amp; neurodivergence", "ADHD example", "Autism example", "Dyslexia example", "Giftedness example", "Everyday life and work", "Explore all guides"]);
+    assert.deepEqual(labels, ["What is a Spiky Profile?", "Spiky Profile examples", "Tests and assessments", "How our tool works", "Frequently asked questions", "Scientific evidence", "Gender &amp; neurodivergence", "ADHD example", "Autism example", "Dyslexia example", "Giftedness example", "Everyday life and work", "Explore all guides", "Explore the community", "101 Different Minds", "Events", "Roadmap", "Our commitments"]);
     const unpub = new Set(inv.guides.filter((g) => g.status !== "published").map((g) => g.route));
     for (const m of nav.matchAll(/href="(\/[^"#]*)(#([^"]*))?"/g)) {
       assert.ok(routes.has(m[1]), "nav target is built: " + m[1]); assert.ok(!unpub.has(m[1]), "nav never links an unpublished guide: " + m[1]);
@@ -243,7 +243,8 @@ t("GUIDE-02: all providers in one data-driven table, no inline script or style (
     const localized = (f) => /^\/(de|es|fr)\//.test(route(f));
     for (const f of pages) if (!localized(f)) assert.equal([...rd(f).matchAll(/<nav class="site-nav"[\s\S]*?<\/nav>/g)].length, 1, "one main nav on " + route(f));
     for (const f of pages.filter(localized)) assert.ok(/class="ad-langnav"/.test(rd(f)) && !/<nav class="site-nav"/.test(rd(f)), "localized header on " + route(f));
-    for (const r of routes) if (r !== "/" && r !== "/404.html") assert.ok(links.has(r), "orphan page: " + r);
+    // Community checkout return pages (21 Dec 2026) are noindex and reached only by the payment provider redirect, so they are not linked.
+    for (const r of routes) if (r !== "/" && r !== "/404.html" && !r.startsWith("/community/checkout/")) assert.ok(links.has(r), "orphan page: " + r);
     for (const r of ["/research/", "/understand-your-mind/", "/spiky-profile-template/", "/about/"]) assert.ok(links.get(r) && links.get(r).size >= 2, "still linked from several pages: " + r);
     const foot = home.match(/<footer[\s\S]*<\/footer>/)[0];
     for (const u of ["neurodisruptors.com", "mulfinger.com", "kuma.partners"]) assert.ok(foot.includes(u), "footer keeps " + u);
@@ -364,7 +365,7 @@ t("Stage 41: every public page has complete, versioned, absolute social metadata
   for (const f of pages) {
     const h = rd(f), og = (n) => (h.match(new RegExp(`<meta (?:property|name)="${n}" content="([^"]*)"`)) || [])[1], name = f.replace(P, "");
     for (const k of ["og:title", "og:description", "og:image", "og:image:secure_url", "og:image:width", "og:image:height", "og:image:alt", "og:url", "og:type", "og:site_name", "twitter:card", "twitter:title", "twitter:description", "twitter:image", "twitter:image:alt"]) assert.ok(og(k), name + " missing " + k);
-    const img = og("og:image"); assert.match(img, /^https:\/\/myspikyprofile\.com\/assets\/img\/(social\/[a-z-]+|og-image)\.png\?v=41$/, name);
+    const img = og("og:image"); assert.match(img, /^https:\/\/myspikyprofile\.com\/assets\/img\/(social\/[a-z0-9-]+|og-image)\.png\?v=41$/, name);
     assert.equal(og("og:image:secure_url"), img); assert.equal(og("twitter:image"), img); assert.equal(og("twitter:card"), "summary_large_image");
     assert.equal(og("og:image:width"), "1200"); assert.equal(og("og:image:height"), "630");
     const file = P + img.replace("https://myspikyprofile.com/", "").split("?")[0], b = fs.readFileSync(file);
@@ -374,7 +375,7 @@ t("Stage 41: every public page has complete, versioned, absolute social metadata
     imgs.set(img, (imgs.get(img) || []).concat(name));
   }
   const generic = imgs.get("https://myspikyprofile.com/assets/img/og-image.png?v=41") || [];
-  assert.deepEqual(generic.sort(), ["accessibility/index.html", "privacy/index.html", "terms/index.html"], "only utility pages use the generic card");
+  assert.deepEqual(generic.sort(), ["accessibility/index.html", "community/checkout/cancelled/index.html", "community/checkout/success/index.html", "privacy/index.html", "terms/index.html"], "only utility pages use the generic card");
   const key = rd(P + "guides/how-to-create-your-own-spiky-profile/index.html"); assert.ok(key.includes("social/guide-create.png?v=41") && key.includes('og:type" content="article"'));
   assert.ok(rd(P + "_headers").includes("/assets/img/social/guide-why-difficult.png\n  X-Robots-Tag: noindex"), "unapproved page card kept out of image search");
   assert.ok(!/why-difficult/.test(rd(P + "sitemap.xml")) && /noindex/.test(rd(P + "guides/why-difficult-things-feel-easy/index.html")), "Guide 09 still not released");

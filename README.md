@@ -104,6 +104,27 @@ Educational claims cite their source in `src/content/references.json`.
 
 Deploy previews and branch deploys are not indexed. Every page carries a canonical address on myspikyprofile.com.
 
+## Community and 101 Different Minds (21 Dec 2026)
+
+Status: built, inactive. Everything below ships in DRAFT. Nothing is live until the owner approves each gate in "Owner approval gates".
+
+Routes: /community/, /community/founding-members/, /purpose/, /impact/, /community/charter/, /community/roadmap/, /community/contribute/, /community/events/ and the two noindex return pages /community/checkout/success/ and /community/checkout/cancelled/ (not linked, reached only from Stripe). Page sources are src/pages/community*.html, purpose.html and impact.html; dynamic blocks are macros in tools/community.mjs (`{{community:interest|ctx}}`, `progress`, `tiers`, `checkout`, `terms`, `home`). The script src/assets/js/community.js is progressive enhancement and does nothing unless `community.backend` is true.
+
+Flags (site.config.json `community`): `status` ("public" builds the pages, anything else removes them and the navigation), `indexing` ("index" or anything else for noindex), `backend` (false: no form, no status call), `ideaField` (false: the free-text idea field is not rendered). The campaign mode is deliberately not a site flag.
+
+Server (netlify/functions/community-*.mjs, logic in netlify/community-lib/, schema in supabase/migrations/, NOT applied):
+- COMMUNITY_MODE: DRAFT (default), TEST, LIVE, PAUSED, CLOSED. Unknown values mean DRAFT. Only TEST and LIVE allow checkout and public counters. TEST and LIVE data are separate pools, and a webhook event whose livemode does not match the mode is ignored.
+- Environment variable names (values are never in the repo): COMMUNITY_MODE, SITE_URL, STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, STRIPE_PRICE_MEMBER, STRIPE_PRICE_PATRON, STRIPE_PRICE_CHAMPION, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, COMMUNITY_IDEA_FIELD ("true" enables the idea text server side).
+- Flow: the browser posts only a tier name and the terms confirmation. The server picks the fixed Price ID, reserves a place (paid plus unexpired holds against 71/20/10, serialised per tier in SQL), creates a Stripe-hosted Checkout Session and returns its URL. Payment truth comes only from the signed webhook (raw body, HMAC with 5 minute tolerance, event id stored once, amount, currency and session validated, mismatches quarantined, late payment on a full tier marked needs_refund, full refunds removed from counters). The return page polls an opaque reference and shows a state only.
+- Data held (separate Supabase project, no assessment data): interest (email, context, topics, language, consent flags, notice version, optional idea), orders (opaque reference, tier, amounts, Stripe session and payment intent ids, email from Stripe, state, timestamps), Stripe event ids, an email outbox (no sender is wired, welcome and refund notices stay pending). RLS is enabled with no policies; only the service role calls the SQL functions. No assessment IDs, scores, reports or research links exist in any request, URL, log or analytics event.
+- Limits to know: the per-client rate limiter is per function instance and best effort, so add an edge rate limit before LIVE. "netPaidCents" is paid minus refunds, before Stripe fees. Partial refunds are logged for manual handling, not counted as refunds.
+
+Tests: `npm test` runs tools/test-community.mjs (22 tests, no network). `node tools/test-community-sql.mjs` starts a throwaway local Postgres and tests the migration (17 tests including 30 parallel buyers for the last two places). Neither exercises Stripe or Supabase themselves.
+
+Owner approval gates (all open): seller identity and legal wording, tax and invoicing, review date and launch threshold, programme and support contact, brand tokens and translations (ES, FR and DE are not enabled), budget, Stripe live mode and deploy permission.
+
+Rollback: set `community.status` to "closed" in site.config.json and redeploy to remove every Community page, the navigation item, the footer column and the homepage section; set COMMUNITY_MODE to PAUSED or DRAFT to stop checkout at once without a deploy. The migration only adds cm_* objects and can be dropped.
+
 ## IndexNow
 
 Current stage: Stage 33 part 1 (editorial approval, baseline main 2c8bc69), ready for upload, not deployed. Indexing is still off and waits for the owner's decision on docs/STAGE-33-EDITORIAL-APPROVAL.md. Condition navigation entries are labelled as examples and switch to a guide when GUIDE-05 to GUIDE-08 are published. The comparison lists 12 entries with the verification state of each in src/content/hub/assessment-providers.json. GUIDE-03 brief: docs/knowledge-hub/GUIDE-03-BRIEF.md.

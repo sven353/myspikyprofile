@@ -118,5 +118,12 @@
     "email": "info@neurodisruptors.com",
     "privacyEmail": "gdpr@neurodisruptors.com",
     "displayName": "Dr. Sven Mulfinger"
+  },
+  "community": {
+    "_help": "Community pillar and the 101 Different Minds campaign (21 Dec 2026). status public builds the routes and navigation. indexing index lets search engines list the content pages (checkout return pages are always noindex). backend false keeps every form and counter inert and shows honest text; set it to true only after the Netlify functions, the isolated Supabase project and the environment variables in README.md, Community, are in place. ideaField true adds the free-text idea box to the contribution form and needs the moderation and data protection arrangements approved first. The campaign mode (DRAFT, TEST, LIVE, PAUSED, CLOSED) is never set here: it is held on the server.",
+    "status": "public",
+    "indexing": "index",
+    "backend": false,
+    "ideaField": false
   }
 }

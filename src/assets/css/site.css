@@ -921,3 +921,11 @@ main a:not(.btn):hover { text-decoration-thickness: 1px; }
 .ad-wrap { max-width: calc(47.5rem + 6rem); }
 .prose:has(> .ad-glangs) > :not(.fig):not(.note-dark):not(details):not(.cta-row) { max-width: 47.5rem; }
 .ad-article .ad-wrap > p, .ad-article .ad-wrap > ol, .ad-article .ad-wrap > nav { max-width: 47.5rem; }
+
+/* Community teaser on the home page (21 Dec 2026): one compact section near the closing invitation. */
+.cm-home { background: var(--paper-2); }
+.cm-home .cta-row { margin-bottom: 0; }
+
+/* Community adds a fifth main navigation item (21 Dec 2026): keep the bar on one line without overlap. */
+@media (min-width: 52.01rem) { .nav-list a, .nav-trigger { white-space: nowrap; } .nav-list { gap: 0 var(--s4); } .nav-list a, .nav-trigger { font-size: var(--fs-s); } .header-inner { gap: var(--s4); } .btn-nav { padding-left: .9rem; padding-right: .9rem; font-size: var(--fs-s); } }
+@media (min-width: 52.01rem) and (max-width: 66rem) { .nav-list { gap: 0 var(--s3); } .nav-list a, .nav-trigger { font-size: .8125rem; } .btn-nav { padding-left: .7rem; padding-right: .7rem; font-size: .8125rem; } .brand svg { max-width: 8.5rem; height: auto; } }
