@@ -1,9 +1,61 @@
 {
-  "_help": "Community events. An event is shown on /community/events/ only when every field of its entry is filled and confirmed: title, start (ISO 8601 with offset), timeZone (IANA), format, language, host, url. Nothing is invented. Entries in 'pending' are not shown.",
-  "events": [],
+  "_help": "Public learning sessions, independent of the founding campaign and of community.backend. An entry in 'events' is validated at build time (the build fails if a required field is missing) and builds a card, a detail page and Event structured data. Required: title, shortTitle, tagline, slug, start and end (ISO 8601 with offset), timeZone, host, price, format, url (external registration, https), description, metaDescription (70 to 170 characters), status (scheduled, cancelled or rescheduled), lastVerified (YYYY-MM-DD). Optional: language (add only once verified), linkedinUrl (add only after the owner confirms which LinkedIn event matches), replayUrl (only if confirmed public), note (reason for a cancellation or new date). 'pending' LinkedIn event IDs are never shown or assigned by order.",
+  "events": [
+    {
+      "slug": "adhd-leadership-master-your-energy-not-your-time",
+      "title": "ADHD & Leadership: Master Your Energy, Not Your Time",
+      "shortTitle": "Master your energy",
+      "tagline": "Identify what fuels you.",
+      "start": "2027-01-13T17:00:00+01:00",
+      "end": "2027-01-13T18:00:00+01:00",
+      "timeZone": "Europe/Madrid",
+      "host": "Dr. Sven Mulfinger",
+      "price": "Free",
+      "format": "Online via Zoom",
+      "url": "https://maven.com/p/323cb6/adhd-leadership-master-your-energy-not-your-time",
+      "description": "Explore what fuels and drains your energy. Identify one change to your routines, recovery or environment that could make your week more sustainable.",
+      "metaDescription": "Free 60-minute online session with Dr. Sven Mulfinger on 13 January 2027: explore what fuels and drains your energy. Register on Maven.",
+      "status": "scheduled",
+      "lastVerified": "2026-12-21"
+    },
+    {
+      "slug": "adhd-neurodivergence-discover-your-spiky-profile",
+      "title": "ADHD & Neurodivergence: Discover Your Spiky Profile",
+      "shortTitle": "Discover your profile",
+      "tagline": "Map peaks and valleys.",
+      "start": "2027-01-21T17:00:00+01:00",
+      "end": "2027-01-21T18:00:00+01:00",
+      "timeZone": "Europe/Madrid",
+      "host": "Dr. Sven Mulfinger",
+      "price": "Free",
+      "format": "Online via Zoom",
+      "url": "https://maven.com/p/2eda33/adhd-neurodivergence-discover-your-spiky-profile",
+      "description": "Map your cognitive peaks and valleys, recognise what comes naturally and what takes effort, and explore ways to work with your mind.",
+      "metaDescription": "Free 60-minute online session with Dr. Sven Mulfinger on 21 January 2027: map your cognitive peaks and valleys. Register on Maven.",
+      "status": "scheduled",
+      "lastVerified": "2026-12-21"
+    },
+    {
+      "slug": "adhd-in-women-the-hidden-cost-of-high-performance",
+      "title": "ADHD in Women: The Hidden Cost of High Performance",
+      "shortTitle": "ADHD in women",
+      "tagline": "Explore masking and cost.",
+      "start": "2027-01-25T18:00:00+01:00",
+      "end": "2027-01-25T19:00:00+01:00",
+      "timeZone": "Europe/Madrid",
+      "host": "Dr. Sven Mulfinger",
+      "price": "Free",
+      "format": "Online via Zoom",
+      "url": "https://maven.com/p/6371a6/adhd-in-women-the-hidden-cost-of-high-performance",
+      "description": "Explore masking, compensation and the hidden energy cost of meeting expectations. Reflect on strengths, recovery and more supportive ways of working.",
+      "metaDescription": "Free 60-minute online session with Dr. Sven Mulfinger on 25 January 2027: explore masking, compensation and energy cost. Register on Maven.",
+      "status": "scheduled",
+      "lastVerified": "2026-12-21"
+    }
+  ],
   "pending": [
-    { "url": "https://www.linkedin.com/events/7540014750747893761", "note": "Supplied by the owner on 21 Dec 2026. Details (title, date, time zone, format, language, host) still to be confirmed." },
-    { "url": "https://www.linkedin.com/events/7540011674624258048", "note": "Supplied by the owner on 21 Dec 2026. Details still to be confirmed." },
-    { "url": "https://www.linkedin.com/events/7540018487109320704", "note": "Supplied by the owner on 21 Dec 2026. Details still to be confirmed." }
+    { "linkedinId": "7540018487109320704", "note": "Owner-supplied LinkedIn event. Mapping to a Maven session not confirmed. Do not assign by order." },
+    { "linkedinId": "7540014750747893761", "note": "Owner-supplied LinkedIn event. Mapping not confirmed." },
+    { "linkedinId": "7540011674624258048", "note": "Owner-supplied LinkedIn event. Mapping not confirmed." }
   ]
 }

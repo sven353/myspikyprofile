@@ -653,6 +653,8 @@ function jsonld(meta) {
     graph.push({ "@type": "Article", "@id": aid, url: PUB.url, headline: PUB.headline, author: PERSON_REF, datePublished: PUB.published, inLanguage: "en", publisher: { "@type": "Organization", name: "Medium" } });
     wp.mentions = { "@id": aid };
   }
+  if (meta.eventLd) graph.push(JSON.parse(JSON.stringify(meta.eventLd).replaceAll('{"@id":"PERSON"}', JSON.stringify(PERSON_REF))));
+  if (meta.path === "/community/events/") { const wp = graph.find((n) => n["@id"] === url + "#webpage"); wp.mainEntity = { "@type": "ItemList", itemListElement: CM.eventSlugs().map((sl, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE}/community/events/${sl}/` })) }; }
   if (meta.faqLd) graph.push({ "@type": "FAQPage", "@id": url + "#faq", inLanguage: meta.lang || "en-GB", mainEntity: meta.faqLd.map(([q, a], i) => ({ "@type": "Question", "@id": `${url}#faq-${i + 1}`, name: q, acceptedAnswer: { "@type": "Answer", text: a } })) });
   if (meta.breadcrumb) graph.push({ "@type": "BreadcrumbList", itemListElement: meta.breadcrumb.map(([n, p], i) => ({ "@type": "ListItem", position: i + 1, name: n, item: SITE + p })) });
   if (meta.path === "/about/") graph.find((n) => n["@id"] === url + "#webpage").about = PERSON_REF;
@@ -732,10 +734,11 @@ const HUB = createHub({ esc, W, P, table, shareBlock, SITE, CFG, SRC, extIcon, s
 const pages = [];
 const pageFiles = fs.readdirSync(SRC + "/pages").filter((x) => x.endsWith(".html")).sort().map((f) => ["pages", f]);
 if (HUB.hubOn) pageFiles.push(...fs.readdirSync(SRC + "/guides").filter((x) => x.endsWith(".html")).sort().map((f) => ["guides", f]));
+if (COMM_ON) pageFiles.push(...CM.eventSlugs().map((sl) => ["__event", sl])); // Round 2: one page per confirmed public session
 // Gender and adaptation (13 Dec 2026): the canonical guide in German, Spanish and French, built from src/content/gender-adaptation.json.
 // 14 Dec 2026: GUIDE-16 is English only; /de/, /es/ and /fr/guides/gender-masking-and-adaptation/ redirect to it (netlify.toml).
 for (const [dir, f] of pageFiles) {
-  const lp = dir === "__adapt" ? AD.localPage(f) : null;
+  const lp = dir === "__adapt" ? AD.localPage(f) : dir === "__event" ? CM.eventPage(f) : null;
   const raw = lp ? `<!--meta ${JSON.stringify(lp.meta)}-->` + lp.body : fs.readFileSync(SRC + "/" + dir + "/" + f, "utf8"), m = raw.match(/^<!--meta\s*([\s\S]*?)-->/);
   if (!m) { warn(f + ": no meta block"); continue; }
   const meta = JSON.parse(m[1]);

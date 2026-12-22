@@ -6,9 +6,9 @@ import fs from "node:fs";
 // The client never chooses the mode, the tier price or the cap.
 
 export const TIERS = [
-  { slug: "member", name: "Founding Member", places: 71, eur: 250, body: "Join the founding community and help shape its first experiences.", cta: "Choose Founding Member" },
-  { slug: "patron", name: "Founding Patron", places: 20, eur: 500, body: "Make a larger contribution towards community development and accessible participation. Optional acknowledgement as a Founding Patron.", cta: "Choose Founding Patron" },
-  { slug: "champion", name: "Founding Champion", places: 10, eur: 1000, body: "Help accelerate responsible community development. Optional acknowledgement as a Founding Champion.", cta: "Choose Founding Champion" },
+  { slug: "member", name: "Founding membership", places: 71, eur: 250, body: "Join the founding community and help shape its first experiences.", cta: "Choose Founding membership" },
+  { slug: "patron", name: "Additional support", places: 20, eur: 500, body: "Make a larger contribution towards community development and accessible participation. Optional acknowledgement.", cta: "Choose Additional support" },
+  { slug: "champion", name: "Greater support", places: 10, eur: 1000, body: "Help accelerate responsible community development. Optional acknowledgement.", cta: "Choose Greater support" },
 ];
 export const CAP = TIERS.reduce((n, t) => n + t.places, 0);
 export const GROSS = TIERS.reduce((n, t) => n + t.places * t.eur, 0);
@@ -93,7 +93,8 @@ ${idea ? `<div class="cm-field"><label for="${id}-idea">Your idea (optional)</la
 <p class="cm-avail" data-cm-avail="${t.slug}" hidden></p>
 <button class="btn btn-primary" type="button" data-cm-choose="${t.slug}" data-cm-name="${t.name}" hidden>${t.cta}</button>
 </article>`).join("")}</div>
-<p class="cm-note" data-cm-closed>The tiers above are informational while the campaign is closed. <a class="text-link" href="/community/roadmap/">Explore the community roadmap.</a></p>`;
+<p class="cm-note" data-cm-closed>Membership is not open yet. There is no purchase button, and no one is a founding member yet. The terms and prices shown are proposed, not guaranteed. <a class="text-link" href="/community/roadmap/">Explore the community roadmap.</a></p>
+<p class="cm-freelink" data-cm-closed>${icon("people")}<span>Get to know the project at a <a class="text-link" href="/community/events/">free live session</a>.</span></p>`;
 
   const checkout = () => `<div class="cm-checkout" id="checkout-summary" data-cm-summary hidden aria-labelledby="cm-sum-h">
 <h3 id="cm-sum-h">Checkout summary</h3>
@@ -129,16 +130,99 @@ ${idea ? `<div class="cm-field"><label for="${id}-idea">Your idea (optional)</la
     return `<ol class="cm-journey" aria-label="Roadmap phases and status">${names.map((n, i) => `<li><span class="cm-jn">${String(i + 1).padStart(2, "0")}</span><span class="cm-jt">${n}</span><span class="cm-chip">${icon(PH[st[i]][1])}<span>${PH[st[i]][0]}</span></span></li>`).join("")}</ol>`;
   };
 
-  // Events: rendered only from confirmed data in src/content/community-events.json. No event is invented.
+  // Events (Round 2, 21 Dec 2026): public learning sessions, independent of the founding campaign and of community.backend.
+  // Source of truth: src/content/community-events.json. Required fields are validated here, so a bad record stops the build.
+  const REQ = ["title", "shortTitle", "tagline", "slug", "start", "end", "timeZone", "host", "price", "format", "url", "description", "metaDescription", "status", "lastVerified"];
+  let EV = [];
+  try { EV = JSON.parse(fs.readFileSync(new URL("../src/content/community-events.json", import.meta.url), "utf8")).events || []; } catch { EV = []; }
+  const seen = new Set();
+  for (const e of EV) {
+    for (const k of REQ) if (typeof e[k] !== "string" || !e[k].trim()) throw new Error(`community-events.json: "${e.slug || e.title}" is missing "${k}"`);
+    if (Number.isNaN(Date.parse(e.start)) || Number.isNaN(Date.parse(e.end)) || Date.parse(e.end) <= Date.parse(e.start)) throw new Error(`community-events.json: "${e.slug}" has an invalid start or end`);
+    if (!/^https:\/\//.test(e.url)) throw new Error(`community-events.json: "${e.slug}" registration URL must be https`);
+    if (!/^[a-z0-9-]+$/.test(e.slug) || seen.has(e.slug)) throw new Error(`community-events.json: bad or duplicate slug "${e.slug}"`);
+    if (!["scheduled", "cancelled", "rescheduled"].includes(e.status)) throw new Error(`community-events.json: "${e.slug}" has an unknown status`);
+    if (e.metaDescription.length < 70 || e.metaDescription.length > 170) throw new Error(`community-events.json: "${e.slug}" metaDescription must be 70 to 170 characters`);
+    seen.add(e.slug);
+  }
+  EV = EV.slice().sort((a, b) => Date.parse(a.start) - Date.parse(b.start));
+  const nowMs = () => process.env.COMMUNITY_NOW ? Date.parse(process.env.COMMUNITY_NOW) : Date.now(); // COMMUNITY_NOW is for tests only
+  const isPast = (e) => Date.parse(e.end) <= nowMs();
+  const fmtIn = (iso, tz, o) => new Intl.DateTimeFormat("en-GB", { timeZone: tz, ...o }).format(new Date(iso));
+  const dateLong = (e) => fmtIn(e.start, e.timeZone, { day: "numeric", month: "long", year: "numeric" });
+  const tzName = (iso, tz) => new Intl.DateTimeFormat(tz === "America/New_York" ? "en-US" : "en-GB", { timeZone: tz, timeZoneName: "short" }).format(new Date(iso)).split(" ").pop();
+  const hm = (iso, tz) => fmtIn(iso, tz, { hour: "2-digit", minute: "2-digit", hour12: false });
+  const timeRange = (e) => `${hm(e.start, e.timeZone)}–${hm(e.end, e.timeZone)} ${tzName(e.start, e.timeZone)} / ${hm(e.start, "America/New_York")}–${hm(e.end, "America/New_York")} ${tzName(e.start, "America/New_York")}`;
+  const statusBadge = (e) => e.status === "cancelled" ? `<p class="cm-ev-status"><strong>Cancelled.</strong> ${esc(e.note || "This session will not take place.")}</p>` : e.status === "rescheduled" ? `<p class="cm-ev-status"><strong>Rescheduled.</strong> ${esc(e.note || "Please check the registration page for the new date.")}</p>` : "";
+  const card = (e) => `<li class="cm-evc${isPast(e) ? " is-past" : ""}${e.status !== "scheduled" ? " is-" + e.status : ""}">
+  <time class="cm-evc-date" datetime="${esc(e.start)}"><span class="cm-evc-d">${fmtIn(e.start, e.timeZone, { day: "numeric" })}</span><span class="cm-evc-m">${fmtIn(e.start, e.timeZone, { month: "short" }).toUpperCase()}</span></time>
+  <div class="cm-evc-body">
+    <h3><a href="/community/events/${esc(e.slug)}/">${esc(e.title)}</a></h3>
+    <p class="cm-evc-when">${icon("clock")}<span>${esc(dateLong(e))}, ${esc(timeRange(e))}</span></p>
+    ${statusBadge(e)}<p>${esc(e.description)}</p>
+    <p class="cm-evc-meta">Hosted by ${esc(e.host)} <span aria-hidden="true">|</span> ${esc(e.price)} <span aria-hidden="true">|</span> ${esc(e.format)} <span aria-hidden="true">|</span> 60 minutes</p>
+    <p class="cm-evc-cta">${isPast(e) ? (e.replayUrl ? `<a class="btn btn-secondary" href="${esc(e.replayUrl)}">Watch the replay</a>` : `<span class="small">This session has taken place.</span>`) : e.status === "cancelled" ? "" : `<a class="btn btn-primary" href="${esc(e.url)}">Register free on Maven<span class="visually-hidden">: ${esc(e.title)}</span></a>`}<a class="text-link" href="/community/events/${esc(e.slug)}/">Session details</a></p>
+  </div>
+</li>`;
   const events = () => {
-    let list = [];
-    try { list = JSON.parse(fs.readFileSync(new URL("../src/content/community-events.json", import.meta.url), "utf8")).events || []; } catch { list = []; }
-    const need = ["title", "start", "timeZone", "format", "language", "host", "url"];
-    const ok = list.filter((e) => need.every((k) => typeof e[k] === "string" && e[k].trim()) && !Number.isNaN(Date.parse(e.start)));
-    if (!ok.length) return `<p>Our first Spiky Circles are being prepared. No dates have been confirmed yet. When events are ready, we will publish their time, format, language, host and participation arrangements here.</p>`;
-    const when = (e) => new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: e.timeZone, timeZoneName: "short" }).format(new Date(e.start));
-    return `<ul class="cm-events">${ok.sort((a, b) => Date.parse(a.start) - Date.parse(b.start)).map((e) => `<li class="cm-event"><h3>${esc(e.title)}</h3><dl><div><dt>When</dt><dd><time datetime="${esc(e.start)}">${esc(when(e))}</time></dd></div><div><dt>Format</dt><dd>${esc(e.format)}</dd></div><div><dt>Language</dt><dd>${esc(e.language)}</dd></div><div><dt>Host</dt><dd>${esc(e.host)}</dd></div></dl>${e.description ? `<p>${esc(e.description)}</p>` : ""}<p><a class="btn btn-secondary" href="${esc(e.url)}">View event details</a></p></li>`).join("")}</ul>`;
+    const up = EV.filter((e) => !isPast(e)), past = EV.filter(isPast);
+    const none = `<p>No public sessions are scheduled at the moment. When new dates are confirmed, they will appear here with their time, format, host and registration link.</p>`;
+    return `${up.length ? `<ol class="cm-evlist">${up.map(card).join("")}</ol>` : none}<p class="cm-ev-note">Registration takes place on Maven, not on My Spiky Profile. It is separate from the community and from founding membership.</p>${past.length ? `<h3 class="cm-past-h">Past sessions</h3><ol class="cm-evlist">${past.map(card).join("")}</ol>` : ""}`;
   };
+  // Compact preview for /community/ and /community/founding-members/: three dated links, not a copy of the events page.
+  const eventsmini = () => {
+    const up = EV.filter((e) => !isPast(e) && e.status !== "cancelled").slice(0, 3);
+    if (!up.length) return "";
+    return `<section class="cm-evmini" aria-labelledby="evm-h"><div class="wrap"><div class="cm-evmini-head"><h2 id="evm-h">Free live sessions</h2><a class="text-link" href="/community/events/">All upcoming events</a></div><ul>${up.map((e) => `<li><a href="/community/events/${esc(e.slug)}/"><span class="cm-evm-date">${fmtIn(e.start, e.timeZone, { day: "numeric", month: "short" })}</span><span class="cm-evm-t">${esc(e.shortTitle)}</span><span class="cm-evm-s">${esc(e.tagline)}</span></a></li>`).join("")}</ul></div></section>`;
+  };
+  // Founding page link: the free sessions are the way to get to know the project while the campaign is closed.
+  const freelink = () => `<p class="cm-freelink">${icon("people")}<span>Get to know the project at a <a class="text-link" href="/community/events/">free live session</a>.</span></p>`;
+
+  // One detail page per session: a unique, crawlable address with Event structured data. Fully virtual events are not eligible for
+  // Google's Event rich results, so the markup is for clarity and discovery only. No rich result is promised.
+  const eventPage = (slug) => {
+    const e = EV.find((x) => x.slug === slug); if (!e) return null;
+    const url = `${CFG.siteUrl}/community/events/${e.slug}/`;
+    const past = isPast(e);
+    const meta = { ui: "editorial", community: true, path: `/community/events/${e.slug}/`, nav: "community", title: `${e.title} | Free Online Session`, description: e.metaDescription, breadcrumb: [["Home", "/"], ["Community", "/community/"], ["Events", "/community/events/"], [e.shortTitle, `/community/events/${e.slug}/`]], updated: e.lastVerified, ogTitle: e.title,
+      eventLd: { "@type": "Event", "@id": url + "#event", name: e.title, description: e.description, url, startDate: e.start, endDate: e.end, eventStatus: e.status === "cancelled" ? "https://schema.org/EventCancelled" : e.status === "rescheduled" ? "https://schema.org/EventRescheduled" : "https://schema.org/EventScheduled", eventAttendanceMode: "https://schema.org/OnlineEventAttendanceMode", location: { "@type": "VirtualLocation", url: e.url }, organizer: { "@id": "PERSON" }, performer: { "@id": "PERSON" }, isAccessibleForFree: true, offers: { "@type": "Offer", url: e.url, price: "0", priceCurrency: "EUR", availability: past || e.status === "cancelled" ? "https://schema.org/SoldOut" : "https://schema.org/InStock" }, ...(e.language ? { inLanguage: e.language } : {}) } };
+    const body = `<header class="page-hero cm-ev-hero"><div class="wrap">
+  <p class="eyebrow">Free online session</p>
+  ${spike(2)}
+  <h1>${esc(e.title)}</h1>
+  <p class="lead">${esc(e.description)}</p>
+  ${statusBadge(e)}
+  <dl class="cm-ev-facts"><div><dt>When</dt><dd><time datetime="${esc(e.start)}">${esc(dateLong(e))}</time><br>${esc(timeRange(e))}</dd></div><div><dt>Format</dt><dd>${esc(e.format)}, 60 minutes</dd></div><div><dt>Price</dt><dd>${esc(e.price)}</dd></div><div><dt>Host</dt><dd>${esc(e.host)}</dd></div>${e.language ? `<div><dt>Language</dt><dd>${esc(e.language)}</dd></div>` : ""}</dl>
+  <div class="cta-row">${past || e.status === "cancelled" ? "" : `<a class="btn btn-primary btn-lg" href="${esc(e.url)}">Register free on Maven</a>`}<a class="btn btn-secondary" href="/community/events/">All free sessions</a></div>
+  <p class="small">Registration takes place on Maven, not on My Spiky Profile. You do not need a diagnosis or founding membership.</p>
+</div></header>
+<section class="section" aria-labelledby="about-h"><div class="wrap grid-2">
+  <div><h2 id="about-h">About this session</h2></div>
+  <div><p>${esc(e.description)}</p><p>This is an educational session, not therapy, diagnosis or medical advice. Share only what feels comfortable to you.</p><p>${esc(e.host)} created My Spiky Profile. He is an engineer and researcher with a doctorate in engineering (Dr.-Ing.), not a medical doctor, psychiatrist or clinical psychologist. <a class="text-link" href="/about/">About the founder</a>.</p></div>
+</div></section>
+<section class="section tint" aria-labelledby="rel-h"><div class="wrap"><h2 id="rel-h">Keep exploring</h2>
+  <ul class="link-list"><li><a class="text-link" href="/what-is-a-spiky-profile/">What is a Spiky Profile?</a></li><li><a class="text-link" href="/understand-your-mind/adhd/">Understand ADHD</a></li><li><a class="text-link" href="/community/">The My Spiky Profile community</a></li></ul>
+  <p class="small">Details checked on ${esc(fmtIn(e.lastVerified, "UTC", { day: "numeric", month: "long", year: "numeric" }))}. Registration and dates are managed on Maven.</p>
+</div></section>`;
+    return { meta, body };
+  };
+  const eventSlugs = () => EV.map((e) => e.slug);
+
+  // Contact form (Round 2): a static Netlify Forms form, independent of community.backend and of the campaign. No function, no
+  // third-party script. Netlify stores the submission and emails the owner. The privacy notice describes it.
+  const contactform = () => `<form class="cm-form" name="contribute-cause" method="post" action="/impact/thanks/" data-netlify="true" netlify-honeypot="company">
+<input type="hidden" name="form-name" value="contribute-cause">
+<p class="small">Fields marked required are needed to send the form.</p>
+<p class="cm-hp" aria-hidden="true"><label>Leave this field empty<input type="text" name="company" tabindex="-1" autocomplete="off"></label></p>
+<div class="cm-field"><label for="cc-name">Your name (required)</label><input id="cc-name" name="name" type="text" autocomplete="name" required maxlength="120"></div>
+<div class="cm-field"><label for="cc-email">Email address (required)</label><input id="cc-email" name="email" type="email" autocomplete="email" required maxlength="200"></div>
+<div class="cm-field"><label for="cc-org">Organisation (optional)</label><input id="cc-org" name="organisation" type="text" autocomplete="organization" maxlength="160"></div>
+<div class="cm-field"><label for="cc-how">How would you like to contribute? (required)</label><select id="cc-how" name="contribution" required><option value="">Choose one</option><option>Expertise or professional skills</option><option>Research or evidence</option><option>Partnership or collaboration</option><option>Funding or sponsorship</option><option>An idea for the community</option><option>Something else</option></select></div>
+<div class="cm-field"><label for="cc-msg">Your message (required)</label><p class="cm-hint" id="cc-msg-h">Up to 1,500 characters. Please include no health information and no details about other people.</p><textarea id="cc-msg" name="message" rows="6" required maxlength="1500" aria-describedby="cc-msg-h"></textarea></div>
+<div class="cm-field"><label class="cm-check"><input type="checkbox" name="consent" value="yes" required> I agree that My Spiky Profile may use these details to reply to my message. (required)</label></div>
+<button class="btn btn-primary" type="submit">Send my message</button>
+<p class="small">See the <a class="text-link" href="/privacy/">privacy notice</a>.</p>
+</form>`;
 
   const home = () => !CFG.community || CFG.community.status !== "public" ? "" : `<section class="section cm-home" aria-labelledby="cm-home-h">
   <div class="wrap grid-2">
@@ -150,5 +234,5 @@ ${idea ? `<div class="cm-field"><label for="${id}-idea">Your idea (optional)</la
   </div>
 </section>`;
 
-  return { macro: { interest, progress, tiers, checkout, terms, home, register, suggest, dots, phases, events, icon: (n) => icon(n), spike }, backend };
+  return { macro: { interest, progress, tiers, checkout, terms, home, register, suggest, dots, phases, events, eventsmini, freelink, contactform, icon: (n) => icon(n), spike }, eventPage, eventSlugs, backend };
 }

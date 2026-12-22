@@ -245,7 +245,7 @@ t("GUIDE-02: all providers in one data-driven table, no inline script or style (
     for (const f of pages.filter(localized)) assert.ok(/class="ad-langnav"/.test(rd(f)) && !/<nav class="site-nav"/.test(rd(f)), "localized header on " + route(f));
     // The contribute page is linked only while its form exists (community.backend true), so no dead call to action appears in DRAFT.
     // Community checkout return pages (21 Dec 2026) are noindex and reached only by the payment provider redirect, so they are not linked.
-    for (const r of routes) if (r !== "/" && r !== "/404.html" && !r.startsWith("/community/checkout/") && !(r === "/community/contribute/" && JSON.parse(fs.readFileSync(ROOT + "/site.config.json", "utf8")).community?.backend !== true)) assert.ok(links.has(r), "orphan page: " + r);
+    for (const r of routes) if (r !== "/" && r !== "/404.html" && !r.startsWith("/community/checkout/") && r !== "/impact/thanks/" && !(r === "/community/contribute/" && JSON.parse(fs.readFileSync(ROOT + "/site.config.json", "utf8")).community?.backend !== true)) assert.ok(links.has(r), "orphan page: " + r);
     for (const r of ["/research/", "/understand-your-mind/", "/spiky-profile-template/", "/about/"]) assert.ok(links.get(r) && links.get(r).size >= 2, "still linked from several pages: " + r);
     const foot = home.match(/<footer[\s\S]*<\/footer>/)[0];
     for (const u of ["neurodisruptors.com", "mulfinger.com", "kuma.partners"]) assert.ok(foot.includes(u), "footer keeps " + u);
@@ -376,7 +376,7 @@ t("Stage 41: every public page has complete, versioned, absolute social metadata
     imgs.set(img, (imgs.get(img) || []).concat(name));
   }
   const generic = imgs.get("https://myspikyprofile.com/assets/img/og-image.png?v=41") || [];
-  assert.deepEqual(generic.sort(), ["accessibility/index.html", "community/checkout/cancelled/index.html", "community/checkout/success/index.html", "privacy/index.html", "terms/index.html"], "only utility pages use the generic card");
+  assert.deepEqual(generic.sort(), ["accessibility/index.html", "community/checkout/cancelled/index.html", "community/checkout/success/index.html", "impact/thanks/index.html", "privacy/index.html", "terms/index.html"], "only utility pages use the generic card");
   const key = rd(P + "guides/how-to-create-your-own-spiky-profile/index.html"); assert.ok(key.includes("social/guide-create.png?v=41") && key.includes('og:type" content="article"'));
   assert.ok(rd(P + "_headers").includes("/assets/img/social/guide-why-difficult.png\n  X-Robots-Tag: noindex"), "unapproved page card kept out of image search");
   assert.ok(!/why-difficult/.test(rd(P + "sitemap.xml")) && /noindex/.test(rd(P + "guides/why-difficult-things-feel-easy/index.html")), "Guide 09 still not released");
