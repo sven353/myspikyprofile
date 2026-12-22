@@ -125,6 +125,7 @@
     "indexing": "index",
     "backend": false,
     "ideaField": false,
-    "phases": ["planned", "planned", "planned", "planned"]
+    "phases": ["planned", "planned", "planned", "planned"],
+    "contactForm": true
   }
 }

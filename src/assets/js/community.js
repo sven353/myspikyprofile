@@ -113,3 +113,59 @@
     } else set("unavailable");
   }
 })();
+
+// Final iteration (22 Dec 2026). Two small enhancements, both local: no third-party request.
+(function () {
+  "use strict";
+  var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  // 1. Public sessions: when a session's end time has passed in the visitor's browser, move it to "Past sessions" and remove the
+  //    register button. Uses ISO timestamps and Date.now() only. Cancelled and rescheduled sessions are never moved by the clock.
+  //    The static HTML, metadata and structured data change only at the next build.
+  function markPast(el) {
+    if (el.classList.contains("is-past")) return;
+    el.classList.add("is-past");
+    var cta = $("[data-ev-cta]", el);
+    if (cta) { cta.textContent = ""; var sp = document.createElement("span"); sp.className = "small"; sp.textContent = "This session has taken place."; cta.appendChild(sp); }
+    var eb = $(".eyebrow", el); if (eb) eb.textContent = "Past session";
+    var past = $("[data-ev-past]");
+    if (past && el.tagName === "LI") {
+      past.appendChild(el);
+      $$("li[data-cm-ev]", past).sort(function (a, b) { return Date.parse(a.dataset.start) - Date.parse(b.dataset.start); }).forEach(function (x) { past.appendChild(x); });
+    }
+  }
+  function refresh() {
+    var now = Date.now(), next = Infinity;
+    $$("[data-cm-ev]").forEach(function (el) {
+      if (el.dataset.status !== "scheduled") return;
+      var end = Date.parse(el.dataset.end);
+      if (isNaN(end)) return;
+      if (end <= now) markPast(el); else next = Math.min(next, end);
+    });
+    var up = $("[data-ev-up]"), none = $("[data-ev-none]"), wrap = $("[data-ev-pastwrap]"), pl = $("[data-ev-past]");
+    if (up && none) none.hidden = $$("li", up).length > 0;
+    if (wrap && pl) wrap.hidden = $$("li", pl).length === 0;
+    if (next < Infinity) setTimeout(refresh, Math.min(next - now + 500, 2147483000));
+  }
+  if ($("[data-cm-ev]")) refresh();
+
+  // 2. Contact form: send in the page (Netlify Forms accepts a urlencoded POST) and show the thank-you message at once.
+  //    Without JavaScript the form posts to /impact/thanks/. A failure is shown as an error and never as a success.
+  $$("[data-cm-contact]").forEach(function (form) {
+    var msg = $("[data-cm-contact-msg]", form), btn = $("button[type=submit]", form);
+    var say = function (text, err) { msg.hidden = false; msg.className = "cm-form-status" + (err ? " is-error" : ""); msg.textContent = text; msg.focus(); };
+    form.addEventListener("submit", function (e) {
+      if (!form.checkValidity() || !window.fetch || !window.URLSearchParams) return; // let the browser show its own validation, or post normally
+      e.preventDefault();
+      btn.disabled = true;
+      var body = new URLSearchParams(new FormData(form)).toString();
+      fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: body })
+        .then(function (r) {
+          if (!r.ok) throw new Error("status " + r.status);
+          Array.prototype.slice.call(form.children).forEach(function (c) { if (c !== msg) c.hidden = true; });
+          say("Thank you for getting in touch. We will review your message and reply if appropriate.", false);
+        })
+        .catch(function () { btn.disabled = false; say("Your message could not be sent. Nothing has been saved. Please try again later or connect with Dr. Sven Mulfinger on LinkedIn.", true); });
+    });
+  });
+})();
