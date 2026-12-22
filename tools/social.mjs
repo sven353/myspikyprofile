@@ -3,6 +3,7 @@
 // src/assets/img/social/. The values are the same illustrative values as the site: none is participant data.
 import { C, SPIKY, EVEN, STATES, logoGroup, ICONS } from "./graphics.mjs";
 import { render, wrap } from "./wave.mjs";
+import { ART, eventArtSvg } from "./event-art.mjs";
 import { radarSvg } from "./radar.mjs";
 import fs from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -160,13 +161,20 @@ CARDS.push({ slug: "community", path: "/community/", paths: ["/purpose/", "/comm
 // Round 2 (21 Dec 2026): distinct cards for events, roadmap and commitments. Drawn locally, no photograph, no health or assessment content.
 const rd = (arr) => arr.map(([x, y]) => `${x},${y}`).join(" ");
 const evDates = [["13 JAN", "Master your energy"], ["21 JAN", "Discover your profile"], ["25 JAN", "ADHD in women"]];
-CARDS.push({ slug: "community-events", path: "/community/events/", paths: (() => { try { return JSON.parse(fs.readFileSync(fileURLToPath(new URL("../src/content/community-events.json", import.meta.url)), "utf8")).events.map((e) => `/community/events/${e.slug}/`); } catch { return []; } })(), alt: "A dark card with three dated free live sessions in January 2027 and the headline: Free live sessions on ADHD and energy.",
+CARDS.push({ slug: "community-events", path: "/community/events/", alt: "A dark card with three dated free live sessions in January 2027 and the headline: Free live sessions on ADHD and energy.",
   svg: () => card({ bg: C.ink, fg: "#fff", dark: true, head: "Free live sessions on ADHD and energy", width: 20, size: 54, sub: "Online, 60 minutes, hosted on Maven",
     art: evDates.map(([d, t], k) => `<rect x="708" y="${118 + k * 128}" width="420" height="108" rx="12" fill="#fff"/><rect x="724" y="${134 + k * 128}" width="96" height="76" rx="8" fill="${C.ink}"/><text x="772" y="${180 + k * 128}" text-anchor="middle" font-size="22" font-weight="750" fill="${C.bright}">${d}</text><text x="836" y="${186 + k * 128}" font-size="27" font-weight="680" fill="${C.ink}">${esc(t)}</text>`).join("") }) });
+for (const [sl, a] of Object.entries(ART)) CARDS.push({ slug: `event-${sl}`, path: `/community/events/${sl}/`, alt: `${a.date} free live session cover: ${a.alt.replace(/^Cover art for the session: /, "")}`, svg: () => eventArtSvg(sl, 630) });
 CARDS.push({ slug: "community-roadmap", path: "/community/roadmap/", alt: "A light card with four planned steps, from founding to wider impact, and the headline: Building the community in four phases.",
   svg: () => card({ bg: T.sage, head: "Building the community in four phases", width: 20, size: 54, sub: "A planned roadmap, not a promise of dates",
-    art: `<polyline points="${rd([[690, 440], [790, 340], [890, 390], [990, 250], [1100, 150]])}" fill="none" stroke="${C.orange}" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>` + [[690, 440], [790, 340], [890, 390], [990, 250]].map(([x, y], k) => `<circle cx="${x}" cy="${y}" r="26" fill="#fff" stroke="${C.ink}" stroke-width="4"/><text x="${x}" y="${y + 9}" text-anchor="middle" font-size="26" font-weight="750" fill="${C.ink}">${k + 1}</text>`).join("") + `<circle cx="1100" cy="150" r="14" fill="${C.orange}"/>` }) });
+    art: ["Founding", "Pilot", "Member-led", "Wider impact"].map((n, k) => `<rect x="${672 + (k % 2) * 236}" y="${k < 2 ? 190 : 340}" width="216" height="130" rx="12" fill="#fff" stroke="rgba(34,38,37,.18)"/><text x="${690 + (k % 2) * 236}" y="${k < 2 ? 240 : 390}" font-size="26" font-weight="700" fill="${C.ink}">${n}</text><text x="${690 + (k % 2) * 236}" y="${k < 2 ? 282 : 432}" font-size="19" font-weight="700" letter-spacing="1.2" fill="#4A4D49">PLANNED</text>`).join("") }) });
 CARDS.push({ slug: "community-impact", path: "/impact/", alt: "A warm card with seven planned commitments shown as a row of seven markers and the headline: Commitments we plan to keep, and report on.",
   svg: () => card({ bg: T.terra, head: "Commitments we plan to keep, and report on", width: 16, size: 52, sub: "Seven planned commitments. Not a certification.",
     art: Array.from({ length: 7 }, (_, k) => `<rect x="${672 + (k % 4) * 118}" y="${k < 4 ? 190 : 330}" width="100" height="120" rx="12" fill="#fff" stroke="rgba(34,38,37,.18)"/><circle cx="${722 + (k % 4) * 118}" cy="${k < 4 ? 240 : 380}" r="18" fill="none" stroke="${C.orange}" stroke-width="5"/><rect x="${690 + (k % 4) * 118}" y="${k < 4 ? 280 : 420}" width="64" height="8" rx="4" fill="${C.ink}"/>`).join("") }) });
+// Image SEO (22 Dec 2026): card for the Visual Library. Six neutral tiles with a small line each; no real chart, no data, no person.
+const vlLines = [[[0, 30], [20, 6], [40, 26], [60, 10], [80, 28]], [[0, 18], [20, 28], [40, 8], [60, 24], [80, 14]], [[0, 26], [20, 12], [40, 20], [60, 6], [80, 22]]];
+CARDS.push({ slug: "visual-library", path: "/visual-library/", alt: "A light card with six small tiles, each showing a different line shape, and the headline: The Spiky Profile Visual Library.",
+  svg: () => card({ bg: T.sage, head: "The Spiky Profile Visual Library", width: 16, size: 56, sub: "Examples, diagrams and free worksheets",
+    art: Array.from({ length: 6 }, (_, k) => { const x = 672 + (k % 2) * 250, y = 150 + Math.floor(k / 2) * 138, pts = vlLines[k % 3].map(([a, b]) => [x + 30 + a * 2.2, y + 30 + b * 2]);
+      return `<rect x="${x}" y="${y}" width="230" height="118" rx="12" fill="#fff" stroke="rgba(34,38,37,.18)"/><polyline points="${rd(pts)}" fill="none" stroke="${C.orange}" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>`; }).join("") }) });
 CARDS.push({ slug: "community-101", path: "/community/founding-members/", alt: "A dark card with an illustrative group portrait of seven adults and the headline: 101 Different Minds, founding members of the My Spiky Profile community.", svg: () => cmCard(["101", "Different", "Minds"], "Founding members", 60) });

@@ -1,7 +1,7 @@
 # myspikyprofile.com
 
 The public website for My Spiky Profile, part of the Neurodisruptors initiative by Dr. Sven Mulfinger.
-A static website with no database, no accounts, one optional contact form (Netlify Forms), no analytics and no tracking cookies.
+A static website with no database, no accounts, an optional contact form (Netlify Forms, switchable with community.contactForm), no analytics and no tracking cookies.
 The discovery experience itself runs on neurodisruptors.com; this site links to it from `/discover/`.
 Launch pause (8 Dec 2026) ended with the reopening for the My Spiky Profile 0.17.1 public beta: `discovery.paused` is false and every discovery button links to https://neurodisruptors.com/my-spiky-profile/ again (see CHANGELOG). Setting it to true restores the pause labels.
 Current stage: 41 (social sharing audit: larger logo and type on all cards, six new page-specific cards, versioned image URLs, secure_url and article metadata). Guide 04 is live and indexed; Guide 09 stays noindex. See CHANGELOG.md and docs/STAGE-41-SOCIAL-AUDIT.md.
@@ -817,3 +817,7 @@ Read docs/seo/RELEASE-AUDIT-STAGE-28.md before enabling indexing. To switch a gu
 
 ### Global external-link policy
 Applied centrally in tools/external-links.mjs from tools/build.mjs, to every page. External means http(s) outside myspikyprofile.com, so neurodisruptors.com, mulfinger.com and kuma.partners are external. External links get target="_blank", rel="noopener" (other rel tokens are preserved, nofollow is never added), a visually hidden "opens in a new tab" note and, in body text, the external-link icon. Header, footer, navigation and tables carry the note without the icon. Internal links, #anchors, mailto and download links are unchanged. Authors write ordinary anchors, or use the existing ext helper and macros, and the build does the rest. Release check and the "Stage 28 link policy" test fail on any external link without target and rel or any internal link that opens a new tab. Current stage 28, outstanding and next steps are in CHANGELOG.md.
+
+## Image SEO and visual discovery
+
+Source: `src/content/image-assets.json` (alt, caption, landing page, Pinterest copy, category per released figure). `{{imgpv:ID}}` renders the compact preview, `{{imglibrary}}` the /visual-library/ grid. Run `node tools/image-registry.mjs` after a build to refresh `docs/seo/image-registry.*`. Tests: `node tools/test-images.mjs`. The fifteen deferred concepts are in `docs/seo/IMAGE-BACKLOG.md`.
