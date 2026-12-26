@@ -1,5 +1,15 @@
 # Changelog
 
+## 26 Dec 2026: Footer rearranged (owner request, UX, SEO and GEO)
+
+- Four columns of similar length (Discover, Learn, Community, About) instead of five with an orphaned Information group. All 34 footer links are kept; none added or removed.
+- FAQ moves into Discover. Privacy, Terms and Accessibility move to a legal row. The four condition examples sit on one line under Examples by condition.
+- One full-width block for the disclaimer, copyright and legal links (the divider no longer stops at the third column). Copyright text is larger.
+- A "Discover my profile" button in the brand block, same destination as the header button.
+- Columns are native details elements: open in the HTML, so crawlers and visitors without JavaScript see every link; site.js collapses them on phones and keeps them open and unfocusable as buttons on larger screens.
+- Footer headings are no longer h2 elements, which removes four empty-looking headings from every page outline.
+- New test tools/test-footer.mjs (26 checks), added to npm test.
+
 ## 26 Dec 2026: Align the site with the assessment (V2-57 and V2-58 names, owner decisions of 26 Dec 2026)
 
 - Document names follow the application: My Spiky Profile, My combined discovery report, My Energy Plan, My Environment Guide, How to work with me. My Operating Profile is shown as "Not yet available", as in the application, instead of "In a later release".

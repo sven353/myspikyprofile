@@ -103,18 +103,25 @@ function header(active, path = "") {
 </div></header>`;
 }
 function footer() {
-  const col = (h, links) => `<div class="f-col"><h2 class="f-h">${h}</h2><ul>${links.map((l) => `<li>${l}</li>`).join("")}</ul></div>`;
+  // Footer (26 Dec 2026): four columns of similar length, one full-width legal block. Columns are native details elements: open in the HTML
+  // (crawlers and no-JavaScript visitors see every link), collapsed on phones by site.js. Same links as before, none removed.
+  const col = (h, links) => `<details class="f-col" open><summary class="f-h">${h}</summary><ul>${links.map((l) => `<li>${l}</li>`).join("")}</ul></details>`;
+  const pub = CFG.discovery.status === "public";
+  const cta = CFG.discovery.paused ? esc(CFG.discovery.pausedLabel) : "Discover my profile";
+  const examples = `<li class="f-sub"><a href="/understand-your-mind/">Examples by condition</a><ul class="f-inline">${Object.keys(COND).map((k) => { const l = condLink(k); return `<li><a href="${l.href}">${COND[k][1]}<span class="visually-hidden"> and the Spiky Profile</span></a></li>`; }).join("")}</ul></li>`;
+  const learn = [...(GUIDES_ON ? ['<a href="/what-is-a-spiky-profile/">What is a Spiky Profile?</a>', '<a href="/guides/">Explore all guides</a>', ...[["GUIDE-01", "The essential guide"], ["GUIDE-01:scientific", "Scientific evidence"], ["GUIDE-02", "Tests and assessments"]].filter(([k]) => pubRoute(k)).map(([k, t]) => `<a href="${pubRoute(k)}">${t}</a>`), `<a href="${AD.route("en-GB")}">${esc(AD.R("en-GB").navLabel)}</a>`] : ['<a href="/what-is-a-spiky-profile/">What is a Spiky Profile?</a>']), '<a href="/visual-library/">Visual library</a>'];
+  const lis = (arr) => arr.map((l) => `<li>${l}</li>`).join("");
   return `<footer class="site-footer"><div class="wrap">
-<div class="f-top"><div class="f-brand">${wordmark("on-dark")}<p class="f-tag">Understand your mind. Discover how to work with it.</p><p class="f-small">Powered by the Non-Linear Operating System.</p></div>
+<div class="f-top"><div class="f-brand">${wordmark("on-dark")}<p class="f-tag">Understand your mind. Discover how to work with it.</p><p><a class="btn btn-primary f-cta" href="/discover/">${cta}</a></p><p class="f-small">Powered by the Non-Linear Operating System.</p></div>
 <nav class="f-nav" aria-label="Footer">
-${col("Spiky Profiles", ['<a href="/what-is-a-spiky-profile/">What is a Spiky Profile?</a>', '<a href="/how-it-works/">How our tool works</a>', `<a href="${esc(CFG.discovery.status === "public" ? CFG.discovery.url : "/discover/")}"${CFG.discovery.status === "public" ? ' rel="noopener"' : ""}>${CFG.discovery.paused ? esc(CFG.discovery.pausedLabel) : "Discover my profile"}</a>`, ...(CFG.discovery.status === "public" ? ['<a href="/discover/">Before you begin</a>'] : []), '<a href="/spiky-profile-template/">Spiky Profile template</a>'])}
-${col("Knowledge Hub", [...(GUIDES_ON ? ['<a href="/guides/">Explore all guides</a>', `<a href="${AD.route("en-GB")}">${esc(AD.R("en-GB").navLabel)}</a>`, ...[["GUIDE-01", "The essential guide"], ["GUIDE-01:scientific", "Scientific evidence"], ["GUIDE-02", "Tests and assessments"]].filter(([k]) => pubRoute(k)).map(([k, t]) => `<a href="${pubRoute(k)}">${t}</a>`)] : []), '<a href="/understand-your-mind/">Examples by condition</a>', '<a href="/visual-library/">Visual library</a>', ...Object.keys(COND).map((k) => { const l = condLink(k); return `<a href="${l.href}">${l.t}</a>`; })])}
+${col("Discover", [`<a href="${esc(pub ? CFG.discovery.url : "/discover/")}"${pub ? ' rel="noopener"' : ""}>${cta}</a>`, ...(pub ? ['<a href="/discover/">Before you begin</a>'] : []), '<a href="/how-it-works/">How our tool works</a>', '<a href="/faq/">FAQ</a>', '<a href="/spiky-profile-template/">Spiky Profile template</a>'])}
+<details class="f-col" open><summary class="f-h">Learn</summary><ul>${lis(learn)}${examples}</ul></details>
 ${COMM_ON ? col("Community", ['<a href="/community/">Community</a>', '<a href="/community/founding-members/">Founding members</a>', '<a href="/purpose/">Purpose</a>', '<a href="/impact/">Our commitments</a>', '<a href="/community/charter/">Community charter</a>', '<a href="/community/events/">Events</a>', '<a href="/community/roadmap/">Roadmap</a>']) : ""}
-${col("Professionals", ['<a href="/for-coaches/">For coaches and professionals</a>', '<a href="/about/">About</a>', ext("ndHome", "Neurodisruptors"), ext("mulfinger", "Dr. Sven Mulfinger"), ext("kuma", "Kuma Partners")])}
-${col("Information", ['<a href="/research/">Our perspective</a>', '<a href="/faq/">FAQ</a>', '<a href="/privacy/">Privacy</a>', '<a href="/terms/">Terms</a>', '<a href="/accessibility/">Accessibility</a>'])}
+${col("About", ['<a href="/about/">About</a>', '<a href="/research/">Our perspective</a>', '<a href="/for-coaches/">For coaches and professionals</a>', ext("ndHome", "Neurodisruptors"), ext("mulfinger", "Dr. Sven Mulfinger"), ext("kuma", "Kuma Partners")])}
 </nav></div>
-<p class="f-disclaimer">My Spiky Profile is a personal discovery experience. It is not a clinical assessment, diagnostic instrument or standardised cognitive ability test.</p>
-<p class="f-legal">© 2026 My Spiky Profile. A Neurodisruptors initiative by ${esc(CFG.operator.displayName)}, Barcelona, Spain. Operator details are in the <a href="/terms/#operator">terms</a>.</p>
+<div class="f-base"><p class="f-disclaimer">My Spiky Profile is a personal discovery experience. It is not a clinical assessment, diagnostic instrument or standardised cognitive ability test.</p>
+<div class="f-row"><p class="f-legal">© 2026 My Spiky Profile. A Neurodisruptors initiative by ${esc(CFG.operator.displayName)}, Barcelona, Spain. Operator details are in the <a href="/terms/#operator">terms</a>.</p>
+<nav aria-label="Legal"><ul class="f-legalnav"><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms</a></li><li><a href="/accessibility/">Accessibility</a></li></ul></nav></div></div>
 </div></footer>`;
 }
 

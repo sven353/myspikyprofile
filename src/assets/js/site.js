@@ -3,6 +3,14 @@
 document.documentElement.classList.replace("no-js", "js");
 document.addEventListener("DOMContentLoaded", function () {
   "use strict";
+  // Footer columns: open on large screens, collapsed on phones. Without JavaScript every column stays open.
+  var fcols = [].slice.call(document.querySelectorAll(".f-col")), fmq = window.matchMedia ? window.matchMedia("(max-width: 47.99rem)") : null;
+  function syncFooter() { fcols.forEach(function (d) { var m = !!(fmq && fmq.matches); d.open = !m; d.firstElementChild.tabIndex = m ? 0 : -1; }); }
+  if (fcols.length && fmq) {
+    syncFooter();
+    if (fmq.addEventListener) fmq.addEventListener("change", syncFooter);
+    fcols.forEach(function (d) { d.firstElementChild.addEventListener("click", function (e) { if (!fmq.matches) e.preventDefault(); }); });
+  }
   // Mobile menu: a disclosure that closes with Escape, the Close button or a tap outside.
   var toggle = document.querySelector(".menu-toggle"), nav = document.getElementById("site-nav");
   function setMenu(open, focusBack) {
