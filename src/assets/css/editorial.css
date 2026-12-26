@@ -1455,3 +1455,19 @@ body.ed .faq-topic { text-decoration: none; }
 .vl-item h3 { font-size: var(--fs-md, 1.125rem); margin: .6rem 0 .2rem; }
 .vl-item p { margin: 0; font-weight: 600; }
 .vl-note { max-width: 44rem; }
+
+/* Assessment view (26 Dec 2026): portrait example image beside its table of areas and everyday experiences. */
+.imgapp-band { padding-block: var(--s5, 2rem); }
+.imgapp-fig { display: grid; gap: var(--s4, 1.25rem); margin: 0; max-width: 64rem; align-items: start; }
+.imgapp-img { display: block; border: 1px solid var(--line, rgba(0,0,0,.14)); border-radius: .5rem; overflow: hidden; background: #0a0a0a; max-width: 22rem; }
+.imgapp-img img { display: block; width: 100%; height: auto; }
+.imgapp-fig figcaption p { margin: 0 0 .6rem; max-width: 40rem; }
+.imgapp-h { font-weight: 700; font-size: var(--fs-md, 1.125rem); }
+.imgapp-act { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; font-size: var(--fs-sm, .95rem); }
+.imgapp-act a { font-weight: 600; }
+.imgapp-t { width: 100%; border-collapse: collapse; margin: .75rem 0 1rem; font-size: var(--fs-sm, .95rem); }
+.imgapp-t caption { text-align: left; font-weight: 600; padding-bottom: .4rem; }
+.imgapp-t th, .imgapp-t td { text-align: left; vertical-align: top; padding: .45rem .6rem .45rem 0; border-top: 1px solid var(--line, rgba(0,0,0,.14)); overflow-wrap: anywhere; }
+.imgapp-t thead th { border-top: 0; font-size: .8125rem; text-transform: none; }
+.imgapp-compact .imgapp-img { max-width: 16rem; }
+@media (min-width: 48rem) { .imgapp-fig { grid-template-columns: minmax(0, 22rem) 1fr; } .imgapp-compact .imgapp-fig { grid-template-columns: minmax(0, 16rem) 1fr; } }

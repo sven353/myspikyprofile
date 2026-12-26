@@ -24,6 +24,18 @@ for (const a of ASSETS) {
   T(`${id} in image sitemap under its landing page`, !!ent && ent.includes(`<image:loc>${SITE}/downloads/${a.file}.png</image:loc>`));
   T(`${id} landing is indexable, canonical to itself`, !/noindex/.test(h) && h.includes(`<link rel="canonical" href="${SITE}${a.landing}">`));
 }
+// Assessment views (26 Dec 2026): crawlable table, PNG and PDF downloads, schema, 5 areas, no diagnostic claim
+for (const a of ASSETS.filter((x) => x.app)) {
+  const m = main(page(a.landing)), id = a.id, fig = (m.match(new RegExp(`<figure id="${a.anchor_id}"[\\s\\S]*?</figure>`)) || [""])[0];
+  T(`${id} assessment view figure present with table`, fig.includes("<table") && fig.includes(`${a.app.count} everyday experiences in five areas`));
+  T(`${id} five areas and every item in the table`, (fig.match(/<th scope="row">/g) || []).length === 5 && a.app.areas.reduce((n, r) => n + r.items.length, 0) === a.app.count && a.app.areas.every((r) => r.items.every((i) => fig.includes(i)) && fig.includes(r.name)));
+  T(`${id} PNG and PDF download links, files exist`, fig.includes(`href="/downloads/${a.file}.png" download`) && fig.includes(`href="/downloads/${a.file}.pdf" download`) && fs.existsSync(`${PUB}/downloads/${a.file}.pdf`) && fs.readFileSync(`${PUB}/downloads/${a.file}.pdf`).subarray(0, 4).toString() === "%PDF");
+  T(`${id} descriptive filename and stated not diagnostic`, /^[a-z0-9-]{30,}$/.test(a.file) && /not (a|an|your)? ?[a-z ]*(diagnostic|personal result|typical)/i.test(a.caption + a.alt));
+  T(`${id} ImageObject on the landing page`, page(a.landing).includes(`"contentUrl":"${SITE}/downloads/${a.file}.png"`));
+}
+const dis = main(page("/discover/")); T("discover shows the compact assessment view without a table", dis.includes('class="imgapp imgapp-compact"') && !dis.includes("imgapp-t"));
+T("how it works shows the assessment view next to contrasts", /id="contrasts"[\s\S]*id="imgapp-16"/.test(main(page("/how-it-works/"))));
+for (const r of ["adhd", "autism", "dyslexia"]) T(`${r} page keeps its scenario figure and adds the assessment view`, /imgapp-fig/.test(main(page(`/understand-your-mind/${r}/`))) && /imgpv-fig/.test(main(page(`/understand-your-mind/${r}/`))));
 // ImageObject
 const home = page("/"); T("homepage describes its image as ImageObject", home.includes(`"contentUrl":"${SITE}/downloads/spiky-profile-radar-chart.png"`));
 // library

@@ -68,7 +68,7 @@ import * as P from "./profile.mjs";
 import { createHub } from "./hub.mjs";
 import { SPECS as HSPECS, exportHub, hubCsv, hubJson } from "./figure-specs.mjs";
 import { createHubFigures } from "./hub-figures.mjs";
-import { ASSETS as IMG_ASSETS, imgpv, library as imgLibrary, dims as imgDims } from "./image-assets.mjs";
+import { ASSETS as IMG_ASSETS, imgpv, imgapp, library as imgLibrary, dims as imgDims } from "./image-assets.mjs";
 import { externalLinks, auditExternal } from "./external-links.mjs";
 import { createCommunity } from "./community.mjs";
 import { createAdaptation } from "./adaptation.mjs";
@@ -606,6 +606,7 @@ function expand(s) {
     .replace(/\{\{reports(:home)?\}\}/g, (_, v) => (v ? reportsHome() : fs.readFileSync(SRC + "/content/reports.html", "utf8")))
     .replace(/\{\{imglibrary\}\}/g, () => imgLibrary())
     .replace(/\{\{imgpv:([0-9]+)\}\}/g, (_, id) => imgpv(id, warn))
+    .replace(/\{\{imgapp:([0-9]+)(:compact)?\}\}/g, (_, id, c) => imgapp(id, !!c, warn))
     .replace(/\{\{figure:([a-z-]+)\}\}/g, (_, n) => figure(n))
     .replace(/\{\{icon:([a-z]+)\}\}/g, (_, n) => G.ICONS[n] || (warn("unknown icon " + n), ""))
     .replace(/\{\{ext:([A-Za-z]+)\|([^}|]+)(?:\|([^}]+))?\}\}/g, (_, k, t, c) => ext(k, t, c || ""))

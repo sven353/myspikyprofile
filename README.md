@@ -822,6 +822,8 @@ Applied centrally in tools/external-links.mjs from tools/build.mjs, to every pag
 
 Source: `src/content/image-assets.json` (alt, caption, landing page, Pinterest copy, category per released figure). `{{imgpv:ID}}` renders the compact preview, `{{imglibrary}}` the /visual-library/ grid. Run `node tools/image-registry.mjs` after a build to refresh `docs/seo/image-registry.*`. Tests: `node tools/test-images.mjs`. The fifteen deferred concepts are in `docs/seo/IMAGE-BACKLOG.md`.
 
+Assessment views (26 Dec 2026): assets 16 to 19 carry an `app` block (areas, scale, items) that renders the crawlable table. `{{imgapp:ID}}` renders the figure with table and PNG and PDF downloads, `{{imgapp:ID:compact}}` omits the table. The images come from the app repo (`assets/msp2/*/…example…`); when the app changes an example, copy the new file, regenerate the 600 and 1200 px WebP and the PDF, and re-check the item names against `RC_CAT["en-GB"].strings`. The Giftedness example is held until its item names match the catalogue.
+
 ## Alignment with the assessment (26 December 2026)
 
 The names of documents and tools on this site follow the My reports page of the application on neurodisruptors.com (V2-58). When the application renames or releases a document, update `HOME_REPORTS` in `tools/build.mjs`, `src/content/reports.html`, `src/pages/how-it-works.html`, `src/pages/discover.html`, the FAQ entry "What reports will I receive?" and the privacy wording that mentions optional usage statistics, then set `discovery.checked` in `site.config.json` only after reading the current application privacy notice. The report previews in `src/assets/img/preview-*` still show the early December design.

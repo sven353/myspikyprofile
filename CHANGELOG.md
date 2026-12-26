@@ -1,5 +1,15 @@
 # Changelog
 
+## 26 Dec 2026: Assessment views (owner request, SEO, GEO and downloads)
+
+- Four fictional example images in the layout the app uses (areas as cards, everyday experiences as rows, a 1 to 7 ease scale across, a frequency scale for the last area): General, ADHD, Autism and Dyslexia. The files are the app's own assets (assets/msp2), so the site and the assessment show the same blueprint.
+- Placement: each condition page shows its own view above the scenario figure; How it works shows the General view in the contrasts section; Discover shows it compactly under the start button; the Visual Library has a new "Assessment views" category.
+- Each view has a crawlable table of its five areas and 21 or 22 everyday experiences, so the image text is also page text. Area and item names were checked against the app catalogue (en-GB 0.30.0).
+- Descriptive file names; PNG and PDF downloads with visible buttons; 600 and 1200 px WebP for the page; alt text, caption, ImageObject schema and image sitemap entries under the landing page; Pinterest copy in the registry.
+- New macro `{{imgapp:ID}}` (and `{{imgapp:ID:compact}}`), new tests in tools/test-images.mjs (80 more checks).
+- Not published: the Giftedness example. Five of its item names (for example "Grasping new concepts") are not in the app catalogue, so the image has to be reconciled with the app first. The Autism and Giftedness explainer infographics are also held: both carry garbled words inside the image.
+- Autism is 1012 px wide, as in the app; the others are 1600 px.
+
 ## 26 Dec 2026: Footer rearranged (owner request, UX, SEO and GEO)
 
 - Four columns of similar length (Discover, Learn, Community, About) instead of five with an orphaned Information group. All 34 footer links are kept; none added or removed.

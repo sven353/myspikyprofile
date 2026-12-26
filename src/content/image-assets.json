@@ -187,6 +187,307 @@
    "url": "https://myspikyprofile.com/downloads/same-outcome-different-subjective-experience-presentation.png",
    "category": "Understanding your energy",
    "anchor_id": "fig-same-outcome-different-experience"
+  },
+  {
+   "id": "16",
+   "file": "spiky-profile-assessment-general-fictional-example",
+   "landing": "/how-it-works/",
+   "anchor": "new",
+   "headline": "What the My Spiky Profile questions look like",
+   "alt": "Fictional My Spiky Profile example showing 21 everyday experiences in five areas. Four areas use a scale from very difficult to very easy with a line joining the answers, and one area shows how often an experience occurs.",
+   "caption": "A fictional example of the assessment view. Four areas are rated from very difficult to very easy and joined by a line to show contrasts. One area shows how often an experience occurs. It is not a personal result, a typical profile or a diagnostic assessment.",
+   "pinTitle": "Spiky Profile Example: 21 Everyday Experiences in Five Areas",
+   "pinDesc": "See what the My Spiky Profile questions look like: four areas rated from very difficult to very easy and one area for how often an experience occurs. A fictional example for reflection, not a diagnostic assessment.",
+   "board": "My Spiky Profile",
+   "cluster": "Discovery",
+   "figureId": "fig-app-general",
+   "status": "delivered",
+   "note": "Example image taken unchanged from the My Spiky Profile app (assets/msp2). The area and item names in the table were checked against the app catalogue (en-GB 0.30.0).",
+   "url": "https://myspikyprofile.com/downloads/spiky-profile-assessment-general-fictional-example.png",
+   "category": "Assessment views",
+   "anchor_id": "imgapp-16",
+   "app": {
+    "count": 21,
+    "areas": [
+     {
+      "name": "My thinking and understanding",
+      "scale": "ease",
+      "items": [
+       "Systemic thinking",
+       "Divergent thinking",
+       "Cognitive flexibility",
+       "Reading comprehension"
+      ]
+     },
+     {
+      "name": "My information and communication",
+      "scale": "ease",
+      "items": [
+       "Verbal explanation",
+       "Written expression",
+       "Working memory",
+       "Understanding implicit expectations"
+      ]
+     },
+     {
+      "name": "My time and action",
+      "scale": "ease",
+      "items": [
+       "Time estimation",
+       "Activation",
+       "Prioritisation",
+       "Knowing when to stop"
+      ]
+     },
+     {
+      "name": "My attention and self-regulation",
+      "scale": "ease",
+      "items": [
+       "Low-interest attention",
+       "High-interest attention",
+       "Attention switching",
+       "Impulse regulation"
+      ]
+     },
+     {
+      "name": "My curiosity, emotions and adaptation",
+      "scale": "frequency",
+      "items": [
+       "Intellectual curiosity",
+       "Experiencing intense emotions",
+       "Difficulty settling emotions",
+       "Lingering thoughts after criticism",
+       "Masking and adaptation"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "17",
+   "file": "adhd-spiky-profile-assessment-fictional-example",
+   "landing": "/understand-your-mind/adhd/",
+   "anchor": "new",
+   "headline": "The ADHD exploration: what the questions look like",
+   "alt": "Fictional ADHD exploration example showing 22 everyday experiences in five areas: attention and focus, memory and time perception, activation and follow-through, motivation and self-regulation, and inner experience and adaptation.",
+   "caption": "A fictional example of the ADHD exploration, with 22 everyday experiences in five areas. It is not a typical ADHD profile or a diagnostic assessment. The scale midpoint of 4 is not a population average, and frequency is a separate scale.",
+   "pinTitle": "ADHD Spiky Profile Example: 22 Everyday Experiences",
+   "pinDesc": "A fictional ADHD exploration example with 22 everyday experiences across attention, memory and time, activation, motivation and inner experience. For reflection, not a diagnostic assessment.",
+   "board": "ADHD & the Spiky Profile",
+   "cluster": "Perspectives",
+   "figureId": "fig-app-adhd",
+   "status": "delivered",
+   "note": "Example image taken unchanged from the My Spiky Profile app (assets/msp2). The area and item names in the table were checked against the app catalogue (en-GB 0.30.0).",
+   "url": "https://myspikyprofile.com/downloads/adhd-spiky-profile-assessment-fictional-example.png",
+   "category": "Assessment views",
+   "anchor_id": "imgapp-17",
+   "app": {
+    "count": 22,
+    "areas": [
+     {
+      "name": "My attention and focus",
+      "scale": "ease",
+      "items": [
+       "Low-interest attention",
+       "High-interest attention",
+       "Attention switching",
+       "Attention recovery"
+      ]
+     },
+     {
+      "name": "My memory and time perception",
+      "scale": "ease",
+      "items": [
+       "Working memory",
+       "Prospective memory",
+       "Time estimation",
+       "Time awareness"
+      ]
+     },
+     {
+      "name": "My activation and follow-through",
+      "scale": "ease",
+      "items": [
+       "Activation without urgency",
+       "Activation with urgency",
+       "Prioritisation",
+       "Follow-through"
+      ]
+     },
+     {
+      "name": "My motivation and self-regulation",
+      "scale": "ease",
+      "items": [
+       "Motivation with feedback",
+       "Motivation without feedback",
+       "Impulse regulation",
+       "Conversational inhibition"
+      ]
+     },
+     {
+      "name": "My inner experience and adaptation",
+      "scale": "frequency",
+      "items": [
+       "Internal restlessness",
+       "Physical hyperactivity",
+       "Compensation strategies",
+       "Difficulty settling emotions",
+       "Lingering thoughts after criticism",
+       "Masking and adaptation"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "18",
+   "file": "autism-spiky-profile-assessment-fictional-example",
+   "landing": "/understand-your-mind/autism/",
+   "anchor": "new",
+   "headline": "The autism exploration: what the questions look like",
+   "alt": "Fictional autism exploration example showing 21 everyday experiences in five areas: thinking and attention, structure and transitions, communication and understanding, sensory and social environment, and inner experience and adaptation.",
+   "caption": "A fictional example of the autism exploration, with 21 everyday experiences in five areas. Autistic people can have very different profiles, and this example is not a diagnostic assessment. The scale midpoint of 4 is not a population average.",
+   "pinTitle": "Autism Spiky Profile Example: 21 Everyday Experiences",
+   "pinDesc": "A fictional autism exploration example covering thinking, structure, communication, sensory and social environment and inner experience. Autistic people have very different profiles. Not a diagnostic assessment.",
+   "board": "Autism & Neurodiversity",
+   "cluster": "Perspectives",
+   "figureId": "fig-app-autism",
+   "status": "delivered",
+   "note": "Example image taken unchanged from the My Spiky Profile app (assets/msp2). The area and item names in the table were checked against the app catalogue (en-GB 0.30.0).",
+   "url": "https://myspikyprofile.com/downloads/autism-spiky-profile-assessment-fictional-example.png",
+   "category": "Assessment views",
+   "anchor_id": "imgapp-18",
+   "app": {
+    "count": 21,
+    "areas": [
+     {
+      "name": "My thinking and attention",
+      "scale": "ease",
+      "items": [
+       "Systemic thinking",
+       "Attention to detail",
+       "High-interest attention",
+       "Depth of understanding"
+      ]
+     },
+     {
+      "name": "My structure and transitions",
+      "scale": "ease",
+      "items": [
+       "Preparation with an agenda",
+       "Participation without an agenda",
+       "Cognitive flexibility",
+       "Attention switching"
+      ]
+     },
+     {
+      "name": "My communication and understanding",
+      "scale": "ease",
+      "items": [
+       "Explicit expectations",
+       "Understanding implicit expectations",
+       "Verbal explanation",
+       "Written expression"
+      ]
+     },
+     {
+      "name": "My sensory and social environment",
+      "scale": "ease",
+      "items": [
+       "Attention in quiet surroundings",
+       "Attention with conversations nearby",
+       "Visual stimulation",
+       "Group conversations"
+      ]
+     },
+     {
+      "name": "My inner experience and adaptation",
+      "scale": "frequency",
+      "items": [
+       "Social self-monitoring",
+       "Late recognition of physical needs",
+       "Late recognition of overload",
+       "Need for social recovery",
+       "Masking and adaptation"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "19",
+   "file": "dyslexia-spiky-profile-assessment-fictional-example",
+   "landing": "/understand-your-mind/dyslexia/",
+   "anchor": "new",
+   "headline": "The dyslexia exploration: what the questions look like",
+   "alt": "Fictional dyslexia exploration example showing 21 everyday experiences in five areas: thinking and learning, reading and understanding, language and expression, memory and information processing, and everyday experience and adaptation.",
+   "caption": "A fictional example of the dyslexia exploration, with 21 everyday experiences in five areas. It is not a typical dyslexia profile or a diagnostic assessment. The scale midpoint of 4 is not a population average, and frequency is a separate scale.",
+   "pinTitle": "Dyslexia Spiky Profile Example: 21 Everyday Experiences",
+   "pinDesc": "A fictional dyslexia exploration example covering thinking, reading, language, memory and everyday adaptation. For reflection, not a diagnostic assessment.",
+   "board": "Dyslexia & Different Ways of Thinking",
+   "cluster": "Perspectives",
+   "figureId": "fig-app-dyslexia",
+   "status": "delivered",
+   "note": "Example image taken unchanged from the My Spiky Profile app (assets/msp2). The area and item names in the table were checked against the app catalogue (en-GB 0.30.0).",
+   "url": "https://myspikyprofile.com/downloads/dyslexia-spiky-profile-assessment-fictional-example.png",
+   "category": "Assessment views",
+   "anchor_id": "imgapp-19",
+   "app": {
+    "count": 21,
+    "areas": [
+     {
+      "name": "My thinking and learning",
+      "scale": "ease",
+      "items": [
+       "Systemic thinking",
+       "Divergent thinking",
+       "Visual-spatial thinking",
+       "Learning by demonstration"
+      ]
+     },
+     {
+      "name": "My reading and understanding",
+      "scale": "ease",
+      "items": [
+       "Reading unfamiliar words aloud",
+       "Reading fluency",
+       "Reading comprehension",
+       "Listening comprehension"
+      ]
+     },
+     {
+      "name": "My language and expression",
+      "scale": "ease",
+      "items": [
+       "Verbal explanation",
+       "Written expression",
+       "Spelling",
+       "Finding words"
+      ]
+     },
+     {
+      "name": "My memory and information processing",
+      "scale": "ease",
+      "items": [
+       "Working memory",
+       "Remembering unfamiliar sounds",
+       "Listening and note-taking",
+       "Reading under time pressure"
+      ]
+     },
+     {
+      "name": "My everyday experience and adaptation",
+      "scale": "frequency",
+      "items": [
+       "Spelling errors after sharing",
+       "Spelling interrupting ideas",
+       "Compensation strategies",
+       "Concern about judgement",
+       "Masking and adaptation"
+      ]
+     }
+    ]
+   }
   }
  ]
 }
