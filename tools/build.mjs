@@ -56,6 +56,7 @@ const NAV = [
     { k: "cm-impact", href: "/impact/", t: "Our commitments", d: "Responsible growth and accountability" },
   ] },
   { k: "pro", href: "/for-coaches/", label: "For professionals" },
+  { k: "book", href: "/book/", label: "Book" }, // 26 Dec 2026
   { k: "about", href: "/about/", label: "About" },
 ];
 const GUIDES_ON = CFG.guides?.status === "public" || PREVIEW;
@@ -109,7 +110,7 @@ function footer() {
   const pub = CFG.discovery.status === "public";
   const cta = CFG.discovery.paused ? esc(CFG.discovery.pausedLabel) : "Discover my profile";
   const examples = `<li class="f-sub"><a href="/understand-your-mind/">Examples by condition</a><ul class="f-inline">${Object.keys(COND).map((k) => { const l = condLink(k); return `<li><a href="${l.href}">${COND[k][1]}<span class="visually-hidden"> and the Spiky Profile</span></a></li>`; }).join("")}</ul></li>`;
-  const learn = [...(GUIDES_ON ? ['<a href="/what-is-a-spiky-profile/">What is a Spiky Profile?</a>', '<a href="/guides/">Explore all guides</a>', ...[["GUIDE-01", "The essential guide"], ["GUIDE-01:scientific", "Scientific evidence"], ["GUIDE-02", "Tests and assessments"]].filter(([k]) => pubRoute(k)).map(([k, t]) => `<a href="${pubRoute(k)}">${t}</a>`), `<a href="${AD.route("en-GB")}">${esc(AD.R("en-GB").navLabel)}</a>`] : ['<a href="/what-is-a-spiky-profile/">What is a Spiky Profile?</a>']), '<a href="/visual-library/">Visual library</a>'];
+  const learn = [...(GUIDES_ON ? ['<a href="/what-is-a-spiky-profile/">What is a Spiky Profile?</a>', '<a href="/guides/">Explore all guides</a>', ...[["GUIDE-01", "The essential guide"], ["GUIDE-01:scientific", "Scientific evidence"], ["GUIDE-02", "Tests and assessments"]].filter(([k]) => pubRoute(k)).map(([k, t]) => `<a href="${pubRoute(k)}">${t}</a>`), `<a href="${AD.route("en-GB")}">${esc(AD.R("en-GB").navLabel)}</a>`] : ['<a href="/what-is-a-spiky-profile/">What is a Spiky Profile?</a>']), '<a href="/book/">The book</a>', '<a href="/visual-library/">Visual library</a>'];
   const lis = (arr) => arr.map((l) => `<li>${l}</li>`).join("");
   return `<footer class="site-footer"><div class="wrap">
 <div class="f-top"><div class="f-brand">${wordmark("on-dark")}<p class="f-tag">Understand your mind. Discover how to work with it.</p><p><a class="btn btn-primary f-cta" href="/discover/">${cta}</a></p><p class="f-small">Powered by the Non-Linear Operating System.</p></div>
@@ -671,6 +672,10 @@ function jsonld(meta) {
   if (meta.faqLd) graph.push({ "@type": "FAQPage", "@id": url + "#faq", inLanguage: meta.lang || "en-GB", mainEntity: meta.faqLd.map(([q, a], i) => ({ "@type": "Question", "@id": `${url}#faq-${i + 1}`, name: q, acceptedAnswer: { "@type": "Answer", text: a } })) });
   if (meta.breadcrumb) graph.push({ "@type": "BreadcrumbList", itemListElement: meta.breadcrumb.map(([n, p], i) => ({ "@type": "ListItem", position: i + 1, name: n, item: SITE + p })) });
   if (meta.path === "/about/") graph.find((n) => n["@id"] === url + "#webpage").about = PERSON_REF;
+  if (meta.bookLd) { // Book page (26 Dec 2026): a Book node as the main entity. No ISBN, price, offer or publication date until the owner supplies and verifies them.
+    const b = meta.bookLd; graph.find((n) => n["@id"] === url + "#webpage").mainEntity = { "@id": url + "#book" };
+    graph.push({ "@type": "Book", "@id": url + "#book", url, name: b.name, alternateName: b.alternateName, author: PERSON_REF, inLanguage: "en-GB", bookEdition: b.bookEdition, description: b.description, image: SITE + b.image, about: b.about });
+  }
   if (meta.path !== "/" && JSON.stringify(graph).includes(`"@id":"${SITE}/#organization"`)) graph.unshift(orgNode());
   // Define the Person once per page graph wherever it is referenced (founder, author, creator, about).
   if (JSON.stringify(graph).includes(`"@id":"${PERSON_ID}"`)) graph.unshift(personNode());
@@ -720,7 +725,7 @@ ${meta.noindex ? `<meta name="robots" content="noindex, follow">${meta.live ? `\
 <link rel="preload" href="/assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css?v=${V}">
 <script src="/assets/js/site.js?v=${V}"></script>
-${meta.ui === "editorial" ? `<link rel="stylesheet" href="/assets/css/editorial.css?v=${V}">\n<script src="/assets/js/editorial.js?v=${V}" defer></script>\n` : ""}${meta.noindex ? "" : jsonld(meta)}
+${meta.ui === "editorial" ? `<link rel="stylesheet" href="/assets/css/editorial.css?v=${V}">\n<script src="/assets/js/editorial.js?v=${V}" defer></script>\n` : ""}${(meta.css || []).map((c) => `<link rel="stylesheet" href="/assets/css/${c}.css?v=${V}">\n`).join("")}${meta.noindex ? "" : jsonld(meta)}
 </head>`;
 }
 function crumbs(meta) {
@@ -782,8 +787,8 @@ for (const [dir, f] of pageFiles) {
   // /discover/ stays as the educational landing page, linked from the footer and from text links.
   // Launch pause (8 Dec 2026): while discovery.paused is true, every primary button to the discovery reads discovery.pausedLabel.
   // Same address, no new form or list on this site. /discover/ carries discovery.pausedNote (discoverBlock).
-  const paused = (t) => !CFG.discovery.paused ? t : t.replace(new RegExp(`(<a class="btn[^"]*" href="(?:\\/discover\\/|${esc(CFG.discovery.url).replace(/[.*+?^${}()|[\]\\/]/g, "\\$&")})"(?: rel="noopener")?>)([^<]*)`, "g"), (_, a) => a + esc(CFG.discovery.pausedLabel));
-  const direct = (t) => CFG.discovery.status !== "public" || meta.path === "/discover/" ? t : t.replace(/<a class="(btn[^"]*)" href="\/discover\/">([^<]*)<\/a>/g, (_, c, l) => `<a class="${c}" href="${esc(CFG.discovery.url)}" rel="noopener">${l}${extIcon}<span class="visually-hidden"> (continues on ${esc(CFG.discovery.host)})</span></a>`);
+  const paused = (t) => !CFG.discovery.paused ? t : t.replace(new RegExp(`(<a class="(?:btn|bk-btn)[^"]*" href="(?:\\/discover\\/|${esc(CFG.discovery.url).replace(/[.*+?^${}()|[\]\\/]/g, "\\$&")})"(?: rel="noopener")?>)([^<]*)`, "g"), (_, a) => a + esc(CFG.discovery.pausedLabel));
+  const direct = (t) => CFG.discovery.status !== "public" || meta.path === "/discover/" ? t : t.replace(/<a class="((?:btn|bk-btn)[^"]*)" href="\/discover\/">([^<]*)<\/a>/g, (_, c, l) => `<a class="${c}" href="${esc(CFG.discovery.url)}" rel="noopener">${l}${extIcon}<span class="visually-hidden"> (continues on ${esc(CFG.discovery.host)})</span></a>`);
   const loc = meta.localized;
   const html = externalLinks(paused(direct(`${head(meta)}\n<body class="page-${meta.bodyClass || "default"}${meta.ui === "editorial" ? " ed" + (meta.calm ? " ed-calm" : "") : ""}">\n${loc ? AD.localHeader(meta.lang) : header(meta.nav, meta.path)}\n<main id="main" tabindex="-1">\n${loc ? "" : crumbs(meta)}\n${body}\n</main>\n${loc ? AD.localFooter(meta.lang) : footer()}\n${body.includes("data-wave") ? `<script src="/assets/js/spiky-charts.js?v=${V}"></script>\n` : ""}${body.includes("data-views") ? `<script src="/assets/js/spiky-views.js?v=${V}" defer></script>\n` : ""}${body.includes("data-cm-") ? `<script src="/assets/js/community.js?v=${V}" defer></script>\n` : ""}</body>\n</html>\n`)), loc ? NEWTAB[meta.lang] : undefined);
   const dest = meta.path === "/404" ? OUT + "/404.html" : OUT + meta.path + "index.html";

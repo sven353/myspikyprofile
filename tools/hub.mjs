@@ -141,7 +141,7 @@ ${EXAMPLES.map((e, i) => `<div class="hub-ex-panel" role="tabpanel" id="hex-${e.
   <div class="wrap hub-cat-grid">
     <div>${catHead("neurodivergence")}<h2 id="cat-n-h" class="visually-hidden">Neurodivergence</h2>
       <p class="hub-cat-note">A Spiky Profile does not diagnose, confirm or rule out any condition. If you are worried about your health, speak to a doctor or another qualified healthcare professional.</p>
-      <p class="hub-cat-note"><a href="/understand-your-mind/">Understand your mind</a> introduces all four topics. <a href="/research/">Our perspective</a> sets out the research and its limits.</p></div>
+      <p class="hub-cat-note"><a href="/understand-your-mind/">Understand your mind</a> introduces all four topics. <a href="/research/">Our perspective</a> sets out the research and its limits. <a href="/book/">The book</a> goes deeper, with free reader worksheets.</p></div>
     <ul class="hub-gl hub-gl--plain">${TOPICS.map(([h, t, d]) => `<li><div class="hub-g-b"><h3 class="hub-g-t"><a href="${h}">${t}</a></h3><p class="hub-g-i">${esc(d)}</p></div></li>`).join("")}</ul>
   </div>
 </section>`;

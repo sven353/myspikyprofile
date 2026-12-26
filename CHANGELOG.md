@@ -1,5 +1,16 @@
 # Changelog
 
+## 26 Dec 2026: Book page at /book/ (owner request)
+
+- New page /book/ for the book My Spiky Profile: Understanding Neurodivergence Beyond Labels, built from the supplied design and README. Hero, why this book, four parts, two direct PDF downloads for readers (no email gate), author section and five FAQ items.
+- Book link added to the main navigation and the footer Learn list. One line link from the home page and one from the Knowledge Hub. No other page was redesigned.
+- Page styles are in src/assets/css/book.css, scoped under .bk and loaded only on this page through the new generic meta "css" hook in tools/build.mjs.
+- Book and WebPage JSON-LD. No ISBN, price, offer, publication date or review markup, because none were supplied. No FAQPage markup.
+- Purchase state: "Amazon link coming soon" shown as plain text. When the Amazon URL arrives, add the hero and closing buy buttons, update the FAQ and add Offer data only once verified.
+- New social card src/assets/img/social/book.png (tools/social.mjs). Sitemap, IndexNow list (36 to 37 URLs) and llms.txt updated.
+- Author wording follows the About page (Dr.-Ing., Technical University of Munich, background in molecular genetics).
+- New tools/test-book.mjs (36 checks), part of npm test.
+
 ## 26 Dec 2026: Assessment views (owner request, SEO, GEO and downloads)
 
 - Four fictional example images in the layout the app uses (areas as cards, everyday experiences as rows, a 1 to 7 ease scale across, a frequency scale for the last area): General, ADHD, Autism and Dyslexia. The files are the app's own assets (assets/msp2), so the site and the assessment show the same blueprint.

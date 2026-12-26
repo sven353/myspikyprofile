@@ -178,3 +178,10 @@ CARDS.push({ slug: "visual-library", path: "/visual-library/", alt: "A light car
     art: Array.from({ length: 6 }, (_, k) => { const x = 672 + (k % 2) * 250, y = 150 + Math.floor(k / 2) * 138, pts = vlLines[k % 3].map(([a, b]) => [x + 30 + a * 2.2, y + 30 + b * 2]);
       return `<rect x="${x}" y="${y}" width="230" height="118" rx="12" fill="#fff" stroke="rgba(34,38,37,.18)"/><polyline points="${rd(pts)}" fill="none" stroke="${C.orange}" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>`; }).join("") }) });
 CARDS.push({ slug: "community-101", path: "/community/founding-members/", alt: "A dark card with an illustrative group portrait of seven adults and the headline: 101 Different Minds, founding members of the My Spiky Profile community.", svg: () => cmCard(["101", "Different", "Minds"], "Founding members", 60) });
+// Book page (26 Dec 2026): the real front cover beside the three promises. No price, offer or retailer is shown.
+{
+  const cover = fs.readFileSync(fileURLToPath(new URL("../src/assets/book/my-spiky-profile-book-cover-432.webp", import.meta.url))).toString("base64");
+  CARDS.push({ slug: "book", path: "/book/", alt: "A dark card with the cover of the book My Spiky Profile by Dr. Sven Mulfinger and the headline: Understand your mind. Discover your energy. Design your environment.",
+    svg: () => heroCard({ bg: T.ink, dark: true, head: "Understand your mind. Discover your energy. Design your environment.", size: 50, width: 21, y0: 214, support: "The book My Spiky Profile", qual: "Free reader worksheets. Not a diagnostic tool.",
+      art: `<g transform="rotate(-3 958 288)"><image href="data:image/webp;base64,${cover}" x="790" y="36" width="336" height="504" preserveAspectRatio="xMidYMid meet"/></g>` }) });
+}

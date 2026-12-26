@@ -7,6 +7,6 @@
   "engines": { "node": ">=20" },
   "scripts": {
     "build": "node tools/build.mjs",
-    "test": "node tools/test-indexnow.mjs && node tools/test-hub.mjs && node tools/test-community.mjs && node tools/test-events.mjs && node tools/test-images.mjs && node tools/test-footer.mjs"
+    "test": "node tools/test-indexnow.mjs && node tools/test-hub.mjs && node tools/test-community.mjs && node tools/test-events.mjs && node tools/test-images.mjs && node tools/test-footer.mjs && node tools/test-book.mjs"
   }
 }
