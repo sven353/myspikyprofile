@@ -168,7 +168,7 @@
     {
      "id": "what-reports-will-i-receive",
      "q": "What reports will I receive?",
-     "a": "The public beta gives you My Spiky Profile. Two optional resources, My Operating Profile and How to work with me, will follow in a later release. Each serves a different purpose and can be downloaded.",
+     "a": "You receive a report for each exploration you complete and, if you choose, a combined discovery report. My Energy Plan, My Environment Guide and How to work with me are created from the discoveries you add in My energy and My environment. My Operating Profile is not yet available. Each serves a different purpose and can be downloaded.",
      "more": "<p><a href=\"/how-it-works/\">See the report previews</a>.</p>"
     },
     {
@@ -374,7 +374,7 @@
      "id": "what-happens-to-my-personal-information",
      "q": "What happens to my personal information?",
      "a": "The educational website and the discovery application have separate privacy notices. The discovery experience creates your answers and reports in your browser. Consult the current application privacy notice for storage, saving and deletion details.",
-     "more": "<p>This website has {{community:formwords|short}}, no analytics and no tracking cookies. Our hosting provider keeps short-lived technical logs, as explained in the <a href=\"/privacy/\">privacy notice</a>. On the discovery application, your answers stay in your browser on your device until you delete them, and they are not sent to us. We cannot retrieve your report for you, so print it, save it as a PDF or export your record if you want to keep it. The details are in the <a class=\"ext\" href=\"{{discoveryPrivacy}}\" rel=\"noopener\">My Spiky Profile privacy notice<span class=\"visually-hidden\"> (external site)</span></a>.</p>",
+     "more": "<p>This website has {{community:formwords|short}}, no analytics and no tracking cookies. Our hosting provider keeps short-lived technical logs, as explained in the <a href=\"/privacy/\">privacy notice</a>. On the discovery application, your answers stay in your browser on your device until you delete them, and they are not sent to us. If you choose to allow optional usage statistics, the application counts steps such as starting an exploration or downloading a type of document. It never includes your answers, results or notes, and you can withdraw at any time under Your data. We cannot retrieve your report for you, so print it, save it as a PDF or export your record if you want to keep it. The details are in the <a class=\"ext\" href=\"{{discoveryPrivacy}}\" rel=\"noopener\">My Spiky Profile privacy notice<span class=\"visually-hidden\"> (external site)</span></a>.</p>",
      "old": [
       16
      ]

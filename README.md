@@ -821,3 +821,7 @@ Applied centrally in tools/external-links.mjs from tools/build.mjs, to every pag
 ## Image SEO and visual discovery
 
 Source: `src/content/image-assets.json` (alt, caption, landing page, Pinterest copy, category per released figure). `{{imgpv:ID}}` renders the compact preview, `{{imglibrary}}` the /visual-library/ grid. Run `node tools/image-registry.mjs` after a build to refresh `docs/seo/image-registry.*`. Tests: `node tools/test-images.mjs`. The fifteen deferred concepts are in `docs/seo/IMAGE-BACKLOG.md`.
+
+## Alignment with the assessment (26 December 2026)
+
+The names of documents and tools on this site follow the My reports page of the application on neurodisruptors.com (V2-58). When the application renames or releases a document, update `HOME_REPORTS` in `tools/build.mjs`, `src/content/reports.html`, `src/pages/how-it-works.html`, `src/pages/discover.html`, the FAQ entry "What reports will I receive?" and the privacy wording that mentions optional usage statistics, then set `discovery.checked` in `site.config.json` only after reading the current application privacy notice. The report previews in `src/assets/img/preview-*` still show the early December design.

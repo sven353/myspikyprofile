@@ -28,7 +28,7 @@ for (const a of ASSETS) {
 const home = page("/"); T("homepage describes its image as ImageObject", home.includes(`"contentUrl":"${SITE}/downloads/spiky-profile-radar-chart.png"`));
 // library
 const lib = page("/visual-library/"), lm = main(lib);
-T("library title, H1, canonical", lib.includes("<title>Spiky Profile Examples, Diagrams and Free Worksheets | My Spiky Profile</title>") && /<h1>The Spiky Profile Visual Library<\/h1>/.test(lm) && lib.includes(`href="${SITE}/visual-library/"`));
+T("library title, H1, canonical", lib.includes("<title>Spiky Profile Examples and Worksheets | My Spiky Profile</title>") && /<h1>The Spiky Profile Visual Library<\/h1>/.test(lm) && lib.includes(`href="${SITE}/visual-library/"`));
 T("library: only categories with assets, no empty sections", [...lm.matchAll(/<section class="vl-cat"[\s\S]*?<\/section>/g)].every((s) => /<li class="vl-item"/.test(s[0])) && CATEGORIES.filter((c) => ASSETS.some((a) => a.category === c)).every((c) => lm.includes(`>${c}</h2>`)) && !lm.includes(">Other minds<") && !lm.includes(">Work and leadership<"));
 T("library: one preview, heading and View illustration link per asset", (lm.match(/class="vl-item"/g) || []).length === ASSETS.length && (lm.match(/View illustration/g) || []).length === ASSETS.length);
 T("library: CTA and non-diagnostic line", lm.includes("Discover your own Spiky Profile.") && lm.includes("A personal reflection, not a diagnostic or IQ test.") && lm.includes('href="/terms/"'));

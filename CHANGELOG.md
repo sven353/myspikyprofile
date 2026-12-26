@@ -1,5 +1,16 @@
 # Changelog
 
+## 26 Dec 2026: Align the site with the assessment (V2-57 and V2-58 names, owner decisions of 26 Dec 2026)
+
+- Document names follow the application: My Spiky Profile, My combined discovery report, My Energy Plan, My Environment Guide, How to work with me. My Operating Profile is shown as "Not yet available", as in the application, instead of "In a later release".
+- The homepage gains "Beyond your profile" (My energy, My environment, My learning, My reports), using the application's own wording. How it works and Discover describe the five explorations, the optional tools and the documents available now.
+- How it works defines a contrast (a pair of answers three or more points apart) and explains the broken line for varies, not applicable and missing answers.
+- Privacy wording no longer says "no usage statistics". It says that optional usage statistics, only if the visitor allows them in the application, count steps and document types and never answers, results or notes. Checked against the application privacy notice version 2.7 (23 Dec 2026); the discovery "checked" date is 2026-12-26. The new wording is on How it works, Discover and the FAQ.
+- The tests-compared guide and its hub entry follow the same names. llms.txt lists How it works.
+- Visual Library title shortened to 56 characters (the contract title was 71). Recorded deviation from the build contract.
+- Report previews are unchanged and are captioned as the early December design. Previews of the redesigned documents are a separate step.
+- No application, assessment, scoring, report, consent, analytics, robots, canonical or redirect change.
+
 ## Image SEO and visual discovery (22 Dec 2026, assessment untouched)
 - Seven existing reviewed figures now have a visible standard image next to their interactive version (compact preview, width and height, lazy loading, webp srcset at 600 and 1200 where generated, descriptive alt, caption, View full-size image and Download image links): homepage, definition page, examples guide and the ADHD, autism, dyslexia and giftedness pages. Three more concepts (blank worksheet, completed worksheet, ease versus effort) were already shown as images and are reused. Data: src/content/image-assets.json.
 - New /visual-library/ (title, H1 and introduction from the contract; six categories, only those with published assets are shown; one footer link). Social card added. The existing Visual Library section on /what-is-a-spiky-profile/ is unchanged.
