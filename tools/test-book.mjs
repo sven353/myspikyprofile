@@ -6,7 +6,7 @@ const rd = (r) => fs.readFileSync(PUB + r + "index.html", "utf8"), h = rd("/book
 const ld = JSON.parse(h.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]), g = ld["@graph"], book = g.find((n) => n["@type"] === "Book"), wp = g.find((n) => n["@type"] === "WebPage");
 T("title and description", h.includes("<title>My Spiky Profile Book | Understanding Neurodivergence Beyond Labels</title>") && /<meta name="description" content="My Spiky Profile by Dr\. Sven Mulfinger/.test(h));
 T("canonical is the apex host with a trailing slash, indexable", h.includes(`<link rel="canonical" href="${SITE}/book/">`) && h.includes('content="index, follow"') && !/noindex/.test(h));
-T("og and twitter tags use the book card", h.includes(`property="og:image" content="${SITE}/assets/img/social/book.png`) && h.includes('property="og:title" content="My Spiky Profile: Understanding Neurodivergence Beyond Labels"') && h.includes('name="twitter:card" content="summary_large_image"') && fs.existsSync(PUB + "/assets/img/social/book.png"));
+T("og and twitter tags use the book card", h.includes(`property="og:image" content="${SITE}/assets/img/social/book-cover.png`) && h.includes('property="og:title" content="My Spiky Profile: Understanding Neurodivergence Beyond Labels"') && h.includes('name="twitter:card" content="summary_large_image"') && fs.existsSync(PUB + "/assets/img/social/book-cover.png"));
 T("no em dash anywhere in the page", !/—/.test(h));
 T("one h1, with the title", (main.match(/<h1[\s>]/g) || []).length === 1 && /<h1[^>]*>My Spiky<br>Profile<span>\.<\/span><\/h1>/.test(main));
 T("JSON-LD: WebPage with the Book as main entity", wp && book && wp.mainEntity["@id"] === `${SITE}/book/#book` && wp.url === `${SITE}/book/`);

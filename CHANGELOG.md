@@ -1,3 +1,8 @@
+## 27 Dec 2026: Book share card redesigned
+
+- The /book/ social card is redrawn: large upright cover, title "My Spiky Profile" and the subtitle at a size that stays readable in small link previews. The tiny qualifier line and the rotated small cover are gone.
+- The file is now src/assets/img/social/book-cover.png (the old book.png is removed), so LinkedIn, Facebook and other platforms fetch the new image instead of their cached one.
+
 # Changelog
 
 ## 26 Dec 2026: Book page at /book/ (owner request)
@@ -7,7 +12,7 @@
 - Page styles are in src/assets/css/book.css, scoped under .bk and loaded only on this page through the new generic meta "css" hook in tools/build.mjs.
 - Book and WebPage JSON-LD. No ISBN, price, offer, publication date or review markup, because none were supplied. No FAQPage markup.
 - Purchase state: "Amazon link coming soon" shown as plain text. When the Amazon URL arrives, add the hero and closing buy buttons, update the FAQ and add Offer data only once verified.
-- New social card src/assets/img/social/book.png (tools/social.mjs). Sitemap, IndexNow list (36 to 37 URLs) and llms.txt updated.
+- New social card src/assets/img/social/book-cover.png (tools/social.mjs). Sitemap, IndexNow list (36 to 37 URLs) and llms.txt updated.
 - Author wording follows the About page (Dr.-Ing., Technical University of Munich, background in molecular genetics).
 - New tools/test-book.mjs (36 checks), part of npm test.
 

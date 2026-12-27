@@ -180,8 +180,14 @@ CARDS.push({ slug: "visual-library", path: "/visual-library/", alt: "A light car
 CARDS.push({ slug: "community-101", path: "/community/founding-members/", alt: "A dark card with an illustrative group portrait of seven adults and the headline: 101 Different Minds, founding members of the My Spiky Profile community.", svg: () => cmCard(["101", "Different", "Minds"], "Founding members", 60) });
 // Book page (26 Dec 2026): the real front cover beside the three promises. No price, offer or retailer is shown.
 {
-  const cover = fs.readFileSync(fileURLToPath(new URL("../src/assets/book/my-spiky-profile-book-cover-432.webp", import.meta.url))).toString("base64");
-  CARDS.push({ slug: "book", path: "/book/", alt: "A dark card with the cover of the book My Spiky Profile by Dr. Sven Mulfinger and the headline: Understand your mind. Discover your energy. Design your environment.",
-    svg: () => heroCard({ bg: T.ink, dark: true, head: "Understand your mind. Discover your energy. Design your environment.", size: 50, width: 21, y0: 214, support: "The book My Spiky Profile", qual: "Free reader worksheets. Not a diagnostic tool.",
-      art: `<g transform="rotate(-3 958 288)"><image href="data:image/webp;base64,${cover}" x="790" y="36" width="336" height="504" preserveAspectRatio="xMidYMid meet"/></g>` }) });
+  const cover = fs.readFileSync(fileURLToPath(new URL("../src/assets/book/my-spiky-profile-book-cover-864.webp", import.meta.url))).toString("base64");
+  const lg = logoGroup({ my: "#fff", accent: C.bright, x: 72, y: 46, h: 62 }).g;
+  // Redesigned 27 Dec 2026: large upright cover, title and subtitle readable at thumbnail size.
+  CARDS.push({ slug: "book-cover", path: "/book/", alt: "A dark card with the cover of the book My Spiky Profile by Dr. Sven Mulfinger, the title My Spiky Profile and the subtitle Understanding Neurodivergence Beyond Labels.",
+    svg: () => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" font-family="${FONT}"><defs><radialGradient id="bg" cx="76%" cy="50%" r="60%"><stop offset="0" stop-color="#4A3426"/><stop offset="1" stop-color="#222625" stop-opacity="0"/></radialGradient><filter id="sh" x="-30%" y="-20%" width="160%" height="150%"><feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#000" flood-opacity=".6"/></filter></defs><rect width="1200" height="630" fill="${T.ink}"/><rect width="1200" height="630" fill="url(#bg)"/>${lg}
+<text x="72" y="178" font-size="26" font-weight="700" letter-spacing="4" fill="${C.bright}">THE BOOK</text>
+<text x="72" y="282" font-size="116" font-weight="760" letter-spacing="-4" fill="#fff">My Spiky</text><text x="72" y="396" font-size="116" font-weight="760" letter-spacing="-4" fill="#fff">Profile<tspan fill="${C.bright}">.</tspan></text>
+<text x="72" y="462" font-size="42" font-weight="650" letter-spacing="-.6" fill="${C.bright}">Understanding Neurodivergence</text><text x="72" y="514" font-size="42" font-weight="650" letter-spacing="-.6" fill="${C.bright}">Beyond Labels</text>
+<text x="72" y="590" font-size="28" fill="${C.onInk}">By Dr. Sven Mulfinger  |  myspikyprofile.com/book</text>
+<image href="data:image/webp;base64,${cover}" x="790" y="38" width="368" height="552" preserveAspectRatio="xMidYMid meet" filter="url(#sh)"/></svg>` });
 }
