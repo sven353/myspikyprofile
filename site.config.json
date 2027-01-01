@@ -80,9 +80,27 @@
       "checked": "2026-12-03"
     },
     "book": {
+      "url": "https://www.amazon.com/dp/B0HY7DK316/",
+      "label": "My Spiky Profile on Amazon.com",
+      "purpose": "The published book, Amazon.com",
+      "checked": "2027-01-01"
+    },
+    "bookDe": {
+      "url": "https://www.amazon.de/-/en/Dr-Sven-Mulfinger-ebook/dp/B0HY4L1XB7/",
+      "label": "My Spiky Profile on Amazon.de",
+      "purpose": "The published book, Amazon.de",
+      "checked": "2027-01-01"
+    },
+    "bookEs": {
+      "url": "https://www.amazon.es/My-Spiky-Profile-Understanding-Neurodivergence/dp/B0HY7DK316/",
+      "label": "My Spiky Profile on Amazon.es",
+      "purpose": "The published book, Amazon.es",
+      "checked": "2027-01-01"
+    },
+    "bookFr": {
       "url": "https://www.amazon.fr/-/en/Dr-Sven-Mulfinger-ebook/dp/B0HY4L1XB7/",
-      "label": "My Spiky Profile on Amazon",
-      "purpose": "The published book. Every purchase link on the site uses this address",
+      "label": "My Spiky Profile on Amazon.fr",
+      "purpose": "The published book, Amazon.fr",
       "checked": "2027-01-01"
     },
     "aepd": {

@@ -672,9 +672,9 @@ function jsonld(meta) {
   if (meta.faqLd) graph.push({ "@type": "FAQPage", "@id": url + "#faq", inLanguage: meta.lang || "en-GB", mainEntity: meta.faqLd.map(([q, a], i) => ({ "@type": "Question", "@id": `${url}#faq-${i + 1}`, name: q, acceptedAnswer: { "@type": "Answer", text: a } })) });
   if (meta.breadcrumb) graph.push({ "@type": "BreadcrumbList", itemListElement: meta.breadcrumb.map(([n, p], i) => ({ "@type": "ListItem", position: i + 1, name: n, item: SITE + p })) });
   if (meta.path === "/about/") graph.find((n) => n["@id"] === url + "#webpage").about = PERSON_REF;
-  if (meta.bookLd) { // Book page (26 Dec 2026): a Book node as the main entity. sameAs is the Amazon product page (1 Jan 2027). No ISBN, price, offer or publication date until the owner supplies and verifies them.
+  if (meta.bookLd) { // Book page (26 Dec 2026): a Book node as the main entity. sameAs lists the Amazon product pages (1 Jan 2027). No ISBN, price, offer or publication date until the owner supplies and verifies them.
     const b = meta.bookLd; graph.find((n) => n["@id"] === url + "#webpage").mainEntity = { "@id": url + "#book" };
-    graph.push({ "@type": "Book", "@id": url + "#book", url, name: b.name, alternateName: b.alternateName, author: PERSON_REF, inLanguage: "en-GB", bookEdition: b.bookEdition, description: b.description, image: SITE + b.image, sameAs: CFG.links.book.url, about: b.about });
+    graph.push({ "@type": "Book", "@id": url + "#book", url, name: b.name, alternateName: b.alternateName, author: PERSON_REF, inLanguage: "en-GB", bookEdition: b.bookEdition, description: b.description, image: SITE + b.image, sameAs: ["book", "bookDe", "bookEs", "bookFr"].map((k) => CFG.links[k].url), about: b.about });
   }
   if (meta.path !== "/" && JSON.stringify(graph).includes(`"@id":"${SITE}/#organization"`)) graph.unshift(orgNode());
   // Define the Person once per page graph wherever it is referenced (founder, author, creator, about).

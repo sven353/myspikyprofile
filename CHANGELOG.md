@@ -1,3 +1,8 @@
+## 1 Jan 2027: Amazon store choice
+
+- /book/: the Buy on Amazon buttons go to Amazon.com. A line under the first button and the FAQ answer offer the stores for the United States, Germany, Spain and France. The About page link goes to Amazon.com.
+- Book JSON-LD sameAs and llms.txt list the four product pages. Tests updated.
+
 ## 1 Jan 2027: Book available on Amazon
 
 - The Amazon address of My Spiky Profile replaces the address of the previous edition in site.config.json (links.book).
