@@ -1,3 +1,11 @@
+## 1 Jan 2027: Book available on Amazon
+
+- The Amazon address of My Spiky Profile replaces the address of the previous edition in site.config.json (links.book).
+- /book/: "Amazon link coming soon" removed. Buy on Amazon button under the subtitle beside the cover and in the closing section. The FAQ answer "Where can I buy the book?" links to the product page.
+- /about/: the book block shows the current book and cover instead of The Non-Linear Operating System, and links to /book/ and Amazon.
+- Book JSON-LD gains sameAs with the product page; llms.txt says where the book is available. Still no ISBN, price, offer or publication date.
+- All purchase links open in a new tab. tools/test-book.mjs checks the whole site for the right address and for outdated purchase text.
+
 ## 27 Dec 2026: Book share card redesigned
 
 - The /book/ social card is redrawn: large upright cover, title "My Spiky Profile" and the subtitle at a size that stays readable in small link previews. The tiny qualifier line and the rotated small cover are gone.

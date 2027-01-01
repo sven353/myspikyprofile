@@ -106,7 +106,7 @@ Deploy previews and branch deploys are not indexed. Every page carries a canonic
 
 ## Book page (26 Dec 2026)
 
-/book/ is src/pages/book.html with page styles in src/assets/css/book.css (everything scoped under .bk, loaded through meta "css"). Images are in src/assets/book/, the two reader PDFs in src/downloads/. The purchase state is plain text until the Amazon URL is supplied; ISBN, price and Offer data are deliberately absent. Tests: node tools/test-book.mjs.
+/book/ is src/pages/book.html with page styles in src/assets/css/book.css (everything scoped under .bk, loaded through meta "css"). Images are in src/assets/book/, the two reader PDFs in src/downloads/. The Amazon address is links.book in site.config.json: the two Buy on Amazon buttons, the FAQ answer, the About page and sameAs in the Book JSON-LD all read it from there (src/root/llms.txt repeats it by hand). ISBN, price, Offer data and publication date are deliberately absent until supplied and verified. Tests: node tools/test-book.mjs.
 
 ## Community and 101 Different Minds (21 Dec 2026)
 

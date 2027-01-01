@@ -14,7 +14,11 @@ T("JSON-LD: Book fields", book.name === "My Spiky Profile" && book.alternateName
 T("JSON-LD: no ISBN, price, offer, publication date or rating until supplied and verified", !/isbn|offers|price|datePublished|aggregateRating|review/i.test(JSON.stringify(book)));
 T("JSON-LD: Person defined once, breadcrumb present", g.filter((n) => n["@type"] === "Person").length === 1 && g.some((n) => n["@type"] === "BreadcrumbList"));
 T("no FAQPage markup (visible answers only)", !g.some((n) => n["@type"] === "FAQPage"));
-T("purchase state: informative text, no Amazon link, no buy button, no disabled button", main.includes("Amazon link coming soon") && !/amazon\.|amzn\./i.test(main) && !/Buy on Amazon/.test(main) && !/disabled|aria-disabled/.test(main));
+const AMZ = JSON.parse(fs.readFileSync(ROOT + "/site.config.json", "utf8")).links.book.url, amz = (x) => [...x.matchAll(/<a\b[^>]*href="([^"]*(?:amazon|amzn)\.[^"]*)"[^>]*>/gi)];
+T("purchase address is the official product page", AMZ === "https://www.amazon.fr/-/en/Dr-Sven-Mulfinger-ebook/dp/B0HY4L1XB7/");
+T("Buy on Amazon in the hero and in the closing section, plus the FAQ answer", (main.match(/<section class="bk-hero"[\s\S]*?<\/section>/)[0].match(/bk-btn bk-primary"[^>]*>Buy on Amazon/g) || []).length === 1 && (main.match(/<section class="bk-closing"[\s\S]*?<\/section>/)[0].match(/bk-btn bk-primary"[^>]*>Buy on Amazon/g) || []).length === 1 && /Where can I buy the book\?<\/summary><p>The book is available on Amazon: <a /.test(main) && amz(main).length === 3);
+{ const bad = []; let n = 0; (function walk(d) { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const f = d + "/" + e.name; if (e.isDirectory()) walk(f); else if (/\.(html|txt|xml)$/.test(f)) { const x = fs.readFileSync(f, "utf8"); for (const m of amz(x)) { n++; if (m[1] !== AMZ || !/target="_blank"/.test(m[0]) || !/noopener/.test(m[0])) bad.push(f); } if (/B0H2XQMBV2|Amazon link coming soon|purchase link will be added/i.test(x)) bad.push(f); } } })(PUB); T("whole site: every purchase link is the right book in a new tab, no outdated purchase text", n === 4 && !bad.length, n + " " + bad.join(" ")); }
+T("JSON-LD: Book sameAs is the Amazon product page", book.sameAs === AMZ);
 T("no price, retailer, affiliate, review or ISBN wording", !/(ISBN|affiliate|£\s?\d|€\s?\d|\$\s?\d|\bstars?\b|rated\b)/i.test(main));
 T("no diagnostic claim: stated as not a diagnostic test", /Is this a diagnostic or scientific test\?/.test(main) && /not a substitute for professional care/.test(main));
 // navigation

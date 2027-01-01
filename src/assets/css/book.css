@@ -33,8 +33,6 @@
 .bk .bk-primary:hover{background:#f3b893}
 .bk .bk-outline{border:1px solid #9a8673;color:#f4eadc;background:transparent}
 .bk .bk-outline:hover{background:#39302a}
-.bk .bk-availability{display:flex;align-items:center;gap:9px;color:#c9bfb0;font-size:.83rem;margin-top:17px}
-.bk .bk-availability span{height:7px;width:7px;border-radius:50%;background:#c9bfb0}
 .bk .bk-cover-stage{position:relative;display:grid;place-items:center;isolation:isolate;min-width:0;padding:13px 0}
 .bk .bk-cover-glow{position:absolute;inset:10% -15% 11%;z-index:-1;background:radial-gradient(ellipse at center,#86542c65,transparent 68%)}
 .bk .bk-book{width:min(78%,350px);text-align:center;perspective:1500px}
@@ -136,6 +134,7 @@
 .bk summary:after{content:"+";position:absolute;right:3px;top:15px;color:#9a522e;font-size:1.4rem;font-weight:400}
 .bk details[open] summary:after{content:"−"}
 .bk details p{color:#554b40;font-size:.93rem;padding:0 28px 18px 0}
+.bk details p a{color:#8f4427;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .bk .bk-closing{color:#f0e7dc;background:radial-gradient(ellipse at 50% 110%,#583c29 0%,#29231d 57%);padding:75px 0}
 .bk .bk-closing-inner{text-align:center}
 .bk .bk-closing h2{font-size:clamp(2.8rem,5.5vw,4.6rem)}
@@ -201,4 +200,3 @@
 .bk .bk-btn:hover{transform:none}}
 .bk .bk-primary:hover,.bk .bk-outline:hover,.bk .bk-download:hover{text-decoration:none}
 .bk .bk-btn .ext-ico,.bk .bk-btn svg{flex:none}
-.bk .bk-availability{margin-top:17px}
